@@ -3,8 +3,8 @@
     "schema_version": "1.0",
     "project_name": "reasons",
     "created_at": "2026-07-08T10:24:03+00:00",
-    "updated_at": "2026-11-29T05:28:15+00:00",
-    "node_count": 11532,
+    "updated_at": "2026-11-29T09:06:59+00:00",
+    "node_count": 11723,
     "generator": "reasonsforge/0.74.0"
   },
   "nodes": {
@@ -335,6 +335,25 @@
       "metadata": {},
       "created_at": "2026-11-24T01:00:05+00:00",
       "updated_at": "2026-11-24T01:00:05+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "accept-and-derive-share-min-antecedent-enforcement": {
+      "text": "Both `reason accept` (via `cmd_accept`) and `reason derive` (via `_derive_one_round`) call the same `validate_proposals`, so the min-2 rule applies to manually accepted proposal files as well as auto-derived ones.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7b7b57f70e3370e376478c2261efac03bed405203ef0cd01f6e1d6dd9e2e4d38",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -1196,6 +1215,25 @@
       "metadata": {},
       "created_at": "2026-11-20T01:00:07+00:00",
       "updated_at": "2026-11-20T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "accept-proposal-stales-on-drift": {
+      "text": "When the target state changed after a proposal was made, `accept_proposal` returns `{\"applied\": False, \"status\": \"stale\"}` instead of raising.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8c2566f29651efc89f0e6f8dc772f48d812bcc71cb00a21c9a390e6f821622c0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -2779,6 +2817,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "add-node-any-mode-pg-not-implemented": {
+      "text": "`add_node` with `any_mode=True` raises `NotImplementedError` when `pg_conninfo` is set.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3fdfd4f645abcb0527562aea327d3450fa544b9bb9cec0f78e0e55a50e8d37f7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "add-node-any-mode-produces-or-justifications": {
       "text": "When `any_mode=True` and `sl` contains more than one antecedent, one single-antecedent SL justification is created per antecedent.",
       "truth_value": "IN",
@@ -3238,6 +3295,44 @@
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
     },
+    "add-node-populates-updated-at-for-newest-comparisons": {
+      "text": "The `add_node` API sets `updated_at` to a real current timestamp, which is what lets the `newest` tests establish an \"ours is newer\" baseline (theirs backdated to `2000-01-01` and future-dated to `2099-01-01`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1bce27a9de0f09db4b215e2251829e97f1b54c2c6104fcbb7b71c498b1272aee",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "add-node-populates-updated-at-with-current-timestamp": {
+      "text": "`add_node` sets `updated_at` to a real current timestamp, which is what enables the `newest` merge tests to establish an \u201cours is newer\u201d baseline.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b57e94b9de944fd57289c10fc33e0eeb365df209649a3a8509d328108bcadea6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "add-node-premise-count-is-max-antecedents": {
       "text": "`add_node`'s return `premise_count` is `max(len(j.antecedents))` over justifications, not the number of justifications.",
       "truth_value": "IN",
@@ -3479,6 +3574,25 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "add-node-sl-produces-in-truth-value": {
+      "text": "`add_node(id, text, sl=...)` creates a supported (SL) node whose `truth_value` is `\"IN\"` when its supports are IN at insertion time.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "88534b77bfdc6e6865ebfcea59714d223f4315f974305c881e9f050645b27b3d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -8901,6 +9015,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "api-crud-raises-value-key-errors": {
+      "text": "`reasons.api` node operations raise `ValueError` for duplicate `add_node` IDs and `KeyError` for missing IDs in `show_node`, `retract_node`, `set_metadata`, `add_tags`, and `add_source`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5dbc585441c7e574557ba52d0fabc463ca67ac8c7eb6139b179d7f37a8e36678",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "api-db-path-defaults-bind-at-import-time": {
       "text": "Public API functions declare `db_path: str = DEFAULT_DB`, so the default value is bound when the module is imported rather than read from configuration per call.",
       "truth_value": "IN",
@@ -9523,6 +9656,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
+    },
+    "api-idempotent-truth-transitions-return-empty-changed": {
+      "text": "Retracting an already-`OUT` node or asserting an already-`IN` node returns an empty `changed` list rather than raising an error.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "31f68177e8f5386cb22468b3a8ccc69d5c92f590b98c45a6c531e9f6015794f3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "api-imports-assign-topics": {
       "text": "`reasons/api.py:3580` imports `_assign_topics` from `.build_wiki`.",
@@ -10629,6 +10781,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "api-sources-survive-retract-and-save": {
+      "text": "Node sources survive retract/assert transitions and are not duplicated by repeated saves.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "69f580edeb14b896054776a483c862a6f403d2509b7310040ea50485d08b91b0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "api-subscriber-check-is-not-atomic-with-publish": {
       "text": "`reasons/api.py` checks `pubsub.has_subscribers(db_path)` before later calling `pubsub.publish`, so a subscription racing that check can miss or skip event delivery.",
       "truth_value": "IN",
@@ -10697,6 +10868,44 @@
       "metadata": {},
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-sync-status-returns-diff-contract": {
+      "text": "`api.sync_status` returns a dict with keys `in_sync`, `new_in_db`, `only_in_file`, and `changed`; entries in `new_in_db`/`only_in_file` expose `id` and `text`, while entries in `changed` expose `id` and `field`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6970142d9a58e1bcf9c89af5d062d9c14393974729d722f9f547535e1322e7d0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-tags-are-namespaced-and-sorted": {
+      "text": "Tags use `prefix:value` namespaces, `access_tags` on `add_node` are migrated to `access:*` tags, and tag lists are stored sorted.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0b8b15c8e28ff539b59c7c5d8c0942ab9324f921579626ff7f9e8dda77e54ffc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -11363,6 +11572,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "apply-dedup-plan-collects-missing-node-errors": {
+      "text": "`apply_dedup_plan` rewrites justifications and outlists to point at the kept node, retracts losers, and collects missing node references in an `errors` list instead of raising.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b8c151c4aa5bc3a1cb1397cbea8d61eab446bc0211bf26d9586bd033eddc4639",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "apply-dedup-plan-errors-are-nonfatal": {
       "text": "`apply_dedup_plan` records missing `keep` or `retract` node IDs in `errors` and continues processing remaining clusters/entries.",
       "truth_value": "IN",
@@ -11680,6 +11908,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "apply-proposals-does-not-enforce-min-antecedents": {
+      "text": "`apply_proposals` does not itself enforce the minimum-antecedent rule; proposals passed directly to it can create nodes that `validate_proposals` would reject.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "47453a6aae3a9ccdaf9e1f5b8b5deaaa8dfef71bcd98469f8751d5442fe396a2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "apply-proposals-has-no-batch-rollback": {
       "text": "It catches failures inside the loop and does not roll back earlier successful `api.add_node` calls if a later proposal fails.",
       "truth_value": "IN",
@@ -11714,6 +11961,25 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "apply-proposals-never-raises": {
+      "text": "`apply_proposals` catches every exception per proposal and returns it as a string in the results list; callers must inspect results to detect failures.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "77f3d9bcda84631ad661101e5be2adf47665a1c0af71da878fe89b77200c991e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -15057,6 +15323,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "backend-selection-centralized-in-backend-kwargs": {
+      "text": "All backend routing (SQLite `db_path` vs Postgres `pg_conninfo`+`domain_id`) is performed exclusively by `_backend_kwargs(args)` and forwarded as `**kwargs` to every `api.*` call.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b93ecf9cc879b04f00e8b59167e55de318f8336f345913a9ec94cb1b0444be8b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "backend-selection-is-deferred-to-helper": {
       "text": "All handlers route persistence selection through `_backend_kwargs(args)` rather than reading `args.db`/`args.pg` directly, so the exact `--db`/`--pg` argparse definitions and `REASONS_PG_CONNINFO` fallback are implemented once in an unseen helper.",
       "truth_value": "IN",
@@ -17228,6 +17513,63 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "blocked-and-blocker-counts-require-active-blockers": {
+      "text": "`get_stats` only counts a node as blocked (and its outlist node as a blocker) when the outlist entry is currently IN, so the blocked/blocker counts reflect gating that is active at query time rather than historical outlist edges.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "aec2ad5f1e643ebf2669ebe981438eb53ab6fdd73d7ce4b0df4801c936b0cd7e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "blocked-count-requires-active-in-blocker": {
+      "text": "A node counts toward `blocked_count` only when it is not IN, has a non-empty `outlist_json`, and at least one listed blocker is currently IN; `blocker_count` is the size of the deduplicated set of such active blockers.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "acbb6d4e2b573e39ab7dcd2e51a93d9525a017d88f781f27c177a65d38a8b731",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "blocked-count-requires-in-outlist-entry": {
+      "text": "`get_stats` counts a node as blocked only when it is not IN and at least one entry of one of its justifications' outlist is an IN node; `blocker_count` is the number of *distinct* IN nodes appearing in those active outlists.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "965fe66e53d9479e57af5c2b8c5671f6ff637aca19411c1bc9c6b4fad4c64783",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "blocker-details-map-to-dependent-count": {
       "text": "`blocker_details` maps blocker IDs to detail dicts containing at least `dependent_count`; missing details or counts are tolerated with defaults at report time.",
       "truth_value": "IN",
@@ -17399,6 +17741,25 @@
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "2026-11-01T22:18:56+00:00",
       "reviewed_at": "2026-11-01T22:18:56+00:00",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "both-new-commands-use-backend-kwargs": {
+      "text": "Both `cmd_stats` and `cmd_list_nogoods` obtain database/backend configuration through `_backend_kwargs(args)` (and `api` dispatches to the PostgreSQL backend when `pg_conninfo` is set), so they work uniformly across SQLite and PostgreSQL backends.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "01a30e733b1f30ce412e3842b237d9117ceb13ea616303e9c3c9f91cb33a823d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
     },
@@ -17862,6 +18223,25 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "build-derived-section-sorts-by-descending-depth-and-truncates": {
+      "text": "`_build_derived_section` sorts derived nodes by descending depth and truncates the section at `max_derived=300`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f173361c79f7e9c3acfa6b28efad57d0f7a83a243bc79731247c1fd6649bbe28",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -18464,6 +18844,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "build-prompt-recomputes-max-depth-after-filtering": {
+      "text": "`build_prompt` recomputes `max_depth` after depth/topic filtering to avoid reporting stale depth from pruned parent nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6d3597d17fd9d8a1ea146fe4c468ec7e16ce6ea91beb589ec7134e6edb72d822",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "build-prompt-returns-prompt-and-stats": {
       "text": "`build_prompt` returns a `(prompt_text, stats_dict)` tuple and builds stats from the filtered graph.",
       "truth_value": "IN",
@@ -18479,6 +18878,25 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "build-prompt-returns-stats-with-fixed-base-keys": {
+      "text": "`build_prompt` returns `(prompt_text, stats)`, and `stats` always includes at least `total_in`, `total_derived`, `max_depth`, `agents`, and `agent_names`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3216c8ff6cf7f3b98051e41bba9ce0d264b7b96dfaf01e060814f8dff38d4c6e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -18517,6 +18935,25 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "build-prompt-uses-supporting-justification-for-depth": {
+      "text": "`_get_depth` consults `supporting_justification` when valid, while `_build_derived_section` prints `justifications[0]`, so displayed antecedents may differ from the ones that determined depth.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f8f492ca694b2530f5297dde57e2d248db66f45c4af281c02f62c0ffdad9e875",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -21088,6 +21525,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cascade-preserves-dependents-retracted-at": {
+      "text": "Only the explicitly retracted node receives a non-empty `retracted_at`; cascade dependents keep `retracted_at == \"\"`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9acde0451b31ec3e9fb1e4a92dc7aafa197c766859d9a80b832dc37ffcf3dbf2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cascade-prompts-directly-list-dependents-for-each-derived-node": {
       "text": "The observed evidence shows dependents are formatted into node markdown and proposal enrichment, but the final retract/proposal prompt template is not shown; the direct prompt claim is unsupported by the snapshot.",
       "truth_value": "IN",
@@ -21950,6 +22406,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "changed-entries-carry-field": {
+      "text": "Each entry in the `changed` list contains `id` and `field`; comparisons currently cover at least `text` and `truth_value`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "81cc5caa16a8400d7a50c49a3aefa457e5b1b5105f3bb96908b67e43edf65ada",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -23567,6 +24042,25 @@
       "metadata": {},
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-stale-exits-nonzero-on-findings": {
+      "text": "`cmd_check_stale` calls `sys.exit(1)` when any non-`truncated_hash` stale node is reported, making the command a CI gate.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d029ca6f9d5c17a439c443f53701d5496e9eebebb31c2afa251c8a256decad2a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -27992,6 +28486,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cli-challenge-creates-challenge-node": {
+      "text": "The `challenge`/`defend` CLI flow creates a node with ID `challenge-<id>`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "00d69fc116d32e20ccce4005d1da9f2896a96c59a950d12e8c6a08fad280766a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-check-stale-command-delegates-to-api": {
       "text": "The CLI `check-stale` command delegates to `api.check_stale` rather than calling the module directly.",
       "truth_value": "IN",
@@ -28134,6 +28647,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-commands-dict-must-contain-every-subparser": {
+      "text": "`main()` dispatches through `commands[args.command]`, so every registered subparser name must have a matching entry in the `commands` dict or dispatch raises `KeyError`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e82b0595e7913f4279112359c60e91ee0fd7e0b31f4bdf3c9b3fafa70a8d236f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -28305,6 +28837,25 @@
       },
       "created_at": "2026-11-19T16:44:41+00:00",
       "updated_at": "2026-11-19T16:44:41+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-db-option-must-precede-subcommand": {
+      "text": "The global `--db` option must appear before the subcommand in CLI argv (`reasons --db <path> <cmd>`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "69859416a025f3b3bb87932e48688b413d008dc037eb5c350fa5f17fddc108ea",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -29158,6 +29709,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cli-handlers-use-getattr-for-inactive-subparser-flags": {
+      "text": "CLI handlers use `getattr(args, \"<flag>\", default)` because argparse populates only the active subparser's namespace.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0299f0afb34685284e1aae22a38d5f0163802a07d5fa86f95866bf3c59b0f6d3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-handlers-use-two-competing-db-resolution-patterns": {
       "text": "`cmd_init`/`cmd_add`/`cmd_add_justification`/`cmd_remove_justification`/`cmd_retract` use `**_backend_kwargs(args)`; `cmd_mark_duplicate`/`cmd_mark_superseded`/`cmd_defeat_justification`/`cmd_defeat_with_scope`/`cmd_migrate_defeaters` use `db_path=args.db` directly.",
       "truth_value": "IN",
@@ -29452,6 +30022,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cli-init-refuses-existing-db-without-force": {
+      "text": "A second `init` against an existing database must fail with exit code 1 and mention `--force`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ddb4951700b05e1b9c3fb497f765f0885fddfd5e54a9998fc3760ff9ec214331",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-init-requires-force-to-overwrite": {
       "text": "A second `init` without `--force` exits `1` and writes stderr containing `\"--force\"`.",
       "truth_value": "IN",
@@ -29722,6 +30311,25 @@
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
     },
+    "cli-json-output-is-parseable": {
+      "text": "Commands supporting `--json`, such as `stats --json` and `sync-status --json`, emit stdout that is directly parseable by `json.loads`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f4fe5f8f68a5a8fb2ef4205ec80f0c5c160af7a108dde23ad2f607cae79c9f8c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-json-parse-fails-open": {
       "text": "`_parse_cli_json` returns raw output on any JSON parse failure, ensuring callers always receive a string response.",
       "truth_value": "OUT",
@@ -29883,6 +30491,25 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-merge-dry-run-does-not-persist": {
+      "text": "`merge --dry-run` prints `\"Dry run\"` and does not persist changes to the database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "83b23b1515858e8b1a67d8e10fef13c0d075b3c095415d25de12076bc9e36288",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -30693,6 +31320,25 @@
       "metadata": {},
       "created_at": "2026-11-27T01:00:12+00:00",
       "updated_at": "2026-11-27T01:00:12+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-success-output-stdout-errors-stderr": {
+      "text": "CLI success messages are written to stdout, while `\"Error\"`, `\"Access denied\"`, and `\"not found\"` messages are written to stderr.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "62b32ffc73095d3b773de188949288ccc99200de7328e49886f39cebecd72862",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -34102,6 +34748,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cmd-ask-closes-mcp-bridges-in-finally": {
+      "text": "`cmd_ask` creates `McpBridge` instances from `--mcp` commands and always closes them in a `finally` block.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "456a43e44b669fd5b259458837729e38d3676b10c51874605197ff86977a99e4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cmd-check-stale-exits-nonzero-on-stale": {
       "text": "cmd_check_stale calls sys.exit(1) when any stale node is found.",
       "truth_value": "OUT",
@@ -34136,6 +34801,25 @@
       },
       "created_at": "2026-11-19T01:32:48+00:00",
       "updated_at": "2026-11-19T01:32:48+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cmd-exit-1-implies-error-message-on-stderr": {
+      "text": "Error-path tests assert both `code == 1` and a diagnostic substring in stderr (`\"Error\"`, `\"Access denied\"`, `\"not found\"`, etc.).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f1cb6d1ac7b742591ceeef59cfd0e8d5a3f868fb2b79c5c98293fa524d91e40a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -34210,6 +34894,25 @@
       },
       "created_at": "2026-11-19T01:32:48+00:00",
       "updated_at": "2026-11-19T01:32:48+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cmd-merge-delegates-to-api-merge-networks": {
+      "text": "The CLI handler `cmd_merge` delegates the actual merge logic to `api.merge_networks`, which exposes `strategy`, `dry_run`, and `updated_at`-based resolution options.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3a27833afefd596b4a265472df38c73728a1a349a09baba31431b29d8a51f5cc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -34508,6 +35211,25 @@
       },
       "created_at": "2026-11-22T16:42:23+00:00",
       "updated_at": "2026-11-22T16:42:23+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cmd-stats-delegates-to-api-get-stats": {
+      "text": "`cmd_stats` obtains all numeric fields from `api.get_stats(**_backend_kwargs(args))` rather than computing counts inside the CLI layer.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4a77e559e8eaae71022a51c97f955a95ee004e8bd716c738fa795a36662eeec8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -38504,6 +39226,44 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
+    },
+    "compute-sync-diff-assigns-one-field-per-node": {
+      "text": "`_compute_sync_diff` assigns each differing node exactly one change category using an `elif` priority chain: `text` > `truth_value` > `metadata` > `other`, where `other` is any residual difference caught by sorted JSON serialization.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "71b2deb6578a86cb41bf44d8461f9789c7d2a788d2199dfab5246490aa9789d2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "compute-sync-diff-reports-single-field-per-node": {
+      "text": "`_compute_sync_diff` assigns each differing node exactly one change category using an `elif` priority chain: `text` > `truth_value` > `metadata` > `other` (the last being any residual difference caught by `json.dumps(..., sort_keys=True)`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "03538e3ffaee11ffb4803d9b4612bdbf50c786dbc2ffe56413c8a424d040294d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "compute-truth-assumes-referenced-truth-values-current": {
       "text": "`_compute_truth` does not recursively recompute referenced nodes; callers must ensure referenced truth values are already correct or run the fixpoint propagation routine.",
@@ -46036,6 +46796,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "dedup-rewrites-dependents-to-kept-node": {
+      "text": "`deduplicate(auto=True)` and `apply_dedup_plan` rewrite both antecedents and outlists of dependent beliefs to reference the cluster's `kept` node before retracting the duplicates.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "66428788bef69dfed0b6c1e62dadc63f558afa416371709bd78c67b373905340",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "dedup-rewrites-justifications-on-retract": {
       "text": "Already exists as `dedup-rewrites-both-antecedents-and-outlist`.",
       "truth_value": "IN",
@@ -47847,6 +48626,25 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "defeat-with-scope-creates-defeatable-scope-premises": {
+      "text": "`defeat_with_scope` creates one scope-belief premise per finding and then a derived defeater whose SL justification cites those scope beliefs, making the defeat itself challengeable.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "97af702d3860f4c6495a058fd82e496cb4713638955ad6fc9f71e1252b1cc515",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -50473,6 +51271,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derive-and-accept-share-validate-proposals-choke-point": {
+      "text": "Both `_derive_one_round` and `cmd_accept` call `validate_proposals`, so validation rules added there apply to LLM-generated and hand-authored proposals alike.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6a4500138372946c1411fc8603eaca2e5bc8464e177b36cc666002687eed317b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derive-apply-auto-stamps-source-type-derived": {
       "text": "`apply_proposals` unconditionally sets `metadata[\"source_type\"] = \"derived\"` on every newly created derived node, regardless of what the proposing LLM or caller specifies in the proposal dict.",
       "truth_value": "OUT",
@@ -51185,6 +52002,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derive-cluster-and-sample-filters-mutually-exclusive": {
+      "text": "In `derive`, `--cluster`/`--intra-cluster` are mutually exclusive with `--sample`, and violating this causes `sys.exit(1)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "54f1d0ceb288ddf11097bded4471e5bf69280bd40caff305283c7cf748c5fa07",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derive-cluster-import-is-lazy": {
       "text": "`cluster` is imported lazily inside `_build_beliefs_section` only when `cluster=True`.",
       "truth_value": "IN",
@@ -51768,6 +52604,25 @@
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
     },
+    "derive-integration-tests-require-two-antecedent-fixtures": {
+      "text": "Existing derive integration-test fixtures that previously mocked single-antecedent proposals must supply at least two antecedents to pass through `validate_proposals`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1a378bff2a2527a8bb1826386de3bf13c34e47baf082e5d87cab9003018d3e64",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derive-is-thin-passthrough-for-clustering-options": {
       "text": "`derive()` forwards `cluster`, `intra_cluster`, `round_num`, `cluster_cache`, `embedding_model`, and `n_clusters` to `_build_beliefs_section` without interpreting them itself.",
       "truth_value": "IN",
@@ -51908,6 +52763,25 @@
       },
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "derive-one-round-return-contract": {
+      "text": "`_derive_one_round` returns `-1` on error, `0` when saturated/dry-run/no proposals, and `>0` on success; `cmd_derive`'s exhaust loop relies on this to decide whether to stop.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3b945876bcf71fc0c6105640917b529f337260bf328376a7b52f4718e13e2259",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -52845,6 +53719,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derive-requires-cluster-module-for-clustering": {
+      "text": "When `cluster` or `intra_cluster` is true, `_build_beliefs_section` lazily imports `reasons/cluster.py`; the module must be installed or the derive call fails at runtime.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "18abf75dd2c2309690371912a5300f4fc96f21440db0524f209991a7fdfad54b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "derive-requires-llm-subprocess": {
+      "text": "The derive CLI routes all model invocation through `reasons.llm.shutil.which` and `reasons.llm.subprocess.run`; patching those two symbols fully isolates derive from external AI infrastructure.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6b13e0d37c04dfb061cff14af7878618131c0f1cdcca143f5d67614d55eff789",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derive-resilience-preserves-progress-on-error": {
       "text": "The derive pipeline is resilient to partial failures: partial results are persisted via JSON reports after each round, and error states are signaled through return codes (-1 for error, 0 for saturation, positive for progress) rather than exceptions, enabling callers to recover and resume.",
       "truth_value": "IN",
@@ -53426,6 +54338,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derive-validation-checks-in-fixed-priority-order": {
+      "text": "`validate_proposals` checks rejection reasons in this order: missing antecedent, fewer than two antecedents, existing ID, then similarity to a retracted belief.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ad700d0672b8d1c2824fa8d4669eca3526d25c01bbe797447698733332742fb2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derive-validation-is-layered-with-semantic-gap": {
       "text": "The derive pipeline's validation is stratified: structural validity (parse success, fail-soft filtering) and semantic similarity (Jaccard rejection of OUT-near-duplicates) are code-enforced, but the cardinality constraint (\u22652 antecedents) is delegated to LLM prompt instructions, making the most semantically meaningful constraint the least code-enforced.",
       "truth_value": "IN",
@@ -53580,6 +54511,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derived-beliefs-require-two-antecedents": {
+      "text": "`validate_proposals` skips any proposal whose `antecedents` list has fewer than 2 entries with the message `\"derived beliefs require at least 2 antecedents\"`, regardless of `kind`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ca9b8eea54ad971ac25c2bb93c08582e5086ecde87894223c0c3a09726ae9da7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derived-claims-get-sl-justifications": {
       "text": "Every `DERIVED` claim is imported with exactly one justification of `type == \"SL\"` whose `antecedents` equal the `Depends on:` list.",
       "truth_value": "IN",
@@ -53595,6 +54545,44 @@
       },
       "created_at": "2026-11-19T16:44:40+00:00",
       "updated_at": "2026-11-19T16:44:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "derived-count-is-complement-of-premise-count": {
+      "text": "In stats, a premise is defined as a node with no rows in `justifications`, and `derived_count` is computed as `total - premise_count`, so the two categories partition all beliefs.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "28f9b2705faf8c564f8bf75122dd58aef6f0c00fe83a198b20f3e4e9db64b7ee",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "derived-depth-is-antecedent-depth-plus-one": {
+      "text": "`_get_depth` assigns premises depth 0 and sets a derived node's depth to one greater than its relevant antecedent depth.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ef2c73703b14e8100dd0bd2b73d2e6a7b4fab5e19e0478c8601cc64a657643f8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -53762,6 +54750,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "derived-section-outlist-uses-first-justification": {
+      "text": "`_build_derived_section` prints each node's outlist from `justifications[0]`, not from the supporting justification index.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "55e3003b089390171a3c0cf648010576a2174d17ad594335487282308b5028fa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "derived-tag-union-enables-target-only-visibility-check": {
       "text": "Derived nodes inherit the union of antecedent `access_tags`, so explain/trace can check only the target node without per-antecedent visibility checks.",
       "truth_value": "IN",
@@ -53887,6 +54894,25 @@
       },
       "created_at": "2026-11-24T16:34:43+00:00",
       "updated_at": "2026-11-24T16:34:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "detect-agents-skips-active-premise-nodes": {
+      "text": "`_detect_agents` splits node IDs on `:` and explicitly skips `:active` premise nodes when grouping beliefs by agent namespace.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "40a5a9d4c01162afe54cc9b7827809d52f60a5409c47a04378686a5f37f29145",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -62506,6 +63532,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "explain-cycle-detection-is-path-based": {
+      "text": "`explain` detects cycles using the current recursion path rather than a global visited set, so a diamond DAG must not be reported as circular.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "54c52124bf35de8fbc47e1119f00dd715c3975459e8df2690dc49f1e75d64ac1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "explain-distinguishes-valid-and-violated-outlist": {
       "text": "`Network.explain` reports `outlist` for valid outlist justifications and `violated_outlist` for invalidated outlist justifications.",
       "truth_value": "IN",
@@ -65600,6 +66645,25 @@
       },
       "created_at": "2026-11-19T16:44:40+00:00",
       "updated_at": "2026-11-19T16:44:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "export-network-is-merge-networks-compatible": {
+      "text": "`export_network` output can be JSON-serialized to a file and passed to `merge_networks(file_path, db_path=...)`, with dependency structure preserved across the round-trip.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "84f0423639e8e870437ef30d477520865085a9e7175fe3bc420c6df822ecd4c7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -69958,6 +71022,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "find-similar-out-ignores-in-beliefs": {
+      "text": "`find_similar_out` compares the candidate ID only against nodes whose `truth_value == \"OUT\"`; IN beliefs can never trigger the resurrect guard.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "da2819727308339bbfd939dc3e9824ca65d1cf3b0c2eb6d7ba222f5ee8c99588",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "find-similar-out-only-matches-out-nodes": {
+      "text": "`find_similar_out` compares only against nodes with `truth_value == \"OUT\"` and returns `(id, jaccard_score)` tuples at or above the threshold.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "57c2c239e30539fcb7b06eab4ee42639403ed55ef8ebc317b822dd0b6c4c6b62",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "find-similar-out-threshold-is-jaccard-half": {
       "text": "`find_similar_out` matches only nodes with `truth_value == \"OUT\"` whose `_tokenize_id` Jaccard similarity to the proposal id is \u2265 0.5.",
       "truth_value": "IN",
@@ -69973,6 +71075,25 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "find-similar-out-uses-jaccard-threshold-half": {
+      "text": "`find_similar_out` tokenizes proposal and OUT node IDs on `-` and `:`, returns matches with Jaccard overlap at or above `0.5`, and sorts them descending.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "03ae3a3a27e9fd811f51df8cedb758817b2f9eb148815d51454e3d7ebd1bb361",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -75057,6 +76178,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "gate-flips-on-blocker-retraction-requires-outlist": {
+      "text": "A `kind=\"gate\"` proposal stores its `unless` list in the justification's outlist; the resulting truth value is `IN` iff every outlist member is `OUT`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7d9794343df18738bb41344f1344ec98de0a26c0057f0e40052f046727a8b4b0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "gate-proposals-return-out-when-unless-in": {
       "text": "Applying a `kind == \"gate\"` proposal whose `unless` antecedent is IN yields `truth_value == \"OUT\"` until the blocker is retracted, at which point it becomes `\"IN\"`.",
       "truth_value": "IN",
@@ -75091,6 +76231,25 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "gate-proposals-subject-to-min-antecedent-rule": {
+      "text": "Because the check does not branch on `p[\"kind\"]`, GATE proposals with a single antecedent are also rejected when routed through `validate_proposals`, even though the prompt only describes the rule for \"conclusions.\"",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1e415f462334751bfabf01acfbf66a044f2d1377d8c78f9f56ce0d8d5438bcde",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -76515,6 +77674,158 @@
       },
       "created_at": "2026-11-23T16:45:26+00:00",
       "updated_at": "2026-11-23T16:45:26+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-avoids-network-load": {
+      "text": "`api.get_stats` computes counts via direct SQLite SQL queries (with `pg_conninfo` dispatching to `_pg_dispatch`) rather than loading the full network, making it a lightweight aggregation path distinct from `list_nogoods`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8428ce949026ae8ceec878ddad24569ee0ed6595d7d55ff1670f8cceb45d746e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-blocked-count-requires-active-in-blocker": {
+      "text": "`get_stats` counts a node as blocked only when it is not IN and at least one outlist entry of one of its justifications refers to an IN node; `blocker_count` is the distinct set of those IN nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bdd167969016f48b4bde7ac32965f80214388f9343aca3a724d400d260eaa98b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-bypasses-full-network-load": {
+      "text": "`get_stats` queries the SQLite `nodes`, `justifications`, and `nogoods` tables directly instead of using `_with_network`, avoiding a full `Network` load and deserialization.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8888125db7a21474f505f003166071e064d7be4397d8e482b3cb98cb5166de35",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-bypasses-network-load": {
+      "text": "`get_stats` queries the SQLite `nodes`, `justifications`, and `nogoods` tables directly instead of going through `_with_network`, so it avoids loading/deserializing the full `Network` (the faster, minimal-overview counterpart to `get_status`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b939a41671f1bab0a9cad7b85756cd1aef0a4ffdb6563e50a7dc28bf899fbc09",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-omits-challenged-superseded": {
+      "text": "`get_stats` does not return `challenged_count`, `superseded_count`, or `by_namespace`; callers needing those counts must still use `get_status`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f71163b7408c1b3834cb96ab93f311e60d9adb94c2a76b5e7475dcc67d16e11c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-omits-challenged-superseded-namespace": {
+      "text": "`get_stats` does not return `challenged_count`, `superseded_count`, or `by_namespace`, so callers needing those fields must still use `get_status`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "10643a6274721f5c396a08ce200dc8b27c39719e229c99746417019f40c57867",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-premise-count-uses-justification-absence": {
+      "text": "In `get_stats`, a node is a premise iff it does not appear in `SELECT DISTINCT node_id FROM justifications`, and `derived_count` is computed as `total - premise_count`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5ac915b2f0f49ffa974f33209e5305a181cda90f6d30f34f348586e8cdbf7a04",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "get-stats-returns-fixed-schema": {
+      "text": "`api.get_stats` always returns a dict with exactly the keys `total`, `in_count`, `out_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, `blocker_count`, defaulting numeric fields to 0 (empty DB returns all zeros).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f297bd6f638e7b0dba6865e5af93b9aa9fb674795d09776a491b2372a1097d4b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -86815,6 +88126,44 @@
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
     },
+    "in-sync-requires-empty-diff-lists": {
+      "text": "`in_sync` is a derived invariant, true iff `new_in_db`, `only_in_file`, and `changed` are all empty; it is not a stored flag.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "73d0f20cd5fee9159058d92bf7ab767ada5269a9d067194b4cee3c17f141a746",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "in-sync-requires-empty-diffs": {
+      "text": "`in_sync` is true iff `new_in_db`, `only_in_file`, and `changed` are all empty; it is not a stored flag but derived from the diff lists.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0dcf6bcc1734c160cc2e9a011cd4300af31be95ccee9046e90710716fefcef91",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "inactive-id-is-injected-into-all-outlists": {
       "text": "Every returned justification has `inactive_id` as the first element of its outlist, including the fallback.",
       "truth_value": "IN",
@@ -87846,6 +89195,25 @@
       "metadata": {},
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "init-db-requires-force-for-existing": {
+      "text": "`api.init_db` raises `FileExistsError` on an existing DB path and only overwrites when `force=True`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8525780b4cb297c2bc1e99964755217eb40f792baffa21b94e780f2a89536728",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -95044,6 +96412,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "list-nodes-count-is-computed-before-pagination": {
+      "text": "`list_nodes` returns the total matching count as `count` before applying `limit` and `offset`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d19f9dc67896ae98010e2b6e0790fb9dea76c503ad49b6889e52a7a00454be98",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "list-nodes-count-is-pagination-invariant": {
       "text": "The returned `count` reflects the post-filter total before `limit`/`offset` are applied, so `count >= len(nodes)` whenever pagination is used.",
       "truth_value": "OUT",
@@ -95287,6 +96674,82 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "list-nogoods-has-empty-and-populated-forms": {
+      "text": "`list-nogoods` prints \"No nogoods recorded.\" on an empty DB, otherwise prints each nogood's node IDs and ends with a `\"{n} nogood(s)\"` count line.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2263faf6b42a86eae85c98717cf9dedfdc184d2b296ee033722c4496e05319e1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "list-nogoods-loads-full-network": {
+      "text": "Unlike `get_stats`, `list_nogoods` uses `_with_network` (full load, cached) and projects `id`, `nodes`, `discovered`, `resolution` from `Network.nogoods`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4aa53a34b0cdc5c31018ad904aa38979af362b9a069b51554f0cc754d6c34e8f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "list-nogoods-projects-network-nogoods": {
+      "text": "`list_nogoods` uses the cached `_with_network` load path and projects `id`, `nodes`, `discovered`, and `resolution` from `Network.nogoods`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5c03fae595d9a252b8ba679538c6c0e568eb30cb8e6185dec1cd656bd069787a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "list-nogoods-returns-per-nogood-dicts": {
+      "text": "`api.list_nogoods` returns a list (empty `[]` when none) of dicts with `id`, `nodes`, `discovered`, and `resolution` keys, loaded via `_with_network`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "09258a8e9b2b8e90d6127544e128b7f0c41a68ad390fad3aefd0e57c6cbd57b9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -102413,6 +103876,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "merge-adds-theirs-only-nodes-in-topological-order": {
+      "text": "New beliefs from the remote file are inserted in multi-pass dependency order (all theirs-side antecedents/outlist nodes must already exist), with a final force-add pass that resolves cycles rather than deadlocking.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f10835c5896386dae17b2fdac5687e4b32c4d693f0111441e9fcc6c6412073e7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "merge-and-fts-steps-call-invoke-model": {
       "text": "Both `_fts_rag_answer` (`reasons/ask.py:322\u2013329`) and `_merge_answers` call `invoke_model(...).strip()` directly, so `timeout` in the dual path is enforced per-call rather than as a global budget.",
       "truth_value": "IN",
@@ -102544,6 +104026,443 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "merge-cli-delegates-to-api-merge-networks": {
+      "text": "`cmd_merge` delegates merge work to `api.merge_networks`, passing the file path, strategy, dry-run flag, and backend kwargs.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c41120d52c977f6cf3e30a79be059578700dfb55030572cca4c149d7a369c8f4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-cmd-requires-file-path": {
+      "text": "The `merge` subcommand takes a positional `file_path` argument (default `network.json`) and exits 1 with a \"not found\" message when the path does not exist.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ab5241f15cefddbd84bba1a573abdcdb26a8d552495d4e8008f9e31aed7655e8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-conflict-detection-covers-four-fields": {
+      "text": "Only `text`, `truth_value`, `justifications`, and `metadata` are compared for conflict detection; other node fields (source, hashes, timestamps) are copied on adoption but never trigger a conflict.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b4deab6cf6c2dcec2a983903042867ee78dc83379db4973f33b8574b194495b7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-dry-run-computes-but-does-not-persist": {
+      "text": "With `dry_run=True`, `merge_networks` opens the network in read-only mode (`write=False`) yet still reports addition/conflict counts; no nodes are actually inserted (verified by `test_dry_run` confirming `added == 1` while the node cannot be fetched afterward).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c7130c831879359eddd5ff94d559d46591313b706183b8a3d9f1c9b116fc8e57",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-dry-run-does-not-mutate-db": {
+      "text": "Passing `--dry-run` causes the command to report intended changes (e.g. `Dry run` + `Added 1`) without persisting them to the local database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c0b26ff16f1005a2834bdee4875596ee7aad837a5abf11eccb117e8994e1838f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-dry-run-preview-only": {
+      "text": "Passing `--dry-run` to `merge` reports intended changes such as `Dry run` and `Added 1` without persisting them to the local database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d115ef39872660fb9b9a1df0b92accf442ad00e07e636682aefdefb32b02961a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ignores-internal-metadata-keys": {
+      "text": "Keys in node `metadata` starting with `_` are stripped from the ours snapshot before diffing, so internal metadata changes never count as merge conflicts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "11e4f2ddcb93c5aa325d40bbd5d91b94901b9e348ebb52588147f3c0ee1a01d6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-interactive-defers-conflict-resolution": {
+      "text": "The `interactive` strategy records conflict decisions as `None`, causing the conflict-application loop to skip them and leaving resolution to a later explicit `ours`/`theirs`/`newest` run.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a52eb683a4d02551a15c0025da80273784d197060d19bf7f52d1fa4204b70e58",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-is-sqlite-only": {
+      "text": "`merge_networks` raises `NotImplementedError` when `pg_conninfo` is provided, so the merge command only works with the SQLite backend despite the CLI accepting `**_backend_kwargs(args)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "78ad94c57b57b8ada57da7cd5cf0c4d5694c75ef18639df4ac2be17bd476c5a4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-dry-run-does-not-persist": {
+      "text": "Calling `api.merge_networks(..., dry_run=True)` returns computed `added`/conflict statistics but writes nothing to the database; nodes reported as added remain absent afterward.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "07a18b7823e5ec0d504c030215693b1cf18e3be616d30ddd7a1afb5d54287042",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-implements-multi-strategy": {
+      "text": "`api.merge_networks` supports at least four conflict-resolution strategies: `ours`, `theirs`, `newest` (by `updated_at`), and `interactive`, selected via the `strategy` argument.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "aacdf6b0ce93d40d44c9ff3f249336239ba8632fe9e3d943755cf436a44958c0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-implements-three-phase-merge": {
+      "text": "Merging a remote `network.json` is a three-phase process: auto-accepting beliefs present on only one side, detecting conflicts (nodes on both sides that differ), then resolving conflicts according to the strategy flag.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a0b6ee541ce2b386c0950c46d897203c25289a2e2ee45671bf4cecdcbc5bb003",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-inserts-in-topological-order": {
+      "text": "New beliefs from the \"theirs\" network are inserted in topological order (dependencies before dependents) so that, e.g., a node whose `sl` references another newly-added node is created only after that dependency.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2c4019abfaa4f5eccd6f7c3e5e7380988f33972169f3c9e87df94ad2d9f5862e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-partitions-resolved-conflicts-into-kept-counters": {
+      "text": "`merge_networks` reports a `resolved` count alongside mutually exclusive `kept_ours` and `kept_theirs` counters.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9028ec9070eb29185de4a68822270fa5f5d12826bd6fb4420b3c82c51cefae83",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-produces-added-count": {
+      "text": "`merge_networks` returns a result dict whose `\"added\"` key counts newly inserted nodes (e.g., `3` for a, b, c imported into a DB that only has the shared premise).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b95b5a60b05fbadabbbd746dcec3bb50f344f968ef26ae736f744a010bd5edb4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-raises-file-not-found": {
+      "text": "`api.merge_networks` raises `FileNotFoundError` when the target `network.json` path does not exist, rather than returning an error dict.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5dbd96e35d50e74be1d6bdc49edb765c0df7e1ac92cef9e7daf9808f6e5641ba",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-requires-sqlite-backend": {
+      "text": "`merge_networks` raises `NotImplementedError` when `pg_conninfo` is provided and does not route through `_pg_dispatch`, making it one of the few api functions PostgreSQL-incompatible.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b37a3fc3ed8a81fdf7752900d8ee36d09807e03c750c3a1813a6045dd0bdc1c8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-requires-topological-insertion": {
+      "text": "`merge_networks` must insert imported nodes in dependency (topological) order so that SL/supported nodes are added after the nodes they depend on, otherwise their truth values would be computed as OUT.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4b8f4f30c36504223361e970b2c16ec9a8b97bb6749c4c490a15da072f44d8f5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-resolves-shared-nodes": {
+      "text": "When both networks contain the same node (e.g., `shared` premise), `merge_networks` resolves it according to strategy (e.g., `\"newest\"`) rather than duplicating it, and does not count it in `\"added\"`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "48ce65bb6ce6fbfa1464a813a7cec5c776cea64a9365ccb0e26009f013b71b4e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-resolves-shared-nodes-by-strategy": {
+      "text": "When both networks contain the same node, `merge_networks` resolves it according to the selected strategy rather than duplicating it, and does not count it in `\"added\"`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-a4417ac6-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c25080893a8a823bbd26e6f4875e6e44aae2872ab57091215e900ef53b7cafaa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-result-includes-conflict-details": {
+      "text": "The return dict of `api.merge_networks` includes a `conflict_details` list whose entries have `id` (node id) and `fields` (list of conflicting field names), plus counters `added`, `conflicts`, `only_ours`, `resolved`, `kept_ours`, `kept_theirs`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ba2c082182c8eacbac382210f181dfbd489997e6ffad74851f2c1a2db9700dc8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-networks-supports-four-strategies": {
+      "text": "`api.merge_networks` supports `ours`, `theirs`, `newest`, and `interactive` conflict-resolution strategies selected by the `strategy` argument.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a973854d6d10b4034186d7598715a142aa31313d9aa94d197c1744408f41c134",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-newest-strategy-keeps-local-on-tie-or-missing-timestamp": {
+      "text": "The `newest` strategy uses strict `theirs_ts > ours_ts`, so equal, empty, or missing `updated_at` values always keep the local version.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "78b78aa306f6d5221708cd248eb488a12d0d5cce35877dc3f19d1647ee7e279a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "merge-prompt-preserves-both-citation-styles": {
       "text": "`MERGE_PROMPT` instructs the model to preserve TMS belief-ID citations and FTS filename citations.",
       "truth_value": "OUT",
@@ -102597,6 +104516,120 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-reports-in-sync-when-no-differences": {
+      "text": "When the local DB and incoming network match, `merge` prints a message containing `in sync` and exits 0.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b39ddc60aa9e0af9abf0f790e340c36c31a987736f428d3acd9c42e405e35e82",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-reports-in-sync-with-exit-zero": {
+      "text": "When the local database and incoming network match, `merge` prints a message containing `in sync` and exits 0.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "92359adce8d06f4d8af49c8208876c1085122d51d95f2c0f8f66a387827b1e61",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-result-counters-partition-resolved-conflicts": {
+      "text": "`merge_networks` reports `resolved` alongside mutually exclusive `kept_ours` / `kept_theirs` counters, so the tests assert `resolved == 1` together with exactly one of the keep counters.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c730fee3f1156b1a5cae200e69c4f756af7f4948a79adef8d4a37ce98c4e5206",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-strategy-theirs-overwrites-local-text": {
+      "text": "With `--strategy theirs`, differing node text is replaced by the incoming network's value, and the command reports `Kept theirs: N` for the count of overwritten nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9ca96deadcda2d1d3a8506556dcfca7946f150360308687a9970fe69eac2b7cf",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-subcommand-requires-file-path": {
+      "text": "The `merge` subcommand takes a positional `file_path` argument defaulting to `network.json` and exits 1 with a \"not found\" message when the path does not exist.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bcf9cead69380afdffc45cc95003f60341ccac4d3913f3569ec0224a7b1e16a6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-theirs-resolution-maintains-dependents-integrity": {
+      "text": "When adopting the theirs version of an existing node, the code removes the node from its old antecedents'/outlists' `dependents` sets and re-adds it to the new ones, preserving TMS dependents invariants.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "26963d20cfd450e75d16b59a5a871f285a67c6527607e33614e498b5da1afded",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -104582,6 +106615,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "migrate-retract-to-defeaters-avoids-nested-with-network": {
+      "text": "`migrate_retract_to_defeaters` inlines defeat logic instead of calling `defeat_justification` to avoid nesting `_with_network` contexts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8fa14d1016652003b5b5e8a11651d44a7cdd69cfc2bcb193beba0a3e8868a82b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "migrate-retract-to-defeaters-has-no-llm-call": {
       "text": "`migrate_retract_to_defeaters` has no LLM call, so `dry_run` only guards persistence for that path.",
       "truth_value": "IN",
@@ -105734,6 +107786,120 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedent-check-applies-regardless-of-proposal-kind": {
+      "text": "The guard is `len(p[\"antecedents\"]) < 2` with no `kind` branch, so GATE proposals (one positive antecedent plus `unless` nodes) are also subject to the 2-antecedent minimum.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "366009b31e154aa98f6988da949746672430a8b5a8687af6074138287e2af778",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedent-check-applies-to-gate-proposals": {
+      "text": "The minimum-antecedent guard is an unconditional `len(p[\"antecedents\"]) < 2` check with no `kind` branch, so `GATE` proposals are also subject to the 2-antecedent minimum.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "179bdf469e190cbe2ee8617b1e1ad08de35a65273a21f6fb931215777801179e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedent-rule-enforced-in-code-not-only-prompt": {
+      "text": "The DERIVE_PROMPT's \"at least 2 antecedents\" rule is now backed by a code guard, closing a path where LLM-malformed single-antecedent proposals could previously reach the database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7b790dd77765a59d26f9fd32c77c1ff9c12f199728100288147d2ca173c4115e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedent-rule-is-code-enforced-not-prompt-only": {
+      "text": "The \u22652-antecedents requirement is now an invariant of `validate_proposals`; `DERIVE_PROMPT` still restates it, but the prompt is no longer the sole enforcement mechanism.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "44edb20c1011e96a9e27c659266a02ccd7c6066394bf9075ba1e18595fb1e391",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedent-test-covers-only-derive-kind": {
+      "text": "The added `test_validate_proposals_min_antecedents` exercises only `kind == \"derive\"`, leaving the `GATE` rejection behavior untested by that test.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "00a502903ec82277ff7600ddcfa861eea5e8c4b1496c994d924225be297a8d66",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "min-antecedents-check-runs-after-existence-checks": {
+      "text": "The min-2 guard is evaluated after missing-node and duplicate-ID checks but before `find_similar_out`, so its skip reason only surfaces for proposals whose antecedents all exist and whose ID is new.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c9cd76bfb4bf224442b488425b4c7c25d8da3ac4385bbdf96060ca8f947becbc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -108998,6 +111164,25 @@
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
     },
+    "mode-any-produces-n-justifications": {
+      "text": "Applying a `mode=\"any\"` proposal with N antecedents produces exactly N justifications on the derived node, one per antecedent.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d0fc3cda0bb86c9184145f04c462a428f6aafcd8c01390ca9e40227bf9fa82e7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "mode-literal-120000-identifies-tracked-symlink": {
       "text": "A mode of `120000` in `git ls-files -s` output is the definitive marker of a symlink tracked by Git; the blob content alone does not distinguish a symlink from a text file.",
       "truth_value": "IN",
@@ -109933,6 +112118,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "names-only-format-suppresses-headings": {
+      "text": "`--format names-only` prints bare identifiers only; tests assert absence of `\"Beliefs:\"`, `\"Status\"`, or `[` markers.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cbb2873222182057a20dc2233460b5a9aea71ced014b41e9a570ccdcdfb54f15",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "names-only-output-format-is-plain-newline-list": {
       "text": "Tools supporting `output_format=\"names-only\"` return newline-separated identifiers without JSON brackets.",
       "truth_value": "IN",
@@ -110332,6 +112536,25 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "namespace-resolution-prefixes-only-once": {
+      "text": "`_resolve_namespace` adds a `namespace:` prefix only when a namespace is given and the node ID has no `:` already, making resolution idempotent and preserving cross-namespace references.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6c8f266f6b21c6d3440b7da1684b54985ecb02837daa02dd272d2fce44ba7378",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -113354,6 +115577,101 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "newest-merge-strategy-uses-lexicographic-updated-at": {
+      "text": "The `newest` merge strategy resolves conflicts by lexicographically comparing `ours.updated_at` and `theirs.updated_at`; it keeps theirs only when `theirs_ts > ours_ts`, otherwise keeps ours, including ties and missing timestamps.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d76df0c5713eee5fa8131c1eca695e7766d389ed9b38d2562532318ab47e60b5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "newest-merge-tests-use-export-mutate-reimport-roundtrip": {
+      "text": "The newest-strategy tests build \u201ctheirs\u201d by exporting the local network, mutating the node\u2019s `text` and `updated_at` in the exported dict, writing it to a temp JSON file, then merging that file back through the public API.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5c5a494f1245d209b3e632d07e0f66bbeb8a25368c56105a6eb0f820209cf154",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "newest-strategy-compares-updated-at-lexicographically": {
+      "text": "The `newest` merge strategy resolves conflicts by string-comparing `ours.updated_at` vs `theirs.updated_at`, keeping theirs only when `theirs_ts > ours_ts` and otherwise keeping ours (ties and missing timestamps favor ours).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "660f0779d457216ec2accb6ae15c31ec577658378e65ce6d757fcd8cf7c34771",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "newest-strategy-tests-use-export-mutate-reimport-roundtrip": {
+      "text": "The tests build \"theirs\" data by exporting the local network, mutating the node's `text` and `updated_at` in the exported dict, writing it to a temp JSON file, then merging that file back \u2014 so both directions of the `newest` branch are exercised end-to-end through the public API.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "473f930a39fb45fd96715b085f0b0e5635bf24f294954b8666927edc9504062a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "newest-strategy-uses-updated-at-timestamp": {
+      "text": "The `newest` conflict-resolution strategy compares each node's `updated_at` timestamp and keeps `theirs` only when its timestamp is strictly greater than `ours`, otherwise keeps `ours`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e65ef2df8f64407da09e5e0136434cddd533606719e5c7902a3458a0ad917611",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -125832,6 +128150,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "parse-proposals-accepts-modern-and-v09-dialects": {
+      "text": "`parse_proposals` accepts both modern and v0.9 markdown proposal dialects and strips backticks from IDs and antecedents.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e536e06533240f8a543624964e0f10609cc3958a94cdc77db7183ad7329e16bf",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "parse-proposals-does-not-validate-network": {
       "text": "`parse_proposals` only extracts syntax and does not check antecedent existence, minimum antecedent count, ID uniqueness, or duplicate proposals.",
       "truth_value": "IN",
@@ -125866,6 +128203,44 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "parse-proposals-favors-new-format": {
+      "text": "If any `### DERIVE <id>` line matches the new regex, `parse_proposals` returns those matches and never falls back to the old v0.9 format.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "49dcdfebf067d0abca7695f86505685883799ca380f9eb489407b658158ca246",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "parse-proposals-lowercases-mode": {
+      "text": "`parse_proposals` normalizes the proposal `mode` value to lowercase and defaults it to `\"all\"`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e7c6db69c288ad4b4f233057f50e3d455bf6c565aaf1123003deca82cae236ce",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -126002,6 +128377,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
+    },
+    "parse-proposals-supports-new-and-old-formats": {
+      "text": "`parse_proposals` first tries the new `### DERIVE`/`### GATE` plain-bullet format and falls back to the old v0.9 bold-bullet format when no new-format matches are found.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "41a37c8201488f2e314fc79b4391ccfdeebce93ddd4bf4c3b973f48e63e2758d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "parse-proposals-supports-v09-bold-field-format": {
       "text": "parse_proposals can parse the older v0.9 proposal format that uses bold field names.",
@@ -132391,6 +134785,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pg-unsupported-commands-guarded-by-require-sqlite": {
+      "text": "Commands like `ask`, `derive`, `check-integrity`, `build-wiki`, and `deduplicate` call `_require_sqlite(args, name)` first and exit 1 if a PG backend is configured.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "358effcb9df4e791a7a22e03430a5c1ac52fe3eedf3b0ebbc521d0c6a8833bb5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pg-unsupported-features-raise-before-dispatch": {
       "text": "API features unsupported by the PostgreSQL backend (e.g. `any_mode`, tag-filtered `search`, `min_depth`) raise `NotImplementedError` before `_pg_dispatch`, rather than silently using SQLite behavior.",
       "truth_value": "IN",
@@ -135710,6 +138123,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "premise-count-derived-from-justifications": {
+      "text": "A node is classified as a premise iff its id does not appear in the `justifications` table; `derived_count` is computed as `total - premise_count`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fbe83a655919c717ddeb897774b3fed30b74dcb5715c9ac6c596c44b69e37324",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "premise-count-is-max-justification-premise-count": {
       "text": "The `add_node` API returns `premise_count` from `max_premises` (`reasons/api.py:400`), used for warnings and hints rather than total premise count across all justifications.",
       "truth_value": "IN",
@@ -135778,6 +138210,25 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "premise-count-requires-absent-justifications": {
+      "text": "In `get_stats`, a node is a premise iff it appears in `nodes` but not in `SELECT DISTINCT node_id FROM justifications`; `derived_count` is then `total - premise_count`, matching `get_status`'s \"no justifications \u21d2 premise\" invariant.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3feac067d749f05ccf3be7e3c298a4c5e60e4f5c71c27e33d204ca911d761f50",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -138709,6 +141160,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "proposal-ids-follow-prop-node-action-n": {
+      "text": "Proposal IDs are deterministic (`prop-a-retract-1`, `prop-a-supersede-1`), which the proposal-lifecycle tests hardcode.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b5f329883409b9c5300fc715695cbd13d35a3947035bd705f6a64e80deea1fe3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "proposal-ids-follow-target-action-number": {
+      "text": "Proposal IDs use the format `prop-{target}-{action}-{n}`, and only same-action pending proposals auto-stale each other.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "27b7ab838160a5496fab218f4d939c618fbb1bc2d5d5f5baeb64de44ca972de9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "proposal-ids-follow-target-action-prefix": {
       "text": "Proposal IDs for retract/supersede/add proposals begin with `prop-<target>-<action>-`.",
       "truth_value": "IN",
@@ -139219,6 +141708,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "proposals-are-stored-in-separate-proposals-table": {
+      "text": "The proposals system is independent of the belief-network graph and stores pending changes in a dedicated `proposals` table.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5b9390c055973858edf0804081df53867c52a4752cf1ae0c7f5264768c3ed0f4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "proposals-db-does-not-close-connection-on-setup-error": {
       "text": "If schema setup or migration raises after `sqlite3.connect`, `_proposals_db` propagates the exception without an explicit close or rollback.",
       "truth_value": "IN",
@@ -139346,6 +141854,25 @@
       "metadata": {},
       "created_at": "2026-11-20T01:00:07+00:00",
       "updated_at": "2026-11-20T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "proposals-do-not-mutate-until-accepted": {
+      "text": "`propose_*`, `what_if_supersede`, and `merge_networks(dry_run=True)` leave node truth values and counts unchanged.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "edfd7a6f6446c06489fe454009fe29b3a885094819e7c859dc8d9daacd807290",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -179603,6 +182130,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "require-sqlite-guards-pg-unsupported-commands": {
+      "text": "Commands without a `PgApi` implementation call `_require_sqlite` and exit with status 1 if PostgreSQL is configured.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8ac50e19d029dbfcd9a5621b7d2bd7b773519d71b2e6f936005a6cfb9e25461f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "require-sqlite-hard-gates-on-pg-selection": {
       "text": "`_require_sqlite` raises `SystemExit` when either `args.pg` or `REASONS_PG_CONNINFO` is set, making it a hard gate for SQLite-only commands.",
       "truth_value": "IN",
@@ -182233,6 +184779,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "retract-causes-transitive-out": {
+      "text": "Retracting a premise marks every transitive dependent OUT and returns the full set in `changed`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a4bd8c8562efbb6430be6e0b0659625741d76b4d499744f6fa580e0f8eed2a40",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "retract-challenge-restores-target": {
       "text": "`net.retract(\"challenge-<target>\")` restores the challenged target to IN, and `net.retract(\"defense-<challenge>\")` reinstates the challenge (making the target OUT again) (`tests/test_dialectical.py:82,138`).",
       "truth_value": "IN",
@@ -182829,6 +185394,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "retract-premise-cascades-derived-to-out": {
+      "text": "Retracting a premise that a derived belief depends on drives both nodes OUT, so `stats` reports `0 IN, 2 OUT (2 total)` for that two-node case.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c16061fe90a053b4c764c73b5ff83cd3e9c4d5d54550abe953101e4bf6d6d9ad",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "retract-preserves-node": {
       "text": "Duplicates existing belief `network-retracted-nodes-persist` which already states that retracted nodes remain in the network to enable restoration without rederivation.",
       "truth_value": "IN",
@@ -183121,6 +185705,25 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "retracted-at-is-explicit-only": {
+      "text": "`retracted_at` is set only on the explicitly retracted node, never on cascade dependents, and `assert_node` clears it.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b7de094ef68164eefad201c46c4f456baaabcd5de3687df7945f9e8ecb43fbd6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -183874,6 +186477,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "retracting-premise-cascades-derived-node-to-out": {
+      "text": "When premise `a` supports derived node `b` via `--sl a`, retracting `a` causes both nodes to become OUT.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-78a78161-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c0bb5377aa910de97ac1e736dae157413b388d0389d7445cbf05bae69a589144",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "retracting-scope-belief-restores-target": {
       "text": "In the tested single-justification scenario, retracting a scope belief makes both the scope belief and defeater `OUT` and restores the target to `IN`.",
       "truth_value": "IN",
@@ -184041,6 +186663,25 @@
       },
       "created_at": "2026-11-22T16:42:23+00:00",
       "updated_at": "2026-11-22T16:42:23+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "retraction-preserves-total-row-count": {
+      "text": "`retract_node` flips `truth_value` (to OUT) without deleting rows, so `total` is unchanged and `out_count` increases for every affected node.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4572b3b7338ff0ee145d7f7024b29a4534dd6e492e59003387199c350ec4b023",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -185186,6 +187827,25 @@
       },
       "created_at": "2026-11-19T01:32:48+00:00",
       "updated_at": "2026-11-19T01:32:48+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "review-commands-write-partial-reports-via-callbacks": {
+      "text": "`review-beliefs`, `review-premises`, and `propose-update` pass `on_batch`/`on_result` callbacks to the API so JSON reports are written incrementally with `\"partial\"` status during long LLM runs.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3294f36f0dfabc1f2c001af59eea297f700b773376fa98edc401ddfe4c6930a1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -190436,6 +193096,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "run-cli-requires-db-before-subcommand": {
+      "text": "The test helper prepends `--db <path>` before the subcommand, so `--db` must be a top-level option in `reasons.cli`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e2d3cdc90a6dcc14279f487af4f3a9d827b8b3326c972fbd7de1028c6e0ae3f6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "runtime-deprecation-warning-emission-absent": {
       "text": "Scanned modules, tests, and config contain zero `warnings.warn` calls and zero `DeprecationWarning` references.",
       "truth_value": "IN",
@@ -192760,6 +195439,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "search-depth-expands-to-antecedents": {
+      "text": "`api.search(depth=N)` includes up to N hops of justification antecedents, with `depth=0` disabling expansion.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "09a58a65eb40d0ddb543f1de660ce2b9c3f82d37fbda1fd18bef01eb8678c59e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -198762,6 +201460,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "skipped-proposal-reasons-reported-to-stderr": {
+      "text": "Rejected proposals are surfaced to the user as `SKIP <id>: <reason>` lines on stderr.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b17ca168df63c6c5c6745f683038fe646628e5980a482152ee7e6a07191283d5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "skipped-proposals-are-reported-with-reason-to-stderr": {
+      "text": "Callers print each rejected proposal as `SKIP <id>: <reason>` to stderr, making the new rule visible in CLI output and testable via the `skipped` tuple list.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "14228eb48fd2d567dcaeab1d75d6990e7408bd397aa07fa5bd515005a5509f95",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "sl-acyclicity-not-enforced-at-api-or-storage": {
       "text": "The API parsing and SQLite schema contain no observable check rejecting self-referential or cyclic `sl` antecedents; write-time enforcement could only exist in the unobserved network layer.",
       "truth_value": "IN",
@@ -203270,6 +206006,215 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "stats-and-list-nogoods-dispatch-to-pg": {
+      "text": "Both `get_stats` and `list_nogoods` forward to `PgApi` through `_pg_dispatch` when `pg_conninfo` is provided, keeping SQLite and PostgreSQL backends at feature parity for the new commands.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4c2ef4fde988ccd32d75e50538e8319de4cbf4a0d4efd491dfc1956555036690",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-and-list-nogoods-have-pg-dispatch-parity": {
+      "text": "Both `get_stats` and `list_nogoods` forward to `PgApi` through `_pg_dispatch` when `pg_conninfo` is supplied, preserving SQLite/PostgreSQL feature parity for the new commands.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6e2058be526e94c038911df95f08433b518f7071168ecd2b39ed357ddb905b8f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-cli-output-has-count-summary": {
+      "text": "Human-readable `stats` output includes a summary formatted as `<in_count> IN, <out_count> OUT (<total> total)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-78a78161-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "37a8913f2e50ddf826b1d9ec4c2e0e73dbab0d69292ce45d7d2bfc008956e079",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-command-supports-json-output": {
+      "text": "The `stats` subcommand provides a `--json` flag that emits the raw `get_stats` result dict as indented JSON, while its default output is a human-readable summary of the same fields.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cc4081ea496229d0aa0437ede116bf7eedd8e3f4391576a0da0099d237fab8f4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-command-uses-direct-sql": {
+      "text": "The `stats` command is backed by `api.get_stats`, which counts IN/OUT, premises, derived, nogoods, blocked, and blockers via direct SQL queries instead of loading the full network, making it fast even on large databases.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ed36c488e3de8651f56174e8b4e121b48b900c5f290773c668990be68dfa9002",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-json-has-fixed-keys": {
+      "text": "`stats --json` returns a dict containing at least `total`, `in_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, and `blocker_count`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "15f72ac9d77662867a48b5273891b9f51578e1c475b64934f9456bf8d825c819",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-json-output-has-fixed-schema": {
+      "text": "`cmd_stats --json` emits a JSON object whose keys include `total`, `in_count`, `out_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, and `blocker_count`; consumers can rely on all of them being present.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "63d9253d89a31916e656140d1a583dd344cef51e11326636e5b56454222db2c8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-test-asserts-exact-count-summary": {
+      "text": "The CLI stats test intentionally asserts the exact IN/OUT/total substring to prevent regressions that a loose substring check could mask.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-78a78161-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e58c9042bacafb425d62f2bea232e9567dbcff80416016581b4f43e62ed5e084",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-text-output-uses-labeled-sections": {
+      "text": "Human-readable `stats` output is organized by labels `Beliefs:` (with \"N IN, M OUT (T total)\"), `Premises:`, `Derived:`, `Blocked:`, `Blockers:`, and `Nogoods:`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d104942fb93a8238096d4f0fd1a9302d55c535a706ed3c28c6b16db90b0624c9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-total-counts-all-nodes-including-out": {
+      "text": "The `stats` summary total includes OUT nodes; after both nodes are retracted, the output is `0 IN, 2 OUT (2 total)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-78a78161-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d329b0cf3e87896bf6220f67efc3972092025997dc06271ae89e685ae38602bb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stats-total-counts-out-nodes": {
+      "text": "The `stats` summary total counts all nodes including OUT nodes; after both nodes are retracted, the output is `0 IN, 2 OUT (2 total)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-78a78161-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d2dc1e51316d4fc7e3e561656bed421813a6aedfed8378e63457d68b421b81a2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "status-empty-string-disables-truth-filter": {
       "text": "Passing `status=\"\"` (or `None`) is equivalent to \"include IN and OUT nodes\" because the guard is `if status and ...`",
       "truth_value": "IN",
@@ -207228,6 +210173,25 @@
       "metadata": {},
       "created_at": "2026-11-22T01:00:04+00:00",
       "updated_at": "2026-11-22T01:00:04+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "subparser-name-must-match-commands-dict-key": {
+      "text": "`main()` dispatches by `commands[args.command](args)`; adding a subparser without a matching dict entry causes a `KeyError` at runtime.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4588f1f0490b49d2b8f2da542788162c7e3b77ca7db87575ddd3cba6e2c85f38",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -211440,6 +214404,386 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "sync-status-cli-delegates-to-api": {
+      "text": "`cmd_sync_status` in `reasons/cli.py` delegates the comparison to `api.sync_status(network_file, **_backend_kwargs(args))`, keeping CLI logic thin and the comparison testable at the API layer.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c05fc9616a32c78eaf81c1236d806360fc9e4ca040ef6a3d2e261de502a7e5b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-compares-export-against-file": {
+      "text": "`sync_status` computes its diff by calling `export_network` on the DB and comparing the resulting `nodes` dict against the `nodes` dict parsed from a `network.json` file; it never queries storage tables directly for the comparison.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c6191b50175ce70fed3a434bdd720c4441864a018cd6f4be94b7cada1b68677c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-db-vs-export-comparison": {
+      "text": "`sync-status` diffs the current database state against a previously exported network JSON; a belief added to the db after export is reported as a \"new\" entry (`new_in_db`), confirming the comparison is directional (db against file, not file against db).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bbbd6f20fe2118fc1c4d7c2afd85de406c058a9c932e8e3ce524920c86fce1ad",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-defaults-network-file-to-network-json": {
+      "text": "The `network_file` positional argument is optional and defaults to `network.json`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ff5dc530713e65da6477eb377f8f3d716de3ba4d3578b1173792866f136f95b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-delegates-to-api-sync-status": {
+      "text": "The `cmd_sync_status` CLI function is a pure formatting wrapper; all comparison logic lives in `api.sync_status(network_file, **backend_kwargs)`, and the CLI only shapes its result into text or JSON.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0d2ce4afa2d67df160ff2e6f71a1fd34388c289da344d0d3c7ce351892ed22ce",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-detects-non-semantic-drift": {
+      "text": "because it diffs the full `export_network` payload, `sync_status` flags differences in non-semantic export fields (e.g., `tags`, `sources`, timestamps) as `changed` under field `\"other\"` even when `text`/`truth_value`/`metadata` match; an on-disk export is only \"in sync\" if it reproduces every exported field.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ad3d31f9ec2236c9f6ba85aa6824532890fd3997e06c34d83357027587111af0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-diff-direction-is-db-against-file": {
+      "text": "`sync-status` compares the current database state against a previously exported network JSON, so a belief added to the DB after export is reported in `new_in_db`; the comparison direction is DB against file, not file against DB.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1e9d9d0e6a18e1a2057139f0470836379c2e864cced2a295a4ead8d58d03891d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-exposed-via-cli": {
+      "text": "The `sync-status` CLI subcommand (`cmd_sync_status` in reasons/cli.py) is backed by `api.sync_status` and is registered in the CLI dispatch table; the commit also introduces `--json` and `--short` output flags.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4725b04fbd3ddbc7d9299f88a37721068ed2e1104a6a709c95a146c734f94689",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-forwards-pg-backend-options": {
+      "text": "`sync_status` forwards `pg_conninfo` and `domain_id` to `export_network`, so the comparison can run against either the SQLite or PostgreSQL backend.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "860bfbc75114153ad568f0195b1c65bfdf9bbd1b27b3d1433bcb5d76b63e6bcb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-handles-missing-network-file": {
+      "text": "When the network file does not exist, the CLI short-circuits (printing an error, or a JSON `{\"in_sync\": false, \"error\": ...}`) and never calls `api.sync_status`, suggesting `reasons export` to create it.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1983f3d5ba7ae1fb5bd8597a050eec46d8d701ad31f176d2571be3d00088ec4e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-implements-diff": {
+      "text": "`api.sync_status` implements a three-way diff (new_in_db, only_in_file, changed) between `reasons.db` and an exported `network.json`, returned as a dict with an `in_sync` boolean.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d534b77af31f958effe3403e03f63b3575603bde9530cecd680b34e10a2f38a5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-json-output-includes-counts-and-new-in-db": {
+      "text": "The `--json` output of `sync-status` is a dict containing at least `in_sync` (bool), `counts` (dict with a `new` key), and `new_in_db` (list of belief IDs), forming a stable machine-readable contract.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f3550b346aa8298b987eba77ee631c3c4624067ef7d436312875fa45a34bb6d3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-json-schema": {
+      "text": "The `--json` output of `sync-status` is a dict containing at least `in_sync` (bool), `counts` (dict with a `new` key), and `new_in_db` (list of belief IDs), forming a stable contract for machine consumers.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5ad854e976419e495ef659510f4682d691c08d3c8be38493fa9ae29a7ac40eaa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-json-short-modes": {
+      "text": "`--json` emits machine-readable output containing `in_sync` and `counts`; `--short` omits the detailed arrays/listings in both JSON and text modes, leaving only counts/summary.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "45c5765f70a75cc74028d32b8a822b03b8f0c54a08b672402d66db78f717782b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-missing-file-succeeds": {
+      "text": "Running `sync-status` against a nonexistent network file exits with code 0 and prints \"nothing to compare\"; missing input is treated as a non-error no-op, unlike mutating commands such as `merge`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "00d659ae1b40b2cb21a71e7074ba78cd7ec51386baed42ec43298f390f4d0c03",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-missing-network-file-exits-zero": {
+      "text": "Running `sync-status` against a nonexistent network file exits with code 0 and reports \u201cnothing to compare\u201d, treating missing input as a non-error no-op unlike mutating commands such as `merge`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d329dbdf52025dff23ce938125ec119dab7e5cf58a2aa5292c56e8a4dbde22a0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-output-schema": {
+      "text": "`sync_status` returns `{\"in_sync\": bool, \"new_in_db\": [...], \"only_in_file\": [...], \"changed\": [...]}` where `new_in_db` enumerates nodes present in the DB but absent from the file, and `only_in_file` enumerates the reverse; `in_sync` is true only when all three lists are empty.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "54500f89ea99976be13d2f776a6a10d236fdc8559d6fa3e79685c563b322375b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-short-suppresses-detail-lines": {
+      "text": "The `--short` flag prints only a summary count of differences and omits the per-belief detail lines emitted in default mode.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "925cc8cefffbf6d15ae77bd723274254856d8d8e159e3d18d39758083812df6f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-short-suppresses-details": {
+      "text": "The `--short` flag prints only a summary count of differences (e.g., \"1 difference\") and omits the per-belief detail lines emitted in default mode (e.g., \"+ b:\").",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "47e3168a9f9e7034b770d70234943c3224aeb7e3fdb61ba69cdeabac143e8ba3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "sync-status-supports-pg-backend": {
+      "text": "`sync_status` forwards `pg_conninfo` and `domain_id` to `export_network`, so the comparison works against either the SQLite or PostgreSQL backend rather than being SQLite-only.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4b4254339e6eb3183b59fc29bd8f2724984efb5005fb6933c2667fc1e17fe0d8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "sync-supports-markdown-and-json": {
       "text": "Duplicates existing belief `import-agent-normalizers-share-intermediate-schema`, which covers that both markdown and JSON formats flow through the same normalization pipeline for import/sync operations.",
       "truth_value": "IN",
@@ -213105,6 +216449,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "tag-filter-groups-are-anded-values-are-ored": {
+      "text": "`_filter_by_tags` ANDs filter groups together and ORs values within each group; the `\"tag\"` key uses exact match while other keys auto-prefix as `f\"{key}:{v}\"` and use contains-match.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5fba562823d154656b6cc586a7f3b960408d4a00e99c83af08601c4974f29c99",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "tag-filter-key-uses-exact-membership-not-substring": {
       "text": "The `\"tag\"` filter key performs Python `in` over the node's tag list, which is exact string equality, not substring or prefix matching.",
       "truth_value": "IN",
@@ -213767,6 +217130,25 @@
       "metadata": {},
       "created_at": "2026-11-26T01:00:10+00:00",
       "updated_at": "2026-11-26T01:00:10+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "test-isolation-requires-tmp-path-db": {
+      "text": "Every test uses a per-test SQLite file under `tmp_path`; no test touches a shared or user-home database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bfb5dd695ded072164cde1d8184e7b3130cb538206f7ab509bf2311771462497",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -216606,6 +219988,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "topic-filter-uses-or-semantics-across-id-and-text": {
+      "text": "`_filter_by_topic` treats space-separated keywords as OR terms and matches them against both node ID and node text.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "003a3b1713ef8308edc1407c7a8b60b32784221fced3d27ab1b6942698295a4c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "topic-tokenizer-splits-and-filters": {
       "text": "The tests require splitting on `-`, `.`, `:`, and `_`, filtering stop words such as `the`/`use`, and excluding two-character tokens such as `ab`/`cd`.",
       "truth_value": "OUT",
@@ -217119,6 +220520,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-01T22:36:24+00:00"
+    },
+    "topological-insertion-orders-new-beliefs": {
+      "text": "Beliefs present only in `theirs` are inserted via a multi-pass topological sort that adds a node only after all of its antecedents/outlist dependencies (that exist in `theirs`) are present, so dependents never reference missing nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-27dd08b8-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e9df6da7d128e36bef039ac2bbc2765dc95689ab84f5f566ee7d78ff4eade4ea",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "topological-order-prevents-forward-references": {
       "text": "Claims are topologically sorted by `depends_on` before insertion, guaranteeing in-file dependencies are added to the network before the claims that reference them.",
@@ -219147,6 +222567,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "truth-value-changes-detect-retractions": {
+      "text": "Node comparison includes `truth_value`, so a node retracted in the DB but still `IN` in the network file is reported as a `truth_value` change, not a removal or addition.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-1a8388f8-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cba299c5b5c4f22077f6bbce0bb94f8adec23b5ec9d0756c92dd04fa1b5b38ae",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "truth-value-column-defaults-to-in": {
       "text": "The `nodes.truth_value` SQL column defaults to `'IN'` (`reasons/storage.py` schema), so a premise added without justifications is IN until explicitly retracted (`test_after_retract_and_restore`).",
       "truth_value": "IN",
@@ -220191,6 +223630,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "unless-gating-increments-blocked-count": {
+      "text": "Adding a belief with `--sl <id> --unless <id>` produces a blocked node such that `stats --json` reports `blocked_count >= 1`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "94bb7f66f651eb11475605c600987aac00c64199c93b31b03219baa210717a0e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "unless-only-produces-empty-antecedent-sl": {
       "text": "Supplying only `unless=` to the add API creates an SL justification with an empty antecedent list and the given outlist.",
       "truth_value": "OUT",
@@ -220904,6 +224362,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "updated-at-is-not-a-conflict-detection-field": {
+      "text": "A differing `updated_at` alone does not create a merge conflict; conflicts are detected only on `text`, `truth_value`, `justifications`, and `metadata`, while `updated_at` is used solely as the tiebreaker for the `newest` strategy.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a297cc38c567f0ea86cc583446e6343bc9fae8fadb79d90fec5f42ab0f13cccd",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "upgrade-hashes-is-not-schema-upgrade": {
       "text": "`reasons/check_stale.py:66` `upgrade_hashes` expands truncated git commit SHAs to full length and is unrelated to package or schema upgrades.",
       "truth_value": "IN",
@@ -221486,6 +224963,82 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "validate-proposals-check-order-deterministic": {
+      "text": "Within `validate_proposals`, checks run in the order missing nodes, duplicate ID, minimum antecedent count, then retracted-similarity, and the first failing check determines the reported skip reason.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7498fecf270b32c8f85480f44ffb08002e207455824ad3d6ca849b7d4213db0d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "validate-proposals-check-order-is-missing-then-duplicate-then-antecedent-count-then-similarity": {
+      "text": "Within the loop, missing-node validation runs first, then the already-exists check, then the min-antecedents guard, then `find_similar_out`; the first failing check determines the skip reason reported to the user.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3afd2efeb058f45fa89dc5ed2eb94355a9a726916d9690bc187ab03099075da4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "validate-proposals-enforces-min-two-antecedents": {
+      "text": "`validate_proposals` rejects any proposal whose `antecedents` list has fewer than 2 entries, appending it to `skipped` with the reason \"derived beliefs require at least 2 antecedents\" instead of adding it to `valid`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b804aaffd1df07c2595146a2dced8d327844a1deb256777a7c0073b79fdf2915",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "validate-proposals-is-single-choke-point-for-proposal-approval": {
+      "text": "Both the derive round (`_derive_one_round`) and manual `accept` (`cmd_accept`) call `validate_proposals`, so any validation rule added there applies to LLM-generated and hand-authored proposals alike.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/diff-ede27de2-reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cee3a2c6de56f754feba40344985e5b783c5d846e98a48eae3adf9a2110b356b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "validate-proposals-partitions-not-raises": {
       "text": "`validate_proposals` never raises exceptions \u2014 it partitions proposals into `(valid, skipped)` tuples where each skip carries a human-readable reason string",
       "truth_value": "IN",
@@ -221499,6 +225052,25 @@
       "metadata": {},
       "created_at": "2026-11-18T19:38:53+00:00",
       "updated_at": "2026-11-18T19:38:53+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "validate-proposals-rejects-ids-similar-to-out-beliefs": {
+      "text": "A proposal whose ID has Jaccard \u2265 0.5 token overlap with any `OUT` node is skipped, preventing re-derivation of retracted conclusions.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a2229f36fa9e08cd60740e3826710d9b7e081903229bb0d7f12b1b8f499d8bd9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -221557,6 +225129,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
+    },
+    "validate-proposals-rejects-single-antecedent-derive": {
+      "text": "`validate_proposals` rejects any proposal with fewer than 2 antecedents before any DB write occurs.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/tests-test_derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6ef0a7b5dcf67f342aa2ea07d048a286a0b1bb59772ce47a386509d2173adf16",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "validate-proposals-requires-at-least-two-antecedents": {
       "text": "`validate_proposals` skips proposals with fewer than two antecedent IDs.",
@@ -226225,6 +229816,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "what-if-simulations-do-not-mutate-db": {
+      "text": "`what_if_retract`, `what_if_assert`, and `what_if_supersede` load the network read-only, mutate a deep copy in memory, and diff before/after without touching the database.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d3ef178e7ff2e999283a8c9cabf5d5fa6aef2bd49b27483565e095a31749874d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "what-if-simulations-never-persist": {
       "text": "`what_if_retract`, `what_if_assert`, and `what_if_supersede` open `_with_network(..., write=False)` and operate on a `copy.deepcopy` of the network, so the cached `Network` and the database are both left unmodified regardless of outcome.",
       "truth_value": "IN",
@@ -227634,6 +231244,25 @@
       "metadata": {},
       "created_at": "2026-11-21T01:00:12+00:00",
       "updated_at": "2026-11-21T01:00:12+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "write-proposals-file-emits-parseable-derive-gate-markdown": {
+      "text": "`write_proposals_file` writes Markdown in the same `### DERIVE`/`### GATE` format that `parse_proposals` understands, so `reasons accept` can re-parse it.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/29/reasons-derive.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1eb5336c6f3b3ffedebe21ff367c9cbac4d9026999c6635481f1e4d514eebead",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-11-29T09:05:50"
+      },
+      "created_at": "2026-11-29T09:05:50+00:00",
+      "updated_at": "2026-11-29T09:05:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
