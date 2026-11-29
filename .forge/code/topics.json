@@ -8804,7 +8804,7 @@
     "kind": "general",
     "target": "test-discovery-layout",
     "source": "general:reasons-lib-import-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8812,7 +8812,7 @@
     "kind": "general",
     "target": "wildcard-import-surface",
     "source": "general:reasons-lib-import-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8820,7 +8820,7 @@
     "kind": "general",
     "target": "compatibility-shim-coverage",
     "source": "general:reasons-lib-import-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8828,7 +8828,7 @@
     "kind": "general",
     "target": "backwards-compat-policy",
     "source": "general:export-contract-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8836,7 +8836,7 @@
     "kind": "diff",
     "target": "reasons-init-imports",
     "source": "general:export-contract-tests",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8844,7 +8844,7 @@
     "kind": "general",
     "target": "reasons_lib-legacy-namespace",
     "source": "general:import-usage-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8852,7 +8852,7 @@
     "kind": "general",
     "target": "string-based-dynamic-import",
     "source": "general:import-usage-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:15:19"
   },
   {
@@ -8860,7 +8860,7 @@
     "kind": "function",
     "target": "reasons_lib/api.py:export_network",
     "source": "general:access-tags-rbac",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8868,7 +8868,7 @@
     "kind": "general",
     "target": "tag-recompute-on-retraction",
     "source": "general:access-tags-rbac",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8876,7 +8876,7 @@
     "kind": "general",
     "target": "partial-access-leakage",
     "source": "general:access-tags-rbac",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8884,7 +8884,7 @@
     "kind": "general",
     "target": "release-process",
     "source": "general:release-checklist",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8892,7 +8892,7 @@
     "kind": "general",
     "target": "pre-publish-version-guard",
     "source": "general:release-checklist",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8900,7 +8900,7 @@
     "kind": "general",
     "target": "__all__-and-wildcard-exports",
     "source": "general:namespace-package-vs-regular-package",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8908,7 +8908,7 @@
     "kind": "diff",
     "target": "remove-reasons_lib_init-shim",
     "source": "general:namespace-package-vs-regular-package",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8916,7 +8916,7 @@
     "kind": "function",
     "target": "reasons/pg.py:PgApi",
     "source": "function:tests/conftest.py:pg_api",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8924,7 +8924,7 @@
     "kind": "general",
     "target": "postgres-test-isolation",
     "source": "function:tests/conftest.py:pg_api",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8932,7 +8932,7 @@
     "kind": "general",
     "target": "pytest-yield-fixtures",
     "source": "function:tests/conftest.py:pg_api",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8940,7 +8940,7 @@
     "kind": "general",
     "target": "rms-table-foreign-keys",
     "source": "function:tests/conftest.py:pg_api",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8948,7 +8948,7 @@
     "kind": "general",
     "target": "pytest-fixture-finalization-order",
     "source": "general:pytest-generator-fixture-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8956,7 +8956,7 @@
     "kind": "general",
     "target": "fixture-setup-exception-cleanup",
     "source": "general:pytest-generator-fixture-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8964,7 +8964,7 @@
     "kind": "general",
     "target": "skipif-vs-runtime-skip",
     "source": "general:pytest-generator-fixture-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8972,7 +8972,7 @@
     "kind": "function",
     "target": "reasons/pg.py:PgApi.__init__",
     "source": "general:pg-api-lifecycle",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8980,7 +8980,7 @@
     "kind": "general",
     "target": "psycopg-connection-lifecycle",
     "source": "general:pg-api-lifecycle",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8988,7 +8988,7 @@
     "kind": "function",
     "target": "reasons/network.py:convert_to_premise",
     "source": "function:reasons/network.py:remove_justification",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -8996,7 +8996,7 @@
     "kind": "general",
     "target": "reverse-dependents-invariant",
     "source": "function:reasons/network.py:remove_justification",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -9004,7 +9004,7 @@
     "kind": "general",
     "target": "retracted-node-restoration-test-coverage",
     "source": "general:retracted-flag-consistency",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:17:10"
   },
   {
@@ -9012,7 +9012,7 @@
     "kind": "general",
     "target": "justification-graph-depth-semantics",
     "source": "function:reasons/api.py:_node_depth",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9020,7 +9020,7 @@
     "kind": "function",
     "target": "reasons/pg.py:_is_visible",
     "source": "general:access-tag-visibility-model",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9028,7 +9028,7 @@
     "kind": "general",
     "target": "visibility-gating-patterns",
     "source": "general:access-tag-visibility-model",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9036,7 +9036,7 @@
     "kind": "general",
     "target": "access-tag-filtering-semantics",
     "source": "function:reasons/api.py:_is_visible",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9044,7 +9044,7 @@
     "kind": "function",
     "target": "reasons/cli.py:cmd_get_metadata",
     "source": "general:permission-error-to-cli-message",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9052,7 +9052,7 @@
     "kind": "general",
     "target": "permission-denial-message-tests",
     "source": "general:permission-error-to-cli-message",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9060,7 +9060,7 @@
     "kind": "general",
     "target": "ALL-vs-ANY-classification-review",
     "source": "general:any-mode-OR-vs-AND-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9068,7 +9068,7 @@
     "kind": "function",
     "target": "reasons/network.py:982",
     "source": "general:cp-consistency-check",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9076,7 +9076,7 @@
     "kind": "general",
     "target": "cp-vs-backtracking-interaction",
     "source": "general:cp-consistency-check",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9084,7 +9084,7 @@
     "kind": "function",
     "target": "reasons/cli.py:cmd_add",
     "source": "function:reasons/cli.py:_warn_multi_premise",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9092,7 +9092,7 @@
     "kind": "function",
     "target": "reasons/cli.py:cmd_add_justification",
     "source": "function:reasons/cli.py:_warn_multi_premise",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9100,7 +9100,7 @@
     "kind": "function",
     "target": "reasons/cli.py:_print_restoration_hints",
     "source": "function:reasons/cli.py:_warn_multi_premise",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9108,7 +9108,7 @@
     "kind": "general",
     "target": "--any-mode-semantics",
     "source": "function:reasons/cli.py:_warn_multi_premise",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9116,7 +9116,7 @@
     "kind": "general",
     "target": "cli-tip-output-conventions",
     "source": "function:reasons/cli.py:_warn_multi_premise",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9124,7 +9124,7 @@
     "kind": "general",
     "target": "rms-justification-evaluation",
     "source": "general:truth-value-evaluation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-23T16:18:52"
   },
   {
@@ -9132,7 +9132,7 @@
     "kind": "general",
     "target": "fts5-bm25-ranking",
     "source": "function:reasons/api.py:_fts_query",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9140,7 +9140,7 @@
     "kind": "general",
     "target": "sqlite-fts5-query-syntax",
     "source": "function:reasons/api.py:_fts_query",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9148,7 +9148,7 @@
     "kind": "function",
     "target": "reasons/api.py:_substring_search",
     "source": "function:reasons/api.py:_or_search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9156,7 +9156,7 @@
     "kind": "general",
     "target": "fts5-rank-ordering",
     "source": "function:reasons/api.py:_or_search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9164,7 +9164,7 @@
     "kind": "function",
     "target": "reasons/api.py:lookup",
     "source": "function:reasons/api.py:_STOP_WORDS",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9172,7 +9172,7 @@
     "kind": "general",
     "target": "_TOPIC_STOP_WORDS-vs-_STOP_WORDS",
     "source": "function:reasons/api.py:_STOP_WORDS",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9180,7 +9180,7 @@
     "kind": "function",
     "target": "reasons/api.py:_next_proposal_id",
     "source": "function:reasons/api.py:_stale_older_pending",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9188,7 +9188,7 @@
     "kind": "function",
     "target": "reasons/api.py:propose_supersession",
     "source": "function:reasons/api.py:_stale_older_pending",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9196,7 +9196,7 @@
     "kind": "general",
     "target": "sources-db-ingestion",
     "source": "general:chunks-fts-schema",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9204,7 +9204,7 @@
     "kind": "function",
     "target": "tests/test_ask.py:test_dual_calls_three_times",
     "source": "general:dual-answer-merge",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9212,7 +9212,7 @@
     "kind": "general",
     "target": "natural-flag-propagation",
     "source": "general:dual-answer-merge",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9220,7 +9220,7 @@
     "kind": "general",
     "target": "dual-retrieval-strategy",
     "source": "function:reasons/ask.py:_merge_answers",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9228,7 +9228,7 @@
     "kind": "function",
     "target": "reasons/ask.py:build_simple_prompt",
     "source": "general:dual-mode-cost-profile",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:01:57"
   },
   {
@@ -9236,7 +9236,7 @@
     "kind": "general",
     "target": "bridge-duck-typing-tradeoff",
     "source": "general:mcp-bridge-interface",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:09"
   },
   {
@@ -9244,7 +9244,7 @@
     "kind": "function",
     "target": "reasons/llm.py:resolve_model_cmd",
     "source": "general:prompt-tool-protocol",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9252,7 +9252,7 @@
     "kind": "general",
     "target": "mcp-tool-integration",
     "source": "general:prompt-tool-protocol",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9260,7 +9260,7 @@
     "kind": "function",
     "target": "reasons/pg.py:_find_culprits_internal",
     "source": "function:reasons/pg.py:_entrenchment",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9268,7 +9268,7 @@
     "kind": "function",
     "target": "reasons/pg.py:_trace_assumptions_recursive",
     "source": "function:reasons/pg.py:_entrenchment",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9276,7 +9276,7 @@
     "kind": "general",
     "target": "beliefs-type-taxonomy",
     "source": "function:reasons/pg.py:_entrenchment",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9284,7 +9284,7 @@
     "kind": "general",
     "target": "entrenchment-parity-test",
     "source": "general:entrenchment-parity-network-vs-pg",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9292,7 +9292,7 @@
     "kind": "general",
     "target": "node-data-model",
     "source": "general:entrenchment-parity-network-vs-pg",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9300,7 +9300,7 @@
     "kind": "general",
     "target": "markdown-linkify-boundaries",
     "source": "function:reasons/build_wiki.py:_linkify",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9308,7 +9308,7 @@
     "kind": "general",
     "target": "node-id-and-page-slug-generation",
     "source": "function:reasons/build_wiki.py:_linkify",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9316,7 +9316,7 @@
     "kind": "general",
     "target": "slug-collision-handling",
     "source": "function:reasons/build_wiki.py:_page_name",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9324,7 +9324,7 @@
     "kind": "general",
     "target": "unicode-label-policy",
     "source": "function:reasons/build_wiki.py:_page_name",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9332,7 +9332,7 @@
     "kind": "general",
     "target": "wiki-output-contract",
     "source": "general:llm-generation-fallback",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9340,7 +9340,7 @@
     "kind": "function",
     "target": "reasons/build_wiki.py:generate_wiki_page",
     "source": "function:reasons/build_wiki.py:_format_beliefs_for_prompt",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9348,7 +9348,7 @@
     "kind": "general",
     "target": "belief-network-node-schema",
     "source": "function:reasons/build_wiki.py:_format_beliefs_for_prompt",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9356,7 +9356,7 @@
     "kind": "general",
     "target": "dependents-field-usage",
     "source": "general:belief-node-detail-shape",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9364,7 +9364,7 @@
     "kind": "diff",
     "target": "tests/test_pin_sources.py:427-460",
     "source": "general:git-aware-pinning",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-24T16:03:10"
   },
   {
@@ -9372,7 +9372,7 @@
     "kind": "general",
     "target": "git-pathspec-relative-to-cwd",
     "source": "function:reasons/check_stale.py:get_file_commit_sha",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9380,7 +9380,7 @@
     "kind": "general",
     "target": "backwards-compat-deprecation-plan",
     "source": "general:reasons-lib-shim-vs-mirror",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9388,7 +9388,7 @@
     "kind": "general",
     "target": "grep-scope-verification",
     "source": "general:reasons-lib-shim-vs-mirror",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9396,7 +9396,7 @@
     "kind": "function",
     "target": "tests/conftest.py:pytest_configure",
     "source": "general:backwards-compat-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9404,7 +9404,7 @@
     "kind": "general",
     "target": "shim-retirement-policy",
     "source": "general:backwards-compat-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9412,7 +9412,7 @@
     "kind": "general",
     "target": "repo-wide-grep-discrepancy",
     "source": "general:defeat-reason-type-taxonomy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9420,7 +9420,7 @@
     "kind": "general",
     "target": "prompt-list-sync-test",
     "source": "general:defeat-reason-type-taxonomy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9428,7 +9428,7 @@
     "kind": "general",
     "target": "metadata-serialization-and-reserved-keys",
     "source": "function:reasons/api.py:set_metadata",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9436,7 +9436,7 @@
     "kind": "function",
     "target": "reasons/api.py:propose_update",
     "source": "function:reasons/api.py:export_network",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9444,7 +9444,7 @@
     "kind": "general",
     "target": "pg-backend-export-parity",
     "source": "function:reasons/api.py:export_network",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9452,7 +9452,7 @@
     "kind": "general",
     "target": "defeater-type-vs-defeat-reason-type",
     "source": "general:defeater-taxonomy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9460,7 +9460,7 @@
     "kind": "general",
     "target": "write-vs-read-only-contexts",
     "source": "general:pubsub-change-events",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9468,7 +9468,7 @@
     "kind": "general",
     "target": "subscriber-concurrency-and-lifecycle",
     "source": "general:pubsub-change-events",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9476,7 +9476,7 @@
     "kind": "function",
     "target": "reasons/network.py:trace_access_tags",
     "source": "function:reasons/api.py:trace_access_tags",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:04:26"
   },
   {
@@ -9484,7 +9484,7 @@
     "kind": "general",
     "target": "visible-to-cli-exposure",
     "source": "general:visible-to-command-matrix",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9492,7 +9492,7 @@
     "kind": "general",
     "target": "publish-visibility-gap",
     "source": "general:visible-to-command-matrix",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9500,7 +9500,7 @@
     "kind": "general",
     "target": "quota-redistribution",
     "source": "general:cluster-budget-underfill",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9508,7 +9508,7 @@
     "kind": "general",
     "target": "elbow-silhouette-evaluation",
     "source": "general:kmeans-cluster-count-selection",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9516,7 +9516,7 @@
     "kind": "general",
     "target": "soft-token-budget-behavior",
     "source": "function:reasons/compact.py:compact",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9524,7 +9524,7 @@
     "kind": "general",
     "target": "summary-node-coverage",
     "source": "function:reasons/compact.py:compact",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9532,7 +9532,7 @@
     "kind": "general",
     "target": "tokenizer-choice",
     "source": "general:bpe-token-estimation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9540,7 +9540,7 @@
     "kind": "general",
     "target": "summary-node-lifecycle",
     "source": "general:token-budgeted-context-injection",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9548,7 +9548,7 @@
     "kind": "general",
     "target": "token-budget-heuristics",
     "source": "function:reasons/api.py:compact",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9556,7 +9556,7 @@
     "kind": "general",
     "target": "tokenizer-calibration",
     "source": "general:bpe-tokenization",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9564,7 +9564,7 @@
     "kind": "general",
     "target": "context-window-safety",
     "source": "general:bpe-tokenization",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:06:52"
   },
   {
@@ -9572,7 +9572,7 @@
     "kind": "function",
     "target": "reasons/contradictions.py:parse_contradiction_response",
     "source": "function:reasons/contradictions.py:detect_contradictions",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:08:27"
   },
   {
@@ -9580,7 +9580,7 @@
     "kind": "general",
     "target": "hybrid-cross-cluster-contradiction-check",
     "source": "general:semantic-clustering-contradiction-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:08:27"
   },
   {
@@ -9588,7 +9588,7 @@
     "kind": "general",
     "target": "dependents-verify-vs-rebuild",
     "source": "general:check-stale-vs-dependents-staleness",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:08:27"
   },
   {
@@ -9596,7 +9596,7 @@
     "kind": "general",
     "target": "dangling-propagate-guard",
     "source": "general:check-stale-vs-dependents-staleness",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-24T16:08:27"
   },
   {
@@ -14910,5 +14910,1101 @@
     "source": "file:tests/test_cli.py",
     "status": "pending",
     "added": "2026-11-29T09:01:16"
+  },
+  {
+    "title": "Determine which of `reasons/` and `reasons_lib/` is canonical (diff them; check imports, git history). Everything else depends on this answer.",
+    "kind": "general",
+    "target": "dual-package-reasons-vs-reasons_lib",
+    "source": "scan:repo",
+    "status": "pending",
+    "added": "2026-11-29T16:00:29"
+  },
+  {
+    "title": "Understand how pytest discovers sync, async, and class-based tests so zero-match searches can be interpreted correctly.",
+    "kind": "general",
+    "target": "pytest-discovery",
+    "source": "general:test-discovery-layout",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Missing detail: the exact search command/path would show whether the zero-match search was limited to source directories or another subset.",
+    "kind": "general",
+    "target": "zero-match-search-scope",
+    "source": "general:test-discovery-layout",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Establish which names are supported API versus incidental imports.",
+    "kind": "general",
+    "target": "public-api-boundaries",
+    "source": "general:wildcard-import-surface",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Clarify that `# noqa: F401,F403` suppresses linting only, not runtime namespace effects.",
+    "kind": "general",
+    "target": "lint-noqa-import-warnings",
+    "source": "general:wildcard-import-surface",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Confirms where new tests belong and how pytest/unittest is configured.",
+    "kind": "general",
+    "target": "test-suite-layout",
+    "source": "general:compatibility-shim-coverage",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Decides whether `dataclass` and `field` should remain publicly exported.",
+    "kind": "general",
+    "target": "reasons-public-api-surface",
+    "source": "general:compatibility-shim-coverage",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Check the other `reasons_lib/*.py` shims, since `find_star_imports` found 33 star-import re-exports.",
+    "kind": "general",
+    "target": "audit-reasons-lib-shims",
+    "source": "general:backwards-compat-policy",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Estimate external import of `reasons_lib` (download stats, `pip` reinstall tests against pre-v0.3.0 code) before publishing a removal.",
+    "kind": "general",
+    "target": "pypi-download-and-import-usage",
+    "source": "general:reasons_lib-legacy-namespace",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Review whether explicit and inherited tags are distinguishable; the current union logic cannot subtract inherited tags.",
+    "kind": "function",
+    "target": "reasons/network.py:Network._inherit_access_tags",
+    "source": "general:tag-recompute-on-retraction",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Understand the forward-only propagation path and whether retraction needs a separate recomputation strategy.",
+    "kind": "function",
+    "target": "reasons/network.py:Network._propagate_access_tags",
+    "source": "general:tag-recompute-on-retraction",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Check how stale stored metadata flows into access-tag tracing.",
+    "kind": "function",
+    "target": "reasons/network.py:Network.trace_access_tags",
+    "source": "general:tag-recompute-on-retraction",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Confirm whether search applies the `<@` visibility predicate to matched result nodes, not only to neighbors/antecedents.",
+    "kind": "function",
+    "target": "reasons/pg.py:search",
+    "source": "general:partial-access-leakage",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Verify the list query uses the same visibility clause and returns no metadata for excluded rows.",
+    "kind": "function",
+    "target": "reasons/pg.py:list_nodes",
+    "source": "general:partial-access-leakage",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Confirm persisted inheritance merges all justification antecedent tags identically to the in-memory network layer.",
+    "kind": "function",
+    "target": "reasons/pg.py:_inherit_access_tags",
+    "source": "general:partial-access-leakage",
+    "status": "pending",
+    "added": "2026-11-29T16:01:37"
+  },
+  {
+    "title": "Check PyPI project settings for trusted publishers or automation tied to an external CI system.",
+    "kind": "general",
+    "target": "pypi-project-settings",
+    "source": "general:release-process",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Determine whether version bumps are manual in `pyproject.toml` or generated by external release tooling.",
+    "kind": "general",
+    "target": "version-bump-policy",
+    "source": "general:release-process",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "No `publish|release|twine|upload|build` workflow exists; a full release pipeline is a prerequisite for \"before publishing\" enforcement.",
+    "kind": "general",
+    "target": "release-automation",
+    "source": "general:pre-publish-version-guard",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "`CLAUDE.md` and `README.md` document commands and tests but not how versions are bumped or changelog entries added; worth capturing as a written process.",
+    "kind": "general",
+    "target": "version-bump-procedure",
+    "source": "general:pre-publish-version-guard",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Explore replacing `from reasons.<module> import *` shims with explicit imports or per-module `__all__` declarations.",
+    "kind": "general",
+    "target": "explicit-reexports",
+    "source": "general:__all__-and-wildcard-exports",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Understand the SL/CP distinction, outlist (\"unless\") semantics, and how challenge/defend/supersede all reuse the same outlist-violation mechanism to flip truth.",
+    "kind": "general",
+    "target": "jtms-justification-semantics",
+    "source": "function:reasons/pg.py:PgApi",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Verify that cross-domain references are rejected and that justifications cannot point at another domain\u2019s nodes.",
+    "kind": "function",
+    "target": "reasons/pg.py:PgApi._validate_refs",
+    "source": "general:postgres-test-isolation",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Check whether tests assert on `rms_justifications.id` or `rms_propagation_log.id` and therefore depend on shared PostgreSQL sequences.",
+    "kind": "general",
+    "target": "serial-sequence-isolation",
+    "source": "general:postgres-test-isolation",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Determine whether every database-touching test uses `pg_api` and whether any test opens its own connection or runs direct SQL.",
+    "kind": "general",
+    "target": "test-fixture-coverage",
+    "source": "general:postgres-test-isolation",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Confirm what state this xUnit-style hook isolates and whether it shadows the fixture-based style elsewhere in the suite.",
+    "kind": "function",
+    "target": "tests/test_llm.py:setup_method",
+    "source": "general:pytest-yield-fixtures",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "The only module-level xUnit setup hook; determine what global state it resets between tests.",
+    "kind": "function",
+    "target": "tests/test_network_cache.py:setup_function",
+    "source": "general:pytest-yield-fixtures",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "The docstring at line 122 says it is intended for test teardown; verify whether the `autouse` fixture at `tests/test_pubsub.py:17` calls it.",
+    "kind": "function",
+    "target": "reasons/pubsub.py:remove_all_subscribers",
+    "source": "general:pytest-yield-fixtures",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Whether any fixture in the suite is configured with `scope=\"session\"/\"module\"`, since the current observations only show function-scoped fixtures and that dictates blast radius on setup failure.",
+    "kind": "general",
+    "target": "pytest-scope-and-cleanup-audit",
+    "source": "general:pytest-yield-fixtures",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Important because SQLite needs explicit child-table deletes here, while PostgreSQL cascades justifications.",
+    "kind": "general",
+    "target": "foreign-key-enforcement",
+    "source": "general:rms-table-foreign-keys",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "The only finalizer with the full `(exc_type, exc_val, exc_tb)` signature, so it can inspect and potentially suppress the exception.",
+    "kind": "function",
+    "target": "reasons/api.py:__exit__",
+    "source": "general:pytest-fixture-finalization-order",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "No `with`-statement call sites appear in the observations; grep for them to establish the actual nesting depth and hence the real LIFO teardown order.",
+    "kind": "general",
+    "target": "context-manager-call-sites",
+    "source": "general:pytest-fixture-finalization-order",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Confirm pytest behavior for finalizers registered before a fixture setup failure.",
+    "kind": "general",
+    "target": "pytest-addfinalizer-setup-failure",
+    "source": "general:fixture-setup-exception-cleanup",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Compare `try/finally` around `yield` with `request.addfinalizer` for cleanup ordering and readability.",
+    "kind": "general",
+    "target": "yield-fixture-try-finally",
+    "source": "general:fixture-setup-exception-cleanup",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Audit the other 54 pytest fixtures for similar setup-before-yield cleanup gaps.",
+    "kind": "general",
+    "target": "fixture-cleanup-audit",
+    "source": "general:fixture-setup-exception-cleanup",
+    "status": "pending",
+    "added": "2026-11-29T16:02:50"
+  },
+  {
+    "title": "Verify in this project\u2019s pytest version when `skipif` is evaluated relative to fixture setup and teardown.",
+    "kind": "general",
+    "target": "pytest-skip-ordering",
+    "source": "general:skipif-vs-runtime-skip",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "Understand how pytest tears down already-set-up fixtures when a later fixture skips or errors.",
+    "kind": "general",
+    "target": "fixture-finalization",
+    "source": "general:skipif-vs-runtime-skip",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "Inside the write methods' open transaction; check whether it wraps its own rollback.",
+    "kind": "function",
+    "target": "reasons/pg.py:_validate_refs",
+    "source": "general:psycopg-connection-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "Primary write path; confirm there is no `try/except: rollback()` around the SELECT-then-INSERT sequence.",
+    "kind": "function",
+    "target": "reasons/pg.py:add_node",
+    "source": "general:psycopg-connection-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "psycopg v3 documentation on `close()`, `__del__`, and interaction with the server-side aborted-transaction state.",
+    "kind": "general",
+    "target": "psycopg3-transaction-semantics",
+    "source": "general:psycopg-connection-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "Consider a test that catches a `KeyError`/`ValueError` and immediately calls another method on the same `PgApi`, to see whether `InFailedSqlTransaction` surfaces.",
+    "kind": "general",
+    "target": "connection-reuse-after-failure",
+    "source": "general:psycopg-connection-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "the inverse operation (turns a premise into a justified node)",
+    "kind": "function",
+    "target": "reasons/network.py:challenge",
+    "source": "function:reasons/network.py:convert_to_premise",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "how the `dependents` set is kept in sync across add/remove/supersede/convert; useful for auditing any new mutation method",
+    "kind": "general",
+    "target": "dependents-integrity-invariant",
+    "source": "function:reasons/network.py:convert_to_premise",
+    "status": "pending",
+    "added": "2026-11-29T16:03:52"
+  },
+  {
+    "title": "Behavior to verify: whether adding a valid justification can restore a node that was directly retracted.",
+    "kind": "general",
+    "target": "retracted-target-add-justification",
+    "source": "general:retracted-node-restoration-test-coverage",
+    "status": "pending",
+    "added": "2026-11-29T16:03:53"
+  },
+  {
+    "title": "How `supporting_justification` is set, invalidated, and whether it is always current for `IN` nodes.",
+    "kind": "general",
+    "target": "supporting-justification-lifecycle",
+    "source": "general:justification-graph-depth-semantics",
+    "status": "pending",
+    "added": "2026-11-29T16:03:53"
+  },
+  {
+    "title": "Whether RMS permits cyclic justifications and what truth/depth should mean for non-well-founded cycles.",
+    "kind": "general",
+    "target": "cycle-semantics",
+    "source": "general:justification-graph-depth-semantics",
+    "status": "pending",
+    "added": "2026-11-29T16:03:53"
+  },
+  {
+    "title": "None vs. `[]` vs. list behavior, subset semantics, untagged passthrough \u2014 underspecified in docstrings",
+    "kind": "general",
+    "target": "visible-to-semantics",
+    "source": "general:visibility-gating-patterns",
+    "status": "pending",
+    "added": "2026-11-29T16:03:53"
+  },
+  {
+    "title": "Shows how `visible_to` interacts with `include_out` (`needs_filter`) during graph traversal",
+    "kind": "function",
+    "target": "reasons/pg.py:_expand_neighbors",
+    "source": "general:access-tag-filtering-semantics",
+    "status": "pending",
+    "added": "2026-11-29T16:03:53"
+  },
+  {
+    "title": "The write side; shares the `(node_id, key, value)` shape but calls `api.set_metadata` directly.",
+    "kind": "function",
+    "target": "reasons/cli.py:cmd_set_metadata",
+    "source": "function:reasons/cli.py:cmd_get_metadata",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "How `--visible-to` is propagated across the CLI and where commands (like `cmd_get_metadata`) skip it entirely.",
+    "kind": "general",
+    "target": "cli-visible-to-access-control",
+    "source": "function:reasons/cli.py:cmd_get_metadata",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Search the full test suite for tests combining `PermissionError`, `err`, and `code == 1`.",
+    "kind": "general",
+    "target": "permission-error-cli-coverage",
+    "source": "general:permission-denial-message-tests",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "The API wrapper\u2019s summary contract (`reviewed`, `convert_any`, `keep_all`, `convert_mixed`) is tested but the wrapper implementation is not shown in the observations.",
+    "kind": "general",
+    "target": "review-justifications-api",
+    "source": "general:ALL-vs-ANY-classification-review",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "How the \"believe X unless Y\" defeater pattern maps onto `outlist` and interacts with `supersede` and `challenge` for reversibility.",
+    "kind": "general",
+    "target": "non-monotonic-outlist-semantics",
+    "source": "function:reasons/network.py:982",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "What would need to change in line 982 and in `explain` to add a new justification type without silently invalidating it.",
+    "kind": "general",
+    "target": "justification-type-extension-pathway",
+    "source": "function:reasons/network.py:982",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Look for a spec or tests defining whether CP assumptions are local/opaque or ordinary antecedents for retraction.",
+    "kind": "general",
+    "target": "CP-vs-SL-justification-semantics",
+    "source": "general:cp-vs-backtracking-interaction",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "The underlying semantics of SL/CP justifications and outlists, which explain why a single justification can flip a node's truth value and cascade to dependents.",
+    "kind": "general",
+    "target": "sld-resolution-semantics",
+    "source": "function:reasons/cli.py:cmd_add_justification",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "The only caller; shows how `restoration_hints` from the API is gated and ordered after `_print_cascade`.",
+    "kind": "function",
+    "target": "reasons/cli.py:cmd_retract",
+    "source": "function:reasons/cli.py:_print_restoration_hints",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "How `api.retract_node` decides which multi-premise SL nodes get flagged and constructs `all_premises` vs `surviving_premises`.",
+    "kind": "general",
+    "target": "restoration-hints-api",
+    "source": "function:reasons/cli.py:_print_restoration_hints",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "What `--any` actually does in `api.add_justification` and why it's the correct remedy for an over-strong ALL encoding.",
+    "kind": "general",
+    "target": "any-mode-justification",
+    "source": "function:reasons/cli.py:_print_restoration_hints",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Trace how the CLI `--any` flag maps to `any_mode=True`; that mapping is absent from the observations.",
+    "kind": "general",
+    "target": "any-flag-cli-plumbing",
+    "source": "general:--any-mode-semantics",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Check whether the MCP wrapper exposes or forwards `any_mode`; the observed signature at line 204 does not include it.",
+    "kind": "function",
+    "target": "reasons/mcp_server.py:add_justification",
+    "source": "general:--any-mode-semantics",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Search for `--json`, `json.dumps`, `output_format`, or similar to confirm whether a machine-readable mode exists.",
+    "kind": "general",
+    "target": "structured-output-contract",
+    "source": "general:cli-tip-output-conventions",
+    "status": "pending",
+    "added": "2026-11-29T16:04:55"
+  },
+  {
+    "title": "Learn the BM25 scoring formula, column weighting, and why FTS5 rank values are smaller-is-better.",
+    "kind": "general",
+    "target": "sqlite-fts5-bm25-ranking",
+    "source": "general:fts5-bm25-ranking",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Compare `plainto_tsquery`, `phraseto_tsquery`, `websearch_to_tsquery`, and `to_tsquery` operator behavior.",
+    "kind": "general",
+    "target": "postgres-plainto-vs-to-tsquery",
+    "source": "general:sqlite-fts5-query-syntax",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Determine whether `all_results` contains IDs, dicts, or custom objects, because that determines what `sorted(all_results)` actually compares.",
+    "kind": "general",
+    "target": "all-results-element-type",
+    "source": "general:fts5-rank-ordering",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Trace callers that pass or default `sort=\"relevance\"` to confirm which public API/CLI paths are affected.",
+    "kind": "general",
+    "target": "sort-relevance-callers",
+    "source": "general:fts5-rank-ordering",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Understand whether `LIMIT` selects the top-N candidates before the final Python sort and whether any later pagination or slicing depends on result order.",
+    "kind": "general",
+    "target": "fts5-rank-limit-semantics",
+    "source": "general:fts5-rank-ordering",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Compare the actual set members to determine whether `_TOPIC_STOP_WORDS` is a superset, subset, or independently maintained list.",
+    "kind": "general",
+    "target": "stop-word-set-contents",
+    "source": "general:_TOPIC_STOP_WORDS-vs-_STOP_WORDS",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Inspect `reasons/storage.py` for the `id` column's PRIMARY KEY / UNIQUE definition to see what actually enforces ID uniqueness.",
+    "kind": "general",
+    "target": "PROPOSALS_SCHEMA-constraints",
+    "source": "function:reasons/api.py:_next_proposal_id",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Primary internal caller; routes LLM `action == \"update\"` items into this function.",
+    "kind": "function",
+    "target": "reasons/api.py:store_llm_proposals",
+    "source": "function:reasons/api.py:propose_supersession",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "The writer that opens `rag_fts.db` for write, inserts into `chunks(id, text, cluster, filename, section)`, and issues `INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')` (or installs sync triggers); this is the missing piece from the observations.",
+    "kind": "general",
+    "target": "rag-fts-ingestion-pipeline",
+    "source": "general:sources-db-ingestion",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Look for markdown/heading parsing (`^#{1,6}`, `splitlines`, `markdown` lib) in the ingestion module; nothing in the observations shows where `chunks.section` is computed.",
+    "kind": "general",
+    "target": "chunk-section-detection",
+    "source": "general:sources-db-ingestion",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Search for KMeans / embedding calls over *chunks* rather than beliefs; `reasons/cluster.py` only clusters beliefs, so the chunk-level clusterer is a separate pass.",
+    "kind": "general",
+    "target": "chunk-cluster-assignment",
+    "source": "general:sources-db-ingestion",
+    "status": "pending",
+    "added": "2026-11-29T16:06:03"
+  },
+  {
+    "title": "Compare how many LLM calls each mode makes, and under which inputs dual mode short-circuits versus runs all three.",
+    "kind": "general",
+    "target": "dual-mode-vs-simple-mode",
+    "source": "function:tests/test_ask.py:test_dual_calls_three_times",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Pin down the intended contract: should `natural=True` suppress only belief IDs (current behaviour) or all bracketed citations (belief IDs *and* FTS filenames)? The answer determines whether the FTS/merge legs are correct as-is or need patching.",
+    "kind": "general",
+    "target": "natural-mode-semantics",
+    "source": "general:natural-flag-propagation",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "No config exposes a total timeout across the 3\u20135 calls in dual mode; worthwhile to check whether callers (CLI `--dual` at `reasons/cli.py:3754`) wrap it with an outer deadline.",
+    "kind": "general",
+    "target": "dual-mode-latency-budget",
+    "source": "general:dual-retrieval-strategy",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Converts structured belief context to plain language before `build_simple_prompt` is called with `natural=True`.",
+    "kind": "function",
+    "target": "reasons/ask.py:_strip_belief_metadata",
+    "source": "function:reasons/ask.py:build_simple_prompt",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Explores how `natural=True/False` affects prompts across simple, final, and tool-loop synthesis paths.",
+    "kind": "general",
+    "target": "citation-mode-contract",
+    "source": "function:reasons/ask.py:build_simple_prompt",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Define the minimum bridge interface and decide whether runtime checking should validate only attribute presence or also method signatures.",
+    "kind": "general",
+    "target": "mcp-bridge-contract",
+    "source": "general:bridge-duck-typing-tradeoff",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Decide whether invalid bridges should raise `TypeError`, `ValueError`, or preserve `AttributeError`, and whether callers depend on that behavior.",
+    "kind": "general",
+    "target": "exception-semantics",
+    "source": "general:bridge-duck-typing-tradeoff",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Worth verifying how the Gemini CLI handles `-p \"\"` together with stdin input, since this function relies on that behavior.",
+    "kind": "general",
+    "target": "gemini-cli-stdin-contract",
+    "source": "function:reasons/llm.py:resolve_model_cmd",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Explores the risk of returning shared lists from `MODEL_COMMANDS` and whether callers copy before modification.",
+    "kind": "general",
+    "target": "mutable-model-commands",
+    "source": "function:reasons/llm.py:resolve_model_cmd",
+    "status": "pending",
+    "added": "2026-11-29T16:07:04"
+  },
+  {
+    "title": "Compare this text-protocol design with passing `tools=[...]` JSON schemas directly to a model API.",
+    "kind": "general",
+    "target": "native-tool-schema-integration",
+    "source": "general:mcp-tool-integration",
+    "status": "pending",
+    "added": "2026-11-29T16:07:05"
+  },
+  {
+    "title": "Public wrapper; note that `visible_to` is accepted but not applied.",
+    "kind": "function",
+    "target": "reasons/pg.py:trace_assumptions",
+    "source": "function:reasons/pg.py:_trace_assumptions_recursive",
+    "status": "pending",
+    "added": "2026-11-29T16:07:05"
+  },
+  {
+    "title": "The exact numeric tier values and fallback behavior require inspecting the omitted `type_scores` dictionary entries.",
+    "kind": "general",
+    "target": "beliefs-type-score-mapping",
+    "source": "general:beliefs-type-taxonomy",
+    "status": "pending",
+    "added": "2026-11-29T16:07:05"
+  },
+  {
+    "title": "Need to identify the actual scoring entry points in both implementations; current searches found no score definitions.",
+    "kind": "general",
+    "target": "reasons-vs-reasons-lib-score-api",
+    "source": "general:entrenchment-parity-test",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Need the exact node-data shape required to build a valid shared fixture.",
+    "kind": "general",
+    "target": "rms-nodes-schema",
+    "source": "general:entrenchment-parity-test",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Determine whether scores are integers, floats, dicts, or objects, which affects equality and tolerance handling.",
+    "kind": "general",
+    "target": "score-equality-semantics",
+    "source": "general:entrenchment-parity-test",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Decide where the parity test should live and whether it should depend on `pg_api` or only in-memory data.",
+    "kind": "general",
+    "target": "dual-implementation-test-layout",
+    "source": "general:entrenchment-parity-test",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Compare literal backtick handling in `propose_update`, `repair_premises`, `review`, and `verify` with any regex-based text replacement.",
+    "kind": "general",
+    "target": "code-block-stripping",
+    "source": "general:markdown-linkify-boundaries",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Enumerate the actual character set permitted in IDs (split on `[-._:]` in `_assign_topics`, `:` replacement in `derive.py:595`) to validate the boundary-class fix.",
+    "kind": "general",
+    "target": "node-id-charset",
+    "source": "general:node-id-and-page-slug-generation",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Proposed patch scope: escape replacement (or use callable), widen boundary class to `[-._:a-z0-9]`, and add a test with a backslash-containing ID.",
+    "kind": "diff",
+    "target": "linkify-boundary-and-replacement-hardening",
+    "source": "general:node-id-and-page-slug-generation",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Determine the exact suffix pattern used for duplicate slugs and whether it is deterministic/stable across builds.",
+    "kind": "general",
+    "target": "slug-collision-suffix-policy",
+    "source": "general:slug-collision-handling",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Decide whether topic grouping should preserve Unicode, transliterate, slugify, or use a stable hash fallback.",
+    "kind": "general",
+    "target": "unicode-normalization-strategy",
+    "source": "general:unicode-label-policy",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "CLI entry point that calls `api.build_wiki` at line 2473 and could report `failed_groups`.",
+    "kind": "function",
+    "target": "reasons/cli.py:cmd_build_wiki",
+    "source": "general:wiki-output-contract",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "How failed or skipped LLM generation falls back to raw `_format_node` markdown.",
+    "kind": "general",
+    "target": "generated-page-fallback",
+    "source": "function:reasons/build_wiki.py:generate_wiki_page",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Search the codebase for any `\"dependents\"` key construction (the earlier pattern search was too narrow) to determine whether it is `list[str]` or `list[dict]`.",
+    "kind": "general",
+    "target": "dependents-shape",
+    "source": "general:belief-network-node-schema",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Design rule: `dependents` must always mirror the set of edges implied by `Justification.antecedents \u222a Justification.outlist`.",
+    "kind": "general",
+    "target": "reverse-index-invariant",
+    "source": "general:dependents-field-usage",
+    "status": "pending",
+    "added": "2026-11-29T16:08:18"
+  },
+  {
+    "title": "Covers how `Path.parent` and `Path.name` split and reconstruct a path",
+    "kind": "general",
+    "target": "pathlib-parent-name-recomposition",
+    "source": "general:git-pathspec-relative-to-cwd",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Explains how `git diff --quiet` reports differences through exit status",
+    "kind": "general",
+    "target": "git-diff-quiet-exit-status",
+    "source": "general:git-pathspec-relative-to-cwd",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Search PyPI download stats and public GitHub for `import reasons_lib` to decide whether the deprecation step can be skipped or is required.",
+    "kind": "general",
+    "target": "external-reasons_lib-usage-audit",
+    "source": "general:backwards-compat-deprecation-plan",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Investigate ignore files, glob semantics, flags, and working-directory assumptions that could cause the false 0-match result.",
+    "kind": "general",
+    "target": "grep-tooling-configuration",
+    "source": "general:grep-scope-verification",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "How marker registration, `--markers`, and unknown-marker warnings work in pytest.",
+    "kind": "general",
+    "target": "pytest-markers",
+    "source": "function:tests/conftest.py:pytest_configure",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "When `pytest_configure` runs relative to conftest loading and test collection.",
+    "kind": "general",
+    "target": "pytest-hook-order",
+    "source": "function:tests/conftest.py:pytest_configure",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Common patterns for skipping integration tests when an environment variable is absent.",
+    "kind": "general",
+    "target": "environment-gated-tests",
+    "source": "function:tests/conftest.py:pytest_configure",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "`pyproject.toml` says 0.58.0 while `CHANGELOG.md` stops at 0.18.0; recent release notes may hold a removal notice",
+    "kind": "general",
+    "target": "version-discrepancy",
+    "source": "general:shim-retirement-policy",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Determine whether the combined search used AND vs OR, basic vs extended regex, and whether `grep` was a literal search term or an operation name.",
+    "kind": "general",
+    "target": "grep-query-semantics",
+    "source": "general:repo-wide-grep-discrepancy",
+    "status": "pending",
+    "added": "2026-11-29T16:09:13"
+  },
+  {
+    "title": "Determine whether the prompt lists type identifiers with backticks, bullets, commas, or another delimiter suitable for exact parsing.",
+    "kind": "general",
+    "target": "prompt-type-list-format",
+    "source": "general:prompt-list-sync-test",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "Consider generating the prompt\u2019s allowed-type block from `DEFEAT_REASON_TYPES` instead of maintaining two manual lists.",
+    "kind": "general",
+    "target": "prompt-generation-vs-prompt-assertion",
+    "source": "general:prompt-list-sync-test",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "Read the full merge and propagation logic, especially how `_propagate_access_tags` handles removals when an antecedent's tags shrink.",
+    "kind": "function",
+    "target": "reasons/network.py:_inherit_access_tags",
+    "source": "general:metadata-serialization-and-reserved-keys",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "See how the Postgres version computes the dependency-chain union and whether it respects `visible_to`.",
+    "kind": "function",
+    "target": "reasons/pg.py:trace_access_tags",
+    "source": "general:metadata-serialization-and-reserved-keys",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "Reconcile the boolean `_retracted` metadata flag with the `retracted_at` timestamp column; find who writes the timestamp and whether they can drift.",
+    "kind": "general",
+    "target": "retracted-vs-retracted-at",
+    "source": "general:metadata-serialization-and-reserved-keys",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "Locate the JSON export/import path (e.g. `reasons/import_agent.py` + any `export_json`) to verify `_retracted` and `access_tags` survive a full round-trip.",
+    "kind": "general",
+    "target": "json-export-roundtrip",
+    "source": "general:metadata-serialization-and-reserved-keys",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "`propose_update` writes local naive timestamps while `propose_retraction` writes UTC; a comparison of how the two coexist in one DB is worth a grep.",
+    "kind": "general",
+    "target": "naive-vs-utc-timestamps-in-reasons",
+    "source": "function:reasons/api.py:propose_update",
+    "status": "pending",
+    "added": "2026-11-29T16:09:14"
+  },
+  {
+    "title": "Compare `ts_rank` vs FTS5 `bm25()` on the same corpus to see whether top-20 selection is stable across backends.",
+    "kind": "general",
+    "target": "search-order-parity",
+    "source": "general:pg-backend-export-parity",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "The exact 7 logical-failure-mode values that define the classifier\u2019s output taxonomy.",
+    "kind": "general",
+    "target": "DEFEAT_REASON_TYPES",
+    "source": "general:defeater-type-vs-defeat-reason-type",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "All creation-reason values such as `migrated-retraction` and `invalid-inference`, and where they are set.",
+    "kind": "general",
+    "target": "defeater-type-values",
+    "source": "general:defeater-type-vs-defeat-reason-type",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "How per-node metadata differs from `reasons/metadata.py:build_meta` export metadata and where taxonomy keys are serialized.",
+    "kind": "general",
+    "target": "node-metadata-schema",
+    "source": "general:defeater-type-vs-defeat-reason-type",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Explore how read-only and writable network loads interact with any cached network state.",
+    "kind": "general",
+    "target": "storage-cache-invalidation",
+    "source": "general:write-vs-read-only-contexts",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Search the full repo for `subscribe`, `unsubscribe`, and `publish` to determine whether any multi-threaded code relies on registry safety.",
+    "kind": "general",
+    "target": "pubsub-caller-audit",
+    "source": "general:subscriber-concurrency-and-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Clarify whether access tags are provenance/security labels and whether `outlist` dependencies should ever contribute tags.",
+    "kind": "general",
+    "target": "access-tag-semantics",
+    "source": "function:reasons/network.py:trace_access_tags",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Concrete wired example: `visible_to=_parse_visible_to(args)` is passed straight into `api.get_status` (visible at lines ~445\u2013466 of the excerpt).",
+    "kind": "function",
+    "target": "reasons/cli.py:cmd_status",
+    "source": "general:visible-to-cli-exposure",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Verify whether `search`, `lookup`, `list-negative`, `list-gated`, `export-network`, `compact`, and `trace-access-tags` also expose `--visible-to`, matching the `visible_to=None` signature each backend method already carries in `reasons/pg.py`.",
+    "kind": "general",
+    "target": "visible-to-flag-coverage",
+    "source": "general:visible-to-cli-exposure",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Search for `pubsub.subscribe(...)` call sites to see whether any subscriber feeds a model, UI, log, or external channel.",
+    "kind": "general",
+    "target": "pubsub-subscribers",
+    "source": "general:publish-visibility-gap",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Whether unused quota should preserve per-agent representation or maximize total coverage",
+    "kind": "general",
+    "target": "agent-budget-fairness",
+    "source": "general:quota-redistribution",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Knee detection strategy and `silhouette_score` sampling (O(n\u00b2) on large corpora) that must be designed before use on real belief counts",
+    "kind": "general",
+    "target": "inertia-vs-silhouette-selection",
+    "source": "general:elbow-silhouette-evaluation",
+    "status": "pending",
+    "added": "2026-11-29T16:10:35"
+  },
+  {
+    "title": "Explore the difference between the summary node\u2019s forward coverage list and the covered nodes\u2019 back-reference metadata.",
+    "kind": "general",
+    "target": "summarizes-vs-summarized_by",
+    "source": "general:summary-node-coverage",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Search for `estimate_tokens(` and `_char_count` call sites to see the actual numeric budgets used; missing in observations and essential for identifying which provider's context window the heuristic is sized for.",
+    "kind": "general",
+    "target": "budget-call-sites",
+    "source": "general:tokenizer-choice",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Read the full implementation to see the exact validation (`KeyError`/`ValueError`), the `described_by`/`summarized_by` bookkeeping on covered nodes, and the returned result dict.",
+    "kind": "function",
+    "target": "reasons/network.py:summarize",
+    "source": "general:summary-node-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Search for where `summarized_by` is written and (if anywhere) cleaned up, since the observations do not show removal on invalidation or deletion.",
+    "kind": "general",
+    "target": "summarized_by-metadata-lifecycle",
+    "source": "general:summary-node-lifecycle",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "The body is not in the observations; without it, \"names-only cost formula\" is unverifiable and the 900\u00d7 claim can't be reproduced.",
+    "kind": "function",
+    "target": "reasons/api.py:_format_names_only",
+    "source": "general:token-budget-heuristics",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Search for where \"900x\" originated (benchmark, docstring, comment) to determine whether it's meant as a character ratio or a token ratio.",
+    "kind": "general",
+    "target": "names-only-900x-claim-provenance",
+    "source": "general:token-budget-heuristics",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Decide whether the measured ratio should be reported against `cl100k_base`, `o200k_base`, or Anthropic's `count_tokens`, since `chars/token` is not tokenizer-independent and the choice determines which model's budget error you're actually quantifying.",
+    "kind": "general",
+    "target": "tokenizer-baseline-selection",
+    "source": "general:tokenizer-calibration",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "The central budget check, and where structural/omission-line accounting could be tightened.",
+    "kind": "function",
+    "target": "reasons/compact.py:_over_budget",
+    "source": "general:context-window-safety",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Need production or test-corpus data comparing estimated tokens to provider-reported tokens before deciding on tokenizer complexity.",
+    "kind": "general",
+    "target": "compaction-telemetry",
+    "source": "general:context-window-safety",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Explores how tolerant the regex and line parser are to malformed, multiline, or extra-markdown LLM output.",
+    "kind": "general",
+    "target": "llm-output-parsing-robustness",
+    "source": "function:reasons/contradictions.py:parse_contradiction_response",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Incremental result writing affects how cross-pass deduplication must be implemented.",
+    "kind": "function",
+    "target": "reasons/contradictions.py:_flush_results",
+    "source": "general:hybrid-cross-cluster-contradiction-check",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
+  },
+  {
+    "title": "Decide whether representatives should be random samples or nearest-centroid samples, and how many mixed rounds to allow.",
+    "kind": "general",
+    "target": "mixed-cluster-representative-selection",
+    "source": "general:hybrid-cross-cluster-contradiction-check",
+    "status": "pending",
+    "added": "2026-11-29T16:11:42"
   }
 ]
