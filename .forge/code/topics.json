@@ -14870,5 +14870,45 @@
     "source": "general:reasons-lib-git-history",
     "status": "pending",
     "added": "2026-11-28T16:12:06"
+  },
+  {
+    "title": "How GATE conclusions flip IN/OUT as their `unless` nodes change; essential for understanding why `find_similar_out` rejects proposals.",
+    "kind": "general",
+    "target": "outlist-gate-semantics",
+    "source": "file:reasons/derive.py",
+    "status": "pending",
+    "added": "2026-11-29T09:01:16"
+  },
+  {
+    "title": "The propose\u2192drift-check\u2192accept/reject/withdraw lifecycle and auto-staling semantics, which recur across many test classes and are the most subtle contract in the suite.",
+    "kind": "general",
+    "target": "proposal-workflow",
+    "source": "file:tests/test_api.py",
+    "status": "pending",
+    "added": "2026-11-29T09:01:16"
+  },
+  {
+    "title": "Used directly by `TestCheckIntegrity`, `TestBackfillHashes`, and `TestPropagateWithChanges` to simulate tampering.",
+    "kind": "function",
+    "target": "reasons/storage.py:Storage",
+    "source": "file:tests/test_cli.py",
+    "status": "pending",
+    "added": "2026-11-29T09:01:16"
+  },
+  {
+    "title": "Gates the semantic-dedup test class; explains why `TestDeduplicateSemantic` may be skipped.",
+    "kind": "function",
+    "target": "reasons/cluster.py:HAS_CLUSTER_DEPS",
+    "source": "file:tests/test_cli.py",
+    "status": "pending",
+    "added": "2026-11-29T09:01:16"
+  },
+  {
+    "title": "Every handler must catch domain errors and `sys.exit(1)` rather than raise; the test helper relies on this.",
+    "kind": "general",
+    "target": "cli-exit-code-convention",
+    "source": "file:tests/test_cli.py",
+    "status": "pending",
+    "added": "2026-11-29T09:01:16"
   }
 ]

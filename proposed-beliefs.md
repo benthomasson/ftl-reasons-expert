@@ -43282,7 +43282,7 @@ The `reviews` ignore rule has no trailing slash and is unanchored, so it exclude
 **Generated:** 2026-11-28 (parsed from ## Beliefs sections)
 **Source:** 95 summary files
 
-### [ACCEPT] node-is-a-dataclass
+### [ACCEPTED] node-is-a-dataclass
 `@dataclass` generates `Node.__init__`, `Node.__repr__`, and field-wise `Node.__eq__`.
 - Source: summaries/2026/11/28/reasons-__init__-Node.md
 - Rejected: trivial: The fact that a `@dataclass` generates `__init__`, `__repr__`, and `__eq__` is visible from the decorator and is not a durable architectural/API invariant.
@@ -43363,32 +43363,32 @@ Recursive calls populate the shared `cache` and add node IDs to `visiting`.
 `_fresh_content_hash` returns the hash but never assigns it to `justification.content_hash`.
 - Source: summaries/2026/11/28/reasons-merkle-_fresh_content_hash.md
 
-### [ACCEPT] repository-contains-only-one-cost-update-artifact
+### [ACCEPTED] repository-contains-only-one-cost-update-artifact
 The provided tree contains exactly one file: `costs/2026-11-19T180331-update.json`.
 - Source: summaries/2026/11/28/repo-overview.md
 - Rejected: ephemeral: specific repository-file count snapshot tied to the provided tree.
 
-### [ACCEPT] costs-directory-is-data-only
+### [ACCEPTED] costs-directory-is-data-only
 The `costs/` directory contains no source modules, package manifests, or executable entry points in the provided tree.
 - Source: summaries/2026/11/28/repo-overview.md
 - Rejected: trivial: obvious from the directory/file structure and file types.
 
-### [ACCEPT] no-dependency-graph-is-visible
+### [ACCEPTED] no-dependency-graph-is-visible
 There are no code files or import relationships from which to derive module dependencies or boundaries.
 - Source: summaries/2026/11/28/repo-overview.md
 - Rejected: meta: describes an absence in the exploration artifact, not a codebase invariant.
 
-### [ACCEPT] filename-encodes-timestamp-and-update-suffix
+### [ACCEPTED] filename-encodes-timestamp-and-update-suffix
 The filename contains `2026-11-19T180331` followed by `-update.json`.
 - Source: summaries/2026/11/28/repo-overview.md
 - Rejected: trivial: directly observable filename detail.
 
-### [ACCEPT] timestamp-has-no-timezone-offset
+### [ACCEPTED] timestamp-has-no-timezone-offset
 The timestamp portion does not include a `Z` or numeric UTC offset, so timezone information is not encoded in the filename.
 - Source: summaries/2026/11/28/repo-overview.md
 - Rejected: trivial: directly observable filename formatting detail.
 
-### [ACCEPT] zero-in-repo-reasons-lib-imports
+### [ACCEPTED] zero-in-repo-reasons-lib-imports
 The repository searches found 0 matches for `import reasons_lib`, `from reasons_lib`, and `reasons_lib.api`.
 - Source: summaries/2026/11/28/topic-GitHub code search for import reasons_lib.md
 - Rejected: ephemeral: point-in-time search-result count, not a durable codebase invariant
@@ -43401,7 +43401,7 @@ The repository searches found 0 matches for `import reasons_lib`, `from reasons_
 `CLAUDE.md` lines 24 and 35 describe `reasons_lib` as a backwards-compatible alias/shim.
 - Source: summaries/2026/11/28/topic-GitHub code search for import reasons_lib.md
 
-### [ACCEPT] local-grep-cannot-measure-public-downstream-usage
+### [ACCEPTED] local-grep-cannot-measure-public-downstream-usage
 External code and package registry searches are required to estimate public downstream usage.
 - Source: summaries/2026/11/28/topic-GitHub code search for import reasons_lib.md
 - Rejected: meta: methodological claim about exploration limits, not a codebase fact
@@ -43418,12 +43418,12 @@ External code and package registry searches are required to estimate public down
 `pyproject.toml` line 31 lists both packages under `packages = ["reasons", "reasons_lib"]`.
 - Source: summaries/2026/11/28/topic-PyPI reverse-dependency search for ftl-reasons.md
 
-### [ACCEPT] reasons-lib-is-not-declared-as-a-dependency
+### [ACCEPTED] reasons-lib-is-not-declared-as-a-dependency
 The only `reasons_lib` match in `pyproject.toml` is its packaging entry at line 31, not a dependency entry.
 - Source: summaries/2026/11/28/topic-PyPI reverse-dependency search for ftl-reasons.md
 - Rejected: duplicate: trivial rewording/combination of the packaging facts in the first two proposals
 
-### [ACCEPT] visible-ftl-reasons-search-matches-are-git-metadata
+### [ACCEPTED] visible-ftl-reasons-search-matches-are-git-metadata
 The shown `ftl-reasons` matches are `.git` config/log/FETCH_HEAD references, not external package manifests.
 - Source: summaries/2026/11/28/topic-PyPI reverse-dependency search for ftl-reasons.md
 - Rejected: meta: describes grep/search output artifacts of the exploration session, not a codebase invariant
@@ -43436,47 +43436,47 @@ The shown `ftl-reasons` matches are `.git` config/log/FETCH_HEAD references, not
 `reasons/api.py` defines no `__all__`, so its star-import exports every name in its module namespace that does not start with `_`.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 
-### [ACCEPT] reasons-api-star-exports-top-level-imports
+### [ACCEPTED] reasons-api-star-exports-top-level-imports
 `reasons_lib.api` re-exports `copy`, `json`, `logging`, `os`, `re`, `sqlite3`, `sys`, `Callable`, `datetime`, `timezone`, `combinations`, `Path`, `Justification`, `pubsub`, `build_meta`, `Network`, `PROPOSALS_SCHEMA`, `Storage`, `logger`, `DEFAULT_DB`, and `SOURCE_TYPES`, none of which are part of the intended API.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 - Rejected: ephemeral: exact star-export list is a namespace snapshot that changes with imports
 
-### [ACCEPT] reasons-lib-api-excludes-private-helpers
+### [ACCEPTED] reasons-lib-api-excludes-private-helpers
 Names beginning with `_` in `reasons/api.py` (`_is_visible`, `_get_node_tags`, `_filter_by_tags`, `_resolve_namespace`, `_with_network`, `_pg_dispatch`, `_cascade_depth`, `_network_cache`) are not re-exported into `reasons_lib.api` because of default star-import filtering.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 - Rejected: trivial: direct consequence of Python star-import semantics and underscore naming
 
-### [ACCEPT] dir-diff-asymmetric
+### [ACCEPTED] dir-diff-asymmetric
 `set(dir(reasons.api)) - set(dir(reasons_lib.api))` contains the private helpers plus `__annotations__`, whereas `set(dir(reasons_lib.api)) - set(dir(reasons.api))` is empty.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 - Rejected: ephemeral: introspection snapshot of dir() set differences, not a stable code invariant
 
-### [ACCEPT] reasons-lib-api-datetime-is-class
+### [ACCEPTED] reasons-lib-api-datetime-is-class
 `reasons_lib.api.datetime` resolves to the `datetime.datetime` class, not the `datetime` module, because `reasons/api.py` uses `from datetime import datetime, timezone`.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 - Rejected: trivial: obvious from the datetime import statement
 
-### [ACCEPT] no-ast-imports-in-scanned-files
+### [ACCEPTED] no-ast-imports-in-scanned-files
 `import ast` and `ast.` attribute access do not appear anywhere in the scanned `reasons/` and `tests/` files.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: ephemeral: negative scan result scoped to files, not a durable codebase invariant.
 
-### [ACCEPT] ast-search-matches-are-substring-false-positives
+### [ACCEPTED] ast-search-matches-are-substring-false-positives
 All 61 hits from the plain `ast` search are substrings inside words like `last`, `fast`, `master`, `FastMCP`, and `last_reviewed`.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: meta: describes search-hit counts/noise rather than codebase behavior.
 
-### [ACCEPT] serialization-helpers-are-json-dumps-only
+### [ACCEPTED] serialization-helpers-are-json-dumps-only
 The 297 serialization hits are dominated by `json.dumps(...)` in `reasons/mcp_server.py` returning belief-network API results, not AST nodes.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: meta: search-hit count analysis with "dominated by", not a precise durable contract.
 
-### [ACCEPT] tree-walk-hits-are-graph-traversal
+### [ACCEPTED] tree-walk-hits-are-graph-traversal
 `reasons/network.py:_walk` (lines 248–288) traverses justification/antecedent node IDs, not Python AST nodes.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: meta: framed as search-hit disambiguation; line-specific helper detail, not an invariant.
 
-### [ACCEPT] pyproject-declares-no-ast-tooling
+### [ACCEPTED] pyproject-declares-no-ast-tooling
 `pyproject.toml` has empty `dependencies` and no `astor`/`libcst`/`gast`/`astunparse` extras, and packages only `reasons` and `reasons_lib`.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: ephemeral: pyproject contents/dependency list are point-in-time and trivially changeable.
@@ -43485,12 +43485,12 @@ The 297 serialization hits are dominated by `json.dumps(...)` in `reasons/mcp_se
 The observed `reasons_lib/__init__.py` and `reasons_lib/api.py` both re-export through `from reasons... import *`.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 
-### [ACCEPT] reasons-lib-tests-are-absent
+### [ACCEPTED] reasons-lib-tests-are-absent
 The search for `reasons_lib` in the test suite returned zero matches.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 - Rejected: duplicate: Same claim as existing `alias-shim-has-no-dedicated-tests` (zero tests match reasons_lib/shim patterns).
 
-### [ACCEPT] reasons-init-exposes-dataclass-and-field
+### [ACCEPTED] reasons-init-exposes-dataclass-and-field
 `reasons/__init__.py` imports `dataclass` and `field` on line 3 and shows no `__all__`, so star import includes them.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 - Rejected: trivial: Observable import lines plus standard Python `__all__`/star-import mechanics.
@@ -43499,7 +43499,7 @@ The search for `reasons_lib` in the test suite returned zero matches.
 `pyproject.toml` line 31 packages both `reasons` and `reasons_lib`.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 
-### [ACCEPT] shim-reexports-rely-on-python-star-import-semantics
+### [ACCEPTED] shim-reexports-rely-on-python-star-import-semantics
 No dynamic re-export mechanisms were found, so the shim contract is determined by actual star-import behavior.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 - Rejected: duplicate: Rewording of `reasons-lib-shims-use-star-imports`.
@@ -43532,7 +43532,7 @@ The CLI name `"hash-sources"` is registered against `cmd_hash_sources` in the co
 The `hash_sources` return contract has at least `"hashed"` (list) and `"count"` (int) keys, normalized per `tests/test_pg_dispatch.py:369` and consumed at `reasons/cli.py:1115-1133`.
 - Source: summaries/2026/11/28/topic-cli-hash-sources-call-site.md
 
-### [ACCEPT] reasons-lib-api-is-a-star-shim
+### [ACCEPTED] reasons-lib-api-is-a-star-shim
 `reasons_lib/api.py` line 2 is a single `from reasons.api import *` with no other code.
 - Source: summaries/2026/11/28/topic-compatibility-tests.md
 - Rejected: trivial: single-line re-export is obvious file content and matches the explicit "module X imports Y" trivial example
@@ -43545,12 +43545,12 @@ Because neither `reasons/api.py` nor `reasons/__init__.py` declares `__all__`, `
 Every name surfaced by `reasons_lib.api` is the same object as the corresponding name on `reasons.api` (the shim re-imports, it does not rebind).
 - Source: summaries/2026/11/28/topic-compatibility-tests.md
 
-### [ACCEPT] no-existing-shim-tests
+### [ACCEPTED] no-existing-shim-tests
 No test under `tests/` currently performs a star import or references the `reasons_lib` package (grep for `import *` returned zero matches).
 - Source: summaries/2026/11/28/topic-compatibility-tests.md
 - Rejected: ephemeral: Point-in-time grep result ("currently", zero matches) that expires with any test edit; describes an exploration search outcome, not a durable codebase fact.
 
-### [ACCEPT] cost-dollars-absent-from-observed-source
+### [ACCEPTED] cost-dollars-absent-from-observed-source
 No `cost_dollars` literal or symbol was found in the observed source search.
 - Source: summaries/2026/11/28/topic-costs-json-writer.md
 - Rejected: meta: Negative result about what the exploration search found, not an observable codebase behavior.
@@ -43559,12 +43559,12 @@ No `cost_dollars` literal or symbol was found in the observed source search.
 The sample JSON shows top-level `cost_dollars` where the tracker uses `total_cost_usd`.
 - Source: summaries/2026/11/28/topic-costs-json-writer.md
 
-### [ACCEPT] by-model-cost-fields-retain-total-cost-usd
+### [ACCEPTED] by-model-cost-fields-retain-total-cost-usd
 The serializer does not recursively rename nested `by_model` cost fields.
 - Source: summaries/2026/11/28/topic-costs-json-writer.md
 - Rejected: speculative: Infers serializer recursive behavior from a partial sample without locating the implementation, so it is an unverified inference rather than a grounded code fact.
 
-### [ACCEPT] cost-json-writer-not-in-observations
+### [ACCEPTED] cost-json-writer-not-in-observations
 No implementation of a `costs/*.json` writer appears in the provided search matches.
 - Source: summaries/2026/11/28/topic-costs-json-writer.md
 - Rejected: meta: Explicitly about the absence of a writer in the provided search matches (exploration-session limitation), not a codebase fact.
@@ -43593,17 +43593,17 @@ The defeater-creation APIs default `defeater_type` to `"invalid-inference"` and 
 `pyproject.toml` line 33 registers both `"reasons"` and `"reasons_lib"` in `[tool.setuptools].packages`, so both are shipped wheels.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 
-### [ACCEPT] current-release-is-0-58-0
+### [ACCEPTED] current-release-is-0-58-0
 `pyproject.toml` line 5 sets `version = "0.58.0"`, meaning the deprecation release would be 0.59.0 and removal 0.60.0.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: ephemeral: version number is a point-in-time snapshot that changes with every release, and the "would be 0.59.0/0.60.0" is speculative planning.
 
-### [ACCEPT] zero-internal-reasons-lib-imports
+### [ACCEPTED] zero-internal-reasons-lib-imports
 Searching the codebase for `reasons_lib` in source files returns zero matches; only `CLAUDE.md` (2 lines) and `CHANGELOG.md` (1 historical line) mention it.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: ephemeral: phrased as a search-result snapshot ("returns zero matches", specific line counts) that expires with any edit.
 
-### [ACCEPT] no-warnings-warn-calls-exist
+### [ACCEPTED] no-warnings-warn-calls-exist
 The three existing "deprecation" matches are plain strings (a docstring keyword list at `reasons/api.py:4349`, CLI help at `reasons/cli.py:3211`, and a subparser alias description at `reasons/cli.py:4027`); no `warnings.warn` is used anywhere yet.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: ephemeral: describes the current absence of `warnings.warn` with match/line counts — a point-in-time implementation state that becomes false as soon as deprecation warnings are added.
@@ -43612,7 +43612,7 @@ The three existing "deprecation" matches are plain strings (a docstring keyword 
 `reasons/__init__.py` lines 1–59 define `Justification`, `Node`, and `Nogood`; these are the names `from reasons import *` propagates through the shim (no `__all__` is declared).
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 
-### [ACCEPT] pytest-has-no-filterwarnings-config
+### [ACCEPTED] pytest-has-no-filterwarnings-config
 `[tool.pytest.ini_options]` in `pyproject.toml` sets only `testpaths = ["tests"]`; adding a `filterwarnings` entry would be required for the new `DeprecationWarning` to show up in CI.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: speculative: The claim about what adding `filterwarnings` "would be required" for is an editorial/predictive judgment, not a stable codebase fact.
@@ -43621,47 +43621,47 @@ The three existing "deprecation" matches are plain strings (a docstring keyword 
 `pyproject.toml:31` includes `reasons_lib` in `[tool.setuptools] packages`, so the shim is part of the distributed package.
 - Source: summaries/2026/11/28/topic-deprecation-removal-plan.md
 
-### [ACCEPT] no-internal-reasons-lib-imports
+### [ACCEPTED] no-internal-reasons-lib-imports
 The observed grep for `(from|import) reasons_lib` returned zero matches in the repository.
 - Source: summaries/2026/11/28/topic-deprecation-removal-plan.md
 - Rejected: meta: The proposal reports a grep/search result from the exploration session rather than a durable codebase invariant.
 
-### [ACCEPT] no-deprecation-warning-in-shims
+### [ACCEPTED] no-deprecation-warning-in-shims
 The observed grep for `DeprecationWarning|warnings.warn` found no matches in `reasons_lib`; the shim currently emits no runtime deprecation signal.
 - Source: summaries/2026/11/28/topic-deprecation-removal-plan.md
 - Rejected: meta: The proposal is grounded in an observed grep result and describes a transient "currently" state rather than a stable code fact.
 
-### [ACCEPT] search-found-no-warnings-warn-calls
+### [ACCEPTED] search-found-no-warnings-warn-calls
 The `warnings\.warn` pattern returned zero matches in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: meta: This is purely a search-result observation about the exploration process, not a codebase belief.
 
-### [ACCEPT] search-found-no-deprecationwarning-references
+### [ACCEPTED] search-found-no-deprecationwarning-references
 The `DeprecationWarning` pattern returned zero matches in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: zero-match search result is a point-in-time snapshot, not a durable codebase invariant.
 
-### [ACCEPT] search-found-no-futurewarning-references
+### [ACCEPTED] search-found-no-futurewarning-references
 The `FutureWarning` pattern returned zero matches in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: zero-match search result is a point-in-time snapshot, not a durable codebase invariant.
 
-### [ACCEPT] search-found-no-warnings-imports
+### [ACCEPTED] search-found-no-warnings-imports
 No `import warnings` or `from warnings import` statements were found in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: absence found by search can change with any edit and is not a stable architectural fact.
 
-### [ACCEPT] search-found-no-unqualified-warn-calls
+### [ACCEPTED] search-found-no-unqualified-warn-calls
 No bare `warn(` calls were found in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: zero-match search result is a point-in-time snapshot, not a durable codebase invariant.
 
-### [ACCEPT] no-deprecation-warning-classes-present
+### [ACCEPTED] no-deprecation-warning-classes-present
 Searching for `DeprecationWarning`, `PendingDeprecationWarning`, and `FutureWarning` yields 0 matches across the codebase.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 - Rejected: ephemeral: zero-match search result is a point-in-time snapshot, not a durable codebase invariant.
 
-### [ACCEPT] warnings-warn-never-invoked
+### [ACCEPTED] warnings-warn-never-invoked
 Searching for `warnings\.warn|warn\(` yields 0 matches, so no runtime warning is ever emitted today.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 - Rejected: ephemeral: point-in-time negative grep result, not a durable invariant
@@ -43670,7 +43670,7 @@ Searching for `warnings\.warn|warn\(` yields 0 matches, so no runtime warning is
 Both lifecycle-related deprecation hits (`reasons/cli.py:3211`, `reasons/cli.py:4027`) are argparse `help=` strings, not runtime signals.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 
-### [ACCEPT] api-py-deprecated-token-is-not-deprecation-machinery
+### [ACCEPTED] api-py-deprecated-token-is-not-deprecation-machinery
 The `deprecat` hit at `reasons/api.py:4349` is an element of a word list containing `outdated`, `fragile`, `brittle`, `hack`, and `workaround`, consistent with text heuristics rather than API lifecycle.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 - Rejected: ephemeral: line-specific grep-hit classification that is not a durable codebase fact
@@ -43691,22 +43691,22 @@ The `deprecat` hit at `reasons/api.py:4349` is an element of a word list contain
 `reasons/__init__.py:38` defines `dependents: set[str]` as a reverse-justification index on the `Node` dataclass, not a PyPI dependent list.
 - Source: summaries/2026/11/28/topic-deps.md
 
-### [ACCEPT] no-pypi-dependents-claim-in-repo
+### [ACCEPTED] no-pypi-dependents-claim-in-repo
 A regex search for `no PyPI dependents|PyPI dependents|reverse[- ]dependency|reverse dependents` across the repository returns 0 matches.
 - Source: summaries/2026/11/28/topic-deps.md
 - Rejected: meta: repository search result, not a codebase invariant
 
-### [ACCEPT] ftl-reasons-mentions-confined-to-git-metadata
+### [ACCEPTED] ftl-reasons-mentions-confined-to-git-metadata
 All 146 matches of the string `ftl-reasons` occur under `.git/` and reference only the project's own remote URL and branch names.
 - Source: summaries/2026/11/28/topic-deps.md
 - Rejected: meta: exploration/search snapshot rather than durable code fact
 
-### [ACCEPT] package-name-and-version-declared-in-pyproject
+### [ACCEPTED] package-name-and-version-declared-in-pyproject
 `pyproject.toml` lines 6–7 set `name = "ftl-reasons"` and `version = "0.58.0"`; these are the identifiers a reverse-dependency API would need to query.
 - Source: summaries/2026/11/28/topic-deps.md
 - Rejected: ephemeral: pinned version is a point-in-time snapshot
 
-### [ACCEPT] no-all-defined
+### [ACCEPTED] no-all-defined
 Neither `reasons/__init__.py` nor `reasons_lib/__init__.py` defines `__all__`, so every star import uses Python's default "all non-underscore names" rule.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 - Rejected: trivial: absence of `__all__` and the default star-import rule are directly visible from file structure and imports.
@@ -43715,12 +43715,12 @@ Neither `reasons/__init__.py` nor `reasons_lib/__init__.py` defines `__all__`, s
 `reasons_lib`'s public namespace is a snapshot of `reasons`' namespace at the moment `reasons_lib/__init__.py` executes `from reasons import *`, and does **not** track later submodule imports triggered by `reasons_lib.api`.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 
-### [ACCEPT] reasons-lib-api-contains-import-footprint
+### [ACCEPTED] reasons-lib-api-contains-import-footprint
 `reasons_lib.api` re-exports the full import footprint of `reasons/api.py` (including `sqlite3`, `json`, `copy`, `combinations`, `Path`, `PROPOSALS_SCHEMA`, `logger`, `DEFAULT_DB`) because that module defines no `__all__`.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 - Rejected: trivial: re-exporting imported names is a direct consequence of Python's default star-import behavior visible from imports.
 
-### [ACCEPT] dataclass-field-leak
+### [ACCEPTED] dataclass-field-leak
 `dataclass` and `field` are public names in both `reasons` and `reasons_lib` as a direct consequence of `from dataclasses import dataclass, field` at `reasons/__init__.py:3` combined with the star import in `reasons_lib/__init__.py:2`.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 - Rejected: trivial: leaked names are directly visible from the import statement.
@@ -43729,7 +43729,7 @@ Neither `reasons/__init__.py` nor `reasons_lib/__init__.py` defines `__all__`, s
 `import reasons_lib.api` causes `reasons.api` (and transitively `pubsub`, `metadata`, `network`, `storage`) to become attributes of the `reasons` module, but not of `reasons_lib` (which snapshot earlier).
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 
-### [ACCEPT] reasons-lib-has-no-external-usage-measurement-tooling
+### [ACCEPTED] reasons-lib-has-no-external-usage-measurement-tooling
 No file in the repo references `api.github.com`, `search/code`, `GITHUB_TOKEN`, or "code search", so no automated external search currently exists.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: ephemeral: absence of current search tooling is a mutable repository snapshot, not a durable code invariant.
@@ -43738,22 +43738,22 @@ No file in the repo references `api.github.com`, `search/code`, `GITHUB_TOKEN`, 
 `pyproject.toml` declares `packages = ["reasons", "reasons_lib"]`, so external consumers of the `ftl-reasons` wheel import `reasons_lib` by module name.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 
-### [ACCEPT] only-ci-workflow-is-tests
+### [ACCEPTED] only-ci-workflow-is-tests
 `.github/workflows/tests.yml` is the sole workflow, and it does not perform any external-usage scan.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: ephemeral: workflow inventory can change with CI edits and is not a stable architectural invariant.
 
-### [ACCEPT] local-import-search-returns-zero-by-design
+### [ACCEPTED] local-import-search-returns-zero-by-design
 The `import reasons_lib|from reasons_lib` search finds 0 matches because this repository is the library itself and does not import its own package by name.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: meta: describes an exploration/search result and its interpretation, not codebase behavior.
 
-### [ACCEPT] forge-proposed-entries-contain-no-downstream-scans
+### [ACCEPTED] forge-proposed-entries-contain-no-downstream-scans
 All 17 entries in `.forge/proposed-entries.json` describe internal `reasons_lib-*` modules or topic/scan entries; none reference downstream or external usage.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: ephemeral: the count and contents of proposed entries are a changing snapshot.
 
-### [ACCEPT] github-code-search-requires-token
+### [ACCEPTED] github-code-search-requires-token
 Any future cross-repo import count via GitHub Code Search would require a `GITHUB_TOKEN` with `read:packages`/`public_repo` scopes; no such token or plumbing exists in the repo.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: speculative: future cross-repo search requirement and token plumbing absence is not a durable codebase invariant.
@@ -43762,7 +43762,7 @@ Any future cross-repo import count via GitHub Code Search would require a `GITHU
 `reasons_lib` exposes the same public surface as `reasons` via wildcard `from reasons import *`.
 - Source: summaries/2026/11/28/topic-downstream-consumers-of-reasons-lib.md
 
-### [ACCEPT] reasons-lib-has-zero-internal-python-usage
+### [ACCEPTED] reasons-lib-has-zero-internal-python-usage
 No Python file in the repo matches `from reasons_lib` (0 matches in `py_usage_of_shim`).
 - Source: summaries/2026/11/28/topic-downstream-consumers-of-reasons-lib.md
 - Rejected: ephemeral: zero-match search count is a point-in-time snapshot.
@@ -43771,12 +43771,12 @@ No Python file in the repo matches `from reasons_lib` (0 matches in `py_usage_of
 `pyproject.toml:32` lists `reasons_lib` alongside `reasons`, so it is installed as an importable top-level module.
 - Source: summaries/2026/11/28/topic-downstream-consumers-of-reasons-lib.md
 
-### [ACCEPT] changelog-documents-reasons-lib-as-public-api
+### [ACCEPTED] changelog-documents-reasons-lib-as-public-api
 `CHANGELOG.md:136` labels `reasons_lib.api` as a "Python API layer" for CLI consumers, implying external exposure.
 - Source: summaries/2026/11/28/topic-downstream-consumers-of-reasons-lib.md
 - Rejected: speculative: interpretation of changelog wording as external exposure is editorial, not an observable API contract.
 
-### [ACCEPT] external-breakage-risk-is-unmeasured
+### [ACCEPTED] external-breakage-risk-is-unmeasured
 No PyPI-dependents or GitHub-code-search data is present in the observations to quantify external consumers.
 - Source: summaries/2026/11/28/topic-downstream-consumers-of-reasons-lib.md
 - Rejected: meta: describes missing evidence in observations, not a codebase fact.
@@ -43789,27 +43789,27 @@ Both `reasons` and `reasons_lib` are declared in `packages` in `pyproject.toml:3
 The distribution is published to PyPI under the name `ftl-reasons`, evidenced by `CHANGELOG.md:110` and `CHANGELOG.md:115`
 - Source: summaries/2026/11/28/topic-downstream-consumers.md
 
-### [ACCEPT] reasons-lib-has-no-in-repo-consumers
+### [ACCEPTED] reasons-lib-has-no-in-repo-consumers
 The only historical consumers named in the changelog are the CLI and tool-call layer (`CHANGELOG.md:136`); no other repo-local import of `reasons_lib` appears in the match set
 - Source: summaries/2026/11/28/topic-downstream-consumers.md
 - Rejected: duplicate: same claim already covered by existing reasons_lib consumer beliefs.
 
-### [ACCEPT] observations-contain-no-external-consumer-data
+### [ACCEPTED] observations-contain-no-external-consumer-data
 All 146 `ftl-reasons` matches are `.git` metadata, and `sibling` has zero matches, so no external dependency evidence exists in the provided observations
 - Source: summaries/2026/11/28/topic-downstream-consumers.md
 - Rejected: meta: reports match counts from the exploration session, not durable codebase behavior.
 
-### [ACCEPT] local-import-search-found-zero
+### [ACCEPTED] local-import-search-found-zero
 The observed import-statement search for `(^|\s)(import|from)\s+reasons_lib\b` returned `total_count: 0`.
 - Source: summaries/2026/11/28/topic-downstream-import-scan.md
 - Rejected: meta: search-session output, not a stable codebase fact
 
-### [ACCEPT] literal-reference-search-has-coverage-gap
+### [ACCEPTED] literal-reference-search-has-coverage-gap
 The observed literal `reasons_lib` search returned 0 matches even though `pyproject.toml:31` and `CLAUDE.md` contain the string.
 - Source: summaries/2026/11/28/topic-downstream-import-scan.md
 - Rejected: meta: describes search-tool coverage, not code behavior
 
-### [ACCEPT] readme-omits-python-import-examples
+### [ACCEPTED] readme-omits-python-import-examples
 The 199-line README documents CLI usage but contains no `import reasons` or `import reasons_lib` examples, so it cannot prove downstream import behavior.
 - Source: summaries/2026/11/28/topic-downstream-import-scan.md
 - Rejected: ephemeral: includes a 199-line snapshot and evidence assessment
@@ -43818,12 +43818,12 @@ The 199-line README documents CLI usage but contains no `import reasons` or `imp
 The only `importlib` references are `importlib.metadata.version` in `reasons/metadata.py:17` and `reasons/cli.py:13`; there are no `importlib.import_module` calls.
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 
-### [ACCEPT] getattr-name-pattern-is-absent
+### [ACCEPTED] getattr-name-pattern-is-absent
 No `getattr(module, "__name__")` pattern exists in the codebase (0 matches for `getattr\([^)]*__name__`).
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 - Rejected: ephemeral: point-in-time zero-match search result, not an invariant
 
-### [ACCEPT] dunder-import-usage-is-test-only-with-literal-target
+### [ACCEPTED] dunder-import-usage-is-test-only-with-literal-target
 All three `__import__` calls live in `tests/test_pg_dispatch.py:43, 59, 85` and pass the literal string `"os"`; no `__import__` calls exist in production modules.
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 - Rejected: ephemeral: specific count and line-number snapshot of __import__ calls.
@@ -43832,7 +43832,7 @@ All three `__import__` calls live in `tests/test_pg_dispatch.py:43, 59, 85` and 
 `pyproject.toml` lists exactly `["reasons", "reasons_lib"]` under `[tool.setuptools] packages`, so any dynamic submodule resolution would resolve inside these two packages.
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 
-### [ACCEPT] dunder-and-wildcard-imports-share-the-same-grep-blind-spot
+### [ACCEPTED] dunder-and-wildcard-imports-share-the-same-grep-blind-spot
 Both `__import__("os")` and `from reasons import *` are visible to a grep for their literal token, but neither is visible to tools that only walk `Import`/`ImportFrom` AST nodes with concrete targets.
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 - Rejected: meta: describes grep/AST tooling blind spots, not codebase behavior.
@@ -43841,7 +43841,7 @@ Both `__import__("os")` and `from reasons import *` are visible to a grep for th
 `_import_claims` in `reasons/import_agent.py` builds namespaces as `f"{agent_name}:"` with no branching on whether the name ends in `-expert`.
 - Source: summaries/2026/11/28/topic-expert-agent-naming.md
 
-### [ACCEPT] no-endswith-expert-check-exists
+### [ACCEPTED] no-endswith-expert-check-exists
 A grep for `endswith(...expert)` across the repo returns zero matches; no source file keys on the `-expert` suffix.
 - Source: summaries/2026/11/28/topic-expert-agent-naming.md
 - Rejected: trivial: zero-match grep absence is already covered by the suffix-agnostic namespace behavior.
@@ -43858,12 +43858,12 @@ Grouping in `reasons/derive.py` operates on node-ID prefixes for all agents; the
 `resolve_repo_id` in `reasons/hf.py` handles whitespace and trailing slashes but treats `-expert` as a normal substring, as shown by `tests/test_hf_default_org.py:40–52`.
 - Source: summaries/2026/11/28/topic-expert-agent-naming.md
 
-### [ACCEPT] ftl-reasons-distribution-provides-reasons-and-reasons-lib
+### [ACCEPTED] ftl-reasons-distribution-provides-reasons-and-reasons-lib
 `pyproject.toml:5` names the distribution `ftl-reasons`, and `pyproject.toml:31` declares packages `["reasons", "reasons_lib"]`.
 - Source: summaries/2026/11/28/topic-external-consumer-audit.md
 - Rejected: trivial: packaging declaration is directly visible in pyproject.toml
 
-### [ACCEPT] reasons-exposes-dataclass-and-field
+### [ACCEPTED] reasons-exposes-dataclass-and-field
 `reasons/__init__.py:2` imports `dataclass` and `field` at module scope; the observed file has no `__all__`.
 - Source: summaries/2026/11/28/topic-external-consumer-audit.md
 - Rejected: trivial: module-scope imports and missing __all__ are obvious from __init__.py
@@ -43872,7 +43872,7 @@ Grouping in `reasons/derive.py` operates on node-ID prefixes for all agents; the
 `pyproject.toml:11` sets `dependencies = []`; all third-party packages are optional extras.
 - Source: summaries/2026/11/28/topic-external-consumer-audit.md
 
-### [ACCEPT] in-repo-search-found-no-direct-dataclass-or-field-import-from-reasons
+### [ACCEPTED] in-repo-search-found-no-direct-dataclass-or-field-import-from-reasons
 The reported target-import search matched only `reasons_lib/__init__.py:2`, not direct `from reasons import dataclass` or `from reasons import field` usage.
 - Source: summaries/2026/11/28/topic-external-consumer-audit.md
 - Rejected: meta: reports a search-result artifact rather than a stable codebase fact
@@ -43889,12 +43889,12 @@ The reported target-import search matched only `reasons_lib/__init__.py:2`, not 
 Repo scan for `entry_point|entry-points|plugins|plugin` returned 0 matches.
 - Source: summaries/2026/11/28/topic-external-consumers.md
 
-### [ACCEPT] reasons-has-no-in-repo-pickle-usage
+### [ACCEPTED] reasons-has-no-in-repo-pickle-usage
 Repo scan for `pickle|cloudpickle|.pkl|.pickle` returned 0 matches, leaving external pickle risk unmeasured.
 - Source: summaries/2026/11/28/topic-external-consumers.md
 - Rejected: speculative: reports an unmeasured external risk and scan limitation, not a stable code invariant.
 
-### [ACCEPT] reasons_lib-historically-exposed-submodules
+### [ACCEPTED] reasons_lib-historically-exposed-submodules
 `.forge/proposed-entries.json` lines 2–14 enumerate `reasons_lib.api`, `reasons_lib.network.*`, `reasons_lib.storage`, etc., so old pickles may embed those module paths.
 - Source: summaries/2026/11/28/topic-external-consumers.md
 - Rejected: speculative: infers old pickle module paths from proposal metadata, not an observed code fact.
@@ -43903,7 +43903,7 @@ Repo scan for `pickle|cloudpickle|.pkl|.pickle` returned 0 matches, leaving exte
 `pyproject.toml:28-30` binds `reasons` and `reasons-mcp` to `reasons.cli:main` and `reasons.mcp_server:main` only.
 - Source: summaries/2026/11/28/topic-external-consumers.md
 
-### [ACCEPT] reasons-lib-init-re-exports-reasons
+### [ACCEPTED] reasons-lib-init-re-exports-reasons
 `reasons_lib/__init__.py:1-3` imports all names from `reasons`.
 - Source: summaries/2026/11/28/topic-external-downstream-users.md
 - Rejected: trivial: module import/re-export fact obvious from the file.
@@ -43912,12 +43912,12 @@ Repo scan for `pickle|cloudpickle|.pkl|.pickle` returned 0 matches, leaving exte
 `CHANGELOG.md` `[0.1.0]` documents `reasons_lib.api`; `[0.3.0]` records the rename to `reasons`.
 - Source: summaries/2026/11/28/topic-external-downstream-users.md
 
-### [ACCEPT] reasons-lib-has-no-internal-test-coverage
+### [ACCEPTED] reasons-lib-has-no-internal-test-coverage
 The gathered searches found `0` `reasons_lib` references and `0` test imports.
 - Source: summaries/2026/11/28/topic-external-downstream-users.md
 - Rejected: duplicate: existing alias-shim-has-no-dedicated-tests already covers zero reasons_lib test imports; the search count is a snapshot.
 
-### [ACCEPT] reasons-lib-shim-does-not-obviously-alias-api-submodule
+### [ACCEPTED] reasons-lib-shim-does-not-obviously-alias-api-submodule
 The observed shim contains only a star import and does not itself provide a `reasons_lib.api` alias.
 - Source: summaries/2026/11/28/topic-external-downstream-users.md
 - Rejected: trivial: star-import-only shim and missing alias are visible from file structure; “does not obviously” is weak.
@@ -43934,12 +43934,12 @@ The observed shim contains only a star import and does not itself provide a `rea
 `.forge/proposed-entries.json` is a flat `{markdown_entry_path: 16-hex-hash}` map, structurally incompatible with the `{id, action, proposed_text, ...}` records emitted by `propose_update.py`.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 
-### [ACCEPT] propose-update-output-not-referenced-by-grep
+### [ACCEPTED] propose-update-output-not-referenced-by-grep
 A repository-wide grep for `proposed-entries` and `proposed_entries` returns zero matches, confirming that no module in `reasons/` reads or writes `.forge/proposed-entries.json`.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 - Rejected: ephemeral: a zero-match grep result is a point-in-time search snapshot; the absence-of-reference claim is not a durable code invariant.
 
-### [ACCEPT] review-justifications-imports-format-belief-for-review-from-review-module
+### [ACCEPTED] review-justifications-imports-format-belief-for-review-from-review-module
 `review_justifications.py` imports `format_belief_for_review` from `review.py`, making the review modules structurally coupled through that helper rather than through any shared proposals file.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 - Rejected: trivial: states an import/coupling relationship that any developer can see from the imports; editorial "structurally coupled" adds no contract.
@@ -43952,32 +43952,32 @@ A repository-wide grep for `proposed-entries` and `proposed_entries` returns zer
 All three review parsers and `parse_update_proposals` share the same recovery strategy: iterate over `'['` indices calling `json.JSONDecoder.raw_decode`, so surrounding prose or fences cannot swallow the array.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 
-### [ACCEPT] reasons-lib-originated-as-the-python-api-layer
+### [ACCEPTED] reasons-lib-originated-as-the-python-api-layer
 The `## [0.1.0]` CHANGELOG entry names `reasons_lib.api` as the dict-returning API for CLI and tool-call consumers.
 - Source: summaries/2026/11/28/topic-git-history-reasons-lib.md
 - Rejected: trivial: merely quotes a CHANGELOG entry, which is an obvious documentation fact rather than an invariant or contract.
 
-### [ACCEPT] reasons-lib-reference-scan-is-incomplete
+### [ACCEPTED] reasons-lib-reference-scan-is-incomplete
 The repository-wide `reasons_lib` pattern search returned 0 matches while `pyproject.toml` contains the literal, indicating the scan excluded config files.
 - Source: summaries/2026/11/28/topic-git-history-reasons-lib.md
 - Rejected: meta: about exploration/search methodology, not a stable codebase fact.
 
-### [ACCEPT] pyproject-version-is-0-58-0
+### [ACCEPTED] pyproject-version-is-0-58-0
 `pyproject.toml` line 7 declares the project version as `0.58.0`.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: version declaration is a point-in-time snapshot that changes with releases.
 
-### [ACCEPT] changelog-latest-release-is-0-18-0
+### [ACCEPTED] changelog-latest-release-is-0-18-0
 `CHANGELOG.md`'s most recent release entry is `0.18.0`, dated 2026-04-25, with no `0.58.0` entry.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: latest changelog entry is a point-in-time snapshot that changes with releases.
 
-### [ACCEPT] release-tag-logic-is-absent
+### [ACCEPTED] release-tag-logic-is-absent
 A repository search for `tag|release|pypi` returns zero matches.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: meta: reports a repository search result rather than a durable codebase invariant.
 
-### [ACCEPT] only-test-workflow-present
+### [ACCEPTED] only-test-workflow-present
 `.github/workflows` contains only `tests.yml`; no publish or release workflow is present.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: inventory of workflow files is a point-in-time snapshot that changes with CI edits.
@@ -43986,7 +43986,7 @@ A repository search for `tag|release|pypi` returns zero matches.
 Every shim file (e.g. `reasons_lib/api.py:2`, `reasons_lib/cli.py:2`, `reasons_lib/import_agent.py:2`) mirrors a `reasons.<name>` module with a star re-export.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 
-### [ACCEPT] reasons_lib-has-no-internal-importers
+### [ACCEPTED] reasons_lib-has-no-internal-importers
 `grep_reasons_lib_imports` returned `total_count: 0`, so all `from reasons_lib …` imports must originate outside this repo.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 - Rejected: speculative: infers external-only usage from a zero grep result
@@ -43999,7 +43999,7 @@ Every shim file (e.g. `reasons_lib/api.py:2`, `reasons_lib/cli.py:2`, `reasons_l
 No `warnings.warn`/`DeprecationWarning` appears in any shim; the only signal is the docstring phrase "Backwards-compatibility shim".
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 
-### [ACCEPT] reasons_lib-doc-mentions-confined-to-non-code
+### [ACCEPTED] reasons_lib-doc-mentions-confined-to-non-code
 The 17 mentions of `reasons_lib` are limited to `CHANGELOG.md`, `CLAUDE.md`, `pyproject.toml`, and `.forge/proposed-entries.json`; there is no runtime usage inside the codebase.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 - Rejected: ephemeral: specific mention count is a point-in-time inventory
@@ -44012,17 +44012,17 @@ The 17 mentions of `reasons_lib` are limited to `CHANGELOG.md`, `CLAUDE.md`, `py
 `reasons/__init__.py` defines `Justification`, `Node`, and `Nogood` but declares no `__all__`, so `from reasons import *` also exports `dataclass` and `field`.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 
-### [ACCEPT] ftl-reasons-is-the-distribution-not-a-dependency
+### [ACCEPTED] ftl-reasons-is-the-distribution-not-a-dependency
 `pyproject.toml` sets `name = "ftl-reasons"` and `dependencies = []`; no manifest in the repo pins `ftl-reasons` as an external requirement.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 - Rejected: trivial: restates pyproject metadata and a tautological packaging fact
 
-### [ACCEPT] setuptools-ships-both-packages
+### [ACCEPTED] setuptools-ships-both-packages
 `[tool.setuptools] packages = ["reasons", "reasons_lib"]` causes both directories to be installed even though only `reasons` is canonical.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 - Rejected: trivial: obvious setuptools configuration detail
 
-### [ACCEPT] reasons-lib-has-zero-internal-callers
+### [ACCEPTED] reasons-lib-has-zero-internal-callers
 Grepping for `reasons_lib` across the codebase yields 0 source matches; references appear only in `CLAUDE.md` (lines 24, 35) and `CHANGELOG.md` (line 136).
 - Source: summaries/2026/11/28/topic-github-code-search.md
 - Rejected: ephemeral: point-in-time grep result/count rather than durable codebase invariant
@@ -44031,17 +44031,17 @@ Grepping for `reasons_lib` across the codebase yields 0 source matches; referenc
 `CLAUDE.md:35` labels it a "backwards-compat shim" and `CHANGELOG.md:136` references a prior `reasons_lib.api` module, indicating it predates the `reasons` package rename.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 
-### [ACCEPT] reasons-lib-shim-scan-total-count-33
+### [ACCEPTED] reasons-lib-shim-scan-total-count-33
 The `shim_references` observation reports `total_count: 33` line-1 “Backwards-compatibility shim” matches under `reasons_lib/`.
 - Source: summaries/2026/11/28/topic-github-issue-labels.md
 - Rejected: ephemeral: specific scan count from an observation, not a durable codebase invariant.
 
-### [ACCEPT] gh-label-and-issue-cli-unused-in-repo
+### [ACCEPTED] gh-label-and-issue-cli-unused-in-repo
 The observed codebase contains zero `gh label` matches and zero `gh issue` matches.
 - Source: summaries/2026/11/28/topic-github-issue-labels.md
 - Rejected: ephemeral: zero-match grep counts are point-in-time snapshots that can change.
 
-### [ACCEPT] reasons-lib-literal-scan-returned-zero
+### [ACCEPTED] reasons-lib-literal-scan-returned-zero
 The `reasons_lib_references` observation reports `total_count: 0`, despite `CLAUDE.md` containing `reasons_lib`, so the scan scope is likely narrower than all repo text.
 - Source: summaries/2026/11/28/topic-github-issue-labels.md
 - Rejected: meta: about the reliability/scope of an exploration observation, not codebase behavior.
@@ -44058,12 +44058,12 @@ The `reasons_lib_references` observation reports `total_count: 0`, despite `CLAU
 Observed `reasons_lib/*.py` files import from `reasons.<module>` on line 2.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 
-### [ACCEPT] gitignore-does-not-ignore-reasons-dirs
+### [ACCEPTED] gitignore-does-not-ignore-reasons-dirs
 `.gitignore` has 21 lines and does not include `reasons/` or `reasons_lib/`.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 - Rejected: ephemeral: .gitignore line count and contents are a point-in-time snapshot that changes with any edit.
 
-### [ACCEPT] anchored-pattern-matches-at-least-180-lines
+### [ACCEPTED] anchored-pattern-matches-at-least-180-lines
 The observed `^from reasons` search returned `total_count: 180`.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 - Rejected: ephemeral: grep total_count is a point-in-time search result, not a durable code invariant.
@@ -44072,7 +44072,7 @@ The observed `^from reasons` search returned `total_count: 180`.
 `cmd_search_sources` (reasons/cli.py:1351) and `search_source_chunks` (reasons/ask.py:219) query an FTS5 SQLite index; they do not walk directories.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 
-### [ACCEPT] no-filesystem-recursion-in-matches
+### [ACCEPTED] no-filesystem-recursion-in-matches
 None of the recursive matches use `os.walk`, `glob.glob`, `iglob`, or `rglob`; all "recurs" hits are Merkle or dependency-graph traversal.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 - Rejected: meta: negative grep/exploration search result, not a codebase fact
@@ -44089,37 +44089,37 @@ None of the recursive matches use `os.walk`, `glob.glob`, `iglob`, or `rglob`; a
 `reasons/mcp_server.py:31-34` locates `reasons.db` by walking up from `os.getcwd()`, which is the only directory-search behavior observable here.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 
-### [ACCEPT] importability-check-is-absent
+### [ACCEPTED] importability-check-is-absent
 No file in the repo uses `importlib`, `import_module`, `__import__`, or the word "importability" (search returned 0 matches).
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: meta: search-result snapshot about exploration session, not a durable codebase property
 
-### [ACCEPT] reasons-lib-shim-only-loads-reasons
+### [ACCEPTED] reasons-lib-shim-only-loads-reasons
 `reasons_lib/__init__.py` is a single `from reasons import *` and does not exercise any audited submodule such as `reasons_lib.api`.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: trivial: single import statement is obvious from file structure; submodule-exercise note is test coverage metadata.
 
-### [ACCEPT] pyproject-has-six-leaf-runtime-extras
+### [ACCEPTED] pyproject-has-six-leaf-runtime-extras
 Excluding `test`, `pg`, `test-pg`, and the `llm` meta-extra, `pyproject.toml` declares exactly six runtime extras: `cluster`, `mcp`, `api`, `vertex`, `langfuse`, `openai`.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: ephemeral: exact count/list of extras is a configuration snapshot that changes with edits.
 
-### [ACCEPT] file-existence-does-not-imply-importability
+### [ACCEPTED] file-existence-does-not-imply-importability
 The `.forge/proposed-entries.json` entries prove files exist on disk, but do not prove `importlib.import_module` will succeed, since imports can fail on missing extras, circular deps, or import-time side effects.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: meta: general statement about exploration evidence/import smoke test, not a stable codebase fact.
 
-### [ACCEPT] reasons-package-is-import-safe
+### [ACCEPTED] reasons-package-is-import-safe
 `reasons/__init__.py` imports only `dataclasses` and defines three dataclasses, so `import reasons` succeeds regardless of which optional extras are installed and therefore cannot be used as a proxy for the six audited imports.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: trivial: imports and dataclass count are directly visible from __init__.py; proxy caveat is test-methodology meta.
 
-### [ACCEPT] reasons-init-imports-dataclass-field
+### [ACCEPTED] reasons-init-imports-dataclass-field
 `reasons/__init__.py` imports `dataclass` and `field` from `dataclasses` at module scope.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 - Rejected: trivial: module-scope import is obvious from the file.
 
-### [ACCEPT] reasons-lib-star-import-binds-dataclass-field
+### [ACCEPTED] reasons-lib-star-import-binds-dataclass-field
 `reasons_lib/__init__.py` line 2 binds `dataclass` and `field` into the `reasons_lib` namespace via `from reasons import *`.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 - Rejected: trivial: direct star-import binding visible from the import statement
@@ -44128,22 +44128,22 @@ The `.forge/proposed-entries.json` entries prove files exist on disk, but do not
 `reasons_lib/__init__.py` also lacks `__all__`, so leaked names are not protected from downstream star imports.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 
-### [ACCEPT] noqa-comments-do-not-change-runtime
+### [ACCEPTED] noqa-comments-do-not-change-runtime
 The `# noqa` comment suppresses linter warnings only and does not alter import behavior.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 - Rejected: trivial: general Python/linter fact, not a codebase invariant
 
-### [ACCEPT] pyproject-ships-both-packages
+### [ACCEPTED] pyproject-ships-both-packages
 `pyproject.toml` `[tool.setuptools].packages` includes both `reasons` and `reasons_lib` at version 0.58.0.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 - Rejected: ephemeral: version-specific packaging snapshot
 
-### [ACCEPT] no-deprecation-language-for-reasons-lib
+### [ACCEPTED] no-deprecation-language-for-reasons-lib
 The only `removal|deprecat|roadmap` match is `SKILL.md:109`, which concerns justification retraction, not the package.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 - Rejected: ephemeral: negative search-result snapshot
 
-### [ACCEPT] reasons-lib-code-search-returns-zero
+### [ACCEPTED] reasons-lib-code-search-returns-zero
 `search_code_for_reasons_lib` found 0 matches despite packaging, consistent with shim files that never self-reference by name.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 - Rejected: meta: reports an exploration search result, not a stable codebase fact.
@@ -44172,7 +44172,7 @@ The only `removal|deprecat|roadmap` match is `SKILL.md:109`, which concerns just
 Tests specify that `_with_network(db, write=True)` bypasses the cached network and updates the cache only after a successful write.
 - Source: summaries/2026/11/28/topic-merkle-cache-semantics.md
 
-### [ACCEPT] check-stale-imports-network-relatively
+### [ACCEPTED] check-stale-imports-network-relatively
 `reasons/check_stale.py:14` imports `Network` using `from .network import Network`.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 - Rejected: trivial: module import statement is obvious from imports/file structure
@@ -44185,32 +44185,32 @@ Tests specify that `_with_network(db, write=True)` bypasses the cached network a
 `reasons/import_beliefs.py:import_into_network` parses beliefs and calls `network.add_node` without resolving Python module names.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 
-### [ACCEPT] observed-dynamic-imports-are-os-only
+### [ACCEPTED] observed-dynamic-imports-are-os-only
 The only observed `__import__` calls are `__import__("os")` in `tests/test_pg_dispatch.py` at lines 43, 59, and 85.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 - Rejected: ephemeral: point-in-time snapshot of grep results ("only observed" calls), not a durable codebase invariant.
 
-### [ACCEPT] relative-source-resolution-is-tested-separately
+### [ACCEPTED] relative-source-resolution-is-tested-separately
 `tests/test_check_stale.py:48` defines `test_resolve_relative_to_db_dir`, which covers relative source-path resolution rather than Python module-name resolution.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 - Rejected: trivial: test purpose is obvious from its name `test_resolve_relative_to_db_dir`; no durable invariant beyond naming.
 
-### [ACCEPT] reasons-lib-is-packaged-by-ftl-reasons
+### [ACCEPTED] reasons-lib-is-packaged-by-ftl-reasons
 `pyproject.toml:31` declares `reasons_lib` in `[tool.setuptools] packages`.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 - Rejected: trivial: single-line packaging declaration visible directly in pyproject.toml, akin to "module X imports Y".
 
-### [ACCEPT] current-repo-has-no-reasons-lib-import-matches
+### [ACCEPTED] current-repo-has-no-reasons-lib-import-matches
 The search for `import reasons_lib|from reasons_lib` returned `total_count: 0`.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 - Rejected: meta: snapshot of a search `total_count: 0`, describing exploration results rather than a stable code fact.
 
-### [ACCEPT] current-repo-has-no-cross-repo-or-sibling-service-mentions
+### [ACCEPTED] current-repo-has-no-cross-repo-or-sibling-service-mentions
 The search for `cross[- ]repo|sibling service|sibling services` returned `total_count: 0`.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 - Rejected: meta: snapshot of a search returning `total_count: 0`, an exploration statistic, not a durable codebase property.
 
-### [ACCEPT] current-repo-has-no-internal-service-gap-mentions
+### [ACCEPTED] current-repo-has-no-internal-service-gap-mentions
 The search for `internal[- ]service|internal service gap` returned `total_count: 0`.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 - Rejected: ephemeral: a point-in-time search-result count that changes with any repo edit, not a durable codebase fact
@@ -44219,12 +44219,12 @@ The search for `internal[- ]service|internal service gap` returned `total_count:
 `reasons/__init__.py` defines no `__all__`, no `__getattr__`, and no `__dir__`, and these declarations exist nowhere in the repository.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 
-### [ACCEPT] reasons-init-only-imports-dataclasses
+### [ACCEPTED] reasons-init-only-imports-dataclasses
 The sole import at `reasons/__init__.py:3` is `from dataclasses import dataclass, field`; no submodules are eagerly loaded.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: trivial: the package's sole import line is obvious from reading the file
 
-### [ACCEPT] explicit-submodule-import-uses-import-machinery
+### [ACCEPTED] explicit-submodule-import-uses-import-machinery
 `from reasons import api` (`reasons/mcp_server.py:23`) and `from reasons import cli` (`tests/test_hf_default_org.py:228`) succeed via CPython's implicit submodule fallback, not via package-level `__getattr__`.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: trivial: describes generic CPython implicit-submodule fallback rather than a codebase-specific invariant
@@ -44233,7 +44233,7 @@ The sole import at `reasons/__init__.py:3` is `from dataclasses import dataclass
 `reasons_lib/__init__.py:2`'s `from reasons import *` re-exports only `Justification`, `Node`, `Nogood`, `dataclass`, and `field` — never `api`, `cli`, or `mcp_server`.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 
-### [ACCEPT] all-listing-submodules-is-inert-without-resolver
+### [ACCEPTED] all-listing-submodules-is-inert-without-resolver
 Adding `__all__ = ["api", …]` without an eager import or a `__getattr__` would silently drop those names from `from reasons import *`, because `IMPORT_STAR` resolves each `__all__` entry via attribute lookup only.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: speculative: conditional prediction about a future `__all__` change rather than a current codebase invariant.
@@ -44254,32 +44254,32 @@ Adding `__all__ = ["api", …]` without an eager import or a `__getattr__` would
 `PgApi` executes each operation as a SQL transaction with no in-memory `Network` object, so the existing `_with_network` pubsub hook does not map directly.
 - Source: summaries/2026/11/28/topic-pg-pubsub-parity.md
 
-### [ACCEPT] pubsub-docs-absent
+### [ACCEPTED] pubsub-docs-absent
 Grep found zero pubsub mentions in documentation and zero SQLite-only/bridge notes, so the current pubsub backend contract is undocumented.
 - Source: summaries/2026/11/28/topic-pg-pubsub-parity.md
 - Rejected: ephemeral: Zero-match grep over documentation is a point-in-time search snapshot, not a durable codebase invariant.
 
-### [ACCEPT] reasons-lib-qualified-name-appears-only-in-changelog
+### [ACCEPTED] reasons-lib-qualified-name-appears-only-in-changelog
 The only concrete `reasons_lib.` occurrence in the observations is `CHANGELOG.md:136`.
 - Source: summaries/2026/11/28/topic-pickle-compatibility-audit.md
 - Rejected: meta: Claim is about observations/search results rather than codebase behavior.
 
-### [ACCEPT] no-pickle-or-joblib-text-matches
+### [ACCEPTED] no-pickle-or-joblib-text-matches
 The searched files contain zero matches for `pickle`, `pkl`, or `joblib`.
 - Source: summaries/2026/11/28/topic-pickle-compatibility-audit.md
 - Rejected: ephemeral: Zero-match grep over searched files is a point-in-time snapshot.
 
-### [ACCEPT] conftest-fixtures-are-pytest-not-data-loaders
+### [ACCEPTED] conftest-fixtures-are-pytest-not-data-loaders
 `tests/conftest.py:17` defines the `pg_api` pytest fixture rather than loading fixture files.
 - Source: summaries/2026/11/28/topic-pickle-compatibility-audit.md
 - Rejected: trivial: Obvious fixture definition from conftest and pytest decorator; not an architecture invariant.
 
-### [ACCEPT] pg-api-fixture-imports-reasons-pg
+### [ACCEPTED] pg-api-fixture-imports-reasons-pg
 The `pg_api` fixture imports `PgApi` from `reasons.pg`, not from `reasons_lib`.
 - Source: summaries/2026/11/28/topic-pickle-compatibility-audit.md
 - Rejected: trivial: Import source is directly visible from fixture code and is an obvious import fact.
 
-### [ACCEPT] hidden-fixture-file-scan-incomplete
+### [ACCEPTED] hidden-fixture-file-scan-incomplete
 The hidden fixture-file listing could not run because the `repo` directory was not found.
 - Source: summaries/2026/11/28/topic-pickle-compatibility-audit.md
 - Rejected: meta: Describes an exploration-environment limitation, not a stable codebase fact.
@@ -44312,32 +44312,32 @@ Every end-to-end `ask()` test in `tests/test_ask.py` patches `reasons.ask.invoke
 Neither observed `reasons/__init__.py` nor `reasons_lib/__init__.py` defines `__all__` in the captured file contents.
 - Source: summaries/2026/11/28/topic-public-api-snapshot.md
 
-### [ACCEPT] export-query-results-are-incomplete
+### [ACCEPTED] export-query-results-are-incomplete
 The aggregate public-name and wildcard-import match counts are zero despite visible matching code in the captured `__init__.py` contents.
 - Source: summaries/2026/11/28/topic-public-api-snapshot.md
 - Rejected: meta: about exploration query-result inconsistency, not a codebase fact
 
-### [ACCEPT] reasons-lib-is-a-package
+### [ACCEPTED] reasons-lib-is-a-package
 `reasons_lib/__init__.py` exists, so `reasons_lib` is a Python package in the source tree.
 - Source: summaries/2026/11/28/topic-published-wheel-contents.md
 - Rejected: trivial: package existence is obvious from file structure
 
-### [ACCEPT] reasons-lib-api-is-a-module
+### [ACCEPTED] reasons-lib-api-is-a-module
 `reasons_lib/api.py` exists as a module inside the `reasons_lib` package.
 - Source: summaries/2026/11/28/topic-published-wheel-contents.md
 - Rejected: trivial: file existence is obvious from package structure and naming
 
-### [ACCEPT] no-build-artifacts-observed
+### [ACCEPTED] no-build-artifacts-observed
 The root listing contains no `dist/` or `build/` directory, and the CI workflow grep found no build commands.
 - Source: summaries/2026/11/28/topic-published-wheel-contents.md
 - Rejected: ephemeral: point-in-time snapshot of directory/CI listing that changes with any repo edit
 
-### [ACCEPT] reasons-lacks-py-typed-marker
+### [ACCEPTED] reasons-lacks-py-typed-marker
 The `reasons/` directory listing contains no `py.typed` file.
 - Source: summaries/2026/11/28/topic-py.md
 - Rejected: ephemeral: absence observation from a directory listing that expires if the marker is added
 
-### [ACCEPT] reasons-lib-lacks-py-typed-marker
+### [ACCEPTED] reasons-lib-lacks-py-typed-marker
 The `reasons_lib/` directory listing contains no `py.typed` file.
 - Source: summaries/2026/11/28/topic-py.md
 - Rejected: ephemeral: absence observation from a directory listing that expires if the marker is added
@@ -44350,22 +44350,22 @@ The `reasons_lib/` directory listing contains no `py.typed` file.
 The only package-related config match in `pyproject.toml` is the `packages` line; no `package-data` or `include-package-data` configuration is present.
 - Source: summaries/2026/11/28/topic-py.md
 
-### [ACCEPT] missing-py-typed-causes-untyped-package-treatment
+### [ACCEPTED] missing-py-typed-causes-untyped-package-treatment
 Without PEP 561 markers, installed consumers are more likely to receive `Any` or suppressed type information for imports from these packages under strict mode.
 - Source: summaries/2026/11/28/topic-py.md
 - Rejected: speculative: predicts downstream type-checker behavior rather than stating an observable codebase fact.
 
-### [ACCEPT] no-telemetry-code-in-repo
+### [ACCEPTED] no-telemetry-code-in-repo
 A codebase search for `telemetry` returned zero matches.
 - Source: summaries/2026/11/28/topic-pypi-dependents-and-download-stats.md
 - Rejected: ephemeral: reports a one-off search-result snapshot rather than a durable code invariant.
 
-### [ACCEPT] find-reasons-lib-usages-returns-zero-matches
+### [ACCEPTED] find-reasons-lib-usages-returns-zero-matches
 The dedicated `find_reasons_lib_usages` search for `reasons_lib` returned `total_count: 0`.
 - Source: summaries/2026/11/28/topic-pypi-dependents-and-download-stats.md
 - Rejected: meta: reports an exploration query result, not a codebase behavior or invariant.
 
-### [ACCEPT] old-path-mentions-are-docs-and-packaging-only
+### [ACCEPTED] old-path-mentions-are-docs-and-packaging-only
 The 17 `search_old_path_mentions` matches are in `CHANGELOG.md`, `CLAUDE.md`, `pyproject.toml`, and `.forge/proposed-entries.json`, not in Python source imports.
 - Source: summaries/2026/11/28/topic-pypi-dependents-and-download-stats.md
 - Rejected: ephemeral: relies on a specific 17-match search snapshot that changes with edits.
@@ -44374,7 +44374,7 @@ The 17 `search_old_path_mentions` matches are in `CHANGELOG.md`, `CLAUDE.md`, `p
 No source file references `BigQuery`, `pypi.file_downloads`, `libraries.io`, or `deps.dev`; the concrete external search is not implemented in this codebase.
 - Source: summaries/2026/11/28/topic-pypi-dependents-audit.md
 
-### [ACCEPT] ftl-reasons-is-a-package-name
+### [ACCEPTED] ftl-reasons-is-a-package-name
 Every `ftl-reasons` occurrence is either an install-hint string or the `importlib.metadata.version("ftl-reasons")` generator identifier in `reasons/metadata.py:18-21`.
 - Source: summaries/2026/11/28/topic-pypi-dependents-audit.md
 - Rejected: trivial: package identity and occurrence locations are directly visible from metadata/install strings, not a durable architectural invariant.
@@ -44399,17 +44399,17 @@ Every `reasons_lib/*.py` file is a one-line `from reasons.<module> import *` re-
 `pyproject.toml`'s `[tool.setuptools]` sets `packages = ["reasons", "reasons_lib"]`, so the shim ships in every `ftl-reasons` wheel.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
-### [ACCEPT] reasons_lib-deletion-requires-deprecation
+### [ACCEPTED] reasons_lib-deletion-requires-deprecation
 Because the alias is a published public import path, removing it is a breaking API change governed by external consumers, not by in-repo usage.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 - Rejected: speculative: editorial judgment about migration governance and external consumers, not an observable code fact
 
-### [ACCEPT] tests-bypass-reasons_lib
+### [ACCEPTED] tests-bypass-reasons_lib
 `tests/conftest.py:12` imports `from reasons.pg import PgApi`, so the test suite cannot detect breakage caused by deleting `reasons_lib`.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 - Rejected: duplicate: same claim as existing `alias-shim-has-no-dedicated-tests` (no test references reasons_lib)
 
-### [ACCEPT] no-pypi-or-libraries-io-client-exists
+### [ACCEPTED] no-pypi-or-libraries-io-client-exists
 The codebase contains zero references to `PyPI`, `pypi`, `libraries.io`, or `librariesio`, so the downstream-enumeration step is entirely external to this repo.
 - Source: summaries/2026/11/28/topic-pypi-reverse-dependencies.md
 - Rejected: ephemeral: point-in-time grep result of zero references that changes with any edit
@@ -44426,22 +44426,22 @@ The codebase contains zero references to `PyPI`, `pypi`, `libraries.io`, or `lib
 The PyPI distribution name is `ftl-reasons` (`pyproject.toml:7`) while the import root is `reasons` (`pyproject.toml:31`), so any reverse-dependent search must key on the former but downstream code will reference the latter.
 - Source: summaries/2026/11/28/topic-pypi-reverse-dependencies.md
 
-### [ACCEPT] generator-string-is-only-identifying-tracer
+### [ACCEPTED] generator-string-is-only-identifying-tracer
 `_get_generator()` in `reasons/metadata.py:13-22` is the only mechanism by which an artifact produced by this code identifies itself as `ftl-reasons`; it tags outputs but does not discover importers.
 - Source: summaries/2026/11/28/topic-pypi-reverse-dependencies.md
 - Rejected: speculative: overbroad "only mechanism" claim not a durable code invariant
 
-### [ACCEPT] reasons-lib-is-not-on-pypi
+### [ACCEPTED] reasons-lib-is-not-on-pypi
 `reasons_lib` is an import-only shim; the published distribution is `ftl-reasons` (pyproject.toml `name`, CHANGELOG.md:110)
 - Source: summaries/2026/11/28/topic-pypi-usage-telemetry.md
 - Rejected: duplicate: overlaps ftl-reasons-name-differs-from-import-name and existing reasons_lib shim beliefs
 
-### [ACCEPT] reasons-lib-has-no-telemetry-dependencies
+### [ACCEPTED] reasons-lib-has-no-telemetry-dependencies
 `dependencies = []` in `pyproject.toml` and zero analytics/telemetry extras are declared
 - Source: summaries/2026/11/28/topic-pypi-usage-telemetry.md
 - Rejected: duplicate: same zero-dependency/no-telemetry claim as ftl-reasons-has-zero-runtime-dependencies.
 
-### [ACCEPT] reasons-lib-makes-no-network-calls
+### [ACCEPTED] reasons-lib-makes-no-network-calls
 The search for requests/httpx/urllib/track/report patterns inside `reasons_lib` returned 0 matches
 - Source: summaries/2026/11/28/topic-pypi-usage-telemetry.md
 - Rejected: ephemeral: records a one-time grep result (0 matches), not a stable code behavior.
@@ -44450,12 +44450,12 @@ The search for requests/httpx/urllib/track/report patterns inside `reasons_lib` 
 `pyproject.toml` sets `dependencies = []`; all extras are optional and none are telemetry-related
 - Source: summaries/2026/11/28/topic-pypi-usage-telemetry.md
 
-### [ACCEPT] reasons-lib-init-is-wildcard-shim
+### [ACCEPTED] reasons-lib-init-is-wildcard-shim
 `reasons_lib/__init__.py:2` re-exports the entire `reasons` namespace via `from reasons import *`, inheriting the leak above.
 - Source: summaries/2026/11/28/topic-pyright-strict-run.md
 - Rejected: trivial: wildcard re-export is an import fact visible in the shim, not a durable invariant.
 
-### [ACCEPT] node-supporting-justification-is-optional-int
+### [ACCEPTED] node-supporting-justification-is-optional-int
 `Node.supporting_justification` is annotated `int | None` (PEP 604), which forces a minimum `pythonVersion` of 3.10 in any `pyrightconfig.json`.
 - Source: summaries/2026/11/28/topic-pyright-strict-run.md
 - Rejected: trivial: type annotation is directly visible; the pyright-version consequence is derivative.
@@ -44472,17 +44472,17 @@ Neither `reasons/` nor `reasons_lib/` contains a `py.typed` marker, so installin
 `pyproject.toml:24-25` lists `packages = ["reasons", "reasons_lib"]`, making both distributions independently installable despite `reasons_lib` being a pure shim.
 - Source: summaries/2026/11/28/topic-pyright-strict-run.md
 
-### [ACCEPT] import-agent-uses-package-relative-imports
+### [ACCEPTED] import-agent-uses-package-relative-imports
 `reasons/import_agent.py` contains `from . import Justification, Nogood` (`ImportFrom(module=None, level=1)`) and `from .import_beliefs import parse_beliefs, parse_nogoods` (`ImportFrom(module='import_beliefs', level=1)`).
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
 - Rejected: trivial: sibling-relative imports are obvious from the module structure and import statements.
 
-### [ACCEPT] import-beliefs-uses-package-relative-imports
+### [ACCEPTED] import-beliefs-uses-package-relative-imports
 `reasons/import_beliefs.py` imports its siblings via `from . import Justification, Node, Nogood` and `from .network import Network`, both `level=1` relative imports.
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
 - Rejected: trivial: sibling-relative imports are obvious from the module structure and import statements.
 
-### [ACCEPT] importfrom-level-unused-in-reasons
+### [ACCEPTED] importfrom-level-unused-in-reasons
 No references to `ast`, `ImportFrom`, `node.module`, or `.level` appear in the observed `reasons/` files, so relative-import resolution via `ImportFrom.level` is not implemented in the visible code.
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
 - Rejected: speculative: a negative search over observed files does not establish that relative-import resolution is unimplemented.
@@ -44491,17 +44491,17 @@ No references to `ast`, `ImportFrom`, `node.module`, or `.level` appear in the o
 `parse_beliefs` and `parse_nogoods` in `reasons/import_beliefs.py` use `re.match` over markdown headers rather than `ast`.
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
 
-### [ACCEPT] import-agent-relative-import-needs-level
+### [ACCEPTED] import-agent-relative-import-needs-level
 Without `level`, `node.module == 'import_beliefs'` in `reasons/import_agent.py` is ambiguous between the local `reasons.import_beliefs` submodule and any top-level `import_beliefs` on `sys.path`; `level == 1` is what disambiguates.
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
 - Rejected: speculative: relies on hypothetical sys.path ambiguity rather than an observable codebase invariant.
 
-### [ACCEPT] reasons-lib-init-uses-import-time-star-import
+### [ACCEPTED] reasons-lib-init-uses-import-time-star-import
 `reasons_lib/__init__.py:3` binds public names from `reasons` at import time via `from reasons import *`.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 - Rejected: trivial: merely an import statement visible from file structure.
 
-### [ACCEPT] reasons-lib-api-uses-import-time-star-import
+### [ACCEPTED] reasons-lib-api-uses-import-time-star-import
 `reasons_lib/api.py:3` binds public names from `reasons.api` at import time via `from reasons.api import *`.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 - Rejected: trivial: merely an import statement visible from file structure.
@@ -44510,7 +44510,7 @@ Without `level`, `node.module == 'import_beliefs'` in `reasons/import_agent.py` 
 No `__getattr__`, `__dir__`, `sys.modules`, or `ModuleType` forwarding appears in `reasons_lib`; the only forwarding-pattern search matches are `importlib.metadata.version` calls at `reasons/metadata.py:17` and `reasons/cli.py:13`.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 
-### [ACCEPT] reasons-init-star-export-includes-dataclass-and-field
+### [ACCEPTED] reasons-init-star-export-includes-dataclass-and-field
 Because `reasons/__init__.py` has no `__all__`, `from reasons import *` also copies imported names `dataclass` and `field` into `reasons_lib`.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 - Rejected: trivial: star-import leakage of imported names is an obvious import/file-structure fact
@@ -44519,7 +44519,7 @@ Because `reasons/__init__.py` has no `__all__`, `from reasons import *` also cop
 `reasons/api.py:22` imports `Justification` into its module globals at import time, so later rebinding `reasons.Justification` would not change `reasons.api.Justification` without reload.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 
-### [ACCEPT] no-deprecation-mention-for-reasons-lib
+### [ACCEPTED] no-deprecation-mention-for-reasons-lib
 The `deprecat` search has 3 matches, all in `reasons/api.py:4349` or `reasons/cli.py:3211,4027`, and none mention `reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-policy.md
 - Rejected: ephemeral: records a point-in-time search-match count
@@ -44528,12 +44528,12 @@ The `deprecat` search has 3 matches, all in `reasons/api.py:4349` or `reasons/cl
 `CHANGELOG.md:136` records `reasons_lib.api` under the `0.1.0` Added section, not under a deprecation section.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-policy.md
 
-### [ACCEPT] changelog-version-lags-pyproject
+### [ACCEPTED] changelog-version-lags-pyproject
 The provided `CHANGELOG.md` latest entry is `0.18.0`, while `pyproject.toml` declares version `0.58.0`.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-policy.md
 - Rejected: ephemeral: version strings are point-in-time snapshots that change with any release bump.
 
-### [ACCEPT] no-deprecationwarning-in-python-source
+### [ACCEPTED] no-deprecationwarning-in-python-source
 A grep for `DeprecationWarning` across Python files returns zero matches.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-timeline.md
 - Rejected: ephemeral: a grep result is a session artifact/snapshot, not a durable codebase invariant.
@@ -44542,17 +44542,17 @@ A grep for `DeprecationWarning` across Python files returns zero matches.
 The only CLI deprecation labels are help strings in `reasons/cli.py` at lines 3211 and 4027; there is no corresponding `DeprecationWarning`.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-timeline.md
 
-### [ACCEPT] changelog-line-136-is-not-a-removal-notice
+### [ACCEPTED] changelog-line-136-is-not-a-removal-notice
 `CHANGELOG.md:136` falls in the `[0.1.0]` Added section and lists initial CLI commands, not a deprecation or removal date.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-timeline.md
 - Rejected: ephemeral: verification of a specific changelog line number is a point-in-time snapshot that expires with edits.
 
-### [ACCEPT] removal-date-search-finds-only-belief-removal-tests
+### [ACCEPTED] removal-date-search-finds-only-belief-removal-tests
 The removal/sunset/EOL grep matches only tests about removed beliefs, not API or CLI removal plans.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-timeline.md
 - Rejected: ephemeral: a search-result observation is a session artifact, not a stable codebase fact.
 
-### [ACCEPT] docs-have-no-deprecation-or-removal-language
+### [ACCEPTED] docs-have-no-deprecation-or-removal-language
 A docs grep for deprecation and removal terms returns zero matches.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-timeline.md
 - Rejected: ephemeral: zero-match grep result is a point-in-time search snapshot, not a durable codebase fact
@@ -44561,42 +44561,42 @@ A docs grep for deprecation and removal terms returns zero matches.
 `reasons_lib/__init__.py` consists solely of `from reasons import *  # noqa: F401,F403` (line 1 of a 3-line file), re-exporting only names bound in `reasons/__init__.py`.
 - Source: summaries/2026/11/28/topic-reasons-lib-git-history.md
 
-### [ACCEPT] reasons-lib-ships-at-current-version
+### [ACCEPTED] reasons-lib-ships-at-current-version
 `pyproject.toml:31` lists both `"reasons"` and `"reasons_lib"` in `tool.setuptools.packages`, so the shim is published at the project's current version (0.58.0 per `pyproject.toml:5`).
 - Source: summaries/2026/11/28/topic-reasons-lib-git-history.md
 - Rejected: ephemeral: depends on specific version number 0.58.0, which changes with each release
 
-### [ACCEPT] alias-has-no-documented-removal-milestone
+### [ACCEPTED] alias-has-no-documented-removal-milestone
 Neither `CHANGELOG.md` nor `CLAUDE.md` nor source comments mention deprecating or removing `reasons_lib`; the only `deprecated` strings are for unrelated CLI aliases (`reasons/cli.py:3211`, `reasons/cli.py:4027`).
 - Source: summaries/2026/11/28/topic-reasons-lib-git-history.md
 - Rejected: ephemeral: negative grep snapshot of docs, not a stable codebase invariant
 
-### [ACCEPT] changelog-does-not-record-shim-introduction
+### [ACCEPTED] changelog-does-not-record-shim-introduction
 `CHANGELOG.md:136` attributes `reasons_lib.api` to 0.1.0 while the 0.3.0 entry records the `rms → reasons` rename, so the changelog cannot pin the commit that introduced the alias — only `git log --follow` can.
 - Source: summaries/2026/11/28/topic-reasons-lib-git-history.md
 - Rejected: speculative: editorial judgment about changelog reliability rather than an observable code fact
 
-### [ACCEPT] observed-reasons-lib-files-have-three-total-lines
+### [ACCEPTED] observed-reasons-lib-files-have-three-total-lines
 The three inspected `reasons_lib` Python files each report `total_lines` of 3.
 - Source: summaries/2026/11/28/topic-reasons-lib-line-counts.md
 - Rejected: ephemeral: point-in-time line count that changes with any edit.
 
-### [ACCEPT] blank-lines-in-reasons-lib-observed-zero
+### [ACCEPTED] blank-lines-in-reasons-lib-observed-zero
 The observation reports `blank_lines_in_reasons_lib.total_count` as 0.
 - Source: summaries/2026/11/28/topic-reasons-lib-line-counts.md
 - Rejected: ephemeral: observed count, not a durable codebase fact.
 
-### [ACCEPT] no-python-imports-of-reasons-lib
+### [ACCEPTED] no-python-imports-of-reasons-lib
 No Python or test files in the gathered observations reference `reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 - Rejected: meta: describes the gathered observations/search limitation rather than a stable codebase invariant.
 
-### [ACCEPT] reasons-lib-shim-reexports-reasons
+### [ACCEPTED] reasons-lib-shim-reexports-reasons
 `reasons_lib/__init__.py` re-exports from `reasons` via `from reasons import *`.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 - Rejected: trivial: obvious import/re-export detail visible from the shim file.
 
-### [ACCEPT] pyproject-still-packages-reasons-lib
+### [ACCEPTED] pyproject-still-packages-reasons-lib
 `pyproject.toml:31` includes both `reasons` and `reasons_lib` in `[tool.setuptools] packages`.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 - Rejected: trivial: packaging list detail visible directly from configuration, not a meaningful invariant.
@@ -44605,12 +44605,12 @@ No Python or test files in the gathered observations reference `reasons_lib`.
 `CLAUDE.md:24` and `CLAUDE.md:35` describe `reasons_lib` as a backwards-compatibility alias/shim.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 
-### [ACCEPT] dynamic-import-scan-found-no-reasons-lib-consumers
+### [ACCEPTED] dynamic-import-scan-found-no-reasons-lib-consumers
 The only `__import__` matches are for `os` in `tests/test_pg_dispatch.py`, not `reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 - Rejected: ephemeral: point-in-time scan result, not a durable code invariant
 
-### [ACCEPT] shim-grep-output-is-contradictory
+### [ACCEPTED] shim-grep-output-is-contradictory
 `find_shim_import_patterns` reports zero matches for `from reasons`, contradicting the inspected shim files.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-enumeration.md
 - Rejected: meta: tool-output inconsistency, not code behavior
@@ -44619,32 +44619,32 @@ The only `__import__` matches are for `os` in `tests/test_pg_dispatch.py`, not `
 `reasons_lib/__init__.py` re-exports `reasons` via `from reasons import *`.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 
-### [ACCEPT] reasons-init-exports-core-dataclasses
+### [ACCEPTED] reasons-init-exports-core-dataclasses
 `reasons/__init__.py` defines `Justification`, `Node`, and `Nogood` dataclasses.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: trivial: obvious file/import structure fact
 
-### [ACCEPT] tests-import-directly-from-reasons
+### [ACCEPTED] tests-import-directly-from-reasons
 Many test modules import `Justification`, `Node`, `Nogood`, or `api` directly from `reasons`.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: trivial: Direct import statements in tests are obvious from imports and not a durable architecture invariant.
 
-### [ACCEPT] pyproject-includes-reasons-and-reasons-lib
+### [ACCEPTED] pyproject-includes-reasons-and-reasons-lib
 `pyproject.toml` lists both `reasons` and `reasons_lib` in setuptools packages.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: trivial: Package listings in pyproject are obvious file-structure facts, not behavioral invariants.
 
-### [ACCEPT] zero-match-contradicts-shim-import
+### [ACCEPTED] zero-match-contradicts-shim-import
 A zero-match for `from reasons` cannot be correct while `reasons_lib/__init__.py:2` contains `from reasons import *`.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: meta: Describes an inconsistency in exploration search results, not codebase behavior.
 
-### [ACCEPT] reasons-lib-api-is-real-shim-file
+### [ACCEPTED] reasons-lib-api-is-real-shim-file
 `reasons_lib/api.py` exists as a real 3-line module and is the target of `import reasons_lib.api`.
 - Source: summaries/2026/11/28/topic-reasons-lib-submodule-compatibility.md
 - Rejected: ephemeral: The "3-line" count is a point-in-time snapshot; module existence/import target is trivial file structure.
 
-### [ACCEPT] reasons-lib-is-configured-package
+### [ACCEPTED] reasons-lib-is-configured-package
 `pyproject.toml` lists `reasons_lib` under `[tool.setuptools] packages`, so `reasons_lib/api.py` is installed as a submodule.
 - Source: summaries/2026/11/28/topic-reasons-lib-submodule-compatibility.md
 - Rejected: trivial: Packaging configuration is obvious from pyproject and not a durable behavioral or architectural contract.
@@ -44653,42 +44653,42 @@ A zero-match for `from reasons` cannot be correct while `reasons_lib/__init__.py
 No `sys.modules`, `__path__`, or dynamic import manipulation exists in `reasons_lib`; resolution uses standard Python import machinery.
 - Source: summaries/2026/11/28/topic-reasons-lib-submodule-compatibility.md
 
-### [ACCEPT] reasons-lib-init-shim-is-separate-from-api-shim
+### [ACCEPTED] reasons-lib-init-shim-is-separate-from-api-shim
 `reasons_lib/__init__.py` re-exports top-level `reasons` names via `from reasons import *`, independent of the `reasons_lib/api.py` submodule shim.
 - Source: summaries/2026/11/28/topic-reasons-lib-submodule-compatibility.md
 - Rejected: trivial: Describes an import statement visible from file structure (`from reasons import *`), equivalent to the trivial "module X imports Y" example.
 
-### [ACCEPT] reasons-lib-installed-with-reasons
+### [ACCEPTED] reasons-lib-installed-with-reasons
 `pyproject.toml:31` includes both `reasons` and `reasons_lib` in `tool.setuptools.packages`.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: trivial: Packaging listing visible directly from pyproject file structure/config.
 
-### [ACCEPT] reasons-lib-init-is-star-import-shim
+### [ACCEPTED] reasons-lib-init-is-star-import-shim
 `reasons_lib/__init__.py:2` re-exports canonical top-level names via `from reasons import *`.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: trivial: Obvious fact any developer can see from the import statement in the file.
 
-### [ACCEPT] reasons-lib-api-and-cli-are-star-import-shims
+### [ACCEPTED] reasons-lib-api-and-cli-are-star-import-shims
 `reasons_lib/api.py:2` and `reasons_lib/cli.py:2` re-export from `reasons.api` and `reasons.cli`.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: trivial: Obvious facts any developer can see from the import statements in those files.
 
-### [ACCEPT] reasons-mcp-server-has-no-observed-shim
+### [ACCEPTED] reasons-mcp-server-has-no-observed-shim
 `pyproject.toml:28` references `reasons.mcp_server:main`, and no `reasons_lib/mcp_server.py` is observed.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: trivial: absence of a shim file is a file-structure observation, not a durable architectural invariant.
 
-### [ACCEPT] reasons-lib-recursive-tree-has-33-file-entries
+### [ACCEPTED] reasons-lib-recursive-tree-has-33-file-entries
 The `reasons_lib` recursive tree contains 33 file entries and no nested directory entries.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: ephemeral: the 33-entry count is a snapshot that changes with edits.
 
-### [ACCEPT] reasons-lib-has-no-observed-submodule-reference
+### [ACCEPTED] reasons-lib-has-no-observed-submodule-reference
 Repository scans found zero matches for `reasons_lib.<name>`, `from reasons_lib import`, or `import reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: ephemeral: zero-match repository scan is a point-in-time observation, not a durable codebase rule.
 
-### [ACCEPT] reasons-lib-has-no-observed-dynamic-loading
+### [ACCEPTED] reasons-lib-has-no-observed-dynamic-loading
 Repository scans found zero matches for `importlib`, `pkgutil`, `__path__`, or `__submodules__`.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: ephemeral: zero-match scan result is a point-in-time observation.
@@ -44701,87 +44701,87 @@ Repository scans found zero matches for `importlib`, `pkgutil`, `__path__`, or `
 Every observed `reasons_lib/*.py` is a single `from reasons.X import *` line, not a vendored copy.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 
-### [ACCEPT] reasons-lib-contains-no-original-code
+### [ACCEPTED] reasons-lib-contains-no-original-code
 `reasons_lib/api.py` has zero own imports beyond `from reasons.api import *`; `reasons_lib/__init__.py` is `from reasons import *`.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 - Rejected: duplicate: Same claim as reasons-lib-is-a-thin-re-export-shim, just with specific file examples.
 
-### [ACCEPT] tests-require-reasons-not-reasons-lib
+### [ACCEPTED] tests-require-reasons-not-reasons-lib
 `tests/conftest.py:22` uses `from reasons.pg import PgApi`, confirming the test suite exercises the canonical package.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 - Rejected: trivial: A single import in conftest is an obvious file/import detail and overgeneralizes to the whole test suite.
 
-### [ACCEPT] reasons-is-canonical-namespace
+### [ACCEPTED] reasons-is-canonical-namespace
 The concrete implementation (`Justification`, `Node`, `Nogood` dataclasses) lives entirely in `reasons/__init__.py`; `reasons` is the intended public import.
 - Source: summaries/2026/11/28/topic-reasons-vs-reasons-lib-api-surface.md
 - Rejected: duplicate: Rewords the same canonical-package/shim claim as reasons-lib-is-a-thin-re-export-shim.
 
-### [ACCEPT] reasons-lib-not-used-in-repo
+### [ACCEPTED] reasons-lib-not-used-in-repo
 Neither Python sources nor tests in this repository import `reasons_lib`, confirming it exists only for external backwards compatibility.
 - Source: summaries/2026/11/28/topic-reasons-vs-reasons-lib-api-surface.md
 - Rejected: duplicate: Already covered by existing reasons_lib consumer/reference beliefs such as 283-refs-are-reasons-to-reasons-not-reasons-lib-consumers and alias-shim-has-no-dedicated-tests.
 
-### [ACCEPT] changelog-contradicts-current-docs
+### [ACCEPTED] changelog-contradicts-current-docs
 `CHANGELOG.md:136` describes `reasons_lib.api` as the API layer while `CLAUDE.md:24,35` call it a backwards-compat shim, indicating a historical rename from `reasons_lib` to `reasons`.
 - Source: summaries/2026/11/28/topic-reasons-vs-reasons-lib-api-surface.md
 - Rejected: speculative: "indicating a historical rename" is an inference/editorial judgment from docs discrepancy, not an observable code invariant.
 
-### [ACCEPT] reasons-lib-api-is-reexport-module
+### [ACCEPTED] reasons-lib-api-is-reexport-module
 `reasons_lib/api.py:1` uses `from reasons.api import *`, making `reasons_lib.api` a re-export facade rather than an implementation module.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: trivial: essentially just the wildcard import line, obvious from file structure.
 
-### [ACCEPT] reasons-lib-network-is-reexport-module
+### [ACCEPTED] reasons-lib-network-is-reexport-module
 `reasons_lib/network.py:1` uses `from reasons.network import *`, making `reasons_lib.network` a re-export facade rather than an implementation module.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: trivial: same wildcard import observation, obvious from file structure.
 
-### [ACCEPT] reasons-lib-package-facades-reasons
+### [ACCEPTED] reasons-lib-package-facades-reasons
 `reasons_lib/__init__.py:1` wildcard-imports from `reasons`, so `reasons_lib` mirrors the top-level `reasons` package.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: trivial: just a wildcard import fact obvious from `__init__.py`.
 
-### [ACCEPT] forge-proposed-entries-are-not-source-modules
+### [ACCEPTED] forge-proposed-entries-are-not-source-modules
 `.forge/proposed-entries.json` contains markdown diary entry paths such as `entries/2026/04/23/reasons_lib-api.md`, not the Python source files `reasons_lib/api.py` and `reasons_lib/network.py`.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: meta: about an exploration/proposal artifact file, not codebase architecture or behavior.
 
-### [ACCEPT] pyproject-version-drifts-from-changelog
+### [ACCEPTED] pyproject-version-drifts-from-changelog
 `pyproject.toml` line 7 declares `version = "0.58.0"` while `CHANGELOG.md`'s newest header is `## [0.18.0]`, proving the two are not synchronized by tooling.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 - Rejected: ephemeral: version-specific drift snapshot that changes with any release/version edit.
 
-### [ACCEPT] ci-has-no-version-logic
+### [ACCEPTED] ci-has-no-version-logic
 `.github/workflows/tests.yml` contains zero matches for `version|bump|CHANGELOG|pyproject|forge`, so CI cannot catch a missing changelog header.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 - Rejected: ephemeral: zero-match CI snapshot and inferred future inability, not a durable code invariant.
 
-### [ACCEPT] forge-pipeline-is-diary-update
+### [ACCEPTED] forge-pipeline-is-diary-update
 `.forge/report.json` records a `diary-update` pipeline (steps `propose-beliefs`, `accept-beliefs`), not a version-bump or release pipeline.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 - Rejected: meta: describes the belief-extraction pipeline/report, not the codebase itself.
 
-### [ACCEPT] changelog-folds-0-8-0-and-0-9-0-into-0-10-0
+### [ACCEPTED] changelog-folds-0-8-0-and-0-9-0-into-0-10-0
 The `0.8.0` and `0.9.0` features appear only as parentheticals inside the `## [0.10.0]` entry, never as standalone headers.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 - Rejected: ephemeral: version-specific changelog formatting snapshot, not a durable architectural fact.
 
-### [ACCEPT] no-git-tags-exist
+### [ACCEPTED] no-git-tags-exist
 Neither `.git/refs/tags/` nor `.git/packed-refs` contains any `refs/tags/*` entry, so no changelog version is tagged.
 - Source: summaries/2026/11/28/topic-release-tagging-convention.md
 - Rejected: ephemeral: point-in-time repository tag state that can change immediately.
 
-### [ACCEPT] rms-to-reasons-rename-is-untagged
+### [ACCEPTED] rms-to-reasons-rename-is-untagged
 The 0.3.0 `rms`→`reasons` rename recorded at `CHANGELOG.md` line 109 has no corresponding tag or branch; the only rename branch (`packed-refs` line 100) refers to `reasons_lib`→`reasons`, not `rms`→`reasons`.
 - Source: summaries/2026/11/28/topic-release-tagging-convention.md
 - Rejected: meta: About git tag/branch release history, not a code behavior or invariant.
 
-### [ACCEPT] rename-recoverable-via-pypi-not-git
+### [ACCEPTED] rename-recoverable-via-pypi-not-git
 `CHANGELOG.md` line 108 records 0.3.0 being "Published to PyPI as `ftl-reasons`", making PyPI artifacts the durable record of the rename boundary in the absence of tags.
 - Source: summaries/2026/11/28/topic-release-tagging-convention.md
 - Rejected: meta: Release-process/PyPI history observation, not a durable codebase fact.
 
-### [ACCEPT] changelog-lags-declared-version
+### [ACCEPTED] changelog-lags-declared-version
 `CHANGELOG.md`'s newest entry is 0.18.0 while `pyproject.toml` line 5 declares `0.58.0`, confirming releases are not tagged nor consistently changelogged.
 - Source: summaries/2026/11/28/topic-release-tagging-convention.md
 - Rejected: ephemeral: Point-in-time count/version comparison that changes with any release or edit.
@@ -44790,32 +44790,32 @@ The 0.3.0 `rms`→`reasons` rename recorded at `CHANGELOG.md` line 109 has no co
 The shim is explicitly documented as a backwards-compatibility layer for the old `reasons_lib` import path (`CLAUDE.md:35`, `reasons_lib/__init__.py:1`).
 - Source: summaries/2026/11/28/topic-rename-commit-history.md
 
-### [ACCEPT] no-deprecationwarning-references-exist
+### [ACCEPTED] no-deprecationwarning-references-exist
 `DeprecationWarning` is never referenced anywhere in the scanned codebase.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: Zero-reference snapshot that changes with any edit and is a negative count observation.
 
-### [ACCEPT] deprecation-signaling-is-help-text-only
+### [ACCEPTED] deprecation-signaling-is-help-text-only
 The three "[Dd]eprecat" hits are argparse `help=` strings (`reasons/cli.py:3211`, `reasons/cli.py:4027`) or a keyword-list entry (`reasons/api.py:4349`), not runtime signals.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: cites a specific grep hit count and is a point-in-time search snapshot.
 
-### [ACCEPT] deprecation-is-not-test-covered
+### [ACCEPTED] deprecation-is-not-test-covered
 No `pytest.warns`, `warnings.catch_warnings`, or `filterwarnings` usage exists, so no test enforces or suppresses deprecation warnings.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: repository-wide absence of warning-test usage can change with any test edit.
 
-### [ACCEPT] pytest-config-has-no-warning-filters
+### [ACCEPTED] pytest-config-has-no-warning-filters
 `[tool.pytest.ini_options]` in `pyproject.toml` contains only `testpaths = ["tests"]`, with no `filterwarnings` key.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: snapshot of current pyproject test configuration, not a durable invariant.
 
-### [ACCEPT] reasons-lib-is-packaged-but-uncross-referenced
+### [ACCEPTED] reasons-lib-is-packaged-but-uncross-referenced
 `pyproject.toml` declares `packages = ["reasons", "reasons_lib"]`, yet the `reasons_lib` pattern produced zero matches against scanned source.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: duplicate: overlaps existing reasons_lib cross-reference beliefs; zero-match result is also a snapshot.
 
-### [ACCEPT] rits-prefix-is-a-submodel-not-a-config
+### [ACCEPTED] rits-prefix-is-a-submodel-not-a-config
 `rits` is never read from env/config; it appears only as the submodel portion of an `openai:<submodel>` string split at `reasons/llm.py:256`.
 - Source: summaries/2026/11/28/topic-rits-gateway-configuration.md
 - Rejected: trivial: implementation-level string parsing detail rather than a durable architecture/API invariant.
@@ -44824,12 +44824,12 @@ No `pytest.warns`, `warnings.catch_warnings`, or `filterwarnings` usage exists, 
 `_openai_mod.OpenAI()` at `reasons/llm.py:257` is constructed with no arguments, so `OPENAI_API_KEY`/`OPENAI_BASE_URL` are the only env-var inputs on the OpenAI path.
 - Source: summaries/2026/11/28/topic-rits-gateway-configuration.md
 
-### [ACCEPT] cost-tracker-covers-cli-path-only-as-shown
+### [ACCEPTED] cost-tracker-covers-cli-path-only-as-shown
 In the visible code, `_record_cost` is called only from `_parse_cli_json` (lines ~141-152); whether it also fires for `openai:` depends on the truncated `_invoke_openai` body.
 - Source: summaries/2026/11/28/topic-rits-gateway-configuration.md
 - Rejected: speculative: explicitly depends on truncated code and uncertainty ("whether it also fires... depends on the truncated body")
 
-### [ACCEPT] cost-summary-is-the-export-surface
+### [ACCEPTED] cost-summary-is-the-export-surface
 `get_cost_summary()` (reasons/llm.py:80) is the only accessor for accumulated cost, so any gateway "cost" field must ultimately be derived from it.
 - Source: summaries/2026/11/28/topic-rits-gateway-configuration.md
 - Rejected: speculative: infers "must ultimately be derived from it" rather than stating an observed code fact
@@ -44842,7 +44842,7 @@ The PyPI distribution name is `ftl-reasons`; neither `rms` nor `reasons` resolve
 `reasons_lib/__init__.py` re-exports everything from `reasons` via `from reasons import *`, preserving only the `reasons_lib` import path, not the `rms` import path.
 - Source: summaries/2026/11/28/topic-rms-to-reasons rename history.md
 
-### [ACCEPT] no-live-rms-references-in-python
+### [ACCEPTED] no-live-rms-references-in-python
 Zero matches for `\brms\b` in Python source files; remaining mentions are historical prose in `CHANGELOG.md` and `CLAUDE.md`.
 - Source: summaries/2026/11/28/topic-rms-to-reasons rename history.md
 - Rejected: ephemeral: zero-match grep result is a point-in-time snapshot that can change with any edit.
@@ -44859,17 +44859,17 @@ Per `CHANGELOG.md:109` (0.3.0), the CLI, library, and package names were all ren
 `search_source_chunks` is imported from `reasons.ask` at `tests/test_search_sources.py:8`, so the function's canonical home is `reasons/ask.py`, not anything in `reasons_lib`.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 
-### [ACCEPT] cli-command-is-named-cmd-search-sources
+### [ACCEPTED] cli-command-is-named-cmd-search-sources
 The CLI entry point is `cmd_search_sources` (imported from `reasons.cli` inside `TestSearchSourcesCli.test_text_output`), not `search_sources`; the symbol search’s zero result reflects a naming mismatch, not a missing feature.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 - Rejected: trivial: entry-point naming/import detail and zero-result commentary is exploration meta.
 
-### [ACCEPT] mcp-search-tool-exists
+### [ACCEPTED] mcp-search-tool-exists
 `TestSearchTool.test_search_returns_results` in `tests/test_mcp_server.py` calls `mcp_server.search("true")` and asserts a non-empty result, proving a search implementation exists in `reasons.mcp_server`.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 - Rejected: trivial: merely confirms a search function exists from test naming; no durable API contract.
 
-### [ACCEPT] zero-match-search-does-not-imply-absence
+### [ACCEPTED] zero-match-search-does-not-imply-absence
 A grep/find returning `total_count: 0` can coexist with files that literally contain the pattern (e.g., `tests/test_search_sources.py` contains `search` many times), because scope or symbol-name resolution can miss real matches.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 - Rejected: meta: about exploration/search tooling limitations, not a codebase fact.
@@ -44878,12 +44878,12 @@ A grep/find returning `total_count: 0` can coexist with files that literally con
 `pyproject.toml` line 31 lists `reasons_lib` in `[tool.setuptools] packages`, so the shim is an intended package.
 - Source: summaries/2026/11/28/topic-search-scope-content-vs-paths.md
 
-### [ACCEPT] reasons-lib-grep-requires-toml-and-markdown-globs
+### [ACCEPTED] reasons-lib-grep-requires-toml-and-markdown-globs
 The `reasons_lib` string appears in `pyproject.toml:31` and `CLAUDE.md:24,35`, so a `*.py`-only glob cannot produce a complete count.
 - Source: summaries/2026/11/28/topic-search-scope-content-vs-paths.md
 - Rejected: meta: about grep scope/methodology, not a stable codebase invariant.
 
-### [ACCEPT] zero-count-phrasing-has-two-test-matches
+### [ACCEPTED] zero-count-phrasing-has-two-test-matches
 Searching `zero[-_ ]count|zero count|zero_count` matches exactly `tests/test_any_mode.py:140` and `tests/test_pin_sources.py:306`.
 - Source: summaries/2026/11/28/topic-search-scope-content-vs-paths.md
 - Rejected: ephemeral: point-in-time grep match result that will change with test edits.
@@ -44908,7 +44908,7 @@ Searching `zero[-_ ]count|zero count|zero_count` matches exactly `tests/test_any
 `reasons_lib/cli.py` imports `reasons.cli` via `from reasons.cli import *`.
 - Source: summaries/2026/11/28/topic-shim-completeness-script.md
 
-### [ACCEPT] reasons-lib-check-requires-ast
+### [ACCEPTED] reasons-lib-check-requires-ast
 Regex grep is contradictory here, while AST import extraction correctly sees the observed `from reasons... import ...` statements.
 - Source: summaries/2026/11/28/topic-shim-completeness-script.md
 - Rejected: meta: methodology about grep/AST reliability, not a codebase invariant
@@ -44917,57 +44917,57 @@ Regex grep is contradictory here, while AST import extraction correctly sees the
 Both `reasons_lib/__init__.py` and `reasons_lib/api.py` are 3-line star-import shims with a docstring, an import, and a `# noqa`; no logic and no deprecation warnings.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 
-### [ACCEPT] reasons-lib-has-zero-in-repo-importers
+### [ACCEPTED] reasons-lib-has-zero-in-repo-importers
 `grep` for `reasons_lib` across `.py` files returns 0 matches; the only in-repo mentions are `CHANGELOG.md:136` and `CLAUDE.md:24,35`.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 - Rejected: ephemeral: zero-match grep count is a point-in-time snapshot and overlaps existing reasons_lib consumer beliefs
 
-### [ACCEPT] reasons-lib-re-export-surface-is-unverified
+### [ACCEPTED] reasons-lib-re-export-surface-is-unverified
 `reasons_lib/api.py:2` uses `from reasons.api import *`, and `__all__` is not visible in the first 60 lines of `reasons/api.py`, so the shim's actual public surface is currently undefined by observation.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 - Rejected: speculative: explicitly unverified/undefined by observation
 
-### [ACCEPT] reasons-lib-is-not-dynamically-resolved
+### [ACCEPTED] reasons-lib-is-not-dynamically-resolved
 No `import_module`, `importlib`, `__import__`, or `entry_points` reference in the repo resolves the string `reasons_lib`; only `importlib.metadata.version` and a test-only `__import__("os")` are present.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 - Rejected: ephemeral: repo-wide zero-reference search result, not a stable code invariant
 
-### [ACCEPT] reasons-lib-contains-six-target-shims
+### [ACCEPTED] reasons-lib-contains-six-target-shims
 `reasons_lib` contains `storage.py`, `network.py`, `llm.py`, `pg.py`, `metadata.py`, and `pubsub.py`.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 - Rejected: trivial: module/file inventory is directly visible from package structure.
 
-### [ACCEPT] test-api-imports-canonical-reasons-package
+### [ACCEPTED] test-api-imports-canonical-reasons-package
 `tests/test_api.py` imports `from reasons import api` and, for storage, `from reasons.storage import Storage`.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 - Rejected: trivial: import statements are obvious source-level facts.
 
-### [ACCEPT] storage-test-import-bypasses-storage-shim
+### [ACCEPTED] storage-test-import-bypasses-storage-shim
 The observed `Storage` import uses `reasons.storage`, not `reasons_lib.storage`.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 - Rejected: trivial: import-path detail is obvious and essentially duplicates the previous import observation.
 
-### [ACCEPT] test-api-bypass-for-all-six-is-unverified
+### [ACCEPTED] test-api-bypass-for-all-six-is-unverified
 The provided 300-line excerpt of `tests/test_api.py` does not show bypass imports for `network`, `llm`, `pg`, `metadata`, or `pubsub`.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 - Rejected: meta: describes what an exploration excerpt did not show, not a stable codebase fact.
 
-### [ACCEPT] pyproject-packages-contain-reasons-and-reasons-lib
+### [ACCEPTED] pyproject-packages-contain-reasons-and-reasons-lib
 `pyproject.toml` line 31 packages both `reasons` and `reasons_lib`.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 - Rejected: trivial: package-list observation is file-structure/configuration trivia tied to a line number.
 
-### [ACCEPT] observed-files-contain-no-autosummary-references
+### [ACCEPTED] observed-files-contain-no-autosummary-references
 The `autosummary` search returned zero matches.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 - Rejected: ephemeral: Reports a point-in-time search result, not a durable codebase invariant.
 
-### [ACCEPT] observed-files-contain-no-sphinx-config-settings
+### [ACCEPTED] observed-files-contain-no-sphinx-config-settings
 The Sphinx config search for extensions/autodoc/autosummary/suppress settings returned zero matches.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 - Rejected: ephemeral: Reports a point-in-time search result, not a durable codebase invariant.
 
-### [ACCEPT] observed-files-contain-no-duplicate-object-warning-strings
+### [ACCEPTED] observed-files-contain-no-duplicate-object-warning-strings
 The duplicate-object warning search returned zero matches.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 - Rejected: ephemeral: Reports a point-in-time search result, not a durable codebase invariant.
@@ -44992,12 +44992,12 @@ No references to `SQLITE_MAX_VARIABLE`, `999`, or `32766` exist outside an unrel
 The `for i in range(0, len(ids), batch_size)` loop in `reasons/contradictions.py:158` and `reasons/propose_update.py:309` is applied only to LLM calls, not to SQL `IN` constructions, so SQL callers must chunk themselves.
 - Source: summaries/2026/11/28/topic-sqlite-variable-limit.md
 
-### [ACCEPT] noqa-suppresses-leak-detection
+### [ACCEPTED] noqa-suppresses-leak-detection
 The `# noqa: F401,F403` on `reasons_lib/__init__.py` line 1 hides the wildcard-import warning that would otherwise flag the leak.
 - Source: summaries/2026/11/28/topic-star-import-and-all-exports.md
 - Rejected: trivial: A `# noqa` comment is directly visible in the file; the claim that it suppresses a warning is an obvious tooling detail, not a durable architecture invariant.
 
-### [ACCEPT] adding-all-fixes-reasons-lib-leak
+### [ACCEPTED] adding-all-fixes-reasons-lib-leak
 Declaring `__all__ = ["Justification", "Node", "Nogood"]` in `reasons/__init__.py` would stop the leak without changing `reasons_lib`.
 - Source: summaries/2026/11/28/topic-star-import-and-all-exports.md
 - Rejected: speculative: Predicts what "would" happen if `__all__` were declared; an editorial fix proposal, not an observed codebase fact.
@@ -45014,7 +45014,7 @@ Declaring `__all__ = ["Justification", "Node", "Nogood"]` in `reasons/__init__.p
 Functions re-exported into `reasons_lib` retain their original `reasons.*` module globals, so internal lookups use the source module.
 - Source: summaries/2026/11/28/topic-star-import-rebinding-semantics.md
 
-### [ACCEPT] reasons-init-lacks-visible-all
+### [ACCEPTED] reasons-init-lacks-visible-all
 The returned `reasons/__init__.py` content contains no `__all__`, so `from reasons import *` copies all public names, including imported names like `dataclass` and `field`.
 - Source: summaries/2026/11/28/topic-star-import-rebinding-semantics.md
 - Rejected: trivial: file-content/import-surface observation obvious from `__init__.py`, not a durable architectural invariant.
@@ -45039,7 +45039,7 @@ A verification verdict of `STALE` is handled by `api.py` as a retraction trigger
 Proposal status `"stale"` in `mcp_server.py`/`cli.py` is a separate proposal-lifecycle state for proposals that are not applied.
 - Source: summaries/2026/11/28/topic-status-enum-definitions.md
 
-### [ACCEPT] llm-invoke-model-is-single-choke-point
+### [ACCEPTED] llm-invoke-model-is-single-choke-point
 Every provider path in `reasons/llm.py` (CLI subprocess, LangChain API, OpenAI Responses API, Ollama) returns through `invoke_model` as a plain `str`, making it the only place a sentinel-prefix detector could be added uniformly.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 - Rejected: speculative: contains a design judgment about where a sentinel-prefix detector could be added, not an observable code invariant.
@@ -45052,7 +45052,7 @@ Every provider path in `reasons/llm.py` (CLI subprocess, LangChain API, OpenAI R
 `resolve_model_cmd` emits fixed argv with no `stop`-style flags, and `_invoke_api`/`_invoke_openai` pass no stop parameter, so stop-sequence detection requires edits in four separate places.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 
-### [ACCEPT] string-matched-classifier-is-fragile-baseline
+### [ACCEPTED] string-matched-classifier-is-fragile-baseline
 `reasons/review.py:classify_defeat_reason` falls back to substring matching and returns `""` on failure, which is the exact failure mode the three approaches are meant to eliminate.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 - Rejected: speculative: "fragile baseline" and "failure mode meant to eliminate" are editorial/design judgments rather than neutral code facts.
@@ -45061,7 +45061,7 @@ Every provider path in `reasons/llm.py` (CLI subprocess, LangChain API, OpenAI R
 `reasons/review.py:parse_review_response` uses `json.JSONDecoder().raw_decode` at each `[` position, the closest existing analog to a delimiter-based detection primitive.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 
-### [ACCEPT] ollama-thinking-strip-is-fragile-precedent
+### [ACCEPTED] ollama-thinking-strip-is-fragile-precedent
 The inline comment in `invoke_model` explicitly labels the ollama `"Thinking...\n"` strip as fragile, which is the same class of string-matching a sentinel-prefix would replace with a prompt-specified canonical token.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 - Rejected: speculative: "fragile precedent" and the sentinel-prefix comparison are design analysis; the inline comment wording is not a durable code invariant.
@@ -45070,7 +45070,7 @@ The inline comment in `invoke_model` explicitly labels the ollama `"Thinking...\
 `reasons_lib/__init__.py` re-exports only what `reasons/__init__.py` stars out; it does not import `reasons.api`, which is why `reasons_lib/api.py` exists separately.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 
-### [ACCEPT] reasons-lib-has-no-sys-modules-aliasing
+### [ACCEPTED] reasons-lib-has-no-sys-modules-aliasing
 No `sys.modules`, `import_module`, `__path__`, or `__getattr__` usage exists in the repository today.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 - Rejected: ephemeral: repo-wide absence "today" can change with any edit
@@ -45083,7 +45083,7 @@ No `sys.modules`, `import_module`, `__path__`, or `__getattr__` usage exists in 
 `packages = ["reasons", "reasons_lib"]` in `pyproject.toml` constrains any compatibility module to those two directories.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 
-### [ACCEPT] sys-modules-alias-in-init-covers-eager-imports
+### [ACCEPTED] sys-modules-alias-in-init-covers-eager-imports
 Registering `reasons_lib.foo` in `sys.modules` inside `reasons_lib/__init__.py` works because the parent package is always imported before its submodules are resolved.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 - Rejected: speculative: proposes hypothetical aliasing behavior rather than an observed code fact
@@ -45108,27 +45108,27 @@ Tag restoration uses `INSERT OR IGNORE`, so DB-only tags are unioned with networ
 Because `save()` snapshots all current rows, removing a tag/source from the in-memory `Network` does not delete it from SQLite on the next save if the node remains in the network.
 - Source: summaries/2026/11/28/topic-tag-source-persistence-invariant.md
 
-### [ACCEPT] wildcard-import-scan-returns-zero-matches
+### [ACCEPTED] wildcard-import-scan-returns-zero-matches
 `find_wildcard_imports` reports `total_count: 0` with an empty `matches` array.
 - Source: summaries/2026/11/28/topic-wildcard-import-inventory.md
 - Rejected: ephemeral: scan-result count snapshot, not a durable codebase invariant.
 
-### [ACCEPT] forge-report-is-diary-update-pipeline
+### [ACCEPTED] forge-report-is-diary-update-pipeline
 `.forge/report.json` records a pipeline named `"diary-update"`, not an import-scanning step.
 - Source: summaries/2026/11/28/topic-wildcard-import-inventory.md
 - Rejected: meta: describes generated forge report metadata rather than codebase behavior.
 
-### [ACCEPT] proposed-entries-contains-seventeen-items
+### [ACCEPTED] proposed-entries-contains-seventeen-items
 `.forge/proposed-entries.json` maps exactly 17 entry paths to hashes, not 30.
 - Source: summaries/2026/11/28/topic-wildcard-import-inventory.md
 - Rejected: ephemeral: exact artifact count changes with any update.
 
-### [ACCEPT] diary-run-accepted-zero-beliefs
+### [ACCEPTED] diary-run-accepted-zero-beliefs
 `.forge/report.json` summary reports `entries: 17`, `proposed: 260`, `accepted: 0`, and `total_beliefs: 201`.
 - Source: summaries/2026/11/28/topic-wildcard-import-inventory.md
 - Rejected: duplicate: duplicates existing accept-beliefs zero-accepted/260/201 beliefs.
 
-### [ACCEPT] wildcard-scan-cannot-confirm-three-missing-matches
+### [ACCEPTED] wildcard-scan-cannot-confirm-three-missing-matches
 No observation contains a 30-entry list or three wildcard hits, so the “three missing matches” premise is unsupported by the provided data.
 - Source: summaries/2026/11/28/topic-wildcard-import-inventory.md
 - Rejected: meta: about limitations of exploration observations, not codebase facts.
@@ -45141,7 +45141,7 @@ Neither `reasons/__init__.py` nor `reasons_lib/__init__.py` defines `__all__`.
 Because `reasons/__init__.py` imports `dataclass` and `field` publicly, `from reasons import *` exposes them through `reasons_lib` as well.
 - Source: summaries/2026/11/28/topic-wildcard-reexport-compat-test.md
 
-### [ACCEPT] no-existing-reasons-lib-parity-tests
+### [ACCEPTED] no-existing-reasons-lib-parity-tests
 Repository search found zero references to `reasons_lib` and zero public-name/parity tests.
 - Source: summaries/2026/11/28/topic-wildcard-reexport-compat-test.md
 - Rejected: duplicate: already covered by alias-shim-has-no-dedicated-tests
@@ -45223,17 +45223,17 @@ For non-OUT markdown claims, `_normalize_markdown` emits exactly one `SL` justif
 **Generated:** 2026-11-28 (batch 2/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] pyproject-declares-cli-and-mcp-entrypoints
+### [ACCEPTED] pyproject-declares-cli-and-mcp-entrypoints
 `pyproject.toml` declares console entry points `reasons.cli:main` and `reasons.mcp_server:main`.
 - Source: summaries/2026/11/28/scan-repo.md
 - Rejected: trivial: standalone packaging declarations are directly visible from pyproject.toml and carry no behavioral invariant.
 
-### [ACCEPT] reasons-cli-main-is-primary-dispatch
+### [ACCEPTED] reasons-cli-main-is-primary-dispatch
 `reasons/cli.py:main` is the primary CLI dispatch that routes user-facing subcommands into core, MCP, import/export, and maintenance operations.
 - Source: summaries/2026/11/28/scan-repo.md
 - Rejected: trivial: primary dispatch is obvious from the `main` function and CLI file structure
 
-### [ACCEPT] reasons-network-is-not-propagation-engine
+### [ACCEPTED] reasons-network-is-not-propagation-engine
 The entry only says this is “likely” and asks to confirm it; it is not an established factual claim.
 - Source: summaries/2026/11/28/scan-repo.md
 
@@ -45245,7 +45245,7 @@ The entry only says this is “likely” and asks to confirm it; it is not an es
 `dir(reasons_lib.api)` lacks only private/dunder names present in `dir(reasons.api)`; the reverse set difference is empty.
 - Source: summaries/2026/11/28/topic-__all__-absent-set.md
 
-### [ACCEPT] no-python-ast-usage-in-scanned-reasons-and-tests
+### [ACCEPTED] no-python-ast-usage-in-scanned-reasons-and-tests
 No `import ast` or `ast.` usage appears in the scanned `reasons/` and `tests/` files.
 - Source: summaries/2026/11/28/topic-ast-dumper-importfrom-serializer.md
 - Rejected: ephemeral: negative grep result is a point-in-time search snapshot, not a durable invariant
@@ -45269,12 +45269,12 @@ No `import ast` or `ast.` usage appears in the scanned `reasons/` and `tests/` f
 The observed `reasons_lib` shims rely solely on star imports; no `__getattr__`, `sys.modules`, or `import_module` dynamic re-export mechanism was found.
 - Source: summaries/2026/11/28/topic-backwards-compatibility-import-tests.md
 
-### [ACCEPT] hash-sources-command-registered-to-cmd-hash-sources
+### [ACCEPTED] hash-sources-command-registered-to-cmd-hash-sources
 The CLI command name `hash-sources` is registered to `cmd_hash_sources` in the command dispatch table.
 - Source: summaries/2026/11/28/topic-cli-hash-sources-call-site.md
 - Rejected: trivial: command-to-handler mapping is obvious from the dispatch table/naming.
 
-### [ACCEPT] cmd-hash-sources-calls-api-hash-sources
+### [ACCEPTED] cmd-hash-sources-calls-api-hash-sources
 The `hash-sources` CLI handler `cmd_hash_sources` delegates to `api.hash_sources` with `force` and the backend kwargs helper.
 - Source: summaries/2026/11/28/topic-cli-hash-sources-call-site.md
 - Rejected: trivial: one-line delegation is obvious from the handler body.
@@ -45322,12 +45322,12 @@ The observed `classify_defeat_reason_types` flow filters on `defeater_type` and 
 Legacy `retract_reason` metadata is still read by `compact`, `export_markdown`, `report_gated`, and CLI code paths outside migration.
 - Source: summaries/2026/11/28/topic-defeater-migration-rollout.md
 
-### [ACCEPT] pytest-config-lacks-filterwarnings-entry
+### [ACCEPTED] pytest-config-lacks-filterwarnings-entry
 `[tool.pytest.ini_options]` in `pyproject.toml` sets only `testpaths` and has no `filterwarnings` entry.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: ephemeral: configuration snapshot that changes with any edit
 
-### [ACCEPT] claude-md-references-reasons-lib-as-compat-shim
+### [ACCEPTED] claude-md-references-reasons-lib-as-compat-shim
 `CLAUDE.md` references `reasons_lib` as the compatibility shim, so package removal also requires updating that guidance.
 - Source: summaries/2026/11/28/topic-deprecation-cycle-strategy.md
 - Rejected: speculative: includes a future action recommendation rather than an observed code fact
@@ -45340,36 +45340,36 @@ The changelog records the `rms` to `reasons` rename but contains no deprecation 
 Because `reasons_lib` is listed in `pyproject.toml`'s package list, deleting the shim also requires removing that package entry to stop shipping it.
 - Source: summaries/2026/11/28/topic-deprecation-removal-plan.md
 
-### [ACCEPT] warnings-warn-search-returned-zero-matches
+### [ACCEPTED] warnings-warn-search-returned-zero-matches
 The observed `warnings\.warn` search returned zero matches.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: point-in-time search result, not a codebase invariant
 
-### [ACCEPT] deprecationwarning-search-returned-zero-matches
+### [ACCEPTED] deprecationwarning-search-returned-zero-matches
 The observed `DeprecationWarning` search returned zero matches.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: point-in-time search result, not a codebase invariant
 
-### [ACCEPT] futurewarning-search-returned-zero-matches
+### [ACCEPTED] futurewarning-search-returned-zero-matches
 The observed `FutureWarning` search returned zero matches.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: point-in-time search result, not a codebase invariant
 
-### [ACCEPT] no-warnings-module-imports-in-searched-code
+### [ACCEPTED] no-warnings-module-imports-in-searched-code
 The observed searches found no `import warnings` or `from warnings import` statements in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: records a one-time search result rather than a durable codebase behavior.
 
-### [ACCEPT] no-unqualified-warn-calls-in-searched-code
+### [ACCEPTED] no-unqualified-warn-calls-in-searched-code
 The observed searches found no bare `warn(` calls in the searched code.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 - Rejected: ephemeral: absence found via search is a point-in-time observation, not a stable invariant.
 
-### [ACCEPT] warning-search-proves-repo-wide-absence
+### [ACCEPTED] warning-search-proves-repo-wide-absence
 The entry itself notes that search scope, aliases, generated code, and non-Python files are unspecified, so a repo-wide negative is not proven.
 - Source: summaries/2026/11/28/topic-deprecation-warning-search.md
 
-### [ACCEPT] api-deprecated-token-is-word-list-not-machinery
+### [ACCEPTED] api-deprecated-token-is-word-list-not-machinery
 The `deprecat` hit in `reasons/api.py` belongs to a vocabulary list containing `outdated`, `fragile`, `brittle`, `hack`, and `workaround`, not to API lifecycle machinery.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 - Rejected: trivial: lexical classification of a grep hit, not a stable API/architecture invariant.
@@ -45378,7 +45378,7 @@ The `deprecat` hit in `reasons/api.py` belongs to a vocabulary list containing `
 `pyproject.toml` declares `requires-python = ">=3.10"`, so the project cannot rely on Python 3.13-only deprecation APIs such as `warnings.deprecated`.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 
-### [ACCEPT] cli-deprecation-markers-are-cli-help-text-only
+### [ACCEPTED] cli-deprecation-markers-are-cli-help-text-only
 Close to existing accepted belief `deprecated-aliases-are-undocumented-cli-only`; proposing it would duplicate the same CLI-only deprecation surface claim.
 - Source: summaries/2026/11/28/topic-deprecation-warning-strategy.md
 
@@ -45396,12 +45396,12 @@ The `dependents` field on `Node` is an epistemic reverse index of nodes whose ju
 `pyproject.toml` explicitly lists only `reasons` and `reasons_lib` under setuptools packages, so a new top-level import package is not shipped unless added there.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 
-### [ACCEPT] dataclass-and-field-leak-into-public-namespace
+### [ACCEPTED] dataclass-and-field-leak-into-public-namespace
 Because `reasons/__init__.py` imports `dataclass` and `field` at module scope and defines no `__all__`, both names are exposed by `from reasons import *` and by the `reasons_lib` shim.
 - Source: summaries/2026/11/28/topic-dir-diff-audit.md
 - Rejected: trivial: direct consequence of visible module imports and absence of __all__
 
-### [ACCEPT] no-github-code-search-tooling
+### [ACCEPTED] no-github-code-search-tooling
 No repository file references `api.github.com`, `search/code`, or `GITHUB_TOKEN`, so no automated cross-repo usage scanner is implemented.
 - Source: summaries/2026/11/28/topic-downstream-code-search.md
 - Rejected: ephemeral: negative repo-wide grep snapshot, not a durable code behavior
@@ -45413,15 +45413,15 @@ No repository file references `api.github.com`, `search/code`, or `GITHUB_TOKEN`
 **Generated:** 2026-11-28 (batch 6/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] local-import-search-proves-deletion-safe
+### [ACCEPTED] local-import-search-proves-deletion-safe
 Duplicate of existing `local-grep-is-not-evidence-for-external-deletion`; a local zero-import-result does not prove external safety.
 - Source: summaries/2026/11/28/topic-downstream-import-scan.md
 
-### [ACCEPT] dunder-and-wildcard-imports-share-grep-blind-spot
+### [ACCEPTED] dunder-and-wildcard-imports-share-grep-blind-spot
 This is a general static-analysis limitation rather than a codebase-specific architectural claim.
 - Source: summaries/2026/11/28/topic-dynamic-import-search.md
 
-### [ACCEPT] expert-suffix-is-naming-convention-only
+### [ACCEPTED] expert-suffix-is-naming-convention-only
 The `-expert` suffix appears only in docstrings, tests, comments, docs, and a `.gitignore` entry; no source logic branches on that suffix.
 - Source: summaries/2026/11/28/topic-expert-agent-naming.md
 - Rejected: trivial: naming/search observation with no behavioral invariant
@@ -45433,7 +45433,7 @@ The `-expert` suffix appears only in docstrings, tests, comments, docs, and a `.
 **Generated:** 2026-11-28 (batch 7/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] github-config-lacks-reasons-lib-migration-guidance
+### [ACCEPTED] github-config-lacks-reasons-lib-migration-guidance
 `.github` contains only `workflows/tests.yml`, with no issue templates, FAQ, migration guide, or support-search result mentioning `reasons_lib`.
 - Source: summaries/2026/11/28/topic-external-downstream-users.md
 - Rejected: ephemeral: point-in-time repo metadata/doc absence snapshot
@@ -45450,7 +45450,7 @@ The `-expert` suffix appears only in docstrings, tests, comments, docs, and a `.
 `format_belief_for_update` renders a `Dependents (N)` section for each belief.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 
-### [ACCEPT] review-justifications-imports-format-belief-for-review-from-review
+### [ACCEPTED] review-justifications-imports-format-belief-for-review-from-review
 `review_justifications.py` imports `format_belief_for_review` from `review.py`, coupling the review modules through that helper.
 - Source: summaries/2026/11/28/topic-forge-propose-review-pipeline.md
 - Rejected: trivial: import relationship is obvious from file structure and is not a durable architecture invariant
@@ -45467,30 +45467,30 @@ The `-expert` suffix appears only in docstrings, tests, comments, docs, and a `.
 The changelog records `reasons_lib.api` before the project renamed from `rms` to `reasons`, making `reasons_lib` the legacy import surface.
 - Source: summaries/2026/11/28/topic-git-history-reasons-lib.md
 
-### [ACCEPT] git-pickaxe-distinguishes-content-mentions-from-path-changes
+### [ACCEPTED] git-pickaxe-distinguishes-content-mentions-from-path-changes
 General Git behavior, not a codebase-specific architectural or behavioral claim.
 - Source: summaries/2026/11/28/topic-git-history-reasons-lib.md
 
-### [ACCEPT] ci-has-no-release-workflow
+### [ACCEPTED] ci-has-no-release-workflow
 `.github/workflows` contains only `tests.yml`; no publish or release workflow is present.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: snapshot of which workflow files currently exist, not a durable codebase invariant
 
-### [ACCEPT] repository-search-finds-no-release-tag-logic
+### [ACCEPTED] repository-search-finds-no-release-tag-logic
 A repository search for `tag|release|pypi` returns zero matches, so no in-tree release/tag automation is observed.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: records a point-in-time search result and absence, not a stable code fact
 
-### [ACCEPT] forge-artifacts-are-not-release-metadata
+### [ACCEPTED] forge-artifacts-are-not-release-metadata
 `.forge/report.json` is a diary-update pipeline report and `.forge/proposed-entries.json` lists generated diary entries, not PyPI/git release data.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 - Rejected: ephemeral: describes current generated artifact contents rather than a durable architecture/API invariant
 
-### [ACCEPT] 0-58-0-appears-only-in-pyproject
+### [ACCEPTED] 0-58-0-appears-only-in-pyproject
 Exact version-specific search result is unstable and not an architectural invariant.
 - Source: summaries/2026/11/28/topic-git-release-tags.md
 
-### [ACCEPT] proposed-entries-json-is-not-a-usage-inventory
+### [ACCEPTED] proposed-entries-json-is-not-a-usage-inventory
 `.forge/proposed-entries.json` tracks doc entries for shims and is not evidence of external `reasons_lib` usage.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 - Rejected: meta: interpretation of an exploration/evidence artifact, not a durable codebase invariant.
@@ -45499,7 +45499,7 @@ Exact version-specific search result is unstable and not an architectural invari
 The `reasons_lib` shim docstring says it is a backwards-compatibility shim and instructs users to `import reasons` instead.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 
-### [ACCEPT] reasons-lib-removal-impact-depends-on-symbol-level-imports
+### [ACCEPTED] reasons-lib-removal-impact-depends-on-symbol-level-imports
 Because shims use `import *` and expose only public canonical names, downstream breakage depends on which specific symbols external code imports, not only which modules it imports.
 - Source: summaries/2026/11/28/topic-github-code-search-for-reasons_lib.md
 - Rejected: speculative: downstream breakage/removal-impact prediction, not an observed code fact.
@@ -45511,43 +45511,43 @@ Because shims use `import *` and expose only public canonical names, downstream 
 **Generated:** 2026-11-28 (batch 8/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] pyproject-is-only-packaging-manifest
+### [ACCEPTED] pyproject-is-only-packaging-manifest
 The repository has no top-level `requirements.txt` or `setup.cfg`; `pyproject.toml` is the only packaging manifest.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 - Rejected: ephemeral: presence/absence of packaging files is a point-in-time repository snapshot.
 
-### [ACCEPT] ftl-reasons-manifest-grep-hits-are-git-metadata-only
+### [ACCEPTED] ftl-reasons-manifest-grep-hits-are-git-metadata-only
 The `grep_ftl_reasons_any_manifest` matches are confined to `.git` metadata, not packaging files that pin `ftl-reasons`.
 - Source: summaries/2026/11/28/topic-github-code-search.md
 - Rejected: ephemeral: grep-match location is a point-in-time search result, not a durable codebase fact.
 
-### [ACCEPT] shim-removal-policy-likely-lives-in-github-labels
+### [ACCEPTED] shim-removal-policy-likely-lives-in-github-labels
 This is a hypothesis about missing server-side metadata, not a factual codebase claim.
 - Source: summaries/2026/11/28/topic-github-issue-labels.md
 
-### [ACCEPT] gitignore-does-not-ignore-package-directories
+### [ACCEPTED] gitignore-does-not-ignore-package-directories
 `.gitignore` does not ignore either `reasons/` or `reasons_lib/`, so default ripgrep ignore rules are not why package searches miss these directories.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 - Rejected: meta: concerns grep/ignore exploration setup, not a codebase invariant.
 
-### [ACCEPT] mcp-server-imports-reasons-api
+### [ACCEPTED] mcp-server-imports-reasons-api
 `reasons/mcp_server.py` imports `reasons.api` directly.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 - Rejected: trivial: import relationships are obvious from file structure/imports.
 
-### [ACCEPT] zero-anchored-result-was-scope-error
+### [ACCEPTED] zero-anchored-result-was-scope-error
 This is a search-invocation diagnosis and duplicates existing search-scope belief `recursive-grep-result-is-search-scope-dependent`.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 
-### [ACCEPT] grep-e-must-be-recursive-and-quoted
+### [ACCEPTED] grep-e-must-be-recursive-and-quoted
 This is general shell-tool guidance, not a codebase-specific architectural claim.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 
-### [ACCEPT] git-grep-only-searches-tracked-files
+### [ACCEPTED] git-grep-only-searches-tracked-files
 This is general `git grep` behavior, not a fact about this codebase’s architecture.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
 
-### [ACCEPT] no-recursive-filesystem-search-in-observed-code
+### [ACCEPTED] no-recursive-filesystem-search-in-observed-code
 Observed recursive helpers traverse belief/dependency graphs, not filesystem trees; no `os.walk`, `glob.glob`, `iglob`, or `rglob` usage was found.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 - Rejected: speculative: negative search result from observed code, not a durable codebase invariant.
@@ -45564,20 +45564,20 @@ The `include_out` flag in `reasons/pg.py` controls inclusion of `OUT` retracted 
 Recursive graph traversals such as `_trace_assumptions_recursive` and `_trace_access_tags_recursive` use a `visited` set as an in-memory cycle guard, not as a filesystem ignore list.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 
-### [ACCEPT] search-sources-consumes-query-db-top-k-format
+### [ACCEPTED] search-sources-consumes-query-db-top-k-format
 Partially duplicates existing CLI-argument contract beliefs and is already covered by the accepted FTS5 database-path claim.
 - Source: summaries/2026/11/28/topic-grep-scope-and-ignore-rules.md
 
-### [ACCEPT] importability-smoke-test-is-absent
+### [ACCEPTED] importability-smoke-test-is-absent
 No file in the repo uses `importlib`, `import_module`, `__import__`, or the word “importability”; the audited importability smoke test is not currently implemented.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 - Rejected: ephemeral: negative audit snapshot that can change immediately if a smoke test is added
 
-### [ACCEPT] import-check-candidate-modules-ambiguous
+### [ACCEPTED] import-check-candidate-modules-ambiguous
 The ambiguity is about missing audit artifacts, not a stable codebase invariant.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 
-### [ACCEPT] optional-extras-gate-audited-imports
+### [ACCEPTED] optional-extras-gate-audited-imports
 Duplicates existing belief `optional-deps-follow-lazy-import-pattern` and related optional-extra contracts.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 
@@ -45587,24 +45587,24 @@ Duplicates existing belief `optional-deps-follow-lazy-import-pattern` and relate
 **Generated:** 2026-11-28 (batch 9/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] reasons-init-imports-dataclass-and-field-at-module-scope
+### [ACCEPTED] reasons-init-imports-dataclass-and-field-at-module-scope
 `reasons/__init__.py` imports `dataclass` and `field` from `dataclasses` at module scope, making them public attributes of the `reasons` package.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 - Rejected: trivial: module-scope import statement is obvious from file contents
 
-### [ACCEPT] reasons-init-missing-all
+### [ACCEPTED] reasons-init-missing-all
 This duplicates the existing belief that `reasons/__init__.py` lacks `__all__` and therefore leaks public names.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 
-### [ACCEPT] reasons-lib-star-import-exposes-dataclass-field
+### [ACCEPTED] reasons-lib-star-import-exposes-dataclass-field
 This duplicates existing beliefs that the shim's star import exposes incidental non-underscore names from the canonical module.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 
-### [ACCEPT] reasons-lib-missing-all
+### [ACCEPTED] reasons-lib-missing-all
 This duplicates existing beliefs that the shim does not declare its own `__all__` and has an implicit public surface.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 
-### [ACCEPT] noqa-comment-runtime-neutrality
+### [ACCEPTED] noqa-comment-runtime-neutrality
 This is a general Python fact rather than a codebase-specific architectural claim.
 - Source: summaries/2026/11/28/topic-import-star-export-semantics.md
 
@@ -45612,19 +45612,19 @@ This is a general Python fact rather than a codebase-specific architectural clai
 The `reasons_lib` package is the backwards-compatibility alias retained from the `rms` to `reasons` rename.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 
-### [ACCEPT] reasons-lib-backwards-compat-role
+### [ACCEPTED] reasons-lib-backwards-compat-role
 This duplicates the existing belief that `reasons_lib` exists for backwards compatibility.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 
-### [ACCEPT] pyproject-packages-both-at-version-pin
+### [ACCEPTED] pyproject-packages-both-at-version-pin
 This duplicates existing packaging beliefs and relies on an unstable exact version pin.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 
-### [ACCEPT] reasons-lib-no-removal-language
+### [ACCEPTED] reasons-lib-no-removal-language
 This is a negative search result and duplicates existing beliefs that the shim emits no deprecation warning or removal marker.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 
-### [ACCEPT] reasons-lib-grep-zero
+### [ACCEPTED] reasons-lib-grep-zero
 This is a search-specific observation and duplicates existing beliefs that code references to `reasons_lib` are absent from its own files.
 - Source: summaries/2026/11/28/topic-issue-tracker-reasons-lib.md
 
@@ -45644,11 +45644,11 @@ The Merkle memoization cache is keyed only by `node_id` and does not include tex
 `verify_all` creates a fresh Merkle cache per verification pass and recomputes current hashes for comparison against stored hashes.
 - Source: summaries/2026/11/28/topic-merkle-cache-semantics.md
 
-### [ACCEPT] network-write-context-refreshes-cache
+### [ACCEPTED] network-write-context-refreshes-cache
 This duplicates existing beliefs that write contexts bypass or refresh the network cache and update it only after successful writes.
 - Source: summaries/2026/11/28/topic-merkle-cache-semantics.md
 
-### [ACCEPT] check-stale-imports-network-with-relative-import
+### [ACCEPTED] check-stale-imports-network-with-relative-import
 `reasons/check_stale.py` imports `Network` using the package-relative form `from .network import Network`.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 - Rejected: trivial: import-statement detail is obvious from file structure/imports
@@ -45661,23 +45661,23 @@ This duplicates existing beliefs that write contexts bypass or refresh the netwo
 `reasons/import_beliefs.py` parses markdown beliefs and calls `network.add_node` directly without resolving Python module names.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 
-### [ACCEPT] dynamic-imports-are-os-only-in-tests
+### [ACCEPTED] dynamic-imports-are-os-only-in-tests
 This is a search artifact in test helpers, not a production architectural invariant.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 
-### [ACCEPT] relative-source-resolution-test-coverage
+### [ACCEPTED] relative-source-resolution-test-coverage
 This is a test-location detail rather than a codebase behavior claim.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 
-### [ACCEPT] node-tags-and-access-tags-are-parallel-systems
+### [ACCEPTED] node-tags-and-access-tags-are-parallel-systems
 The entry states this only in its title and provides no explanatory content or evidence.
 - Source: summaries/2026/11/28/topic-node-tags-vs-access-tags.md
 
-### [ACCEPT] access-tags-are-stored-in-node-metadata
+### [ACCEPTED] access-tags-are-stored-in-node-metadata
 The entry mentions `metadata["access_tags"]` in the title but provides no details about storage or behavior.
 - Source: summaries/2026/11/28/topic-node-tags-vs-access-tags.md
 
-### [ACCEPT] tag-distinction-required-before-auth-visibility
+### [ACCEPTED] tag-distinction-required-before-auth-visibility
 This is a recommendation about future work, not a testable codebase invariant.
 - Source: summaries/2026/11/28/topic-node-tags-vs-access-tags.md
 
@@ -45687,26 +45687,26 @@ This is a recommendation about future work, not a testable codebase invariant.
 **Generated:** 2026-11-28 (batch 10/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] forge-proposed-entries-are-not-consumer-evidence
+### [ACCEPTED] forge-proposed-entries-are-not-consumer-evidence
 `.forge/proposed-entries.json` lists documentation/proposal entry paths and does not constitute import evidence from sibling services.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 - Rejected: meta: evaluates exploration evidence artifacts, not codebase behavior
 
-### [ACCEPT] reasons-lib-pyproject-packaging
+### [ACCEPTED] reasons-lib-pyproject-packaging
 Duplicates existing packaging belief that `reasons_lib` is included in the distributed package; the exact pyproject line is also unstable.
 - Source: summaries/2026/11/28/topic-org-wide-code-search.md
 
-### [ACCEPT] reasons-init-defines-no-all-or-lazy-attr-hooks
+### [ACCEPTED] reasons-init-defines-no-all-or-lazy-attr-hooks
 `reasons/__init__.py` defines no `__all__`, `__getattr__`, or `__dir__`, so submodule names are not published through package-level lazy lookup.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: trivial: file-structure absence directly visible in __init__.py
 
-### [ACCEPT] reasons-init-does-not-eagerly-import-submodules
+### [ACCEPTED] reasons-init-does-not-eagerly-import-submodules
 The only import in `reasons/__init__.py` is `dataclasses`; submodules such as `api`, `cli`, and `mcp_server` are not eagerly loaded.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: trivial: import-list observation directly visible from file structure
 
-### [ACCEPT] from-reasons-import-submodule-uses-cpython-fallback
+### [ACCEPTED] from-reasons-import-submodule-uses-cpython-fallback
 `from reasons import api` and `from reasons import cli` succeed via CPython's implicit submodule import fallback, not via a package-level `__getattr__`.
 - Source: summaries/2026/11/28/topic-pep-562-lazy-submodule-loading.md
 - Rejected: trivial: standard Python import fallback, not a durable project invariant
@@ -45747,7 +45747,7 @@ The only import in `reasons/__init__.py` is `dataclasses`; submodules such as `a
 The refusal phrase "I don't have enough beliefs in the network to answer this question." appears verbatim in `ASK_PROMPT`, `FINAL_ASK_PROMPT`, and `SIMPLE_ASK_PROMPT`, creating drift risk.
 - Source: summaries/2026/11/28/topic-prompt-parser-contract-tests.md
 
-### [ACCEPT] extract-tool-call-rejects-multiline-json
+### [ACCEPTED] extract-tool-call-rejects-multiline-json
 Duplicates existing beliefs `ask-uses-text-based-tool-protocol` and `tool-calls-are-text-parsed-today`.
 - Source: summaries/2026/11/28/topic-prompt-parser-contract-tests.md
 
@@ -45757,7 +45757,7 @@ Duplicates existing beliefs `ask-uses-text-based-tool-protocol` and `tool-calls-
 **Generated:** 2026-11-28 (batch 11/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] observed-init-wildcard-export-set-is-five-names
+### [ACCEPTED] observed-init-wildcard-export-set-is-five-names
 For the two observed `__init__.py` files only, the fallback non-underscore wildcard export set is `dataclass`, `field`, `Justification`, `Node`, and `Nogood`.
 - Source: summaries/2026/11/28/topic-public-api-snapshot.md
 - Rejected: ephemeral: point-in-time snapshot of specific export names in two observed __init__.py files that changes with any edit
@@ -45782,7 +45782,7 @@ The only implemented search surface in `reasons` is local SQLite FTS5 over docum
 The `ftl-reasons/<version>` generator string format is asserted by tests, including metadata and export-card tests.
 - Source: summaries/2026/11/28/topic-pypi-dependents-audit.md
 
-### [ACCEPT] cmd-search-sources-accepts-query-db-top-k-format
+### [ACCEPTED] cmd-search-sources-accepts-query-db-top-k-format
 The CLI search handler `cmd_search_sources(args)` consumes `query`, `db`, `top_k`, and `format` arguments.
 - Source: summaries/2026/11/28/topic-pypi-dependents-audit.md
 - Rejected: trivial: basic CLI handler signature and argument consumption.
@@ -45793,23 +45793,23 @@ The CLI search handler `cmd_search_sources(args)` consumes `query`, `db`, `top_k
 **Generated:** 2026-11-28 (batch 12/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] reasons-lib-is-a-compatibility-facade
+### [ACCEPTED] reasons-lib-is-a-compatibility-facade
 Duplicate of existing shim beliefs that `reasons_lib` modules are pure star-import re-exports.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
-### [ACCEPT] reasons-lib-has-zero-internal-consumers
+### [ACCEPTED] reasons-lib-has-zero-internal-consumers
 Conflicts with existing accepted beliefs that internal `reasons/` modules and test files import through `reasons_lib`.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
-### [ACCEPT] reasons-lib-is-published
+### [ACCEPTED] reasons-lib-is-published
 Duplicate of existing packaged-compatibility-surface beliefs.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
-### [ACCEPT] reasons-lib-deletion-requires-deprecation
+### [ACCEPTED] reasons-lib-deletion-requires-deprecation
 Duplicate of existing beliefs that local grep is insufficient and external dependents must be checked before removal.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
-### [ACCEPT] tests-bypass-reasons-lib
+### [ACCEPTED] tests-bypass-reasons-lib
 False or incomplete: one conftest import does not show the suite bypasses `reasons_lib`, and existing beliefs record many tests importing through the shim.
 - Source: summaries/2026/11/28/topic-pypi-dependents-of-ftl-reasons.md
 
@@ -45825,7 +45825,7 @@ The PyPI distribution is `ftl-reasons` while the import root is `reasons`, so re
 `_get_generator()` populates export metadata with `ftl-reasons/<version>`, identifying artifacts produced by this package.
 - Source: summaries/2026/11/28/topic-pypi-reverse-dependencies.md
 
-### [ACCEPT] no-py-typed-marker
+### [ACCEPTED] no-py-typed-marker
 No `py.typed` marker is present for `reasons` or `reasons_lib`, so installed-wheel consumers will be treated as untyped by type checkers.
 - Source: summaries/2026/11/28/topic-pyright-strict-run.md
 - Rejected: trivial: absence of a marker file is a file-structure fact.
@@ -45837,19 +45837,19 @@ No `py.typed` marker is present for `reasons` or `reasons_lib`, so installed-whe
 **Generated:** 2026-11-28 (batch 13/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] reasons-lib-shims-lack-dynamic-forwarding
+### [ACCEPTED] reasons-lib-shims-lack-dynamic-forwarding
 Duplicate of existing `star-import-is-time-bound-copy-not-live-proxy`; no dynamic forwarding is the same invariant.
 - Source: summaries/2026/11/28/topic-python-import-star-and-patching.md
 
-### [ACCEPT] reasons-lib-remains-packaged
+### [ACCEPTED] reasons-lib-remains-packaged
 Duplicate of existing `pyproject-binds-release-to-both-packages`.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-policy.md
 
-### [ACCEPT] reasons-lib-has-no-formal-deprecation
+### [ACCEPTED] reasons-lib-has-no-formal-deprecation
 Duplicate of existing `reasons-lib-transitional-status-is-undeprecated-at-runtime`.
 - Source: summaries/2026/11/28/topic-reasons-lib-deprecation-policy.md
 
-### [ACCEPT] reasons-lib-importer-grep-zero
+### [ACCEPTED] reasons-lib-importer-grep-zero
 Duplicate of existing `reasons-lib-has-no-internal-consumers` / `reasons_lib-has-no-internal-dependents`.
 - Source: summaries/2026/11/28/topic-reasons-lib-git-history.md
 
@@ -45860,27 +45860,27 @@ Duplicate of existing `reasons-lib-has-no-internal-consumers` / `reasons_lib-has
 **Generated:** 2026-11-28 (batch 14/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] dynamic-import-scan-finds-only-os-imports
+### [ACCEPTED] dynamic-import-scan-finds-only-os-imports
 The observed dynamic-import scan found only three `__import__` uses, all `__import__("os")` in `tests/test_pg_dispatch.py`; none load `reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-lib-runtime-imports.md
 - Rejected: ephemeral: records a point-in-time scan result and specific count.
 
-### [ACCEPT] reasons-lib-recursive-walk-returns-33-python-files
+### [ACCEPTED] reasons-lib-recursive-walk-returns-33-python-files
 A recursive walk of `reasons_lib/` returned 33 `.py` entries, all of type `file`.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-enumeration.md
 - Rejected: ephemeral: specific file count changes with any edit.
 
-### [ACCEPT] reasons-lib-directory-is-flat
+### [ACCEPTED] reasons-lib-directory-is-flat
 The observed `reasons_lib/` listing is flat, so `reasons_lib/*.py` and a recursive walk currently produce the same file set.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-enumeration.md
 - Rejected: trivial: file-layout observation obvious from directory listing.
 
-### [ACCEPT] from-reasons-grep-must-allow-whitespace
+### [ACCEPTED] from-reasons-grep-must-allow-whitespace
 A `from reasons` audit must allow whitespace after `reasons`, as in `from reasons import *`, not only a literal dot, or it will miss the shim in `reasons_lib/__init__.py`.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: meta: audit/grep methodology, not codebase behavior.
 
-### [ACCEPT] import-reasons-dotted-form-requires-separate-search
+### [ACCEPTED] import-reasons-dotted-form-requires-separate-search
 The repo contains `import reasons.llm as llm_module` in `tests/test_llm.py`, so `from reasons` searches alone miss dotted `import reasons.*` forms.
 - Source: summaries/2026/11/28/topic-reasons-lib-shim-import-audit.md
 - Rejected: meta: search-methodology note, not a durable code invariant.
@@ -45893,12 +45893,12 @@ The repo contains `import reasons.llm as llm_module` in `tests/test_llm.py`, so 
 For `import reasons_lib.api`, `sys.modules["reasons_lib.api"]` is the physical `reasons_lib/api.py` shim, while its exported symbols originate from `reasons/api.py`.
 - Source: summaries/2026/11/28/topic-reasons-lib-submodule-compatibility.md
 
-### [ACCEPT] reasons-merkle-module-defines-hash-and-verify-functions
+### [ACCEPTED] reasons-merkle-module-defines-hash-and-verify-functions
 Canonical `reasons/merkle.py` defines functions including `compute_text_hash`, `compute_merkle_hash`, `verify_all`, and `backfill_hashes`.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: trivial: just lists visible function names without an API contract or behavioral invariant
 
-### [ACCEPT] reasons-lib-coverage-audit-requires-full-package-enumeration
+### [ACCEPTED] reasons-lib-coverage-audit-requires-full-package-enumeration
 Verifying one-to-one `reasons_lib` shim coverage requires full module listings for both packages plus canonical modules' contents/`__all__`; the observed `__init__`, `api`, and `cli` shims are insufficient.
 - Source: summaries/2026/11/28/topic-reasons-package-layout.md
 - Rejected: meta: about the audit/exploration process rather than a codebase fact
@@ -45910,26 +45910,26 @@ Verifying one-to-one `reasons_lib` shim coverage requires full module listings f
 **Generated:** 2026-11-28 (batch 15/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] reasons-lib-recursive-tree-is-flat-33-file-entries
+### [ACCEPTED] reasons-lib-recursive-tree-is-flat-33-file-entries
 The `reasons_lib` recursive tree contains 33 file entries directly under `reasons_lib/` and no nested package-directory paths.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: ephemeral: fixed file count snapshot that changes with edits
 
-### [ACCEPT] reasons-lib-dynamic-loading-scans-empty
+### [ACCEPTED] reasons-lib-dynamic-loading-scans-empty
 Repository scans found zero matches for `importlib`, `pkgutil`, `__path__`, or `__submodules__`, so no dynamic `reasons_lib` submodule discovery was observed.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: meta: negative repository-scan result about exploration methodology, not a stable codebase fact.
 
-### [ACCEPT] recursive-tree-does-not-prove-external-or-hidden-module-absence
+### [ACCEPTED] recursive-tree-does-not-prove-external-or-hidden-module-absence
 The recursive tree only covers ordinary repository source files; proving absence of hidden, generated, symlinked, native-extension, or externally installed `reasons_lib` modules requires a raw filesystem or VCS listing.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 - Rejected: meta: commentary on what the exploration method cannot prove, not a codebase invariant.
 
-### [ACCEPT] packaging-list-omits-reasons-lib-subpackages
+### [ACCEPTED] packaging-list-omits-reasons-lib-subpackages
 Duplicate of existing beliefs that pyproject uses an explicit top-level package list and packages `reasons` and `reasons_lib`.
 - Source: summaries/2026/11/28/topic-reasons-package-module-inventory.md
 
-### [ACCEPT] pg-imports-private-stop-word-constants-from-api
+### [ACCEPTED] pg-imports-private-stop-word-constants-from-api
 `reasons/pg.py` imports `_STOP_WORDS` and `_TOPIC_STOP_WORDS` from `reasons.api`, making those private constants cross-module dependencies inside the canonical package.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 - Rejected: trivial: this is a plain import fact visible directly from the module's import statements.
@@ -45938,7 +45938,7 @@ Duplicate of existing beliefs that pyproject uses an explicit top-level package 
 Because `reasons/__init__.py` imports `dataclass` and `field` at module scope and defines no `__all__`, the wildcard import in `reasons_lib/__init__.py` also exposes `reasons_lib.dataclass` and `reasons_lib.field`.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 
-### [ACCEPT] reasons-lib-shim-does-not-propagate-all
+### [ACCEPTED] reasons-lib-shim-does-not-propagate-all
 Duplicate of existing beliefs that the shim does not copy or redeclare the canonical module's `__all__`.
 - Source: summaries/2026/11/28/topic-reasons-versus-reasons-lib-divergence.md
 
@@ -45946,27 +45946,27 @@ Duplicate of existing beliefs that the shim does not copy or redeclare the canon
 The `reasons_lib/__init__.py` and `reasons_lib/api.py` docstrings explicitly tell callers to use `import reasons` or `from reasons.api` instead.
 - Source: summaries/2026/11/28/topic-reasons-vs-reasons-lib-api-surface.md
 
-### [ACCEPT] claude-md-and-changelog-disagree-on-reasons-lib-role
+### [ACCEPTED] claude-md-and-changelog-disagree-on-reasons-lib-role
 Current `CLAUDE.md` calls `reasons_lib` a backwards-compat shim, while `CHANGELOG.md` describes `reasons_lib.api` as the historical Python API layer.
 - Source: summaries/2026/11/28/topic-reasons-vs-reasons-lib-api-surface.md
 - Rejected: ephemeral: compares point-in-time documentation wording, not a durable code invariant.
 
-### [ACCEPT] forge-proposed-entries-lists-markdown-diary-paths
+### [ACCEPTED] forge-proposed-entries-lists-markdown-diary-paths
 `.forge/proposed-entries.json` contains markdown diary/proposal paths such as `entries/2026/04/23/reasons_lib-api.md`, not Python module files.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: ephemeral: describes mutable contents/examples in a JSON file, not a stable codebase fact.
 
-### [ACCEPT] reasons-lib-runtime-importability-unverified-by-source-tree
+### [ACCEPTED] reasons-lib-runtime-importability-unverified-by-source-tree
 Observed source files prove `reasons_lib/api.py` and `reasons_lib/network.py` exist, but no import test or wheel build confirms they are runtime-importable in an installed package.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: speculative: reports absence of import/build verification evidence rather than an observed runtime contract.
 
-### [ACCEPT] dotted-grep-cannot-detect-slash-path-module-files
+### [ACCEPTED] dotted-grep-cannot-detect-slash-path-module-files
 A grep for dotted references like `reasons_lib\.(api|network)\b` cannot detect the existence of files named `reasons_lib/api.py` or `reasons_lib/network.py`.
 - Source: summaries/2026/11/28/topic-reasons_lib-public-surface.md
 - Rejected: trivial: obvious grep/search-tool limitation, not a codebase behavior or invariant.
 
-### [ACCEPT] ci-has-no-version-or-release-logic
+### [ACCEPTED] ci-has-no-version-or-release-logic
 `.github/workflows/tests.yml` contains zero matches for `version|bump|CHANGELOG|pyproject|forge`, so CI has no observed version-consistency, changelog-generation, release, or forge-run step.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 - Rejected: speculative: zero keyword matches do not establish the absence of release/version logic; it is an evidence-gap claim.
@@ -45975,7 +45975,7 @@ A grep for dotted references like `reasons_lib\.(api|network)\b` cannot detect t
 `CHANGELOG.md` is manually maintained with Keep-a-Changelog-style version headers and has no towncrier/generator setup or `Unreleased` section drained by CI.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 
-### [ACCEPT] 0-11-0-has-no-documentation
+### [ACCEPTED] 0-11-0-has-no-documentation
 Exact missing-version history is unstable trivia rather than a codebase invariant; the absence of a `0.11.0` header does not by itself change how developers work in the code.
 - Source: summaries/2026/11/28/topic-release-process-and-versioning.md
 
@@ -45994,12 +45994,12 @@ Exact missing-version history is unstable trivia rather than a codebase invarian
 The 0.3.0 changelog attributes the `rms`→`reasons` rename to a 5pp LLM accuracy improvement in an ablation study and does not cite a shim issue/PR.
 - Source: summaries/2026/11/28/topic-rename-commit-history.md
 
-### [ACCEPT] runtime-deprecation-warning-emission-absent
+### [ACCEPTED] runtime-deprecation-warning-emission-absent
 Scanned modules, tests, and config contain zero `warnings.warn` calls and zero `DeprecationWarning` references.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: zero-count scan snapshot changes with any edit
 
-### [ACCEPT] deprecation-behavior-is-not-test-covered
+### [ACCEPTED] deprecation-behavior-is-not-test-covered
 No tests use `pytest.warns`, `warnings.catch_warnings`, or `filterwarnings`, so no test enforces or suppresses deprecation warnings.
 - Source: summaries/2026/11/28/topic-repo-wide-deprecation-policy.md
 - Rejected: ephemeral: absence of warning-test patterns is a point-in-time test-suite scan, not a durable invariant
@@ -46008,7 +46008,7 @@ No tests use `pytest.warns`, `warnings.catch_warnings`, or `filterwarnings`, so 
 `get_cost_summary()` is the accessor for accumulated LLM cost; any surfaced gateway cost field must derive from that summary.
 - Source: summaries/2026/11/28/topic-rits-gateway-configuration.md
 
-### [ACCEPT] no-rms-compat-shim-exists
+### [ACCEPTED] no-rms-compat-shim-exists
 A `\brms\b` scan of Python files returns zero matches and there is no `rms` shim analogous to `reasons_lib`, so `import rms` fails against current versions.
 - Source: summaries/2026/11/28/topic-rms-to-reasons rename history.md
 - Rejected: ephemeral: zero-match grep is a point-in-time search artifact; the durable no-rms-alias fact is covered by reasons-lib-shim-protects-only-reasons-lib-path
@@ -46024,12 +46024,12 @@ The `reasons_lib` shim re-exports `reasons` to preserve the `reasons_lib` import
 **Generated:** 2026-11-28 (batch 17/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] search-cli-command-is-cmd-search-sources
+### [ACCEPTED] search-cli-command-is-cmd-search-sources
 The CLI search entry point is named `cmd_search_sources`, not `search_sources`; an exact-symbol search for `search_sources` misses it.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 - Rejected: trivial: entry-point naming is directly visible from function definitions
 
-### [ACCEPT] exact-symbol-search-misses-prefix-variants
+### [ACCEPTED] exact-symbol-search-misses-prefix-variants
 An exact symbol lookup for `search_sources` returns zero even though `search_source_chunks` and `cmd_search_sources` exist, so exact-name search misses longer or differently pluralized identifiers.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 - Rejected: meta: search-index coverage note about exploration tooling, not codebase behavior
@@ -46038,12 +46038,12 @@ An exact symbol lookup for `search_sources` returns zero even though `search_sou
 `tests/test_mcp_server.py` calls `mcp_server.search("true")` and asserts non-empty results, confirming an MCP search method exists in `reasons.mcp_server`.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 
-### [ACCEPT] reasons-lib-search-requires-toml-and-markdown-globs
+### [ACCEPTED] reasons-lib-search-requires-toml-and-markdown-globs
 A complete search for `reasons_lib` must include TOML and Markdown because the string appears in `pyproject.toml` and `CLAUDE.md`, not only in Python files.
 - Source: summaries/2026/11/28/topic-search-scope-content-vs-paths.md
 - Rejected: meta: Describes search/exploration methodology and where a string appears in docs/config, not a durable codebase behavior.
 
-### [ACCEPT] shim-import-check-requires-ast
+### [ACCEPTED] shim-import-check-requires-ast
 Verifying that each `reasons_lib` shim imports its matching `reasons` module requires AST import extraction; regex/grep produced contradictory zero results.
 - Source: summaries/2026/11/28/topic-shim-completeness-script.md
 - Rejected: meta: About the verification tooling/methodology (AST vs grep), not a codebase fact.
@@ -46052,24 +46052,24 @@ Verifying that each `reasons_lib` shim imports its matching `reasons` module req
 No `import_module`, `importlib`, `__import__`, or entry-point mechanism in the repo resolves the module string `reasons_lib`; the only dynamic imports are `importlib.metadata.version` and a test-only `__import__("os")`.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 
-### [ACCEPT] reasons-lib-shims-lack-deprecation-warning
+### [ACCEPTED] reasons-lib-shims-lack-deprecation-warning
 Duplicates the existing accepted belief that `reasons_lib` shims emit no deprecation warning.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 
-### [ACCEPT] external-usage-invisible-to-repo-grep
+### [ACCEPTED] external-usage-invisible-to-repo-grep
 Duplicates the existing belief that local grep cannot prove external consumers do not exist.
 - Source: summaries/2026/11/28/topic-shim-dead-code-audit.md
 
-### [ACCEPT] test-api-imports-canonical-api-and-storage
+### [ACCEPTED] test-api-imports-canonical-api-and-storage
 The observed `tests/test_api.py` imports `from reasons import api` and `from reasons.storage import Storage`, bypassing the `reasons_lib` shims for those symbols.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 - Rejected: trivial: Bare import statement visible directly from file structure.
 
-### [ACCEPT] reasons-lib-includes-six-named-shims
+### [ACCEPTED] reasons-lib-includes-six-named-shims
 Duplicates existing accepted beliefs that `reasons_lib` contains per-module mirror shim files.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 
-### [ACCEPT] reasons-lib-directory-has-33-entries
+### [ACCEPTED] reasons-lib-directory-has-33-entries
 The exact directory-entry count is unstable and not needed for code comprehension.
 - Source: summaries/2026/11/28/topic-shim-inventory.md
 
@@ -46079,12 +46079,12 @@ The exact directory-entry count is unstable and not needed for code comprehensio
 **Generated:** 2026-11-28 (batch 18/19)
 **Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 
-### [ACCEPT] no-observed-sphinx-autosummary-config
+### [ACCEPTED] no-observed-sphinx-autosummary-config
 The observed repository files contain no autosummary directives or Sphinx config settings enabling autodoc/autosummary.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 - Rejected: trivial: absence of Sphinx/autosummary config is an obvious negative observation from file structure, not a durable architecture invariant or API contract
 
-### [ACCEPT] no-duplicate-object-warning-strings-observed
+### [ACCEPTED] no-duplicate-object-warning-strings-observed
 Absence of duplicate-object warning text in search results is an observation artifact, not a stable codebase claim.
 - Source: summaries/2026/11/28/topic-sphinx-autosummary-config.md
 
@@ -46096,12 +46096,12 @@ Absence of duplicate-object warning text in search results is an observation art
 Observed code in `reasons/storage.py` and `reasons/api.py` contains no guard against SQLite’s variable-count limit for the dynamic `IN` clause.
 - Source: summaries/2026/11/28/topic-sqlite-variable-limit.md
 
-### [ACCEPT] default-storage-uses-sqlite-driver
+### [ACCEPTED] default-storage-uses-sqlite-driver
 `reasons/storage.py` uses `sqlite3.connect`, so API queries routed through `Storage` are subject to SQLite parameter limits.
 - Source: summaries/2026/11/28/topic-sqlite-variable-limit.md
 - Rejected: trivial: use of sqlite3.connect is obvious from imports in storage.py
 
-### [ACCEPT] pg-backend-uses-psycopg-v3
+### [ACCEPTED] pg-backend-uses-psycopg-v3
 `reasons/pg.py` uses psycopg v3, so raw `IN` clauses built with `%s` placeholders are subject to psycopg/protocol parameter caps.
 - Source: summaries/2026/11/28/topic-sqlite-variable-limit.md
 - Rejected: trivial: use of psycopg v3 is obvious from imports in pg.py
@@ -46110,7 +46110,7 @@ Observed code in `reasons/storage.py` and `reasons/api.py` contains no guard aga
 The `range(0, len(ids), batch_size)` loops in `contradictions.py` and `propose_update.py` chunk LLM calls, not SQL `IN` construction.
 - Source: summaries/2026/11/28/topic-sqlite-variable-limit.md
 
-### [ACCEPT] reasons-lib-noqa-suppresses-wildcard-import-warnings
+### [ACCEPTED] reasons-lib-noqa-suppresses-wildcard-import-warnings
 The star import in `reasons_lib/__init__.py` carries `# noqa: F401,F403`, suppressing lint warnings for unused and wildcard imports.
 - Source: summaries/2026/11/28/topic-star-import-and-all-exports.md
 - Rejected: trivial: lint-suppression comment is an obvious implementation detail
@@ -46127,12 +46127,12 @@ Functions re-exported through `reasons_lib` retain their original `reasons.*` mo
 A verification verdict of `STALE` is consumed by `api.py` as a retraction trigger, not stored as a persisted node truth value.
 - Source: summaries/2026/11/28/topic-status-enum-definitions.md
 
-### [ACCEPT] proposal-stale-status-is-separate-lifecycle-state
+### [ACCEPTED] proposal-stale-status-is-separate-lifecycle-state
 Proposal status `"stale"` in `mcp_server.py`/`cli.py` is a separate proposal-lifecycle state for proposals that were not applied.
 - Source: summaries/2026/11/28/topic-status-enum-definitions.md
 - Rejected: duplicate: stale as the not-applied lifecycle outcome is already covered by accept-proposal-stale-is-normal-outcome and accept-proposal-returns-stale-not-raises-on-drift.
 
-### [ACCEPT] markdown-stale-is-alias-for-out-retracted
+### [ACCEPTED] markdown-stale-is-alias-for-out-retracted
 This duplicates existing round-trip/staleness beliefs about `[STALE]` mapping to retracted/OUT nodes with stale reasons.
 - Source: summaries/2026/11/28/topic-status-enum-definitions.md
 
@@ -46159,7 +46159,7 @@ The observed LLM code has no refusal-detection mechanism; no transport requests 
 `_invoke_api`, `_invoke_openai`, and `resolve_model_cmd` do not pass response-format, JSON-schema, or stop-sequence parameters; CLI `--output-format json` is only the CLI envelope.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 
-### [ACCEPT] ollama-output-bypasses-parse-cli-json
+### [ACCEPTED] ollama-output-bypasses-parse-cli-json
 The ollama branch of `invoke_model` returns raw output before `_parse_cli_json`, so it has no shared JSON-envelope parsing layer.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 - Rejected: duplicate: Already covered by existing `llm-layer-returns-raw-text` / `_invoke_api-returns-content-unchecked`.
@@ -46168,7 +46168,7 @@ The ollama branch of `invoke_model` returns raw output before `_parse_cli_json`,
 The repo contains no `sys.modules`, custom `__path__`, `__getattr__`, `ModuleType`, or `import_module` aliasing code; `reasons_lib` compatibility is file-based only.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 
-### [ACCEPT] reasons-lib-child-shims-are-manually-maintained-files
+### [ACCEPTED] reasons-lib-child-shims-are-manually-maintained-files
 This duplicates existing beliefs that `reasons_lib` contains per-module shim files and that package `__init__` alone does not expose child modules.
 - Source: summaries/2026/11/28/topic-sys-modules-submodule-aliasing.md
 
@@ -46192,7 +46192,7 @@ Because `save()` snapshots all current tags and sources before clearing, a tag o
 `Storage.save` does not add restored DB-only tags or sources to the passed `Network`; they remain SQLite-side only.
 - Source: summaries/2026/11/28/topic-tag-source-persistence-invariant.md
 
-### [ACCEPT] storage-save-prefixes-access-tags
+### [ACCEPTED] storage-save-prefixes-access-tags
 `Storage.save` writes metadata `access_tags` as `access:<tag>` and metadata `tags` as raw tags.
 - Source: summaries/2026/11/28/topic-tag-source-persistence-invariant.md
 - Rejected: duplicate: already covered by access-tags-are-prefixed
@@ -46201,14 +46201,820 @@ Because `save()` snapshots all current tags and sources before clearing, a tag o
 `node_tags` and `node_sources` reference `nodes(id)` and `PRAGMA foreign_keys=ON` is enabled, so rows cannot survive for node IDs absent from the rebuilt `nodes` table.
 - Source: summaries/2026/11/28/topic-tag-source-persistence-invariant.md
 
-### [ACCEPT] reasons-lib-parity-test-must-control-api-import-order
+### [ACCEPTED] reasons-lib-parity-test-must-control-api-import-order
 A public-name parity test between `reasons` and `reasons_lib` must control whether `reasons.api` was imported, because that import binds `api` onto `reasons` and can change the wildcard-export surface.
 - Source: summaries/2026/11/28/topic-wildcard-reexport-compat-test.md
 - Rejected: speculative: prescribes test design rather than stating an observed codebase invariant
 
-### [ACCEPT] test-api-import-binds-reasons-api-attribute
+### [ACCEPTED] test-api-import-binds-reasons-api-attribute
 `tests/test_api.py` imports `from reasons import api`, binding an `api` attribute on the `reasons` package during test collection.
 - Source: summaries/2026/11/28/topic-wildcard-reexport-compat-test.md
 - Rejected: trivial: import-statement side effect obvious from the test file; not a durable architecture/API invariant.
 
+
+
+---
+
+**Generated:** 2026-11-29 (parsed from ## Beliefs sections)
+**Source:** 23 summary files
+
+### [ACCEPTED] newest-strategy-compares-updated-at-lexicographically
+The `newest` merge strategy resolves conflicts by string-comparing `ours.updated_at` vs `theirs.updated_at`, keeping theirs only when `theirs_ts > ours_ts` and otherwise keeping ours (ties and missing timestamps favor ours).
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] updated-at-is-not-a-conflict-detection-field
+A differing `updated_at` alone does not create a merge conflict; conflicts are detected only on `text`, `truth_value`, `justifications`, and `metadata`, while `updated_at` is used solely as the tiebreaker for the `newest` strategy.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] merge-result-counters-partition-resolved-conflicts
+`merge_networks` reports `resolved` alongside mutually exclusive `kept_ours` / `kept_theirs` counters, so the tests assert `resolved == 1` together with exactly one of the keep counters.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] add-node-populates-updated-at-for-newest-comparisons
+The `add_node` API sets `updated_at` to a real current timestamp, which is what lets the `newest` tests establish an "ours is newer" baseline (theirs backdated to `2000-01-01` and future-dated to `2099-01-01`).
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] newest-strategy-tests-use-export-mutate-reimport-roundtrip
+The tests build "theirs" data by exporting the local network, mutating the node's `text` and `updated_at` in the exported dict, writing it to a temp JSON file, then merging that file back — so both directions of the `newest` branch are exercised end-to-end through the public API.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] sync-status-compares-export-against-file
+`sync_status` computes its diff by calling `export_network` on the DB and comparing the resulting `nodes` dict against the `nodes` dict parsed from a `network.json` file; it never queries storage tables directly for the comparison.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] compute-sync-diff-reports-single-field-per-node
+`_compute_sync_diff` assigns each differing node exactly one change category using an `elif` priority chain: `text` > `truth_value` > `metadata` > `other` (the last being any residual difference caught by `json.dumps(..., sort_keys=True)`).
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] sync-status-output-schema
+`sync_status` returns `{"in_sync": bool, "new_in_db": [...], "only_in_file": [...], "changed": [...]}` where `new_in_db` enumerates nodes present in the DB but absent from the file, and `only_in_file` enumerates the reverse; `in_sync` is true only when all three lists are empty.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] sync-status-detects-non-semantic-drift
+because it diffs the full `export_network` payload, `sync_status` flags differences in non-semantic export fields (e.g., `tags`, `sources`, timestamps) as `changed` under field `"other"` even when `text`/`truth_value`/`metadata` match; an on-disk export is only "in sync" if it reproduces every exported field.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] sync-status-supports-pg-backend
+`sync_status` forwards `pg_conninfo` and `domain_id` to `export_network`, so the comparison works against either the SQLite or PostgreSQL backend rather than being SQLite-only.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] sync-status-delegates-to-api-sync-status
+The `cmd_sync_status` CLI function is a pure formatting wrapper; all comparison logic lives in `api.sync_status(network_file, **backend_kwargs)`, and the CLI only shapes its result into text or JSON.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-cli.md
+
+### [ACCEPTED] api-sync-status-returns-diff-contract
+`api.sync_status` returns a dict with keys `in_sync`, `new_in_db`, `only_in_file`, and `changed`; entries in `new_in_db`/`only_in_file` expose `id` and `text`, while entries in `changed` expose `id` and `field`.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-cli.md
+
+### [ACCEPTED] sync-status-handles-missing-network-file
+When the network file does not exist, the CLI short-circuits (printing an error, or a JSON `{"in_sync": false, "error": ...}`) and never calls `api.sync_status`, suggesting `reasons export` to create it.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-cli.md
+
+### [ACCEPTED] sync-status-defaults-network-file-to-network-json
+The `network_file` positional argument is optional and defaults to `network.json`.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-cli.md
+
+### [ACCEPTED] sync-status-json-short-modes
+`--json` emits machine-readable output containing `in_sync` and `counts`; `--short` omits the detailed arrays/listings in both JSON and text modes, leaving only counts/summary.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-cli.md
+
+### [ACCEPTED] sync-status-implements-diff
+`api.sync_status` implements a three-way diff (new_in_db, only_in_file, changed) between `reasons.db` and an exported `network.json`, returned as a dict with an `in_sync` boolean.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] in-sync-requires-empty-diffs
+`in_sync` is true iff `new_in_db`, `only_in_file`, and `changed` are all empty; it is not a stored flag but derived from the diff lists.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] changed-entries-carry-field
+Each entry in the `changed` list contains `id` and `field`; comparisons currently cover at least `text` and `truth_value`.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] truth-value-changes-detect-retractions
+Node comparison includes `truth_value`, so a node retracted in the DB but still `IN` in the network file is reported as a `truth_value` change, not a removal or addition.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] sync-status-exposed-via-cli
+The `sync-status` CLI subcommand (`cmd_sync_status` in reasons/cli.py) is backed by `api.sync_status` and is registered in the CLI dispatch table; the commit also introduces `--json` and `--short` output flags.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] sync-status-missing-file-succeeds
+Running `sync-status` against a nonexistent network file exits with code 0 and prints "nothing to compare"; missing input is treated as a non-error no-op, unlike mutating commands such as `merge`.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-json-schema
+The `--json` output of `sync-status` is a dict containing at least `in_sync` (bool), `counts` (dict with a `new` key), and `new_in_db` (list of belief IDs), forming a stable contract for machine consumers.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-short-suppresses-details
+The `--short` flag prints only a summary count of differences (e.g., "1 difference") and omits the per-belief detail lines emitted in default mode (e.g., "+ b:").
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-cli-delegates-to-api
+`cmd_sync_status` in `reasons/cli.py` delegates the comparison to `api.sync_status(network_file, **_backend_kwargs(args))`, keeping CLI logic thin and the comparison testable at the API layer.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-db-vs-export-comparison
+`sync-status` diffs the current database state against a previously exported network JSON; a belief added to the db after export is reported as a "new" entry (`new_in_db`), confirming the comparison is directional (db against file, not file against db).
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] get-stats-returns-fixed-schema
+`api.get_stats` always returns a dict with exactly the keys `total`, `in_count`, `out_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, `blocker_count`, defaulting numeric fields to 0 (empty DB returns all zeros).
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] get-stats-avoids-network-load
+`api.get_stats` computes counts via direct SQLite SQL queries (with `pg_conninfo` dispatching to `_pg_dispatch`) rather than loading the full network, making it a lightweight aggregation path distinct from `list_nogoods`.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] premise-count-derived-from-justifications
+A node is classified as a premise iff its id does not appear in the `justifications` table; `derived_count` is computed as `total - premise_count`.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] retraction-preserves-total-row-count
+`retract_node` flips `truth_value` (to OUT) without deleting rows, so `total` is unchanged and `out_count` increases for every affected node.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] blocked-count-requires-active-in-blocker
+A node counts toward `blocked_count` only when it is not IN, has a non-empty `outlist_json`, and at least one listed blocker is currently IN; `blocker_count` is the size of the deduplicated set of such active blockers.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] list-nogoods-returns-per-nogood-dicts
+`api.list_nogoods` returns a list (empty `[]` when none) of dicts with `id`, `nodes`, `discovered`, and `resolution` keys, loaded via `_with_network`.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_api.md
+
+### [ACCEPTED] stats-json-output-has-fixed-schema
+`cmd_stats --json` emits a JSON object whose keys include `total`, `in_count`, `out_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, and `blocker_count`; consumers can rely on all of them being present.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] stats-text-output-uses-labeled-sections
+Human-readable `stats` output is organized by labels `Beliefs:` (with "N IN, M OUT (T total)"), `Premises:`, `Derived:`, `Blocked:`, `Blockers:`, and `Nogoods:`.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] unless-gating-increments-blocked-count
+Adding a belief with `--sl <id> --unless <id>` produces a blocked node such that `stats --json` reports `blocked_count >= 1`.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] list-nogoods-has-empty-and-populated-forms
+`list-nogoods` prints "No nogoods recorded." on an empty DB, otherwise prints each nogood's node IDs and ends with a `"{n} nogood(s)"` count line.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] retract-premise-cascades-derived-to-out
+Retracting a premise that a derived belief depends on drives both nodes OUT, so `stats` reports `0 IN, 2 OUT (2 total)` for that two-node case.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] cmd-stats-delegates-to-api-get-stats
+`cmd_stats` obtains all numeric fields from `api.get_stats(**_backend_kwargs(args))` rather than computing counts inside the CLI layer.
+- Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### [ACCEPTED] merge-networks-requires-sqlite-backend
+`merge_networks` raises `NotImplementedError` when `pg_conninfo` is provided and does not route through `_pg_dispatch`, making it one of the few api functions PostgreSQL-incompatible.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-adds-theirs-only-nodes-in-topological-order
+New beliefs from the remote file are inserted in multi-pass dependency order (all theirs-side antecedents/outlist nodes must already exist), with a final force-add pass that resolves cycles rather than deadlocking.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-conflict-detection-covers-four-fields
+Only `text`, `truth_value`, `justifications`, and `metadata` are compared for conflict detection; other node fields (source, hashes, timestamps) are copied on adoption but never trigger a conflict.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-newest-strategy-keeps-local-on-tie-or-missing-timestamp
+The `newest` strategy uses strict `theirs_ts > ours_ts`, so equal, empty, or missing `updated_at` values always keep the local version.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-theirs-resolution-maintains-dependents-integrity
+When adopting the theirs version of an existing node, the code removes the node from its old antecedents'/outlists' `dependents` sets and re-adds it to the new ones, preserving TMS dependents invariants.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-ignores-internal-metadata-keys
+Keys in node `metadata` starting with `_` are stripped from the ours snapshot before diffing, so internal metadata changes never count as merge conflicts.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-networks-implements-three-phase-merge
+Merging a remote `network.json` is a three-phase process: auto-accepting beliefs present on only one side, detecting conflicts (nodes on both sides that differ), then resolving conflicts according to the strategy flag.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] merge-is-sqlite-only
+`merge_networks` raises `NotImplementedError` when `pg_conninfo` is provided, so the merge command only works with the SQLite backend despite the CLI accepting `**_backend_kwargs(args)`.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] newest-strategy-uses-updated-at-timestamp
+The `newest` conflict-resolution strategy compares each node's `updated_at` timestamp and keeps `theirs` only when its timestamp is strictly greater than `ours`, otherwise keeps `ours`.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] merge-dry-run-computes-but-does-not-persist
+With `dry_run=True`, `merge_networks` opens the network in read-only mode (`write=False`) yet still reports addition/conflict counts; no nodes are actually inserted (verified by `test_dry_run` confirming `added == 1` while the node cannot be fetched afterward).
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] topological-insertion-orders-new-beliefs
+Beliefs present only in `theirs` are inserted via a multi-pass topological sort that adds a node only after all of its antecedents/outlist dependencies (that exist in `theirs`) are present, so dependents never reference missing nodes.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] merge-networks-implements-multi-strategy
+`api.merge_networks` supports at least four conflict-resolution strategies: `ours`, `theirs`, `newest` (by `updated_at`), and `interactive`, selected via the `strategy` argument.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+### [ACCEPTED] merge-networks-dry-run-does-not-persist
+Calling `api.merge_networks(..., dry_run=True)` returns computed `added`/conflict statistics but writes nothing to the database; nodes reported as added remain absent afterward.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+### [ACCEPTED] merge-networks-result-includes-conflict-details
+The return dict of `api.merge_networks` includes a `conflict_details` list whose entries have `id` (node id) and `fields` (list of conflicting field names), plus counters `added`, `conflicts`, `only_ours`, `resolved`, `kept_ours`, `kept_theirs`.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+### [ACCEPTED] merge-networks-raises-file-not-found
+`api.merge_networks` raises `FileNotFoundError` when the target `network.json` path does not exist, rather than returning an error dict.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+### [ACCEPTED] merge-networks-inserts-in-topological-order
+New beliefs from the "theirs" network are inserted in topological order (dependencies before dependents) so that, e.g., a node whose `sl` references another newly-added node is created only after that dependency.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+### [ACCEPTED] merge-cmd-requires-file-path
+The `merge` subcommand takes a positional `file_path` argument (default `network.json`) and exits 1 with a "not found" message when the path does not exist.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] merge-strategy-theirs-overwrites-local-text
+With `--strategy theirs`, differing node text is replaced by the incoming network's value, and the command reports `Kept theirs: N` for the count of overwritten nodes.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] merge-dry-run-does-not-mutate-db
+Passing `--dry-run` causes the command to report intended changes (e.g. `Dry run` + `Added 1`) without persisting them to the local database.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] merge-reports-in-sync-when-no-differences
+When the local DB and incoming network match, `merge` prints a message containing `in sync` and exits 0.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] cmd-merge-delegates-to-api-merge-networks
+The CLI handler `cmd_merge` delegates the actual merge logic to `api.merge_networks`, which exposes `strategy`, `dry_run`, and `updated_at`-based resolution options.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] get-stats-bypasses-network-load
+`get_stats` queries the SQLite `nodes`, `justifications`, and `nogoods` tables directly instead of going through `_with_network`, so it avoids loading/deserializing the full `Network` (the faster, minimal-overview counterpart to `get_status`).
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] premise-count-requires-absent-justifications
+In `get_stats`, a node is a premise iff it appears in `nodes` but not in `SELECT DISTINCT node_id FROM justifications`; `derived_count` is then `total - premise_count`, matching `get_status`'s "no justifications ⇒ premise" invariant.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] blocked-count-requires-in-outlist-entry
+`get_stats` counts a node as blocked only when it is not IN and at least one entry of one of its justifications' outlist is an IN node; `blocker_count` is the number of *distinct* IN nodes appearing in those active outlists.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] stats-and-list-nogoods-dispatch-to-pg
+Both `get_stats` and `list_nogoods` forward to `PgApi` through `_pg_dispatch` when `pg_conninfo` is provided, keeping SQLite and PostgreSQL backends at feature parity for the new commands.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] list-nogoods-loads-full-network
+Unlike `get_stats`, `list_nogoods` uses `_with_network` (full load, cached) and projects `id`, `nodes`, `discovered`, `resolution` from `Network.nogoods`.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] get-stats-omits-challenged-superseded
+`get_stats` does not return `challenged_count`, `superseded_count`, or `by_namespace`; callers needing those counts must still use `get_status`.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] stats-command-uses-direct-sql
+The `stats` command is backed by `api.get_stats`, which counts IN/OUT, premises, derived, nogoods, blocked, and blockers via direct SQL queries instead of loading the full network, making it fast even on large databases.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
+
+### [ACCEPTED] blocked-and-blocker-counts-require-active-blockers
+`get_stats` only counts a node as blocked (and its outlist node as a blocker) when the outlist entry is currently IN, so the blocked/blocker counts reflect gating that is active at query time rather than historical outlist edges.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
+
+### [ACCEPTED] derived-count-is-complement-of-premise-count
+In stats, a premise is defined as a node with no rows in `justifications`, and `derived_count` is computed as `total - premise_count`, so the two categories partition all beliefs.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
+
+### [ACCEPTED] stats-command-supports-json-output
+The `stats` subcommand provides a `--json` flag that emits the raw `get_stats` result dict as indented JSON, while its default output is a human-readable summary of the same fields.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
+
+### [ACCEPTED] both-new-commands-use-backend-kwargs
+Both `cmd_stats` and `cmd_list_nogoods` obtain database/backend configuration through `_backend_kwargs(args)` (and `api` dispatches to the PostgreSQL backend when `pg_conninfo` is set), so they work uniformly across SQLite and PostgreSQL backends.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
+
+### [ACCEPTED] stats-cli-output-has-count-summary
+Human-readable `stats` output includes a summary formatted as `<in_count> IN, <out_count> OUT (<total> total)`.
+- Source: summaries/2026/11/29/diff-78a78161-tests-test_cli.md
+
+### [ACCEPTED] retracting-premise-cascades-derived-node-to-out
+When premise `a` supports derived node `b` via `--sl a`, retracting `a` causes both nodes to become OUT.
+- Source: summaries/2026/11/29/diff-78a78161-tests-test_cli.md
+
+### [ACCEPTED] stats-total-counts-all-nodes-including-out
+The `stats` summary total includes OUT nodes; after both nodes are retracted, the output is `0 IN, 2 OUT (2 total)`.
+- Source: summaries/2026/11/29/diff-78a78161-tests-test_cli.md
+
+### [ACCEPTED] stats-test-asserts-exact-count-summary
+The CLI stats test intentionally asserts the exact IN/OUT/total substring to prevent regressions that a loose substring check could mask.
+- Source: summaries/2026/11/29/diff-78a78161-tests-test_cli.md
+
+### [ACCEPTED] merge-networks-requires-topological-insertion
+`merge_networks` must insert imported nodes in dependency (topological) order so that SL/supported nodes are added after the nodes they depend on, otherwise their truth values would be computed as OUT.
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+### [ACCEPTED] merge-networks-produces-added-count
+`merge_networks` returns a result dict whose `"added"` key counts newly inserted nodes (e.g., `3` for a, b, c imported into a DB that only has the shared premise).
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+### [ACCEPTED] add-node-sl-produces-in-truth-value
+`add_node(id, text, sl=...)` creates a supported (SL) node whose `truth_value` is `"IN"` when its supports are IN at insertion time.
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+### [ACCEPTED] export-network-is-merge-networks-compatible
+`export_network` output can be JSON-serialized to a file and passed to `merge_networks(file_path, db_path=...)`, with dependency structure preserved across the round-trip.
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+### [ACCEPTED] merge-networks-resolves-shared-nodes
+When both networks contain the same node (e.g., `shared` premise), `merge_networks` resolves it according to strategy (e.g., `"newest"`) rather than duplicating it, and does not count it in `"added"`.
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+### [ACCEPTED] validate-proposals-enforces-min-two-antecedents
+`validate_proposals` rejects any proposal whose `antecedents` list has fewer than 2 entries, appending it to `skipped` with the reason "derived beliefs require at least 2 antecedents" instead of adding it to `valid`.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] min-antecedent-rule-is-code-enforced-not-prompt-only
+The ≥2-antecedents requirement is now an invariant of `validate_proposals`; `DERIVE_PROMPT` still restates it, but the prompt is no longer the sole enforcement mechanism.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] validate-proposals-is-single-choke-point-for-proposal-approval
+Both the derive round (`_derive_one_round`) and manual `accept` (`cmd_accept`) call `validate_proposals`, so any validation rule added there applies to LLM-generated and hand-authored proposals alike.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] validate-proposals-check-order-is-missing-then-duplicate-then-antecedent-count-then-similarity
+Within the loop, missing-node validation runs first, then the already-exists check, then the min-antecedents guard, then `find_similar_out`; the first failing check determines the skip reason reported to the user.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] min-antecedent-check-applies-regardless-of-proposal-kind
+The guard is `len(p["antecedents"]) < 2` with no `kind` branch, so GATE proposals (one positive antecedent plus `unless` nodes) are also subject to the 2-antecedent minimum.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] skipped-proposals-are-reported-with-reason-to-stderr
+Callers print each rejected proposal as `SKIP <id>: <reason>` to stderr, making the new rule visible in CLI output and testable via the `skipped` tuple list.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] derived-beliefs-require-two-antecedents
+`validate_proposals` skips any proposal whose `antecedents` list has fewer than 2 entries with the message `"derived beliefs require at least 2 antecedents"`, regardless of `kind`.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] min-antecedents-check-runs-after-existence-checks
+The min-2 guard is evaluated after missing-node and duplicate-ID checks but before `find_similar_out`, so its skip reason only surfaces for proposals whose antecedents all exist and whose ID is new.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] min-antecedent-rule-enforced-in-code-not-only-prompt
+The DERIVE_PROMPT's "at least 2 antecedents" rule is now backed by a code guard, closing a path where LLM-malformed single-antecedent proposals could previously reach the database.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] accept-and-derive-share-min-antecedent-enforcement
+Both `reason accept` (via `cmd_accept`) and `reason derive` (via `_derive_one_round`) call the same `validate_proposals`, so the min-2 rule applies to manually accepted proposal files as well as auto-derived ones.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] gate-proposals-subject-to-min-antecedent-rule
+Because the check does not branch on `p["kind"]`, GATE proposals with a single antecedent are also rejected when routed through `validate_proposals`, even though the prompt only describes the rule for "conclusions."
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] backend-selection-centralized-in-backend-kwargs
+All backend routing (SQLite `db_path` vs Postgres `pg_conninfo`+`domain_id`) is performed exclusively by `_backend_kwargs(args)` and forwarded as `**kwargs` to every `api.*` call.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] pg-unsupported-commands-guarded-by-require-sqlite
+Commands like `ask`, `derive`, `check-integrity`, `build-wiki`, and `deduplicate` call `_require_sqlite(args, name)` first and exit 1 if a PG backend is configured.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] subparser-name-must-match-commands-dict-key
+`main()` dispatches by `commands[args.command](args)`; adding a subparser without a matching dict entry causes a `KeyError` at runtime.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] check-stale-exits-nonzero-on-findings
+`cmd_check_stale` calls `sys.exit(1)` when any non-`truncated_hash` stale node is reported, making the command a CI gate.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] derive-one-round-return-contract
+`_derive_one_round` returns `-1` on error, `0` when saturated/dry-run/no proposals, and `>0` on success; `cmd_derive`'s exhaust loop relies on this to decide whether to stop.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] derive-requires-cluster-module-for-clustering
+When `cluster` or `intra_cluster` is true, `_build_beliefs_section` lazily imports `reasons/cluster.py`; the module must be installed or the derive call fails at runtime.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] parse-proposals-favors-new-format
+If any `### DERIVE <id>` line matches the new regex, `parse_proposals` returns those matches and never falls back to the old v0.9 format.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] validate-proposals-rejects-ids-similar-to-out-beliefs
+A proposal whose ID has Jaccard ≥ 0.5 token overlap with any `OUT` node is skipped, preventing re-derivation of retracted conclusions.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] apply-proposals-never-raises
+`apply_proposals` catches every exception per proposal and returns it as a string in the results list; callers must inspect results to detect failures.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] build-prompt-uses-supporting-justification-for-depth
+`_get_depth` consults `supporting_justification` when valid, while `_build_derived_section` prints `justifications[0]`, so displayed antecedents may differ from the ones that determined depth.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] init-db-requires-force-for-existing
+`api.init_db` raises `FileExistsError` on an existing DB path and only overwrites when `force=True`.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] retract-causes-transitive-out
+Retracting a premise marks every transitive dependent OUT and returns the full set in `changed`.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] proposals-do-not-mutate-until-accepted
+`propose_*`, `what_if_supersede`, and `merge_networks(dry_run=True)` leave node truth values and counts unchanged.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] accept-proposal-stales-on-drift
+When the target state changed after a proposal was made, `accept_proposal` returns `{"applied": False, "status": "stale"}` instead of raising.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] cascade-preserves-dependents-retracted-at
+Only the explicitly retracted node receives a non-empty `retracted_at`; cascade dependents keep `retracted_at == ""`.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] search-depth-expands-to-antecedents
+`api.search(depth=N)` includes up to N hops of justification antecedents, with `depth=0` disabling expansion.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] run-cli-requires-db-before-subcommand
+The test helper prepends `--db <path>` before the subcommand, so `--db` must be a top-level option in `reasons.cli`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] run-cli-catches-systemexit
+`run_cli` catches `SystemExit` and returns `e.code`, so CLI handlers can signal errors via `sys.exit(1)`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] test-isolation-requires-tmp-path-db
+Every test uses a per-test SQLite file under `tmp_path`; no test touches a shared or user-home database.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cmd-exit-1-implies-error-message-on-stderr
+Error-path tests assert both `code == 1` and a diagnostic substring in stderr (`"Error"`, `"Access denied"`, `"not found"`, etc.).
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] proposal-ids-follow-prop-node-action-n
+Proposal IDs are deterministic (`prop-a-retract-1`, `prop-a-supersede-1`), which the proposal-lifecycle tests hardcode.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] names-only-format-suppresses-headings
+`--format names-only` prints bare identifiers only; tests assert absence of `"Beliefs:"`, `"Status"`, or `[` markers.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] derive-requires-llm-subprocess
+The derive CLI routes all model invocation through `reasons.llm.shutil.which` and `reasons.llm.subprocess.run`; patching those two symbols fully isolates derive from external AI infrastructure.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] validate-proposals-rejects-single-antecedent-derive
+`validate_proposals` rejects any proposal with fewer than 2 antecedents before any DB write occurs.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] mode-any-produces-n-justifications
+Applying a `mode="any"` proposal with N antecedents produces exactly N justifications on the derived node, one per antecedent.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] gate-flips-on-blocker-retraction-requires-outlist
+A `kind="gate"` proposal stores its `unless` list in the justification's outlist; the resulting truth value is `IN` iff every outlist member is `OUT`.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] dedup-rewrites-dependents-to-kept-node
+`deduplicate(auto=True)` and `apply_dedup_plan` rewrite both antecedents and outlists of dependent beliefs to reference the cluster's `kept` node before retracting the duplicates.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] find-similar-out-ignores-in-beliefs
+`find_similar_out` compares the candidate ID only against nodes whose `truth_value == "OUT"`; IN beliefs can never trigger the resurrect guard.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+
+---
+
+**Generated:** 2026-11-29 (batch 1/5)
+**Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+### [ACCEPTED] newest-merge-strategy-uses-lexicographic-updated-at
+The `newest` merge strategy resolves conflicts by lexicographically comparing `ours.updated_at` and `theirs.updated_at`; it keeps theirs only when `theirs_ts > ours_ts`, otherwise keeps ours, including ties and missing timestamps.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] merge-networks-partitions-resolved-conflicts-into-kept-counters
+`merge_networks` reports a `resolved` count alongside mutually exclusive `kept_ours` and `kept_theirs` counters.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] add-node-populates-updated-at-with-current-timestamp
+`add_node` sets `updated_at` to a real current timestamp, which is what enables the `newest` merge tests to establish an “ours is newer” baseline.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] newest-merge-tests-use-export-mutate-reimport-roundtrip
+The newest-strategy tests build “theirs” by exporting the local network, mutating the node’s `text` and `updated_at` in the exported dict, writing it to a temp JSON file, then merging that file back through the public API.
+- Source: summaries/2026/11/29/diff-18d3bbcf-tests-test_api.md
+
+### [ACCEPTED] compute-sync-diff-assigns-one-field-per-node
+`_compute_sync_diff` assigns each differing node exactly one change category using an `elif` priority chain: `text` > `truth_value` > `metadata` > `other`, where `other` is any residual difference caught by sorted JSON serialization.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] sync-status-forwards-pg-backend-options
+`sync_status` forwards `pg_conninfo` and `domain_id` to `export_network`, so the comparison can run against either the SQLite or PostgreSQL backend.
+- Source: summaries/2026/11/29/diff-1a8388f8-reasons-api.md
+
+### [ACCEPTED] in-sync-requires-empty-diff-lists
+`in_sync` is a derived invariant, true iff `new_in_db`, `only_in_file`, and `changed` are all empty; it is not a stored flag.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_api.md
+
+### [ACCEPTED] sync-status-missing-network-file-exits-zero
+Running `sync-status` against a nonexistent network file exits with code 0 and reports “nothing to compare”, treating missing input as a non-error no-op unlike mutating commands such as `merge`.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-short-suppresses-detail-lines
+The `--short` flag prints only a summary count of differences and omits the per-belief detail lines emitted in default mode.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-json-output-includes-counts-and-new-in-db
+The `--json` output of `sync-status` is a dict containing at least `in_sync` (bool), `counts` (dict with a `new` key), and `new_in_db` (list of belief IDs), forming a stable machine-readable contract.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+### [ACCEPTED] sync-status-diff-direction-is-db-against-file
+`sync-status` compares the current database state against a previously exported network JSON, so a belief added to the DB after export is reported in `new_in_db`; the comparison direction is DB against file, not file against DB.
+- Source: summaries/2026/11/29/diff-1a8388f8-tests-test_cli.md
+
+
+
+---
+
+**Generated:** 2026-11-29 (batch 2/5)
+**Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+### [ACCEPTED] merge-interactive-defers-conflict-resolution
+The `interactive` strategy records conflict decisions as `None`, causing the conflict-application loop to skip them and leaving resolution to a later explicit `ours`/`theirs`/`newest` run.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-api.md
+
+### [ACCEPTED] merge-cli-delegates-to-api-merge-networks
+`cmd_merge` delegates merge work to `api.merge_networks`, passing the file path, strategy, dry-run flag, and backend kwargs.
+- Source: summaries/2026/11/29/diff-27dd08b8-reasons-cli.md
+
+### [ACCEPTED] merge-networks-supports-four-strategies
+`api.merge_networks` supports `ours`, `theirs`, `newest`, and `interactive` conflict-resolution strategies selected by the `strategy` argument.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_api.md
+
+
+
+---
+
+**Generated:** 2026-11-29 (batch 3/5)
+**Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+### [ACCEPTED] merge-subcommand-requires-file-path
+The `merge` subcommand takes a positional `file_path` argument defaulting to `network.json` and exits 1 with a "not found" message when the path does not exist.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] merge-dry-run-preview-only
+Passing `--dry-run` to `merge` reports intended changes such as `Dry run` and `Added 1` without persisting them to the local database.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] merge-reports-in-sync-with-exit-zero
+When the local database and incoming network match, `merge` prints a message containing `in sync` and exits 0.
+- Source: summaries/2026/11/29/diff-27dd08b8-tests-test_cli.md
+
+### [ACCEPTED] get-stats-bypasses-full-network-load
+`get_stats` queries the SQLite `nodes`, `justifications`, and `nogoods` tables directly instead of using `_with_network`, avoiding a full `Network` load and deserialization.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] get-stats-premise-count-uses-justification-absence
+In `get_stats`, a node is a premise iff it does not appear in `SELECT DISTINCT node_id FROM justifications`, and `derived_count` is computed as `total - premise_count`.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] get-stats-blocked-count-requires-active-in-blocker
+`get_stats` counts a node as blocked only when it is not IN and at least one outlist entry of one of its justifications refers to an IN node; `blocker_count` is the distinct set of those IN nodes.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] stats-and-list-nogoods-have-pg-dispatch-parity
+Both `get_stats` and `list_nogoods` forward to `PgApi` through `_pg_dispatch` when `pg_conninfo` is supplied, preserving SQLite/PostgreSQL feature parity for the new commands.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] list-nogoods-projects-network-nogoods
+`list_nogoods` uses the cached `_with_network` load path and projects `id`, `nodes`, `discovered`, and `resolution` from `Network.nogoods`.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] get-stats-omits-challenged-superseded-namespace
+`get_stats` does not return `challenged_count`, `superseded_count`, or `by_namespace`, so callers needing those fields must still use `get_status`.
+- Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### [ACCEPTED] stats-total-counts-out-nodes
+The `stats` summary total counts all nodes including OUT nodes; after both nodes are retracted, the output is `0 IN, 2 OUT (2 total)`.
+- Source: summaries/2026/11/29/diff-78a78161-tests-test_cli.md
+
+### [ACCEPTED] merge-networks-resolves-shared-nodes-by-strategy
+When both networks contain the same node, `merge_networks` resolves it according to the selected strategy rather than duplicating it, and does not count it in `"added"`.
+- Source: summaries/2026/11/29/diff-a4417ac6-tests-test_api.md
+
+
+---
+
+**Generated:** 2026-11-29 (batch 4/5)
+**Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+### [ACCEPTED] validate-proposals-check-order-deterministic
+Within `validate_proposals`, checks run in the order missing nodes, duplicate ID, minimum antecedent count, then retracted-similarity, and the first failing check determines the reported skip reason.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] min-antecedent-check-applies-to-gate-proposals
+The minimum-antecedent guard is an unconditional `len(p["antecedents"]) < 2` check with no `kind` branch, so `GATE` proposals are also subject to the 2-antecedent minimum.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] derive-and-accept-share-validate-proposals-choke-point
+Both `_derive_one_round` and `cmd_accept` call `validate_proposals`, so validation rules added there apply to LLM-generated and hand-authored proposals alike.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] skipped-proposal-reasons-reported-to-stderr
+Rejected proposals are surfaced to the user as `SKIP <id>: <reason>` lines on stderr.
+- Source: summaries/2026/11/29/diff-ede27de2-reasons-derive.md
+
+### [ACCEPTED] apply-proposals-does-not-enforce-min-antecedents
+`apply_proposals` does not itself enforce the minimum-antecedent rule; proposals passed directly to it can create nodes that `validate_proposals` would reject.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] min-antecedent-test-covers-only-derive-kind
+The added `test_validate_proposals_min_antecedents` exercises only `kind == "derive"`, leaving the `GATE` rejection behavior untested by that test.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] derive-integration-tests-require-two-antecedent-fixtures
+Existing derive integration-test fixtures that previously mocked single-antecedent proposals must supply at least two antecedents to pass through `validate_proposals`.
+- Source: summaries/2026/11/29/diff-ede27de2-tests-test_derive.md
+
+### [ACCEPTED] tag-filter-groups-are-anded-values-are-ored
+`_filter_by_tags` ANDs filter groups together and ORs values within each group; the `"tag"` key uses exact match while other keys auto-prefix as `f"{key}:{v}"` and use contains-match.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] namespace-resolution-prefixes-only-once
+`_resolve_namespace` adds a `namespace:` prefix only when a namespace is given and the node ID has no `:` already, making resolution idempotent and preserving cross-namespace references.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] what-if-simulations-do-not-mutate-db
+`what_if_retract`, `what_if_assert`, and `what_if_supersede` load the network read-only, mutate a deep copy in memory, and diff before/after without touching the database.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] list-nodes-count-is-computed-before-pagination
+`list_nodes` returns the total matching count as `count` before applying `limit` and `offset`.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] add-node-any-mode-pg-not-implemented
+`add_node` with `any_mode=True` raises `NotImplementedError` when `pg_conninfo` is set.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] defeat-with-scope-creates-defeatable-scope-premises
+`defeat_with_scope` creates one scope-belief premise per finding and then a derived defeater whose SL justification cites those scope beliefs, making the defeat itself challengeable.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] migrate-retract-to-defeaters-avoids-nested-with-network
+`migrate_retract_to_defeaters` inlines defeat logic instead of calling `defeat_justification` to avoid nesting `_with_network` contexts.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] proposals-are-stored-in-separate-proposals-table
+The proposals system is independent of the belief-network graph and stores pending changes in a dedicated `proposals` table.
+- Source: summaries/2026/11/29/reasons-api.md
+
+### [ACCEPTED] cli-commands-dict-must-contain-every-subparser
+`main()` dispatches through `commands[args.command]`, so every registered subparser name must have a matching entry in the `commands` dict or dispatch raises `KeyError`.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] require-sqlite-guards-pg-unsupported-commands
+Commands without a `PgApi` implementation call `_require_sqlite` and exit with status 1 if PostgreSQL is configured.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] derive-cluster-and-sample-filters-mutually-exclusive
+In `derive`, `--cluster`/`--intra-cluster` are mutually exclusive with `--sample`, and violating this causes `sys.exit(1)`.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] cli-handlers-use-getattr-for-inactive-subparser-flags
+CLI handlers use `getattr(args, "<flag>", default)` because argparse populates only the active subparser's namespace.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] review-commands-write-partial-reports-via-callbacks
+`review-beliefs`, `review-premises`, and `propose-update` pass `on_batch`/`on_result` callbacks to the API so JSON reports are written incrementally with `"partial"` status during long LLM runs.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] cmd-ask-closes-mcp-bridges-in-finally
+`cmd_ask` creates `McpBridge` instances from `--mcp` commands and always closes them in a `finally` block.
+- Source: summaries/2026/11/29/reasons-cli.md
+
+### [ACCEPTED] detect-agents-skips-active-premise-nodes
+`_detect_agents` splits node IDs on `:` and explicitly skips `:active` premise nodes when grouping beliefs by agent namespace.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] build-derived-section-sorts-by-descending-depth-and-truncates
+`_build_derived_section` sorts derived nodes by descending depth and truncates the section at `max_derived=300`.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] derived-section-outlist-uses-first-justification
+`_build_derived_section` prints each node's outlist from `justifications[0]`, not from the supporting justification index.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] parse-proposals-supports-new-and-old-formats
+`parse_proposals` first tries the new `### DERIVE`/`### GATE` plain-bullet format and falls back to the old v0.9 bold-bullet format when no new-format matches are found.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] parse-proposals-lowercases-mode
+`parse_proposals` normalizes the proposal `mode` value to lowercase and defaults it to `"all"`.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] find-similar-out-uses-jaccard-threshold-half
+`find_similar_out` tokenizes proposal and OUT node IDs on `-` and `:`, returns matches with Jaccard overlap at or above `0.5`, and sorts them descending.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] write-proposals-file-emits-parseable-derive-gate-markdown
+`write_proposals_file` writes Markdown in the same `### DERIVE`/`### GATE` format that `parse_proposals` understands, so `reasons accept` can re-parse it.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+### [ACCEPTED] build-prompt-recomputes-max-depth-after-filtering
+`build_prompt` recomputes `max_depth` after depth/topic filtering to avoid reporting stale depth from pruned parent nodes.
+- Source: summaries/2026/11/29/reasons-derive.md
+
+
+---
+
+**Generated:** 2026-11-29 (batch 5/5)
+**Model:** openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+### [ACCEPTED] api-crud-raises-value-key-errors
+`reasons.api` node operations raise `ValueError` for duplicate `add_node` IDs and `KeyError` for missing IDs in `show_node`, `retract_node`, `set_metadata`, `add_tags`, and `add_source`.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] api-idempotent-truth-transitions-return-empty-changed
+Retracting an already-`OUT` node or asserting an already-`IN` node returns an empty `changed` list rather than raising an error.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] retracted-at-is-explicit-only
+`retracted_at` is set only on the explicitly retracted node, never on cascade dependents, and `assert_node` clears it.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] proposal-ids-follow-target-action-number
+Proposal IDs use the format `prop-{target}-{action}-{n}`, and only same-action pending proposals auto-stale each other.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] explain-cycle-detection-is-path-based
+`explain` detects cycles using the current recursion path rather than a global visited set, so a diamond DAG must not be reported as circular.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] api-tags-are-namespaced-and-sorted
+Tags use `prefix:value` namespaces, `access_tags` on `add_node` are migrated to `access:*` tags, and tag lists are stored sorted.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] api-sources-survive-retract-and-save
+Node sources survive retract/assert transitions and are not duplicated by repeated saves.
+- Source: summaries/2026/11/29/tests-test_api.md
+
+### [ACCEPTED] cli-db-option-must-precede-subcommand
+The global `--db` option must appear before the subcommand in CLI argv (`reasons --db <path> <cmd>`).
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cli-success-output-stdout-errors-stderr
+CLI success messages are written to stdout, while `"Error"`, `"Access denied"`, and `"not found"` messages are written to stderr.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cli-init-refuses-existing-db-without-force
+A second `init` against an existing database must fail with exit code 1 and mention `--force`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cli-json-output-is-parseable
+Commands supporting `--json`, such as `stats --json` and `sync-status --json`, emit stdout that is directly parseable by `json.loads`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] stats-json-has-fixed-keys
+`stats --json` returns a dict containing at least `total`, `in_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, and `blocker_count`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cli-challenge-creates-challenge-node
+The `challenge`/`defend` CLI flow creates a node with ID `challenge-<id>`.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] cli-merge-dry-run-does-not-persist
+`merge --dry-run` prints `"Dry run"` and does not persist changes to the database.
+- Source: summaries/2026/11/29/tests-test_cli.md
+
+### [ACCEPTED] build-prompt-returns-stats-with-fixed-base-keys
+`build_prompt` returns `(prompt_text, stats)`, and `stats` always includes at least `total_in`, `total_derived`, `max_depth`, `agents`, and `agent_names`.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] parse-proposals-accepts-modern-and-v09-dialects
+`parse_proposals` accepts both modern and v0.9 markdown proposal dialects and strips backticks from IDs and antecedents.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] derive-validation-checks-in-fixed-priority-order
+`validate_proposals` checks rejection reasons in this order: missing antecedent, fewer than two antecedents, existing ID, then similarity to a retracted belief.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] find-similar-out-only-matches-out-nodes
+`find_similar_out` compares only against nodes with `truth_value == "OUT"` and returns `(id, jaccard_score)` tuples at or above the threshold.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] topic-filter-uses-or-semantics-across-id-and-text
+`_filter_by_topic` treats space-separated keywords as OR terms and matches them against both node ID and node text.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] derived-depth-is-antecedent-depth-plus-one
+`_get_depth` assigns premises depth 0 and sets a derived node's depth to one greater than its relevant antecedent depth.
+- Source: summaries/2026/11/29/tests-test_derive.md
+
+### [ACCEPTED] apply-dedup-plan-collects-missing-node-errors
+`apply_dedup_plan` rewrites justifications and outlists to point at the kept node, retracts losers, and collects missing node references in an `errors` list instead of raising.
+- Source: summaries/2026/11/29/tests-test_derive.md
 
