@@ -567,5 +567,119 @@
     "gated_beliefs": [
       "system-is-externally-controlled-for-tracked-sources-and-internally-self-correcting-for-supported-cases"
     ]
+  },
+  {
+    "belief_id": "autonomous-convergence-preserves-trust-boundaries",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/326",
+    "type": "gate",
+    "state": "open",
+    "title": "[autonomous-convergence-preserves-trust-boundaries] The system simultaneously achieves autonomous self-maintenance (converging to de",
+    "description": "The system simultaneously achieves autonomous self-maintenance (converging to deterministic stable states while actively detecting and resolving inconsistencies) AND comprehensive boundary enforcement (architectural trust through self-containment and information flow control through authorization and budget constraints) \u2014 convergence never requires relaxing defensive controls, and boundary enforcement never prevents convergence.",
+    "filed_at": "2026-11-30T01:03:04+00:00",
+    "gated_beliefs": [
+      "autonomous-convergence-preserves-trust-boundaries-for-tracked-sources"
+    ]
+  },
+  {
+    "belief_id": "maintenance-loop-is-fully-observable",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/327",
+    "type": "gate",
+    "state": "open",
+    "title": "[maintenance-loop-is-fully-observable] The minimality-sustained closed maintenance loop has complete observability: eve",
+    "description": "The minimality-sustained closed maintenance loop has complete observability: every self-correction leaves traceable history (nogoods, retraction records, staleness reports), enabling full audit of how the system maintains itself over time.",
+    "filed_at": "2026-11-30T01:03:05+00:00",
+    "gated_beliefs": [
+      "maintenance-loop-is-supported-observable"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-lacks-all",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/328",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-lacks-all] `reasons/api.py` defines no `__all__`, so its star-import exports every name in ",
+    "description": "`reasons/api.py` defines no `__all__`, so its star-import exports every name in its module namespace that does not start with `_`.",
+    "filed_at": "2026-11-30T01:03:07+00:00",
+    "gated_beliefs": [
+      "reasons-public-compatibility-surface-is-controlled-only-without-implicit-wildcard-exports"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-star-import-leaks-implementation-names",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/329",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-star-import-leaks-implementation-names] `reasons_lib/api.py:1` star-imports from `reasons/api.py`, which lacks `__all__`",
+    "description": "`reasons_lib/api.py:1` star-imports from `reasons/api.py`, which lacks `__all__` and exposes top-level names like `json`, `sqlite3`, `Path`, `Network`, and `Storage`.",
+    "filed_at": "2026-11-30T01:03:08+00:00",
+    "gated_beliefs": [
+      "reasons-public-compatibility-surface-is-controlled-only-without-implicit-wildcard-exports"
+    ]
+  },
+  {
+    "belief_id": "reasons-init-imports-dataclass-and-field-at-module-scope",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/330",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-init-imports-dataclass-and-field-at-module-scope] `reasons/__init__.py` imports `dataclass` and `field` from `dataclasses` at modu",
+    "description": "`reasons/__init__.py` imports `dataclass` and `field` from `dataclasses` at module scope, making them public attributes of the `reasons` package.",
+    "filed_at": "2026-11-30T01:03:09+00:00",
+    "gated_beliefs": [
+      "reasons-package-has-clean-dataclass-only-public-surface"
+    ]
+  },
+  {
+    "belief_id": "reasons-init-lacks-all",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/331",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-init-lacks-all] `reasons/__init__.py` defines no `__all__`, so `from reasons import *` exports a",
+    "description": "`reasons/__init__.py` defines no `__all__`, so `from reasons import *` exports all non-underscore top-level names, including imported `dataclass` and `field` in addition to `Justification`, `Node`, and `Nogood`.",
+    "filed_at": "2026-11-30T01:03:11+00:00",
+    "gated_beliefs": [
+      "reasons-package-has-clean-dataclass-only-public-surface",
+      "reasons-public-compatibility-surface-is-controlled-only-without-implicit-wildcard-exports"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-has-no-documented-removal-window",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/332",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-has-no-documented-removal-window] `CHANGELOG.md` does not state when the `reasons_lib` compatibility import path w",
+    "description": "`CHANGELOG.md` does not state when the `reasons_lib` compatibility import path will be removed.",
+    "filed_at": "2026-11-30T01:03:12+00:00",
+    "gated_beliefs": [
+      "reasons-lib-backwards-compat-surface-is-stable",
+      "reasons-lib-deprecation-is-safe-after-warning-and-window-gaps-close",
+      "reasons-lib-retirement-is-governance-ready-unless-canonical-importers-and-policy-gap",
+      "reasons-lib-retirement-is-low-risk-under-import-audit-and-ci-neutrality",
+      "reasons-lib-shim-is-retirable-after-internal-import-migration"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-has-no-external-usage-measurement-tooling",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/333",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-has-no-external-usage-measurement-tooling] No file in the repo references `api.github.com`, `search/code`, `GITHUB_TOKEN`, ",
+    "description": "No file in the repo references `api.github.com`, `search/code`, `GITHUB_TOKEN`, or \"code search\", so no automated external search currently exists.",
+    "filed_at": "2026-11-30T01:03:14+00:00",
+    "gated_beliefs": [
+      "reasons-lib-compatibility-surface-can-be-retired-without-implementation-loss",
+      "reasons-lib-retirement-path-is-import-migration-plus-audit-unless-external-gaps"
+    ]
+  },
+  {
+    "belief_id": "rich-governance-determinism-spans-revision-through-source",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/334",
+    "type": "gate",
+    "state": "open",
+    "title": "[rich-governance-determinism-spans-revision-through-source] Rich lifecycle governance \u2014 deterministic and lifecycle-complete \u2014 achieves end-",
+    "description": "Rich lifecycle governance \u2014 deterministic and lifecycle-complete \u2014 achieves end-to-end determinism from belief revision semantics through source integrity verification, ensuring that metadata-enabled state governance produces predictable outcomes at every pipeline stage from truth evaluation through hash-based staleness detection.",
+    "filed_at": "2026-11-30T01:03:15+00:00",
+    "gated_beliefs": [
+      "determinism-spans-specified-revision-semantics-through-source-integrity"
+    ]
   }
 ]
