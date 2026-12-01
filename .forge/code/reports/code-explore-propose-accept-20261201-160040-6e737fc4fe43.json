@@ -1,0 +1,45 @@
+{
+  "pipeline": "code-explore-propose-accept",
+  "job_id": "6e737fc4fe43",
+  "started_at": "2026-12-01T16:00:40+00:00",
+  "updated_at": "2026-12-01T16:32:33+00:00",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "explore",
+      "status": "completed",
+      "started_at": "2026-12-01T16:00:40+00:00",
+      "completed_at": "2026-12-01T16:11:58+00:00",
+      "detail": "11m 18s",
+      "duration_seconds": 678.42
+    },
+    {
+      "name": "propose-beliefs",
+      "status": "completed",
+      "started_at": "2026-12-01T16:11:58+00:00",
+      "completed_at": "2026-12-01T16:26:11+00:00",
+      "detail": "14m 13s",
+      "duration_seconds": 852.78
+    },
+    {
+      "name": "review-proposals",
+      "status": "completed",
+      "started_at": "2026-12-01T16:26:11+00:00",
+      "completed_at": "2026-12-01T16:32:32+00:00",
+      "detail": "6m 21s",
+      "duration_seconds": 381.31
+    },
+    {
+      "name": "accept-beliefs",
+      "status": "completed",
+      "started_at": "2026-12-01T16:32:32+00:00",
+      "completed_at": "2026-12-01T16:32:33+00:00",
+      "detail": "0.9s",
+      "duration_seconds": 0.87
+    }
+  ],
+  "completed_at": "2026-12-01T16:32:33+00:00",
+  "summary": {
+    "duration_seconds": 1913.69
+  }
+}
