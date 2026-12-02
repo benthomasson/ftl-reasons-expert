@@ -3,8 +3,8 @@
     "schema_version": "1.0",
     "project_name": "reasons",
     "created_at": "2026-07-08T10:24:03+00:00",
-    "updated_at": "2026-12-02T01:00:19+00:00",
-    "node_count": 13857,
+    "updated_at": "2026-12-02T09:03:04+00:00",
+    "node_count": 13874,
     "generator": "reasonsforge/0.74.0"
   },
   "nodes": {
@@ -21248,6 +21248,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "build-backend-is-setuptools": {
+      "text": "`build-backend = \"setuptools.build_meta\"` with `requires = [\"setuptools>=68.0\"]`; there is no poetry, hatch, or flit backend.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c5f23640cb9dbeabab448053a0e6748eb12b3ad15d758789d243a8620c51fcc3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "build-backend-is-setuptools-build-meta": {
       "text": "`pyproject.toml` line 3 selects `setuptools.build_meta` as the PEP 517 build backend.",
       "truth_value": "OUT",
@@ -22178,6 +22197,25 @@
       },
       "created_at": "2026-11-20T16:45:21+00:00",
       "updated_at": "2026-11-20T16:45:21+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "build-requires-readme-md": {
+      "text": "The project metadata sets `readme = \"README.md\"`, so a missing or invalid UTF-8 README causes the package build to fail.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f9af70d0e5a03753ea43f7ef996b7256a11d72fca7d95d69fe6220347e501f88",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -74529,6 +74567,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "ew-empty-core-dependencies": {
+      "text": "The base package declares `dependencies = []`; every third-party runtime import must be gated behind an optional extra.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cd494e6d6bad3b8bef26317da0353b2df67a5cf110a98a3d75b73d7004278f77",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "exact-defeat-metadata-roundtrip-not-directly-tested": {
       "text": "The observed tests do not explicitly assert `scope_of`, `for_defeater`, or `defeats_node` values after `api.import_json`.",
       "truth_value": "IN",
@@ -114248,6 +114305,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "llm-extra-requires-api-vertex-langfuse": {
+      "text": "The `llm` extra is composed of `langchain-anthropic`, `langchain-google-vertexai`, and `langfuse`, and intentionally excludes `openai`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9614ecdac292ffee49cd34ebccddfa961676eb5eb2dea87f6c5b71a7ed40bf9b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "llm-failure-propagates-without-structured-fallback": {
       "text": "If `model` is set and `invoke_model` raises, `report_belief` propagates the exception instead of falling back to the structured report.",
       "truth_value": "OUT",
@@ -145794,6 +145870,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "optional-extras-use-lower-bound-ranges-not-pins": {
+      "text": "Optional dependency groups use minimum-version ranges such as `>=` rather than exact pins, so newer compatible transitive versions can be selected.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7ccebd1e899b48984c12b955e00a5915a0034c4d5b0e362cafedfa957264c9cb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "optional-imports-are-guarded-per-module-with-try-except": {
       "text": "Optional dependency imports are handled by module-local `try/except ImportError` guards rather than a shared import helper.",
       "truth_value": "IN",
@@ -165290,6 +165385,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "project-version-is-static-manual": {
+      "text": "The project version is a static `[project].version` value in `pyproject.toml` and is not derived at build time by setuptools-scm.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "01ac8a470f31144e769b12d11a267434c6cb7173f73d0c23149786a7adcb053c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "project-was-renamed-from-rms-to-reasons": {
       "text": "CHANGELOG records that the project was renamed from `rms` to `reasons`.",
       "truth_value": "IN",
@@ -176343,6 +176457,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pytest-scoped-to-tests-dir": {
+      "text": "`tool.pytest.ini_options.testpaths = [\"tests\"]` restricts collection to `tests/`, preventing duplicate collection from the two source trees.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4a02ac88a4bfb70bc865809132d915b155d1e3c64cacc4cd8b62be89948541f4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pytest-testpaths-configured-to-tests": {
       "text": "`[tool.pytest.ini_options]` sets `testpaths = [\"tests\"]`.",
       "truth_value": "OUT",
@@ -176412,6 +176545,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
+    },
+    "pytest-testpaths-limited-to-tests": {
+      "text": "`[tool.pytest.ini_options]` sets `testpaths = [\"tests\"]`, so a bare `pytest` run collects only from `tests/`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6e0530f3c796be60e113ae917e3eb2b60400498a4b625ac1113c38ce499d99f9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "pytest-testpaths-pinned-to-tests": {
       "text": "Bare `pytest` collects only `tests/` because `[tool.pytest.ini_options].testpaths = [\"tests\"]`.",
@@ -176647,6 +176799,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
+    },
+    "python-min-version-is-310": {
+      "text": "`requires-python = \">=3.10\"` is enforced at install time; source may use PEP 604 syntax.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "72223485a8371d3854e1b140687f674ea3b22efbd8fe9fd9b040eb8a216be537",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "python-requires-3-10-or-newer": {
       "text": "`pyproject.toml` sets `requires-python = \">=3.10\"`, so PEP 420 namespace packages are available on every supported interpreter.",
@@ -203921,6 +204092,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "release-scheme-is-pre-1-0-minor-increment": {
+      "text": "Releases advance by incrementing the middle component of a `0.x` version (`0.58.0` \u2192 `0.59.0`), indicating the project is pre-1.0 where the minor number carries feature/behavioral changes and API stability is not guaranteed across releases.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/diff-7a036686-pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a655a329a5c35c44db34799d62e54bb9a5fd7be52a532889e58ede5881de0129",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "release-tag-logic-is-absent": {
       "text": "A repository search for `tag|release|pypi` returns zero matches.",
       "truth_value": "IN",
@@ -212981,6 +213171,25 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "requires-python-floor-is-3-10": {
+      "text": "`pyproject.toml` declares `requires-python = \">=3.10\"`, so installers reject older interpreters unless overridden.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "770700a6c14bfcbbbe5b6c3059e4d132029ef32377dafaa52afd2f096cade600",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -228079,6 +228288,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "scripts-require-cli-main-and-mcp-server-main": {
+      "text": "Both `reasons.cli:main` and `reasons.mcp_server:main` must exist and be importable, or the installed console scripts fail at first invocation.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "61ba5859d1c0a18e63da4b4c4d92ed92c44065b6c856ec09c2c089d5912451fa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "sdk-input-tokens-does-not-include-cache-tokens": {
       "text": "At `reasons/llm.py:269`, SDK input tokens are read only from `response.usage.input_tokens`, unlike the CLI path.",
       "truth_value": "IN",
@@ -233046,6 +233274,25 @@
       "metadata": {},
       "created_at": "2026-11-28T01:00:06+00:00",
       "updated_at": "2026-11-28T01:00:06+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "setuptools-packages-enumerated-explicitly": {
+      "text": "`tool.setuptools.packages` lists exactly `[\"reasons\", \"reasons_lib\"]`; discovery is off, so new top-level packages must be added manually.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7756949398db079b28896f12536fb5bfdc36b3bb16603a74f281165750835d0e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -266184,6 +266431,63 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "version-bump-does-not-change-dependencies": {
+      "text": "The `0.59.0` bump touched only the version string; the optional-dependency groups (`test`, `pg`, `cluster`, `mcp`, `api`, `vertex`, `langfuse`, `openai`, `llm`) were unchanged, showing dependency changes are not coupled to version increments.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/diff-7a036686-pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "61ede26488d3d7f4f443a710a82ee00ef147c2dd32eaaf403e91e180e34f8424",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "version-coherence-is-not-test-enforced": {
+      "text": "No test asserts that `pyproject.toml`'s version matches the installed distribution/runtime version, so version drift would not be caught by the test suite.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/diff-7a036686-pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fa1c3b02601020078d06d6ac7eea0e6ebc375d396b80bce974840103d82372bb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "version-has-no-test-coverage": {
+      "text": "No test asserts the exported/distribution version matches a source-of-truth value (zero `__version__` test usages), so version coherence between `pyproject.toml` and runtime is not enforced by the test suite.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/diff-7a036686-pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d69b83fb612dc7a1c7a2de3bbd72b050ecb6c788c1c268bf1a0852968dc4181f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "version-is-manual": {
       "text": "The version is statically declared in `pyproject.toml` with no dynamic version plugin, `__version__` import, or SCM-based versioning \u2014 it must be bumped manually.",
       "truth_value": "OUT",
@@ -266303,6 +266607,25 @@
       "metadata": {},
       "created_at": "2026-11-28T01:00:06+00:00",
       "updated_at": "2026-11-28T01:00:06+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "version-single-sourced-in-pyproject": {
+      "text": "The package version is defined only in `pyproject.toml` under `[project].version` (currently `0.59.0`); no `__version__` symbol is declared or referenced anywhere in production or test code, so runtime version lookups must go through distribution metadata rather than a module attribute.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/diff-7a036686-pyproject.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3d27021db2a59caecb532eda885e71891ecf5e7d6d737e7360406453d3658399",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-02T09:01:31"
+      },
+      "created_at": "2026-12-02T09:01:31+00:00",
+      "updated_at": "2026-12-02T09:01:31+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
