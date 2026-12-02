@@ -18110,5 +18110,13 @@
     "source": "function:reasons/pg.py:import_agent",
     "status": "pending",
     "added": "2026-12-01T16:11:58"
+  },
+  {
+    "title": "Understand whether `reasons_lib/` is a legacy mirror, a rename shim, or the true source for `reasons/`; this affects whether `[tool.setuptools].packages` needs both.",
+    "kind": "general",
+    "target": "dual-package-layout",
+    "source": "file:pyproject.toml",
+    "status": "pending",
+    "added": "2026-12-02T09:00:51"
   }
 ]

@@ -1502,5 +1502,7 @@
   "summaries/2026/12/01/topic-subprocess-timeout-semantics.md": "57aa3a701a9f9489",
   "summaries/2026/12/01/topic-transaction-as-simulation.md": "f2ccf83ca126b2a1",
   "summaries/2026/12/01/topic-url-suffix-matching-tests.md": "8e0ffc512a2d1696",
-  "summaries/2026/12/01/topic-urlsplit-vs-urlparse-and-unquote.md": "1bc4b9e20d29831f"
+  "summaries/2026/12/01/topic-urlsplit-vs-urlparse-and-unquote.md": "1bc4b9e20d29831f",
+  "summaries/2026/12/02/diff-7a036686-pyproject.md": "02d1f5e9785f41ff",
+  "summaries/2026/12/02/pyproject.md": "09f77d2008546c00"
 }
