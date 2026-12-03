@@ -1,0 +1,371 @@
+=== explore-propose-accept / review-proposals (round 1) — 2026-12-03T16:32:37 ===
+
+=== Round 1: Review proposals ===
+
+Reviewing 685 proposals (42 already rejected)...
+  Batch 4/137 done (1 completed)
+  Batch 2/137 done (2 completed)
+  Batch 1/137 done (3 completed)
+  Batch 6/137 done (4 completed)
+  Batch 7/137 done (5 completed)
+  Batch 3/137 done (6 completed)
+  Batch 5/137 done (7 completed)
+  Batch 8/137 done (8 completed)
+  REJECT propagate-requires-single-row-from-count: trivial: Obvious SQL `COUNT(*)` behavior and low-level implementation detail, not a durable codebase invariant.
+  REJECT max-iterations-bound-prevents-infinite-loop-on-cyclic-justifications: speculative: Termination/liveness analysis and schema-cycle inference, not an observed API or architecture invariant.
+  Batch 10/137 done (9 completed)
+  REJECT nogood-invokes-dependency-directed-backtracking: duplicate: already covered by existing beliefs that add_nogood retracts a culprit premise/triggers backtracking (e.g. add-nogood-retracts-culprit-premise, add-nogood-requires-backtracking)
+  Batch 12/137 done (10 completed)
+  REJECT tests-cover-core-tms-semantics: ephemeral: includes a changing file count (~70 files)
+  Batch 14/137 done (11 completed)
+  REJECT tests-run-via-pytest-on-tests-directory: trivial: testpath and CI trigger are obvious config/file-structure facts
+  Batch 15/137 done (12 completed)
+  REJECT show-uses-cached-db-path: duplicate: duplicates existing `_get-db-provides-lazy-db-resolution`/MCP DB discovery beliefs
+  REJECT show-success-json-has-indent-2: trivial: JSON indentation detail is formatting trivia, not a durable API invariant
+  Batch 9/137 done (13 completed)
+  REJECT propagate-handles-premises-implicitly-via-join: speculative: the “intentionally over-counts” intent and conservative-bound rationale are inferred rather than stated as a stable observable invariant.
+  Batch 11/137 done (14 completed)
+  REJECT observations-lack-thread-join-call: meta: describes limitations of the exploration observations, not codebase behavior.
+  REJECT reasons-console-script-requires-main: trivial: pyproject console-script mapping is an obvious packaging detail.
+  Batch 16/137 done (15 completed)
+  REJECT find-add-argument-calls-pattern-is-literal: meta: describes a code-exploration grep query, not a codebase invariant.
+  REJECT grep-for-mcp-flags-is-empty: ephemeral: point-in-time search result (0 matches) that can change with any edit.
+  Batch 19/137 done (16 completed)
+  REJECT reasons-cli-imports-argparse: trivial: module imports argparse is obvious from imports/file structure.
+  REJECT reasons-cli-defines-cmd-handlers: trivial: function definitions are visible from file structure; line references are ephemeral.
+  REJECT reasons-lib-cli-is-re-export-shim: trivial: star-import/re-export is visible from imports; line count is ephemeral.
+  REJECT parser-handler-zero-match-is-inconsistent: meta: describes a search-query inconsistency, not a codebase invariant.
+  Batch 18/137 done (17 completed)
+  REJECT reasons-lib-cli-is-compat-shim: trivial: the claim is just a re-export/import relationship visible directly in the file.
+  REJECT test-conftest-has-pg-fixture-only: trivial: test fixture details and absence of a helper are low-value, easily changed observations.
+  REJECT pytest-testpaths-point-to-tests: trivial: pytest collection configuration is an obvious config detail, not a durable invariant.
+  REJECT pg-api-fixture-has-db-lifecycle-overhead: ephemeral: line-specific test fixture setup is a point-in-time snapshot, not a stable codebase fact.
+  REJECT ci-workflow-settings-are-not-observed: meta: it describes what the exploration observations did or did not contain, not codebase behavior.
+  Batch 17/137 done (18 completed)
+  REJECT exact-search-conflicts-with-source: meta: Describes the exploration/search tool's inaccuracy, not a codebase fact.
+  REJECT no-shell-wrapper-evidence: meta: Report of a search returning zero matches, an observation about the exploration session rather than a codebase invariant.
+  Batch 20/137 done (19 completed)
+  REJECT tests-lack-timeout-plugin: speculative: includes an editorial recommendation about test guards rather than a durable codebase invariant.
+  Batch 22/137 done (20 completed)
+  REJECT patch-pattern-matches-dispatch-symbols: meta: concerns code-exploration search result quality, not a stable codebase invariant.
+  Batch 21/137 done (21 completed)
+  Batch 23/137 done (22 completed)
+  REJECT locate-search-observations-are-unreliable: meta: describes exploration/search limitations, not stable codebase behavior
+  Batch 24/137 done (23 completed)
+  REJECT llm-has-five-cost-lock-sites: ephemeral: exact count and line locations change with edits.
+  REJECT lock-search-results-contain-false-positives: meta: about search-result artifacts, not a codebase invariant.
+  Batch 26/137 done (24 completed)
+  REJECT cycle-terms-absent-from-source-and-tests: ephemeral: exact grep result is a point-in-time search snapshot
+  REJECT add-justification-tests-cover-eight-cases-without-cycles: ephemeral: specific test count changes with edits
+  REJECT add-justification-exposed-at-two-entry-points: duplicate: already covered by add-justification-api-defined-at-api-py-406 and add-justification-is-defined-in-api-and-mcp
+  Batch 28/137 done (25 completed)
+  REJECT cycle-handling-is-implicit-not-named: speculative: Infers implicit cycle handling from grep absence rather than observable code behavior.
+  REJECT pg-extra-is-consumed-by-pg-py: trivial: Restates an import and guard visible from module structure.
+  REJECT mcp-extra-is-consumed-by-mcp-client: trivial: Restates an import and guard visible from module structure.
+  Batch 29/137 done (26 completed)
+  Batch 30/137 done (27 completed)
+  REJECT python-310-minimum: trivial: Python version floor is direct pyproject metadata, visible from file structure with no invariant insight (same class as "file uses Python 3 syntax")
+  Batch 13/137 done (28 completed)
+  Batch 27/137 done (29 completed)
+  REJECT llm-cost-tracker-has-no-generation-counter: ephemeral: negative search-result snapshot of a missing field, not a durable code invariant
+  REJECT single-observed-threading-lock-is-non-reentrant: ephemeral: counts of one Lock/zero RLock matches are point-in-time search results
+  Batch 25/137 done (30 completed)
+  REJECT no-test-uses-cycle-terminology: ephemeral: literal search-result snapshot and naming inference, not a durable codebase invariant
+  REJECT network-py-does-not-define-depth: ephemeral: depends on an observed file-line/search snapshot and absence result
+  REJECT export-card-does-full-graph-depth-pass: speculative: the “widest call site” comparison is an editorial/search-result judgment, not a stable code fact
+  Batch 31/137 done (31 completed)
+  REJECT no-hunk-fixtures-exist-in-observed-tests: ephemeral: point-in-time fixture-search snapshot that can change with test edits
+  REJECT conftest-provides-postgres-fixtures-not-hunk-fixtures: ephemeral: observation about current test fixture contents, not a durable code invariant
+  Batch 32/137 done (32 completed)
+  Batch 37/137 done (33 completed)
+  REJECT custom-exception-class-hierarchy-is-not-observed: meta: reports an exploration search result, not a stable codebase fact
+  REJECT exception-args-are-not-accessed: meta: relies on a zero-match search observation rather than an observable code invariant
+  REJECT no-visible-generator-callers: meta: describes observed call sites in the exploration session, not a durable codebase invariant
+  Batch 35/137 done (34 completed)
+  Batch 39/137 done (35 completed)
+  REJECT api-caller-passes-topics-result-value: meta: describes missing observation context rather than a stable codebase invariant.
+  REJECT generator-safety-depends-on-assign-topics-body: meta: reports inability to determine behavior because observation body is missing.
+  Batch 36/137 done (36 completed)
+  REJECT no-generic-status-code-handling: ephemeral: search-result snapshot with zero matches and a currently-only 2xx body parse, not a durable codebase invariant
+  REJECT already-exists-strings-are-unrelated: ephemeral: exact match count and search-scope interpretation are point-in-time, not stable code behavior
+  Batch 40/137 done (37 completed)
+  REJECT ftl-reasons-version-is-declared-in-pyproject: ephemeral: The claim records the current version value 0.59.0, which changes with version bumps.
+  REJECT fresh-clone-version-lookup-requires-install-metadata: trivial: Generic importlib.metadata packaging behavior, not a durable codebase invariant.
+  REJECT editable-install-exposes-0-59-0: ephemeral: Version-specific install snapshot that expires on the next release.
+  REJECT wheel-metadata-maps-to-pyproject-version: ephemeral: Specific current version mapping in built metadata, not a durable invariant.
+  REJECT mcp-server-produces-stringified-error-payloads: ephemeral: Includes a point-in-time catch-site count and line numbers that will change.
+  Batch 34/137 done (38 completed)
+  REJECT count-zero-special-case-is-in-diff-hunk-parser: meta: reports an observed search-match limitation rather than a durable code invariant.
+  REJECT start-zero-has-no-literal-condition: meta: absence in gathered matches is an exploration-session artifact, not codebase behavior.
+  REJECT main-argparse-entrypoint-is-cli: trivial: obvious entrypoint structure with ephemeral line references.
+  REJECT zero-edge-tests-are-not-observed: meta: reports a test-search absence rather than a stable codebase fact.
+  Batch 41/137 done (39 completed)
+  REJECT zero-count-hunk-is-tested: duplicate: restates the zero-old-count exclusion already captured by parse-diff-hunks-skips-old-count-zero; line-specific test evidence is not a durable invariant.
+  Batch 38/137 done (40 completed)
+  REJECT derive-work-guards-use-local-has-dependents: trivial: low-level local-variable guard detail, not a durable architectural invariant.
+  REJECT pg-work-guard-uses-local-has-dependents: trivial: same low-level local-variable guard observation.
+  REJECT api-dependents-usage-is-output-validation-and-reparenting: trivial: broad usage summary rather than a stable codebase invariant.
+  REJECT production-dependents-greps-returned-zero: meta: describes exploration/search results and scope, not codebase behavior.
+  REJECT add-node-does-not-propagate: duplicate: already covered by existing belief `add-node-does-not-trigger-propagation`.
+  Batch 43/137 done (41 completed)
+  REJECT langfuse-singleton-test-is-sequential-only: meta: test-coverage observation, not a code invariant
+  REJECT reasons-lib-llm-is-shim: trivial: re-export shim is obvious from imports/file structure
+  Batch 33/137 done (42 completed)
+  REJECT outlist-missing-nodes-are-treated-as-out: duplicate: duplicates existing `absent-outlist-node-is-out`.
+  Batch 45/137 done (43 completed)
+  REJECT justification-class-is-in-reasons-init: trivial: class definition location and API wrapper mapping are file-structure/implementation details
+  Batch 44/137 done (44 completed)
+  REJECT usage-metadata-has-zero-references: ephemeral: current zero-reference/unused status is a point-in-time search result that changes with edits.
+  REJECT callbackhandler-definition-absent-from-observed-repo: trivial: external class origin is obvious from imports, and the absence claim is a negative file-search observation.
+  Batch 47/137 done (45 completed)
+  REJECT find-lazy-initialization-terms-definition-absent: meta: describes an exploration-search absence, not a stable codebase fact.
+  REJECT skills-directory-contains-only-reasons-skill: ephemeral: directory-listing snapshot that changes with edits.
+  Batch 49/137 done (46 completed)
+  REJECT reasons-lib-cli-forwards-main-via-star-import: speculative: The claim is hedged ("unless `__all__` excludes it") and unverified about whether `main` is actually re-exported.
+  REJECT no-reasons-lib-api-or-mcp-server-shim-observed: meta: Describes what the gathered observations/exploration session contain, not a codebase fact.
+  REJECT observed-tests-do-not-import-reasons-lib: meta: Zero-match search result reflecting a limitation of the observation session, not a durable code fact.
+  REJECT llmresult-does-not-exist: meta: Zero-definition/zero-usage search result is an exploration-session limitation, not a stable codebase invariant.
+  Batch 51/137 done (47 completed)
+  REJECT skills-search-returns-no-lazy-init: meta: records a zero-match exploration query, not a codebase invariant.
+  REJECT related-term-search-returns-no-unlocked-init: meta: records a zero-match exploration query, not a codebase invariant.
+  REJECT line-level-reconstruction-unavailable: meta: describes missing observation data rather than code behavior.
+  Batch 50/137 done (48 completed)
+  REJECT invoke-model-returns-str-in-tests: duplicate: covered by existing `llm-layer-returns-raw-text` and `_invoke_api-returns-content-unchecked` rationale.
+  REJECT parse-cli-json-produces-str-and-records-cost: duplicate: combines existing `llm-layer-returns-raw-text` with `actual-token-counts-come-from-provider-json`.
+  REJECT llm-call-latency-dominates-lock-hold-time: speculative: performance/latency dominance judgment, not a durable code invariant.
+  Batch 52/137 done (49 completed)
+  REJECT reasons-llm-imports-are-stdlib-only: trivial: direct import list is obvious from file structure, not a durable architecture invariant.
+  REJECT normalize-symbol-absent-from-observations: meta: negative search result about gathered observations, not a stable codebase fact.
+  REJECT multimodal-union-absent-from-observations: meta: absence in scanned surface is an exploration-session limitation, not a durable code fact.
+  Batch 54/137 done (50 completed)
+  REJECT tests-conftest-defines-single-fixture: ephemeral: exact fixture count/line range and planned second fixture are unstable.
+  REJECT pg-api-fixture-imports-reasons-pg-lazily: trivial: import location is an obvious code fact and the line number is unstable.
+  REJECT module-blocking-fixture-restores-sys-modules-by-object: speculative: normative fixture-design recommendation, not an observed code contract.
+  REJECT direct-node-dependents-references-are-in-compact-network-api: ephemeral: grep-result file list is a point-in-time snapshot.
+  Batch 42/137 done (51 completed)
+  REJECT mcp-error-types-are-not-referenced: ephemeral: negative repository-search snapshot; identifier absence is not a durable invariant.
+  Batch 55/137 done (52 completed)
+  REJECT langfuse-callback-handler-is-created-in-llm-py: duplicate: overlaps with the singleton/caching claim and adds only a line-specific location.
+  REJECT no-explicit-flush-or-shutdown-hook-exists: ephemeral: point-in-time repository-search result with zero matches.
+  Batch 48/137 done (53 completed)
+  REJECT invoke-api-assumes-string-content: duplicate: already covered by existing `_invoke_api-returns-content-unchecked` / `llm-layer-returns-raw-text`.
+  REJECT invoke-api-covers-both-chat-anthropic-and-vertex: speculative: the “must apply identically” part is an editorial requirement, not an observed invariant.
+  Batch 46/137 done (54 completed)
+  REJECT installed-mcp-routing-not-observed: meta: reports what searches did not find, an exploration-session limitation rather than a stable codebase fact
+  REJECT mcp-version-is-unpinned: duplicate: same unbounded `mcp>=1.0` dependency claim as mcp-dependency-is-optional-and-unpinned
+  Batch 56/137 done (55 completed)
+  REJECT mcp-client-imports-client-session: trivial: Exact import statement is a low-value dependency fact, not a durable invariant.
+  REJECT mcp-server-does-not-import-mcp: trivial: Import list/absence is obvious from file structure, not an architectural belief.
+  REJECT mcp-types-and-enums-are-unused: ephemeral: Negative symbol-search count is a point-in-time snapshot, not a durable invariant.
+  Batch 57/137 done (56 completed)
+  REJECT fastmcp-emits-all-tool-schemas: ephemeral: relies on the specific "37 decorators" count, which changes with any edit; the architectural point is also trivially visible from the single FastMCP/decorator structure.
+  REJECT tool-params-are-scalar: speculative: predicts what the emitted schema "should contain" and asserts a point-in-time "every observed signature" observation rather than a durable invariant.
+  Batch 59/137 done (57 completed)
+  REJECT source-packages-are-reasons-and-reasons-lib: trivial: package list is an obvious packaging/file-structure fact, and the line-specific phrasing is incidental.
+  Batch 60/137 done (58 completed)
+  REJECT responses-api-content-part-handling-is-not-visible: meta: describes an observation limitation, not a stable codebase fact
+  REJECT responses-api-not-covered-by-observed-tests: meta: test-excerpt coverage observation, not a durable code property
+  Batch 64/137 done (59 completed)
+  Batch 62/137 done (60 completed)
+  Batch 65/137 done (61 completed)
+  REJECT dangling-antecedent-contract-is-unverified: meta: describes a limitation of the exploration notes rather than observable codebase behavior.
+  Batch 61/137 done (62 completed)
+  REJECT tool-signatures-avoid-any-fallbacks: ephemeral: specific count of 28 tool signatures is a point-in-time snapshot.
+  REJECT close-before-shutdown-assigned-skips-signal: speculative: describes a possible timeout/loop-close race rather than an observed invariant.
+  Batch 58/137 done (63 completed)
+  REJECT cluster-is-sole-has-deps-user: ephemeral: "only HAS_*_DEPS symbol" is a point-in-time symbol-count/search result that can change with edits.
+  REJECT llm-uses-private-flags: ephemeral: includes a specific count of dependency flags and is a snapshot of current naming, not a durable invariant.
+  Batch 66/137 done (64 completed)
+  REJECT pyproject-declares-ftl-reasons-0-59-0: ephemeral: exact project version is a point-in-time snapshot
+  Batch 69/137 done (65 completed)
+  REJECT tests-contain-no-import-error-mentions: ephemeral: zero-match search result is a point-in-time snapshot, not a stable codebase invariant.
+  REJECT pytest-raises-import-error-with-match-is-absent: ephemeral: absence based on a one-off search is an unstable test-coverage snapshot.
+  REJECT main-package-raises-no-import-error: ephemeral: negative grep result is a point-in-time observation, not durable codebase behavior.
+  REJECT lib-package-raises-no-import-error: ephemeral: negative grep result is a point-in-time observation, not durable codebase behavior.
+  Batch 67/137 done (66 completed)
+  REJECT import-error-message-regression-testing-is-unconfirmed: meta: describes missing evidence in exploration notes, not a codebase invariant.
+  REJECT provided-searches-find-no-monkeypatch-or-sys-modules-usage: meta: reports search-tool results about exploration coverage, not code behavior.
+  REJECT provided-searches-find-no-import-error-assertions: meta: reports a search result/absence of evidence rather than a durable codebase fact.
+  REJECT optional-dependency-search-result-is-inconsistent: meta: editorial judgment about search scope, not codebase behavior.
+  Batch 68/137 done (67 completed)
+  Batch 63/137 done (68 completed)
+  Batch 74/137 done (69 completed)
+  REJECT premise-count-is-max-antecedents-per-justification: duplicate: identical claim already accepted as `add-node-premise-count-is-max-antecedents`.
+  REJECT pg-add-node-forbids-any-mode: duplicate: same claim already exists as `add-node-any-mode-pg-not-implemented`.
+  Batch 71/137 done (70 completed)
+  REJECT mcp-server-tool-functions-share-global-db: duplicate: already covered by existing `_get-db-provides-lazy-db-resolution`/MCP DB resolution beliefs.
+  REJECT test-mcp-server-fixture-mutates-module-global: speculative: "non-reentrant across threads" is an inferred risk from test fixture internals, not a durable code invariant.
+  REJECT llm-cost-tracking-is-lock-protected: ephemeral: specific five-call-site count and line number are unstable.
+  Batch 53/137 done (71 completed)
+  REJECT threading-lock-is-used-only-in-llm: ephemeral: exact grep result and "only" location count are point-in-time snapshots that change with any edit.
+  REJECT rlock-not-used: ephemeral: absence of grep matches is a search snapshot, not a durable concurrency invariant.
+  REJECT threading-local-not-used: ephemeral: absence of grep matches is a search snapshot, not a durable concurrency invariant.
+  REJECT contextvar-not-used: ephemeral: absence of grep matches is a search snapshot, not a durable concurrency invariant.
+  REJECT mcp-client-imports-threading-without-queried-primitives: trivial: import fact plus absence of search patterns is obvious and not a meaningful invariant.
+  Batch 72/137 done (72 completed)
+  REJECT observed-search-found-no-redefeat-symbol: ephemeral: negative search snapshot from provided queries, not a durable codebase invariant.
+  REJECT all-observed-cost-lock-acquisitions-are-in-llm-py: ephemeral: exact match count and line numbers are point-in-time details.
+  REJECT line-323-is-a-lock-acquisition: ephemeral: single-line snapshot that changes with edits and is trivial.
+  Batch 77/137 done (73 completed)
+  REJECT derive-budget-test-mixes-escaped-data-and-regex-syntax: trivial: test-line implementation detail, not a durable architectural/API invariant.
+  REJECT regex-literals-use-raw-strings: trivial: coding-style observation from examples, not a durable codebase invariant.
+  REJECT api-compiles-query-without-escape: trivial: line-level implementation detail; as stated it does not establish a broader escaping/security contract.
+  Batch 76/137 done (74 completed)
+  REJECT storage-and-report-belief-have-no-cost-references: ephemeral: Zero-match grep results are point-in-time search observations, not durable codebase invariants.
+  REJECT report-belief-line-323-does-not-exist: ephemeral: Line-count snapshot ("has only 205 lines") expires with any edit.
+  REJECT max-passes-heuristic-is-in-import-not-sync-agent: ephemeral: Location claim anchored to specific line numbers is unstable trivia rather than a durable invariant.
+  Batch 78/137 done (75 completed)
+  REJECT project-declares-two-packages: speculative: conditional claim about editable finder MAPPING behavior is an inference about setuptools internals, not an observed codebase invariant.
+  REJECT project-metadata-produces-dist-info: ephemeral: cites the current version 0.59.0 and generic dist-info rendering rather than a durable invariant.
+  Batch 70/137 done (76 completed)
+  REJECT no-tests-cover-max-passes-heuristic: ephemeral: test-coverage snapshot from a grep result, not a durable codebase invariant
+  REJECT search-sources-cli-maps-to-cmd-search-sources: trivial: subcommand-to-handler mapping is obvious from CLI registration structure
+  REJECT search-beliefs-is-tool-string-not-function: ephemeral: negative grep result describing current symbol presence, not a stable invariant
+  Batch 79/137 done (77 completed)
+  REJECT reasons-lib-storage-is-reexport-only: trivial: merely states that one module re-exports another with `import *`, which is obvious from the import statement.
+  REJECT truth-cache-not-found-in-python-search: meta: describes a limitation of the search/exploration session rather than an observable codebase fact.
+  Batch 80/137 done (78 completed)
+  Batch 73/137 done (79 completed)
+  REJECT unknown-search-is-python-scoped: meta: describes the scope of an exploration search rather than a codebase invariant.
+  Batch 81/137 done (80 completed)
+  REJECT build-wiki-escapes-nid-before-re-sub: duplicate: subsumed by the general dynamic-regex-escaping proposal
+  Batch 75/137 done (81 completed)
+  REJECT iserror-handling-requires-mcp-client-change: speculative: forward-looking design analysis about what ask.py "cannot" do until mcp_client changes, an editorial judgment/branch-risk rather than an observable code invariant.
+  Batch 85/137 done (82 completed)
+  Batch 82/137 done (83 completed)
+  Batch 86/137 done (84 completed)
+  REJECT cycles-causes-non-unique-truth-values: speculative: Theoretical consequence about multiple satisfying assignments is an analytical inference, not an observed code invariant.
+  Batch 84/137 done (85 completed)
+  REJECT no-threading-lock-in-observations: meta: reports zero search matches and an exploration limitation, not a codebase invariant.
+  REJECT module-level-dict-detection-is-a-false-negative: meta: describes a search-pattern false negative, not codebase behavior.
+  Batch 83/137 done (86 completed)
+  Batch 88/137 done (87 completed)
+  REJECT parse-diff-hunks-ignores-new-side-counts: duplicate: subsumed by parse-diff-hunks-returns-old-side-only, which states the same old/new-side parsing behavior more completely.
+  Batch 87/137 done (88 completed)
+  Batch 92/137 done (89 completed)
+  REJECT dist-info-version-mismatches-requested-0-58-0: ephemeral: version-specific packaging snapshot tied to current declared version, not durable.
+  REJECT archive-dist-info-inclusion-is-unverified: meta: describes an exploration verification gap, not a codebase invariant.
+  Batch 91/137 done (90 completed)
+  Batch 94/137 done (91 completed)
+  Batch 93/137 done (92 completed)
+  REJECT connect-failure-leaves-bridge-poisoned: speculative: "poisoned" and "must not be reused" are editorial/uncertain failure-state judgments rather than stable observable contracts.
+  Batch 95/137 done (93 completed)
+  Batch 98/137 done (94 completed)
+  REJECT domain-model-has-no-dedicated-models-module: trivial: absence of a models/types module is a file-structure observation
+  REJECT tests-network-and-backtracking-are-executable-specs: speculative: editorial judgment that tests "serve as executable specifications"
+  Batch 99/137 done (95 completed)
+  REJECT frozen-is-not-used-in-ci: ephemeral: search-result snapshot of current CI flag usage, not a durable invariant.
+  REJECT project-declares-version-0-59-0: ephemeral: exact package version changes and is not a stable invariant.
+  REJECT project-has-no-pyz-build-references: ephemeral: zero-reference search snapshot can change with any edit.
+  Batch 90/137 done (96 completed)
+  Batch 100/137 done (97 completed)
+  REJECT test-dependencies-lack-pytest-timeout: ephemeral: exact current contents of the test extra are a point-in-time dependency snapshot.
+  REJECT visible-tests-lack-dedicated-lock-contention-tests: ephemeral: absence in the current visible test suite is a snapshot that can change with any test addition.
+  Batch 102/137 done (98 completed)
+  Batch 101/137 done (99 completed)
+  REJECT contradiction-pipeline-stages-span-three-modules: trivial: module layout is evident from file structure and lacks a specific behavioral contract.
+  Batch 103/137 done (100 completed)
+  Batch 104/137 done (101 completed)
+  Batch 105/137 done (102 completed)
+  Batch 97/137 done (103 completed)
+  REJECT add-justification-tests-cover-eight-network-cases-without-cycles: ephemeral: specific test count and coverage snapshot will change with edits
+  REJECT add-justification-exposed-through-api-and-mcp: duplicate: existing beliefs already state `add_justification` is defined/exposed in both `reasons/api.py` and `reasons/mcp_server.py`
+  Batch 107/137 done (104 completed)
+  REJECT uv-lock-is-currently-gitignored: ephemeral: point-in-time gitignore/search observation with exact line and "currently"
+  Batch 89/137 done (105 completed)
+  REJECT storage-tests-cover-round-trips-not-concurrency: ephemeral: test-coverage snapshot rather than durable code invariant.
+  REJECT llm-has-five-cost-lock-critical-sections: ephemeral: exact count of critical sections changes with edits.
+  Batch 106/137 done (106 completed)
+  REJECT conftest-provides-postgres-fixtures-not-diff-hunk-fixtures: ephemeral: inventory of current test fixtures, not a stable code invariant
+  REJECT langfuse-singleton-tests-are-sequential-only: ephemeral: absence of a concurrent test is a test-coverage snapshot, not durable code behavior
+  REJECT editable-install-generates-distribution-metadata: trivial: generic pip editable-install behavior, not a project-specific invariant
+  Batch 109/137 done (107 completed)
+  REJECT cluster-extra-is-consumed-by-cluster-py: trivial: just restates module imports and an optional-dependency gate visible from the file.
+  REJECT depth-helpers-thread-memo-parameter: trivial: low-level helper signature and implementation detail.
+  Batch 108/137 done (108 completed)
+  Batch 111/137 done (109 completed)
+  REJECT wheel-metadata-exposes-pyproject-version: trivial: Standard Python packaging behavior (dist-info/METADATA exposing name/version) is generic knowledge, not a codebase-specific invariant.
+  REJECT assign-topics-private-helper-crosses-module-boundary: trivial: Essentially "api.py imports _assign_topics from build_wiki.py" — an import relationship visible from file structure.
+  Batch 110/137 done (110 completed)
+  Batch 96/137 done (111 completed)
+  Batch 115/137 done (112 completed)
+  REJECT hf-409-test-uses-empty-body: speculative: "cannot distinguish" is an editorial inference about test coverage, not an observable code invariant.
+  REJECT parse-diff-hunks-has-explicit-zero-count-branch: trivial: merely notes the existence of a code branch without stating a durable behavioral contract.
+  Batch 112/137 done (113 completed)
+  REJECT invoke-api-tests-mock-string-content-only: speculative: "cannot catch" is a test-coverage inference about current mock fixtures, not a durable code invariant
+  REJECT model-string-passes-verbatim-to-langchain-adapter: trivial: colon-splitting and passing the remainder as `model=` is an obvious parsing detail visible from the code
+  Batch 117/137 done (114 completed)
+  REJECT parser-definitions-include-cli-and-response-parsers: speculative: vague editorial guidance about parser categories and selectively applying rules, not a code invariant.
+  REJECT count-start-zero-edge-tests-are-absent: ephemeral: current test-coverage absence is a point-in-time snapshot.
+  REJECT no-import-blocker-fixture-exists: ephemeral: current absence of a fixture/helper is a point-in-time test-suite snapshot.
+  REJECT pg-api-fixture-uses-lazy-import-and-yield-cleanup: trivial: standard fixture import and cleanup detail visible in test code, not a durable invariant.
+  Batch 113/137 done (115 completed)
+  REJECT no-tests-exercise-optional-import-failure-paths: speculative: test-coverage absence and “unverified” semantics are not a stable codebase invariant
+  REJECT add-node-does-not-propagate-to-existing-nodes: duplicate: same claim as existing add-node-does-not-trigger-propagation
+  REJECT justification-class-is-defined-in-package-root: trivial: class definition location is file-structure trivia
+  Batch 114/137 done (116 completed)
+  REJECT langfuse-callback-handler-is-external-dependency: trivial: The claim is essentially "module X imports Y" plus a negative existence check, both obvious from imports/file structure.
+  REJECT langfuse-handler-reuse-shares-per-run-state: speculative: Predicts hypothetical sharing of unknown internal per-run state across concurrent invocations rather than observing a code fact.
+  Batch 118/137 done (117 completed)
+  Batch 121/137 done (118 completed)
+  REJECT justification-type-is-closed-sl-cp-enum: duplicate: already covered by `add-node-raw-justification-type-checked-by-db`, which states the DB CHECK restricts justification type to `SL` or `CP`.
+  Batch 116/137 done (119 completed)
+  REJECT mcp-client-imports-only-client-session-and-stdio-parameters: trivial: enumerates import statements directly visible from the file's imports
+  REJECT mcp-server-does-not-import-mcp-package: trivial: about which modules are imported, obvious from file imports
+  Batch 123/137 done (120 completed)
+  REJECT tests-call-migrate-retract-to-defeaters: trivial: Test symbol usage is an obvious naming detail, not an architectural invariant.
+  Batch 124/137 done (121 completed)
+  REJECT find-lazy-initialization-terms-has-no-observed-definition-or-usages: meta: reports a search-gap in the observed corpus, not a durable codebase invariant
+  REJECT reasons-lib-cli-is-star-import-shim-over-reasons-cli: trivial: star import and lack of independent implementation are visible file-structure/import facts
+  REJECT tests-use-canonical-reasons-pg-in-fixture: trivial: test fixture import source is directly visible and not an API or architectural invariant
+  REJECT llmresult-type-does-not-exist-in-observed-repo: meta: absence in observed repository/search results, not a stable code fact
+  Batch 120/137 done (122 completed)
+  REJECT cost-lock-contention-is-not-hot-path-bottleneck: speculative: performance and contention estimate, not an observable code invariant.
+  REJECT reasons-llm-stdlib-only-imports-no-from-imports: trivial: import list is obvious and unstable.
+  Batch 122/137 done (123 completed)
+  REJECT pg-add-node-rejects-any-mode: duplicate: Already covered by existing `add-node-any-mode-pg-not-implemented` (add_node with any_mode=True raises NotImplementedError when pg_conninfo is set).
+  REJECT threading-lock-exact-search-single-match-in-llm: ephemeral: Point-in-time grep result snapshot; not a durable codebase invariant.
+  REJECT rlock-exact-search-no-matches: ephemeral: Point-in-time search result snapshot; absence of matches is not a durable invariant.
+  REJECT threading-local-exact-search-no-matches: ephemeral: Point-in-time search result snapshot; absence of matches is not a durable invariant.
+  Batch 126/137 done (124 completed)
+  REJECT contextvar-exact-search-no-matches: meta: negative search result about the exploration session, not a stable codebase invariant.
+  REJECT mcp-client-threading-import-no-queried-primitives: meta: negative absence-of-primitive search result from the exploration session, not a durable codebase fact.
+  REJECT mcp-sdk-version-not-pinned: speculative: the behavior-variance consequence is an editorial prediction not grounded in observable code.
+  Batch 127/137 done (125 completed)
+  REJECT no-app-level-langfuse-flush-hook-observed: duplicate: broad restatement of the no-flush claim in the previous proposal, and the "searches returned zero matches" is an exploration-session snapshot rather than a durable invariant.
+  REJECT cli-entrypoint-is-one-shot-without-langfuse-flush: trivial: that a CLI entrypoint is one-shot and has no flush handling is obvious from its structure, not an architecture invariant.
+  REJECT mcp-server-run-lacks-graceful-shutdown-hook: trivial: "delegates to mcp.run() and has no observed signal handling" is an obvious negative observation of the entrypoint, not a durable behavior/contract.
+  Batch 119/137 done (126 completed)
+  Batch 131/137 done (127 completed)
+  REJECT reporting-lock-site-wraps-cost-reads-in-llm-py: trivial: restates that a `with _cost_lock:` block protects enclosed reads; not a durable architectural invariant
+  Batch 129/137 done (128 completed)
+  REJECT test-extras-are-test-only: trivial: optional dependency group names and test-only purpose are obvious from naming/metadata.
+  REJECT cluster-flag-is-test-imported-public-contract: trivial: test import usage and "public contract" framing are not a durable codebase invariant.
+  Batch 125/137 done (129 completed)
+  REJECT mcp-tool-schema-db-global-not-parameter: trivial: A module global not being a tool parameter is obvious from function signatures and naming.
+  Batch 128/137 done (130 completed)
+  REJECT no-verification-or-backfill-exception-taxonomy: ephemeral: negative grep/absence observation from a point-in-time code snapshot, not a durable invariant.
+  REJECT backfill-hashes-delegates-api-to-merkle: trivial: simple wrapper/delegation visible from imports or file structure.
+  REJECT subscribers-registry-is-module-level-dict: trivial: internal module-scope variable declaration without a stated invariant or concurrency contract.
+  Batch 132/137 done (131 completed)
+  Batch 133/137 done (132 completed)
+  REJECT search-source-chunks-is-public-function-not-search-sources: trivial: function-name/absence fact obvious from imports and naming; lacks API behavior.
+  Batch 130/137 done (133 completed)
+  Batch 135/137 done (134 completed)
+  REJECT iserror-policy-requires-structured-mcp-result: speculative: it is a future implementation inference, not an observed code fact
+  Batch 134/137 done (135 completed)
+  REJECT uv-lock-is-gitignored: trivial: .gitignore entry is an obvious file-structure fact and the negative search claim is not a durable invariant
+  Batch 136/137 done (136 completed)
+  REJECT no-pyz-or-zipapp-packaging-observed: trivial: negative search result about absence of packaging tools, not an architecture invariant
+  REJECT no-archive-inspection-code-observed: trivial: negative search result about absence of specific archive-inspection imports/functions
+  REJECT declared-version-would-not-yield-0-58-0-dist-info: speculative: version-specific hypothetical build-output inference
+  Batch 137/137 done (137 completed)
+
+Reviewed 685 proposals: 465 kept, 220 rejected
+Rejections by category:
+  ephemeral: 66
+  trivial: 62
+  meta: 45
+  speculative: 26
+  duplicate: 21
+  Round 1: Review proposals took 6m 35s
