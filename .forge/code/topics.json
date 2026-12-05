@@ -21686,5 +21686,69 @@
     "source": "general:external-producers-and-consumers",
     "status": "pending",
     "added": "2026-12-04T16:15:08"
+  },
+  {
+    "title": "How GitHub/Licensee compares `LICENSE` text against known templates and why unmodified templates matter.",
+    "kind": "general",
+    "target": "spdx-license-detection",
+    "source": "file:LICENSE",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "Since `reasons_lib/` depends on external packages (e.g., `httpx`, `fastmcp`, `psycopg`), determine whether a `NOTICE`/`THIRD_PARTY_LICENSES` file is required for distribution.",
+    "kind": "general",
+    "target": "third-party-notices",
+    "source": "file:LICENSE",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "If the project ever needs patent grants or explicit trademark terms, MIT provides neither; understanding the tradeoffs helps future license decisions.",
+    "kind": "general",
+    "target": "mit-vs-apache-vs-bsd",
+    "source": "file:LICENSE",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "Presumably the entry point that links here; confirms whether the reporting contact is restated concretely there, plugging the \"GitHub profile\" gap.",
+    "kind": "file",
+    "target": "CONTRIBUTING.md",
+    "source": "file:CODE_OF_CONDUCT.md",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "Establishes the code license and, by contrast, clarifies that the CC BY 4.0 obligation on this document comes from Contributor Covenant itself, not the repo license.",
+    "kind": "file",
+    "target": "LICENSE",
+    "source": "file:CODE_OF_CONDUCT.md",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "How GitHub auto-surfaces root-level `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and issue/PR templates, and why file location and filename matter.",
+    "kind": "general",
+    "target": "github-community-health-files",
+    "source": "file:CODE_OF_CONDUCT.md",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "Two near-identical package trees; contributors need to know which one is canonical, whether they're mirrored, and whether both must be edited together.",
+    "kind": "general",
+    "target": "reasons-vs-reasons_lib-layout",
+    "source": "file:CONTRIBUTING.md",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
+  },
+  {
+    "title": "Compare `.github/workflows/` invocation against the documented `pytest` command; divergence means the doc's merge gate is stale.",
+    "kind": "general",
+    "target": "ci-workflow-parity",
+    "source": "file:CONTRIBUTING.md",
+    "status": "pending",
+    "added": "2026-12-05T09:00:30"
   }
 ]
