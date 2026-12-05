@@ -3,8 +3,8 @@
     "schema_version": "1.0",
     "project_name": "reasons",
     "created_at": "2026-07-08T10:24:03+00:00",
-    "updated_at": "2026-12-05T01:00:22+00:00",
-    "node_count": 16828,
+    "updated_at": "2026-12-05T09:02:26+00:00",
+    "node_count": 16875,
     "generator": "reasonsforge/0.74.0"
   },
   "nodes": {
@@ -24408,6 +24408,25 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "bare-pytest-is-the-merge-gate": {
+      "text": "The document designates an unadorned `pytest` run from the repo root as the sole required pre-merge check.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c64e96d5b4dca6f488ab85d8a727ac722f05cf82c18610a24bc92e1fede53984",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -52622,6 +52641,120 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "coc-defines-four-enforcement-tiers": {
+      "text": "Enforcement Guidelines specify exactly four tiers in escalating order: Correction, Warning, Temporary Ban, Permanent Ban.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "38936be7512a48443c7857fdb8b2f1513152665b1235c6146ba5903c88172826",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "coc-does-not-specify-response-timelines": {
+      "text": "No acknowledgement window, investigation deadline, or sanction-review mechanism is defined; \"promptly and fairly\" is the only timing commitment.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "faa6ddf28e7ca2b603062a0fcbb1ff38776b70af55cb6432bdd4ae1aba30ec0e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "coc-has-no-named-contact-address": {
+      "text": "Reporting is routed to \"the contact information available on [the maintainer's] GitHub profile\"; no e-mail address, form, or alias appears anywhere in the file.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5c9d89f2201ae4d10f1cf8d7c7532a92f38790c45927529a4544cd3a1ae0f636",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "coc-is-contributor-covenant-2-1": {
+      "text": "The document text is an adaptation of Contributor Covenant v2.1, with the upstream v2.1, FAQ, and translations URLs preserved in `## Attribution`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b077ec36d64370612f57c18c0172007ccac5d9f9cd46d20382763f8d531a7dba",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "coc-mandates-reporter-confidentiality": {
+      "text": "The Enforcement section obligates all community leaders to respect the privacy and security of the reporter of any incident.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1ff7a758cb21420563031295eb56c4f96610b31bb67c061a534db0663b59b1cb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "coc-scope-extends-to-public-representation": {
+      "text": "The Scope section applies the code to public spaces whenever an individual officially represents the community (official e-mail, official social account, or appointed representative).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "14b449f9e294f19d128ef5c3299d5c770f0f70e4d696af92f361d49bac76ec67",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "code-block-handling-uses-literal-backtick-fences": {
       "text": "Code fences are emitted and handled as literal `\"```json\"` / `\"```\"` strings across multiple modules, and tests strip backticks explicitly.",
       "truth_value": "IN",
@@ -52675,6 +52808,253 @@
       },
       "created_at": "2026-11-29T16:30:41+00:00",
       "updated_at": "2026-11-29T16:30:41+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-adapts-contributor-covenant-v2-1": {
+      "text": "The project Code of Conduct is adapted from Contributor Covenant version 2.1, with enforcement guidelines inspired by Mozilla\u2019s enforcement ladder.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4f9e5a37150326a434ab2d4a4cd78317622faf6622c8403f0e887bf3d3c48845",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-adapts-contributor-covenant-v2-1-with-mozilla-ladder": {
+      "text": "The document is adapted from Contributor Covenant v2.1 and uses Mozilla's enforcement ladder.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "699a29bae99b5acb06dec6eebff5844f1c432260ca75ff219066d0cc8b7eb846",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-attribution-must-be-preserved": {
+      "text": "The Attribution section must be preserved to satisfy the Contributor Covenant's CC BY 4.0 obligation.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "032e06af2d83ba4b9c3d82798aa5e679e2d88219c512d89e3c4d071d3ee8c543",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-authorizes-leaders-to-moderate-contributions": {
+      "text": "Community leaders may remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that do not align with the Code of Conduct.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "402f80e97621a3f224708b0975daff6082d2862dbcde10ba6107877d19ef36a8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-delegates-enforcement-to-community-leaders": {
+      "text": "Only community leaders may remove/edit/reject contributions or impose sanctions; no community vote or third-party appeal is defined.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a7546fe3da98479708bedf4638920ce0735ab302ba26f06e5bdad8cedbc85005",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-enforcement-ladder-has-four-tiers": {
+      "text": "Enforcement consequences are correction, warning, temporary ban, and permanent ban.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "29aec67fd1b2578e2eb8b75404f1d8f35f48ac9ca403e2e3342157bff31d6f3f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-enforcement-uses-four-tier-ladder": {
+      "text": "Enforcement consequences map to four levels: correction, warning, temporary ban, and permanent ban.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "936f8417bb5e24cceb204f8f247bf49c106c33ce7f6dd5d96e50fc03abe081ca",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-escalation-is-directional-only": {
+      "text": "Tiers 2-4 permit escalation upward but define no de-escalation or return from permanent ban.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fb4c66c765ab3ed704a63f7637e106633b9d602403356c7f58d61bdd26e64c57",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-reporting-channel-is-maintainer-github-profile": {
+      "text": "Reports are directed to contact information on the maintainer's GitHub profile, not a dedicated address in the document.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f887dc89ee87ffd985bba533fc74a2e9f598193d38d397f6f5381b4dd4bebf32",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-reporting-routes-through-maintainer-github-profile": {
+      "text": "Incident reports are directed to the project maintainer via the contact information on their GitHub profile, not a dedicated reporting address in the document.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "089b036596f4838a17e1b13c9144c3bf63e51179d0a7bdc369815e549ad0b314",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-requires-reporter-confidentiality": {
+      "text": "Community leaders are obligated to respect the privacy and security of the reporter.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "565592d1aa4225c99b05b21ce20ada630102c3fdd91f687a1d931a06182b9ebc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-scope-covers-community-and-official-representation": {
+      "text": "The Code of Conduct applies in all community spaces and in public spaces when an individual officially represents the project.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3c8024476f6d5f74b60153ea1305832b03f498c3fb21f762608a8f3e7e2335bc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "code-of-conduct-scope-covers-community-spaces-and-official-representation": {
+      "text": "The Code of Conduct applies within all community spaces and when an individual officially represents the project in public spaces.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CODE_OF_CONDUCT.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ecf9d6f111f8f0aa605812ea09735f32b90516167bdda87b23f187b7f9ce9880",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -61396,6 +61776,196 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-bare-pytest-is-the-merge-gate": {
+      "text": "The full test suite is run with bare `pytest` from the repo root and must pass before merge.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4ed2d70c81bb11d2844713993e69352947008427f2110c2e0b1bfaa14913cc63",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-bug-reports-require-minimal-repro": {
+      "text": "Bug reports must include a minimal reproduction such as a short command sequence or test case.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d346d6e900cea37443e273940a51f197083d5079bcfe8b6806e3aa01bc42daf8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-guide-references-code-of-conduct": {
+      "text": "The project adopts the Contributor Covenant Code of Conduct, stored at `CODE_OF_CONDUCT.md` at the repository root.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a9e1c56eae03caf60bb3fd07b136fc71218473872498b39db46ac758db01beef",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-main-is-only-integration-branch": {
+      "text": "Contributors branch from `main` and open PRs against `main`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5a194bea472176a1f484dfe6dd506235b638f3839b84a71f3914931afe361633",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-md-delegates-conduct-to-code-of-conduct": {
+      "text": "Behavioural rules are defined solely in `CODE_OF_CONDUCT.md` and referenced, not restated.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9b2c1d1cf7d23a69c36e3dab3030980857550467bbda66e3b053ab6e29d1f3c8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-md-requires-pyproject-test-extra": {
+      "text": "`pip install -e \".[test]\"` only works if `pyproject.toml` defines an extra named exactly `test`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1e03d57e895615f82caf86570f78ed5fb4f4ba089d04b8ef69f8ae42707c07cd",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-new-behavior-and-bugfixes-require-tests": {
+      "text": "New behavior and bug fixes must include tests in `tests/`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "165cb05015c53e2d1b0e79e2f7b7725447c19ea8caa275fa6f9c582e9a3915fe",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-participation-implies-code-of-conduct-acceptance": {
+      "text": "Participation in the project implies acceptance of the Code of Conduct; no separate CLA or sign-off is documented.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e02b8621a08be45d2ff387f05ded09fb4ef1ee2c0a82be2cba24381409147bb4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-pr-must-be-one-logical-change": {
+      "text": "Each pull request should contain one logical change.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7082fd9fcf579f06601e6a342c395d02760e7e19b11733e99a3d8f3cb913cb46",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "contributing-requires-test-extra-named-test": {
+      "text": "The setup command `pip install -e \".[test]\"` requires pyproject.toml to define a `test` extra containing pytest and pytest-cov.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "43fc033643a4135fc2ff0d7d8706c6c2a37068839fd9b404af54b31473034c15",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -140100,6 +140670,158 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "license-copyright-holder-is-ben-thomasson": {
+      "text": "The copyright notice names `Ben Thomasson` and the year `2026`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d491b5d64227bf2e6753055df0f83ad7c6c44477596d50002667bb3f9e4312d1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-copyright-year-is-2026": {
+      "text": "The copyright notice lists 2026 as the copyright year.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-12a5fa46-LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c920682b7a97947136459e6ce31eddb40d306757fb28154067587a7c9dad81f5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-declares-mit": {
+      "text": "`LICENSE` declares the MIT License with SPDX identifier `MIT`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d14ed0df2b8415df70a103098028c41a40b9575165469e38c5a983cfbb065990",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-disclaims-warranty-and-liability": {
+      "text": "The text explicitly provides the software \"AS IS\" and limits author liability for damages.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4684947d464453422835ca906420ab5fa7e386ffee5bb6ac356a02e3cc215653",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-file-is-standard-mit-template": {
+      "text": "`LICENSE` contains the standard MIT permission grant, conditions, and warranty disclaimer.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-12a5fa46-LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0d624b2a42f46c4e30d1292841b864ad0e9de815fe3bf680d699dd8450670077",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-is-not-imported-by-source": {
+      "text": "No Python module in `reasons/` or `reasons_lib/` imports or references `LICENSE`; it is consumed only by packaging and repository tooling.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "92309a13bda521160db3127d87ab14a8b85df94e5d0824a087ad50c8adce6730",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-requires-notice-preservation": {
+      "text": "Redistributors must include the copyright and permission notice in all copies or substantial portions of the software.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d08467b8b69bc64d635d90d8298c76b07591deeb207324f858af7e4fab90f860",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "license-root-file-governs-entire-tree-without-per-file-headers": {
+      "text": "A single root LICENSE governs the entire tree; there are no per-file license headers in `reasons/` or `reasons_lib/`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "45dc3cac28252a1919447d5aab94da57284c1cc7334fd584179390e3366f1231",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "lifecycle-awareness-spans-checking-and-propagation": {
       "text": "Both read-only inspection and mutation-driven propagation respect node lifecycle consistently: staleness checking skips OUT nodes and never mutates state, while propagation skips retracted nodes and preserves trigger identity \u2014 lifecycle state is honored across the system regardless of whether the operation is read or write.",
       "truth_value": "IN",
@@ -164593,6 +165315,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "mit-license-permits-commercial-and-open-source-reuse": {
+      "text": "The license permits use, copying, modification, merging, publishing, distribution, sublicensing, and sale of the software.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-12a5fa46-LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "69254f365f8090449035d113913afee1c777a9ec3dbaf1c803f59a5837b3491a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "mixed-case-stale-not-covered": {
       "text": "The search pattern `STALE|stale` does not cover mixed-case spellings such as `Stale`, so an enum member with that spelling would not appear in the observations.",
       "truth_value": "IN",
@@ -171767,6 +172508,25 @@
       "metadata": {},
       "created_at": "2026-12-02T01:00:13+00:00",
       "updated_at": "2026-12-02T01:00:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "new-tests-required-per-change": {
+      "text": "The submission policy mandates tests for every new behaviour or bug fix, matching the one-`test_<module>.py`-per-module layout under `tests/`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0f6196052e649ce1e0601fe332a291709b6445e9e1e285041114dceb3df3f4e2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -219728,6 +220488,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pull-requests-target-main": {
+      "text": "Changes are submitted as PRs branched from and merged into `main`, with one logical change per PR.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "91801121cbc52a636f70a43d82df6abed503ad613749ea40c2491b566adeeb5b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pull-requests-target-main-exclusively": {
+      "text": "Both branch creation and PR submission are specified against `main`, with no release/backport branches documented.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d8dc55362224e4524529b667814fe4e659b145acc3fd8302376f822765335a48",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "punctuation-only-wiki-page-name-maps-to-other": {
       "text": "`tests/test_build_wiki.py:84` asserts `_page_name(\"!!!\") == \"other\"`.",
       "truth_value": "IN",
@@ -222326,6 +223124,25 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pytest-cov-is-only-test-plugin": {
+      "text": "pytest-cov is the sole pytest plugin the project relies on; no other plugins need to be installed for the suite to run.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "177652b5c239df4da5db1c3be33b331c8cf293e62746878ab55eb37d3f9443d6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -262556,6 +263373,25 @@
       "metadata": {},
       "created_at": "2026-12-03T01:00:07+00:00",
       "updated_at": "2026-12-03T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "repository-is-mit-licensed": {
+      "text": "The project is distributed under the MIT License.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-12a5fa46-LICENSE.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5a97fb82664bb6deaa5aacac648d326280c6b8f66d0c1c8b41d08c05fb076aaa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -310911,6 +311747,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "test-extra-provides-pytest": {
+      "text": "The project is expected to declare a `test` optional-dependency extra (installable via `pip install -e \".[test]\"`) that supplies the pytest toolchain.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d39166b21c2128c768900d2e15102593fc89999bc061883322704268bc24fd38",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "test-extras-are-test-only": {
       "text": "The `test` and `test-pg` groups appear in optional dependencies but are test-only, not runtime capability guards.",
       "truth_value": "IN",
@@ -311348,6 +312203,25 @@
       },
       "created_at": "2026-12-01T16:32:33+00:00",
       "updated_at": "2026-12-01T16:32:33+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "test-plugin-surface-is-pinned-to-pytest-and-cov": {
+      "text": "The doc asserts no pytest plugins beyond `pytest-cov` are used, constraining the `test` extra.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1a30b4f895eb21d7cec344c578622d3f92585804d23d4d6c8f12da084864f8ca",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -313364,6 +314238,25 @@
       "metadata": {},
       "created_at": "2026-12-04T01:00:11+00:00",
       "updated_at": "2026-12-04T01:00:11+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "tests-run-with-pytest-from-tests-directory": {
+      "text": "The canonical test invocation is bare `pytest`, with test modules located under `tests/`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/05/diff-40319079-CONTRIBUTING.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e7bc202f31a910691d55a402889e11b03dd6fd189b8d8571218611b1724e4f13",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-05T09:01:29"
+      },
+      "created_at": "2026-12-05T09:01:29+00:00",
+      "updated_at": "2026-12-05T09:01:29+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
