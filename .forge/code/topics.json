@@ -14404,7 +14404,7 @@
     "kind": "general",
     "target": "sphinx-build-warning-log",
     "source": "general:sphinx-autosummary-config",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14412,7 +14412,7 @@
     "kind": "general",
     "target": "autosummary-generated-stubs",
     "source": "general:sphinx-autosummary-config",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14420,7 +14420,7 @@
     "kind": "general",
     "target": "warning-filter-config",
     "source": "general:repo-wide-deprecation-policy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14428,7 +14428,7 @@
     "kind": "general",
     "target": "forge-manifest-writer",
     "source": "general:forge-propose-review-pipeline",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14436,7 +14436,7 @@
     "kind": "general",
     "target": "pickle-module-path-audit",
     "source": "general:external-consumers",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14444,7 +14444,7 @@
     "kind": "general",
     "target": "entry-points-scan",
     "source": "general:external-consumers",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14452,7 +14452,7 @@
     "kind": "function",
     "target": "tests/test_pg_dispatch.py:TestBackendKwargs",
     "source": "general:dynamic-import-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14460,7 +14460,7 @@
     "kind": "general",
     "target": "dynamic-import-detection-rules",
     "source": "general:dynamic-import-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14468,7 +14468,7 @@
     "kind": "general",
     "target": "setuptools-package-discovery",
     "source": "general:dynamic-import-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:08:27"
   },
   {
@@ -14476,7 +14476,7 @@
     "kind": "general",
     "target": "reason-maintenance-algorithm",
     "source": "function:reasons/__init__.py:Node",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14484,7 +14484,7 @@
     "kind": "general",
     "target": "module-getattr-forwarding",
     "source": "general:python-import-star-and-patching",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14492,7 +14492,7 @@
     "kind": "general",
     "target": "reasons-child-module-inventory",
     "source": "general:sys-modules-submodule-aliasing",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14500,7 +14500,7 @@
     "kind": "general",
     "target": "downstream-consumer-import-styles",
     "source": "general:sys-modules-submodule-aliasing",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14508,7 +14508,7 @@
     "kind": "general",
     "target": "package-registry-reverse-dependency-search",
     "source": "general:external-consumer-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14516,7 +14516,7 @@
     "kind": "general",
     "target": "public-code-search-query-design",
     "source": "general:external-consumer-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:52"
   },
   {
@@ -14524,7 +14524,7 @@
     "kind": "general",
     "target": "deps-dev-reverse-dependency-query",
     "source": "general:deps.dev-reverse-deps",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14532,7 +14532,7 @@
     "kind": "general",
     "target": "git-metadata-self-reference",
     "source": "general:deps.dev-reverse-deps",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14540,7 +14540,7 @@
     "kind": "general",
     "target": "python-deprecation-warning-conventions",
     "source": "general:deprecation-cycle-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14548,7 +14548,7 @@
     "kind": "general",
     "target": "importlib._bootstrap._resolve_name",
     "source": "general:python-ast-importfrom-level",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14556,7 +14556,7 @@
     "kind": "general",
     "target": "python-ast-importfrom-semantics",
     "source": "general:python-ast-importfrom-level",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14564,7 +14564,7 @@
     "kind": "function",
     "target": "reasons/network.py:_walk",
     "source": "general:ast-dumper-importfrom-serializer",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14572,7 +14572,7 @@
     "kind": "general",
     "target": "module-name-resolution-consumer",
     "source": "general:module-resolution-from-dumped-ast",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:09:53"
   },
   {
@@ -14580,7 +14580,7 @@
     "kind": "general",
     "target": "transitive-dependent-hash-invalidation",
     "source": "general:merkle-cache-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14588,7 +14588,7 @@
     "kind": "general",
     "target": "reasons-vs-reasons-lib-package-boundary",
     "source": "general:reasons-package-module-inventory",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14596,7 +14596,7 @@
     "kind": "general",
     "target": "file-tree-completeness-audit",
     "source": "general:reasons-package-module-inventory",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14604,7 +14604,7 @@
     "kind": "general",
     "target": "explicit-public-api",
     "source": "general:star-import-and-all-exports",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14612,7 +14612,7 @@
     "kind": "general",
     "target": "search-index-scope",
     "source": "general:search-index-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14620,7 +14620,7 @@
     "kind": "general",
     "target": "sources-index-builder",
     "source": "general:grep-scope-and-ignore-rules",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14628,7 +14628,7 @@
     "kind": "function",
     "target": "reasons/__init__.py:__all__",
     "source": "general:external-downstream-users",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14636,7 +14636,7 @@
     "kind": "general",
     "target": "PyPI reverse dependencies",
     "source": "general:external-downstream-users",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14644,7 +14644,7 @@
     "kind": "general",
     "target": "GitHub issue search for reasons_lib",
     "source": "general:external-downstream-users",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14652,7 +14652,7 @@
     "kind": "general",
     "target": "reliable-shim-inventory",
     "source": "general:reasons-lib-shim-enumeration",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14660,7 +14660,7 @@
     "kind": "general",
     "target": "shim-module-inventory",
     "source": "general:canonical-reasons-package-surface",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14668,7 +14668,7 @@
     "kind": "repo",
     "target": "git log --all --diff-filter=ARD --name-status -- reasons_lib",
     "source": "general:git-history-reasons-lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14676,7 +14676,7 @@
     "kind": "general",
     "target": "pickaxe-vs-path-filter",
     "source": "general:git-history-reasons-lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14684,7 +14684,7 @@
     "kind": "repo",
     "target": "gh issue list --search \"reasons_lib\"",
     "source": "general:issue-tracker-reasons-lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14692,7 +14692,7 @@
     "kind": "general",
     "target": "rms-to-reasons-rename",
     "source": "general:issue-tracker-reasons-lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:11:05"
   },
   {
@@ -14700,7 +14700,7 @@
     "kind": "general",
     "target": "pypi-requires-dist",
     "source": "general:PyPI reverse-dependency search for ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14708,7 +14708,7 @@
     "kind": "general",
     "target": "dependency-metadata-vs-import-usage",
     "source": "general:PyPI reverse-dependency search for ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14716,7 +14716,7 @@
     "kind": "general",
     "target": "pep-503-name-normalization",
     "source": "general:PyPI reverse-dependency search for ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14724,7 +14724,7 @@
     "kind": "general",
     "target": "workspace-dependency-manifest-scan",
     "source": "general:PyPI reverse-dependency search for ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14732,7 +14732,7 @@
     "kind": "general",
     "target": "pypi-ftl-reasons-downloads",
     "source": "general:GitHub code search for import reasons_lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14740,7 +14740,7 @@
     "kind": "general",
     "target": "dependents-registry",
     "source": "general:GitHub code search for import reasons_lib",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14748,7 +14748,7 @@
     "kind": "general",
     "target": "pypi-package-history",
     "source": "general:rms-to-reasons rename history",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14756,7 +14756,7 @@
     "kind": "general",
     "target": "mcp-server-registration",
     "source": "general:rms-to-reasons rename history",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14764,7 +14764,7 @@
     "kind": "file",
     "target": "CHANGELOG.md:109",
     "source": "general:rms-to-reasons rename history",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14772,7 +14772,7 @@
     "kind": "general",
     "target": "pubsub-documentation-gap",
     "source": "general:pg-pubsub-parity",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14780,7 +14780,7 @@
     "kind": "function",
     "target": "reasons_lib/api.py:2",
     "source": "general:pypi-dependents-of-ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14788,7 +14788,7 @@
     "kind": "general",
     "target": "reasons_lib-pypi-consumers",
     "source": "general:pypi-dependents-of-ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14796,7 +14796,7 @@
     "kind": "general",
     "target": "reasons-rename-history",
     "source": "general:pypi-dependents-of-ftl-reasons",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14804,7 +14804,7 @@
     "kind": "repo",
     "target": "sibling-service-repositories",
     "source": "general:org-wide-code-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14812,7 +14812,7 @@
     "kind": "general",
     "target": "internal-service-gap-definition",
     "source": "general:org-wide-code-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14820,7 +14820,7 @@
     "kind": "general",
     "target": "cross-repo-search-scope",
     "source": "general:org-wide-code-search",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14828,7 +14828,7 @@
     "kind": "general",
     "target": "git-tags",
     "source": "general:release-process-and-versioning",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14836,7 +14836,7 @@
     "kind": "general",
     "target": "changelog-consolidation",
     "source": "general:release-process-and-versioning",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14844,7 +14844,7 @@
     "kind": "general",
     "target": "git-history-of-reasons_lib-shims",
     "source": "general:github-issue-labels",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14852,7 +14852,7 @@
     "kind": "general",
     "target": "github-label-and-issue-output",
     "source": "general:github-issue-labels",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14860,7 +14860,7 @@
     "kind": "repo",
     "target": "git log --follow --name-status -- reasons_lib/__init__.py",
     "source": "general:reasons-lib-git-history",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14868,7 +14868,7 @@
     "kind": "general",
     "target": "reasons-lib-submodule-coverage",
     "source": "general:reasons-lib-git-history",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-28T16:12:06"
   },
   {
@@ -14876,7 +14876,7 @@
     "kind": "general",
     "target": "outlist-gate-semantics",
     "source": "file:reasons/derive.py",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T09:01:16"
   },
   {
@@ -14884,7 +14884,7 @@
     "kind": "general",
     "target": "proposal-workflow",
     "source": "file:tests/test_api.py",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T09:01:16"
   },
   {
@@ -14892,7 +14892,7 @@
     "kind": "function",
     "target": "reasons/storage.py:Storage",
     "source": "file:tests/test_cli.py",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T09:01:16"
   },
   {
@@ -14900,7 +14900,7 @@
     "kind": "function",
     "target": "reasons/cluster.py:HAS_CLUSTER_DEPS",
     "source": "file:tests/test_cli.py",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T09:01:16"
   },
   {
@@ -14908,7 +14908,7 @@
     "kind": "general",
     "target": "cli-exit-code-convention",
     "source": "file:tests/test_cli.py",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T09:01:16"
   },
   {
@@ -14916,7 +14916,7 @@
     "kind": "general",
     "target": "dual-package-reasons-vs-reasons_lib",
     "source": "scan:repo",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:00:29"
   },
   {
@@ -14924,7 +14924,7 @@
     "kind": "general",
     "target": "pytest-discovery",
     "source": "general:test-discovery-layout",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14932,7 +14932,7 @@
     "kind": "general",
     "target": "zero-match-search-scope",
     "source": "general:test-discovery-layout",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14940,7 +14940,7 @@
     "kind": "general",
     "target": "public-api-boundaries",
     "source": "general:wildcard-import-surface",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14948,7 +14948,7 @@
     "kind": "general",
     "target": "lint-noqa-import-warnings",
     "source": "general:wildcard-import-surface",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14956,7 +14956,7 @@
     "kind": "general",
     "target": "test-suite-layout",
     "source": "general:compatibility-shim-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14964,7 +14964,7 @@
     "kind": "general",
     "target": "reasons-public-api-surface",
     "source": "general:compatibility-shim-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14972,7 +14972,7 @@
     "kind": "general",
     "target": "audit-reasons-lib-shims",
     "source": "general:backwards-compat-policy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14980,7 +14980,7 @@
     "kind": "general",
     "target": "pypi-download-and-import-usage",
     "source": "general:reasons_lib-legacy-namespace",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14988,7 +14988,7 @@
     "kind": "function",
     "target": "reasons/network.py:Network._inherit_access_tags",
     "source": "general:tag-recompute-on-retraction",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -14996,7 +14996,7 @@
     "kind": "function",
     "target": "reasons/network.py:Network._propagate_access_tags",
     "source": "general:tag-recompute-on-retraction",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -15004,7 +15004,7 @@
     "kind": "function",
     "target": "reasons/network.py:Network.trace_access_tags",
     "source": "general:tag-recompute-on-retraction",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -15012,7 +15012,7 @@
     "kind": "function",
     "target": "reasons/pg.py:search",
     "source": "general:partial-access-leakage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -15020,7 +15020,7 @@
     "kind": "function",
     "target": "reasons/pg.py:list_nodes",
     "source": "general:partial-access-leakage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -15028,7 +15028,7 @@
     "kind": "function",
     "target": "reasons/pg.py:_inherit_access_tags",
     "source": "general:partial-access-leakage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:01:37"
   },
   {
@@ -15036,7 +15036,7 @@
     "kind": "general",
     "target": "pypi-project-settings",
     "source": "general:release-process",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15044,7 +15044,7 @@
     "kind": "general",
     "target": "version-bump-policy",
     "source": "general:release-process",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15052,7 +15052,7 @@
     "kind": "general",
     "target": "release-automation",
     "source": "general:pre-publish-version-guard",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15060,7 +15060,7 @@
     "kind": "general",
     "target": "version-bump-procedure",
     "source": "general:pre-publish-version-guard",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15068,7 +15068,7 @@
     "kind": "general",
     "target": "explicit-reexports",
     "source": "general:__all__-and-wildcard-exports",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15076,7 +15076,7 @@
     "kind": "general",
     "target": "jtms-justification-semantics",
     "source": "function:reasons/pg.py:PgApi",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15084,7 +15084,7 @@
     "kind": "function",
     "target": "reasons/pg.py:PgApi._validate_refs",
     "source": "general:postgres-test-isolation",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15092,7 +15092,7 @@
     "kind": "general",
     "target": "serial-sequence-isolation",
     "source": "general:postgres-test-isolation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15100,7 +15100,7 @@
     "kind": "general",
     "target": "test-fixture-coverage",
     "source": "general:postgres-test-isolation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15108,7 +15108,7 @@
     "kind": "function",
     "target": "tests/test_llm.py:setup_method",
     "source": "general:pytest-yield-fixtures",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15116,7 +15116,7 @@
     "kind": "function",
     "target": "tests/test_network_cache.py:setup_function",
     "source": "general:pytest-yield-fixtures",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15124,7 +15124,7 @@
     "kind": "function",
     "target": "reasons/pubsub.py:remove_all_subscribers",
     "source": "general:pytest-yield-fixtures",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15132,7 +15132,7 @@
     "kind": "general",
     "target": "pytest-scope-and-cleanup-audit",
     "source": "general:pytest-yield-fixtures",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15140,7 +15140,7 @@
     "kind": "general",
     "target": "foreign-key-enforcement",
     "source": "general:rms-table-foreign-keys",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15148,7 +15148,7 @@
     "kind": "function",
     "target": "reasons/api.py:__exit__",
     "source": "general:pytest-fixture-finalization-order",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15156,7 +15156,7 @@
     "kind": "general",
     "target": "context-manager-call-sites",
     "source": "general:pytest-fixture-finalization-order",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15164,7 +15164,7 @@
     "kind": "general",
     "target": "pytest-addfinalizer-setup-failure",
     "source": "general:fixture-setup-exception-cleanup",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15172,7 +15172,7 @@
     "kind": "general",
     "target": "yield-fixture-try-finally",
     "source": "general:fixture-setup-exception-cleanup",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15180,7 +15180,7 @@
     "kind": "general",
     "target": "fixture-cleanup-audit",
     "source": "general:fixture-setup-exception-cleanup",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:02:50"
   },
   {
@@ -15188,7 +15188,7 @@
     "kind": "general",
     "target": "pytest-skip-ordering",
     "source": "general:skipif-vs-runtime-skip",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:03:52"
   },
   {
@@ -15196,7 +15196,7 @@
     "kind": "general",
     "target": "fixture-finalization",
     "source": "general:skipif-vs-runtime-skip",
-    "status": "pending",
+    "status": "done",
     "added": "2026-11-29T16:03:52"
   },
   {
@@ -23166,5 +23166,1253 @@
     "source": "file:README.md",
     "status": "pending",
     "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Locate any `docs/conf.py`, `mkdocs.yml`, `Makefile`, `tox.ini`, or `noxfile.py` that may not have been captured in the searches.",
+    "kind": "general",
+    "target": "docs-tooling-discovery",
+    "source": "general:sphinx-build-warning-log",
+    "status": "pending",
+    "added": "2026-12-06T16:02:27"
+  },
+  {
+    "title": "No Sphinx/apidoc/autodoc config was found; determine whether docs are generated elsewhere or not at all.",
+    "kind": "general",
+    "target": "rst-doc-generation",
+    "source": "general:autosummary-generated-stubs",
+    "status": "pending",
+    "added": "2026-12-06T16:02:27"
+  },
+  {
+    "title": "Inspect any generated wheel or sdist outside the repo to confirm whether `reasons_lib/` is present in shipped artifacts.",
+    "kind": "general",
+    "target": "built-wheel-contents",
+    "source": "general:autosummary-generated-stubs",
+    "status": "pending",
+    "added": "2026-12-06T16:02:27"
+  },
+  {
+    "title": "Understand which pytest config file wins and whether any nested config would override the root `pyproject.toml`.",
+    "kind": "general",
+    "target": "pytest-config-precedence",
+    "source": "general:warning-filter-config",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Validate whether the CI search actually scanned `.github/workflows/tests.yml`, including YAML multiline/list syntax and indirect commands.",
+    "kind": "general",
+    "target": "ci-warning-search-coverage",
+    "source": "general:warning-filter-config",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Check whether `conftest.py` or test markers apply `filterwarnings`, since that is outside the requested config-file scan.",
+    "kind": "general",
+    "target": "conftest-warning-overrides",
+    "source": "general:warning-filter-config",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Search for the `propose-update` subcommand handler (`__main__.py`, `cli.py`, or `argparse` setup); the file writer is almost certainly in that caller, not in the prompt/parse module.",
+    "kind": "general",
+    "target": "cli-entrypoint-discovery",
+    "source": "general:forge-manifest-writer",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Search for `\"forge\"`, `write_text(`, `json.dump(`, `Path(` concatenations instead of the literal `.forge/proposed-entries.json` string.",
+    "kind": "general",
+    "target": "dynamic-path-search",
+    "source": "general:forge-manifest-writer",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Explore `pickletools.genops` for exhaustive global enumeration without executing the pickle.",
+    "kind": "general",
+    "target": "pickletools-static-scan",
+    "source": "general:pickle-module-path-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Investigate `Shelf.dict` and dbm backend behavior for extracting raw value bytes without unpickling.",
+    "kind": "general",
+    "target": "shelve-dbm-raw-values",
+    "source": "general:pickle-module-path-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Existing round-trip tests show the project\u2019s testing style for persistence behavior.",
+    "kind": "function",
+    "target": "tests/test_storage.py:TestRoundTrip",
+    "source": "general:pickle-module-path-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Search the repository for any future or hidden use of `importlib.metadata.distributions()` or `entry_points()`.",
+    "kind": "general",
+    "target": "entry-point-enumeration-implementation",
+    "source": "general:entry-points-scan",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Determine which modules import `reasons_lib` and whether plugins are expected to import it directly or transitively.",
+    "kind": "general",
+    "target": "reasons_lib-import-graph",
+    "source": "general:entry-points-scan",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Write the residual `getattr(importlib, \"import_module\")(...)` pattern rule that Ruff/Vulture/Pyright cannot express",
+    "kind": "general",
+    "target": "semgrep-dynamic-import-policy",
+    "source": "general:dynamic-import-detection-rules",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Compare explicit `packages = [...]` (line 31) against `[tool.setuptools.packages.find]` for verifying whether future subpackages would be silently dropped.",
+    "kind": "general",
+    "target": "setuptools-packages-vs-find",
+    "source": "general:setuptools-package-discovery",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "The pattern most likely to be used if lazy submodule resolution is introduced; understanding it clarifies which packaging failures are detectable at build time vs. runtime.",
+    "kind": "general",
+    "target": "pep-562-module-getattr",
+    "source": "general:setuptools-package-discovery",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "A clean-wheel install + `python -c \"import reasons_lib.api\"` step that would catch manifest drift after any lazy-resolution change.",
+    "kind": "general",
+    "target": "wheel-import-smoke-test",
+    "source": "general:setuptools-package-discovery",
+    "status": "pending",
+    "added": "2026-12-06T16:02:28"
+  },
+  {
+    "title": "Identity vs. duplication, `__name__`/`__spec__` implications, per-submodule registration, and packaging impact under `[tool.setuptools] packages`.",
+    "kind": "general",
+    "target": "sys-modules-aliasing-tradeoffs",
+    "source": "general:module-getattr-forwarding",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Locate the code that populates or reads `sys.modules`; the observed `sys\\.modules` search found no matches, so a broader search is needed.",
+    "kind": "general",
+    "target": "sys-modules-registration-consumer",
+    "source": "general:reasons-child-module-inventory",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Search for `importlib`, `__import__`, or lazy import patterns that could make a static module registration list incomplete.",
+    "kind": "general",
+    "target": "dynamic-imports",
+    "source": "general:reasons-child-module-inventory",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Understand why module `__getattr__` handles `from pkg import name` but not `import pkg.submodule`.",
+    "kind": "general",
+    "target": "pep-562-vs-submodule-alias",
+    "source": "general:downstream-consumer-import-styles",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Verify whether `ftl-reasons` is actually on PyPI; both Libraries.io and deps.dev cannot return consumers without a published release.",
+    "kind": "general",
+    "target": "pypi-publishing-status",
+    "source": "general:package-registry-reverse-dependency-search",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Query deps.dev's dependents endpoint and Libraries.io's dependent-packages API for `ftl-reasons` to see what they return today.",
+    "kind": "general",
+    "target": "reverse-dependency-query",
+    "source": "general:package-registry-reverse-dependency-search",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Build the exact search patterns (`ftl-reasons` in `requirements.txt`, `uv.lock`, `poetry.lock`, `Dockerfile`, CI YAML) used to find consumers outside the registry graph.",
+    "kind": "general",
+    "target": "manifest-grep-patterns",
+    "source": "general:package-registry-reverse-dependency-search",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Replace regex with Python `ast` parsing to classify imports without string/comment false positives.",
+    "kind": "general",
+    "target": "ast-import-audit",
+    "source": "general:public-code-search-query-design",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Practice anchored `repo:` and `file:` filters for multi-repo import audits.",
+    "kind": "general",
+    "target": "sourcegraph-patternType-regexp",
+    "source": "general:public-code-search-query-design",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "How to actually answer \"who depends on ftl-reasons\" via deps.dev, libraries.io, or the BigQuery PyPI dataset.",
+    "kind": "general",
+    "target": "pypi-reverse-dependency-sources",
+    "source": "general:deps-dev-reverse-dependency-query",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Why `.git/objects` are compressed/hash-addressed and should be explored with Git commands rather than plain text search.",
+    "kind": "general",
+    "target": "git-object-storage",
+    "source": "general:git-metadata-self-reference",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Read the original PEP's \"Deprecation\" and \"Making Incompatible Changes\" sections to see the two-release minimum and documentation requirements verbatim.",
+    "kind": "general",
+    "target": "pep-0387",
+    "source": "general:python-deprecation-warning-conventions",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Explore `python -W`, `PYTHONWARNINGS`, and `pyproject.toml [tool.pytest.ini_options] filterwarnings` so you can test the notice under default vs. opt-in filters.",
+    "kind": "general",
+    "target": "warning-filter-configuration",
+    "source": "general:python-deprecation-warning-conventions",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "The stdlib reference implementation of `(name, package) \u2192 fully-qualified name`; useful as the semantic baseline the repo's version likely mirrors.",
+    "kind": "general",
+    "target": "importlib.util.resolve_name",
+    "source": "general:importlib._bootstrap._resolve_name",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Search for callers that pass a `level` argument (e.g. `__import__`, importlib calls) to see where `level` originates in this project.",
+    "kind": "general",
+    "target": "module-resolution-call-sites",
+    "source": "general:importlib._bootstrap._resolve_name",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Understand the mapping from `level` (integer) to leading-dot count in source syntax, which is the crux of \"why `level` is required.\"",
+    "kind": "general",
+    "target": "relative-import-level-semantics",
+    "source": "general:importlib._bootstrap._resolve_name",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "The normative PEP text, especially \u00a7\"Rationale for Relative Imports\" and \u00a7\"Relative Imports and `__name__`\", which explains why the leading-dot form was chosen over the alternatives (e.g. `from .foo import bar` vs an `import .foo` spelling)",
+    "kind": "general",
+    "target": "pep-328-full-text",
+    "source": "general:python-ast-importfrom-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "The `ast` module reference for `ImportFrom` fields `level`, `module`, `names`, and the pairing rule that `module is None` implies `level > 0`",
+    "kind": "general",
+    "target": "cpython-ast-ImportFrom",
+    "source": "general:python-ast-importfrom-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "Why a second top-level package exists at all (naming overlay, distribution convenience, or a rename in progress?) \u2014 this is the actual \"original design rationale\" that the observations lack",
+    "kind": "general",
+    "target": "reasons-vs-reasons-lib-split",
+    "source": "general:python-ast-importfrom-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:04:13"
+  },
+  {
+    "title": "The expected shape, inheritance rules, and intended meaning of `metadata[\"access_tags\"]`.",
+    "kind": "general",
+    "target": "access-tags-semantics",
+    "source": "function:reasons/network.py:_walk",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Contains the only visible name\u2192path mapping (`self.repos`) and should be checked for consumers",
+    "kind": "function",
+    "target": "reasons/network.py:Network.__init__",
+    "source": "general:module-name-resolution-consumer",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "The current serialized-field grep is truncated at 30 of 538 matches; rerun it with full output and filter for `module`, `qualname`, `serialize`, and `deserialize`",
+    "kind": "general",
+    "target": "full-serialized-field-grep",
+    "source": "general:module-name-resolution-consumer",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Search for `pickle`, `cloudpickle`, `dill`, `runpy`, `pkgutil`, `entry_points`, `getattr`, and `setattr` to locate any dynamic module resolution",
+    "kind": "general",
+    "target": "deserialization-and-loader-search",
+    "source": "general:module-name-resolution-consumer",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Search JSON/YAML/DB fixtures and migrations for a literal `\"network\"` key or dumped module name",
+    "kind": "general",
+    "target": "data-contains-network-key",
+    "source": "general:module-name-resolution-consumer",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "The API/storage write path is not visible in the provided search results; inspect where `add_node`, `add_justification`, `update_node`, and `supersede_with_text` mutate graph state.",
+    "kind": "general",
+    "target": "mutation-entrypoints",
+    "source": "general:transitive-dependent-hash-invalidation",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Check whether tests cover old `reasons_lib` import paths.",
+    "kind": "general",
+    "target": "reasons-lib-compatibility-tests",
+    "source": "general:reasons-vs-reasons-lib-package-boundary",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Search non-test code for `os.walk`, `Path.rglob`, `scandir`, or custom recursive directory enumeration; the observed walker search found none.",
+    "kind": "general",
+    "target": "module-tree-discovery",
+    "source": "general:file-tree-completeness-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Look for `.gitignore` parsing, `fnmatch`, `pathspec`, or hardcoded skip lists that might exclude hidden/generated/native files.",
+    "kind": "general",
+    "target": "hidden-generated-native-ignore-rules",
+    "source": "general:file-tree-completeness-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Enumerate every `__init__.py` in the repo to confirm whether subpackages (e.g. `reasons/cli`, `reasons/mcp_server`) also need `__all__`",
+    "kind": "general",
+    "target": "find_all_init_files",
+    "source": "general:explicit-public-api",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Locate the actual search tool/config to determine path scope and whether Python imports are resolved.",
+    "kind": "general",
+    "target": "code-search-tooling-config",
+    "source": "general:search-index-scope",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Line 638; is the only \"source\"-named command in the visible slice, and its body was not captured.",
+    "kind": "function",
+    "target": "reasons/cli.py:cmd_add_source",
+    "source": "general:sources-index-builder",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Re-run `INSERT INTO chunks` and `INSERT INTO chunks_fts` across the entire repo with no test-file filter to locate any production writer.",
+    "kind": "general",
+    "target": "chunks-writer-search",
+    "source": "general:sources-index-builder",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Check for a `reasons/db.py`, `reasons/sources.py`, or `reasons/ingest.py` that isn't represented in the observation set.",
+    "kind": "general",
+    "target": "missing-modules",
+    "source": "general:sources-index-builder",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Query `deps.dev` / BigQuery for `ftl-reasons` dependents to see who actually consumes the distribution that ships `reasons_lib`.",
+    "kind": "general",
+    "target": "pypi-dependent-packages",
+    "source": "general:PyPI reverse dependencies",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Run authenticated GitHub code search for `\"from reasons_lib import\"` and `\"import reasons_lib\"` to find real external imports.",
+    "kind": "general",
+    "target": "github-code-search-queries",
+    "source": "general:PyPI reverse dependencies",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Decide the removal timeline for the shim based on external usage evidence plus the package's minimum-supported-version policy.",
+    "kind": "general",
+    "target": "reasons-lib-deprecation-plan",
+    "source": "general:PyPI reverse dependencies",
+    "status": "pending",
+    "added": "2026-12-06T16:05:26"
+  },
+  {
+    "title": "Search actual issue tracker and PR comments for migration reports, `ModuleNotFoundError`, `ImportError`, or `rms` confusion.",
+    "kind": "general",
+    "target": "github-issues-and-prs",
+    "source": "general:GitHub issue search for reasons_lib",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Look for a README/docs migration section explaining how users should move from `rms` to `reasons` and `reasons_lib`.",
+    "kind": "general",
+    "target": "migration-guide",
+    "source": "general:GitHub issue search for reasons_lib",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Automate the `find` / `grep -RIl` comparison so this migration cannot regress.",
+    "kind": "general",
+    "target": "shim-verification-ci",
+    "source": "general:reliable-shim-inventory",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Re-run a basename set comparison and add content diffs to distinguish filename parity from implementation parity.",
+    "kind": "general",
+    "target": "package-mapping-audit",
+    "source": "general:shim-module-inventory",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Run `git log --follow --name-status --find-renames -- reasons_lib/...` to find content-preserving renames that `-S`/`-G` miss.",
+    "kind": "general",
+    "target": "git-rename-history-for-reasons-lib",
+    "source": "general:pickaxe-vs-path-filter",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Compare `git log -Sreasons_lib`, `git log -Greasons_lib`, and `git log -- reasons_lib` on this repository.",
+    "kind": "general",
+    "target": "git-pickaxe-vs-pathspec",
+    "source": "general:pickaxe-vs-path-filter",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Inspect the tag/commit diff to verify when `reasons` replaced `reasons_lib` and when the shim files were introduced.",
+    "kind": "diff",
+    "target": "0.3.0",
+    "source": "general:rms-to-reasons-rename",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Search downstream projects or docs for `reasons_lib` imports to estimate who still depends on the compatibility alias.",
+    "kind": "general",
+    "target": "external-reasons_lib-consumers",
+    "source": "general:rms-to-reasons-rename",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Defines how `ftl_reasons` / `ftl.reasons` / `ftl-reasons` all normalize to `ftl-reasons`; required to correctly match `requires_dist` keys.",
+    "kind": "general",
+    "target": "pep-503-project-name-normalization",
+    "source": "general:pypi-requires-dist",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Why declared packages in build config are not the same as runtime import dependencies.",
+    "kind": "general",
+    "target": "package-metadata-vs-import-graph",
+    "source": "general:dependency-metadata-vs-import-usage",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Search for PEP 503-style normalization separately from the existing belief/import normalization code.",
+    "kind": "general",
+    "target": "package-name-canonicalization",
+    "source": "general:pep-503-name-normalization",
+    "status": "pending",
+    "added": "2026-12-06T16:06:56"
+  },
+  {
+    "title": "Determine whether the requirements grep covers nested `requirements*.txt` files or only top-level files.",
+    "kind": "general",
+    "target": "requirements-file-discovery",
+    "source": "general:workspace-dependency-manifest-scan",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Clarifies the difference between `project.name`, runtime dependencies, optional dependencies, and build-system requirements.",
+    "kind": "general",
+    "target": "pep-621-dependency-sections",
+    "source": "general:workspace-dependency-manifest-scan",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Reads `version(\"ftl-reasons\")` via `importlib.metadata`; the natural source for per-version stats correlation",
+    "kind": "function",
+    "target": "reasons/metadata.py:generator",
+    "source": "general:pypi-ftl-reasons-downloads",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Whether to embed a live pepy badge in `README.md` (currently has none) or generate a periodic report in CI",
+    "kind": "general",
+    "target": "readme-badges",
+    "source": "general:pypi-ftl-reasons-downloads",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "The gap between `pyproject.toml` (no `[project.urls]`) and `.git/config` (real repo URL) explains why external services may not know where the source lives.",
+    "kind": "general",
+    "target": "pypi-metadata-vs-git-remote",
+    "source": "general:dependents-registry",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Fetch `https://pypi.org/pypi/ftl-reasons/json` and diff `releases` keys against the changelog version list to see whether any `0.2.x` was ever uploaded.",
+    "kind": "general",
+    "target": "pypi-json-ftl-reasons",
+    "source": "general:pypi-package-history",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Probe `rms`, `ftl-rms`, `reasons`, `reasons-lib`, `ftl-reasons-lib` on PyPI's JSON API and compare `author`/`maintainers` fields against the current `ftl-reasons` record to identify a predecessor distribution, if any.",
+    "kind": "general",
+    "target": "pypi-alias-scan",
+    "source": "general:pypi-package-history",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "PyPI's PEP 541 process for transferring/yanking packages; useful for interpreting pre-rename distributions that persist in the JSON with a redirect or delete marker.",
+    "kind": "general",
+    "target": "pep-541-renames",
+    "source": "general:pypi-package-history",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "`git log -p --follow -- pyproject.toml` to reconstruct every `[project.scripts]` version ever committed and detect any historical `rms-mcp` entry.",
+    "kind": "general",
+    "target": "git-history-pyproject",
+    "source": "general:mcp-server-registration",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Inspect `entry_points.txt` inside past `ftl-reasons` wheels to establish what executables were actually installed by users.",
+    "kind": "general",
+    "target": "pypi-published-entrypoints",
+    "source": "general:mcp-server-registration",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "The recurring fixes across 0.14.0, 0.16.0, and 0.17.0 (`sync-agent`, outlist preservation, `_retracted` flag) suggest a subtle multi-agent sync contract worth reading alongside `reasons/import_agent.py` and `tests/test_sync_agent.py`.",
+    "kind": "general",
+    "target": "import-agent-reconciliation",
+    "source": "file:CHANGELOG.md",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "`grep_pubsub_code` only shows provider-side calls; identify actual `subscribe()` callers to assess who is affected by the SQLite-only rule.",
+    "kind": "general",
+    "target": "change-event-consumers",
+    "source": "general:pubsub-documentation-gap",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Trace when the shim was introduced and whether a removal deadline or deprecation notice exists.",
+    "kind": "diff",
+    "target": "git log -- reasons_lib/api.py",
+    "source": "function:reasons_lib/api.py:2",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Why F403 exists, how star imports defeat static analysis, and how `__all__` mitigates (but does not eliminate) the risk.",
+    "kind": "general",
+    "target": "star-import-pitfalls",
+    "source": "function:reasons_lib/api.py:2",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "How to attach a `DeprecationWarning` to old import paths (e.g., via a `__getattr__` proxy) so migration is observable rather than silent.",
+    "kind": "general",
+    "target": "deprecation-warning-pattern",
+    "source": "function:reasons_lib/api.py:2",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Release timeline from the PyPI JSON API, to bound blast radius by \"versions predating `import reasons`\" rather than by an unanswerable scan",
+    "kind": "general",
+    "target": "ftl-reasons-pypi-history",
+    "source": "general:reasons_lib-pypi-consumers",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Find the actual commit that introduced the `from reasons import *` shim and its associated version tag.",
+    "kind": "diff",
+    "target": "git log --oneline -- reasons_lib/__init__.py",
+    "source": "general:reasons-rename-history",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "An example of a real deprecation alias (`--domain-id`) to contrast with the silent `reasons_lib` shim.",
+    "kind": "function",
+    "target": "reasons/cli.py:3263",
+    "source": "general:reasons-rename-history",
+    "status": "pending",
+    "added": "2026-12-06T16:08:04"
+  },
+  {
+    "title": "Implements the \"extract the missing piece\" logic for justification-chain gaps",
+    "kind": "function",
+    "target": "reasons/repair.py:extract_gap",
+    "source": "general:internal-service-gap-definition",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "The fully missing layer: no `import_patterns` symbol exists anywhere in the grep results, so this is greenfield.",
+    "kind": "general",
+    "target": "import-pattern-scoping",
+    "source": "general:cross-repo-search-scope",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Run `git ls-remote --tags origin` to check whether upstream ever had `v0.8.0`, `v0.9.0`, or `v0.11.0`.",
+    "kind": "repo",
+    "target": "origin",
+    "source": "general:git-tags",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Determine whether this repo tags every PyPI release, only some releases, or uses changelog headings independently of tags.",
+    "kind": "general",
+    "target": "release-tagging-policy",
+    "source": "general:git-tags",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Check PyPI `ftl-reasons` versions, because a package release can exist without a local/remote Git tag.",
+    "kind": "general",
+    "target": "pypi-release-history",
+    "source": "general:git-tags",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Check GitHub releases or PyPI history for `ftl-reasons` to see whether skipped versions were consolidated into later releases.",
+    "kind": "general",
+    "target": "release-history",
+    "source": "general:changelog-consolidation",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Inspect commits around `0.11.0` and `0.12.0` to test whether `0.11.0` work landed under the `0.12.0` header.",
+    "kind": "general",
+    "target": "git-log-v0.11.0-v0.12.0",
+    "source": "general:changelog-consolidation",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Inspect PRs `#42`, `#17`, `#14`, `#12`, `#13`, `#8`, and earlier referenced PRs for deprecation discussions, migration notes, or planned removals.",
+    "kind": "general",
+    "target": "pr-history-referenced-in-changelog",
+    "source": "general:git-history-of-reasons_lib-shims",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Search GitHub issues, README, and CONTRIBUTING for a deprecation policy or removal-date convention; the observed docs grep found no such terms.",
+    "kind": "general",
+    "target": "deprecation-policy-and-issues",
+    "source": "general:git-history-of-reasons_lib-shims",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Live label inventory needed to see whether removal/stale labels exist and how they are described.",
+    "kind": "general",
+    "target": "gh-label-list-output",
+    "source": "general:github-label-and-issue-output",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Search results needed to find policy discussions, PRs, or automation mentioning label removal.",
+    "kind": "general",
+    "target": "gh-issue-search-output",
+    "source": "general:github-label-and-issue-output",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Add or run a test importing expected names directly from `reasons_lib.api`, e.g. `from reasons_lib.api import add_node`.",
+    "kind": "general",
+    "target": "compatibility-import-test",
+    "source": "general:reasons-lib-submodule-coverage",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Explore when the `reasons_lib` shim was introduced and whether compatibility is promised beyond `reasons_lib.api`.",
+    "kind": "general",
+    "target": "reasons-lib-backcompat-history",
+    "source": "general:reasons-lib-submodule-coverage",
+    "status": "pending",
+    "added": "2026-12-06T16:09:26"
+  },
+  {
+    "title": "Find the caller that turns `check_stale`'s `reason` into `metadata.stale_reason`; without it, the Stage 1\u21922 link is real but unproven.",
+    "kind": "general",
+    "target": "stale-reason-persistence",
+    "source": "general:proposal-workflow",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Locate where proposals are recorded vs discarded, and whether accept/reject/withdraw have distinct persisted states (searches for `withdraw|reject|accept` returned 0 hits in the excerpt).",
+    "kind": "general",
+    "target": "accept-reject-withdraw-state",
+    "source": "general:proposal-workflow",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "The write path that bypasses in-memory state and forces `Storage.save` to snapshot/restore `node_tags`; clarifies the two-writer design.",
+    "kind": "function",
+    "target": "reasons/network.py:Network.add_tags",
+    "source": "function:reasons/storage.py:Storage",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "The `pre_tables` + `ALTER TABLE ADD COLUMN` pattern used across `_init_schema`; consider how it would handle a rollback or a required-column rename.",
+    "kind": "general",
+    "target": "schema-migration-strategy",
+    "source": "function:reasons/storage.py:Storage",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Patterns for keeping optional extras importable without making them mandatory for the base package.",
+    "kind": "general",
+    "target": "optional-dependency-feature-gating",
+    "source": "function:reasons/cluster.py:HAS_CLUSTER_DEPS",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Compare with `tests/conftest.py` and any subprocess-based tests (`subprocess.run`, `--pg` skips) to see whether exit codes are also asserted outside `run_cli`.",
+    "kind": "general",
+    "target": "cli-exit-code-contract",
+    "source": "general:cli-exit-code-convention",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Confirms the `reasons_lib` \u2192 `reasons` rename, its commit SHA, and date; solidifies the historical narrative the CHANGELOG hints at.",
+    "kind": "repo",
+    "target": "git log --diff-filter=R --summary -- reasons reasons_lib",
+    "source": "general:dual-package-reasons-vs-reasons_lib",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "A mechanical confirmation that every `reasons_lib/*.py` is a 2-line shim and no behavior diverges between the two trees.",
+    "kind": "diff",
+    "target": "diff -r reasons reasons_lib",
+    "source": "general:dual-package-reasons-vs-reasons_lib",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Imports `_STOP_WORDS` from `reasons.api`; confirms internal cross-module imports resolve via `reasons`, not `reasons_lib`.",
+    "kind": "function",
+    "target": "reasons/pg.py:943",
+    "source": "general:dual-package-reasons-vs-reasons_lib",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Check whether pytest-asyncio or anyio is installed globally or configured elsewhere, since pytest core does not natively run async tests.",
+    "kind": "general",
+    "target": "async-test-plugin-configuration",
+    "source": "general:pytest-discovery",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Whether the command accepts any scope flag (repo, source dir, cluster); the absent greps must be re-run against the correct paths.",
+    "kind": "general",
+    "target": "search-sources-scope-flags",
+    "source": "general:zero-match-search-scope",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Decide whether to add `__all__` and documentation so `reasons.api` and `reasons_lib.api` do not leak incidental imports.",
+    "kind": "general",
+    "target": "explicit-api-contract",
+    "source": "general:public-api-boundaries",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Understand F401, F403, and why `noqa` is per-line and per-code.",
+    "kind": "general",
+    "target": "flake8-noqa-codes",
+    "source": "general:lint-noqa-import-warnings",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Grep `pytest.mark.pg` to see which test modules gate on `DATABASE_URL` and validate the marker/fixture pattern.",
+    "kind": "general",
+    "target": "pg-test-marking-convention",
+    "source": "general:test-suite-layout",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Enumerate `tests/test_*.py` to understand the one-file-per-feature layout and where a new feature's tests should land.",
+    "kind": "general",
+    "target": "test-suite-inventory",
+    "source": "general:test-suite-layout",
+    "status": "pending",
+    "added": "2026-12-06T16:11:03"
+  },
+  {
+    "title": "Decide whether explicit imports like `from reasons import dataclass` are supported, or only star-import exports matter.",
+    "kind": "general",
+    "target": "public-api-policy",
+    "source": "general:reasons-public-api-surface",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Assess whether downstream consumers outside this repo may rely on `reasons.dataclass` or `reasons.field`.",
+    "kind": "general",
+    "target": "backward-compatibility",
+    "source": "general:reasons-public-api-surface",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Evaluate the `_dataclass` / `_field` aliasing pattern for preventing accidental module-level exports.",
+    "kind": "general",
+    "target": "dataclass-import-aliasing",
+    "source": "general:reasons-public-api-surface",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Read the other 31 `reasons_lib/*.py` files to confirm each follows the same two-line re-export pattern.",
+    "kind": "general",
+    "target": "remaining-reasons-lib-shims",
+    "source": "general:audit-reasons-lib-shims",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Decide whether source modules should add `__all__` or whether shims should use explicit re-exports.",
+    "kind": "general",
+    "target": "public-api-exports",
+    "source": "general:audit-reasons-lib-shims",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Compare `reasons_lib` filenames against `reasons` modules to find missing or stale compatibility shims.",
+    "kind": "general",
+    "target": "shim-drift-audit",
+    "source": "general:audit-reasons-lib-shims",
+    "status": "pending",
+    "added": "2026-12-06T16:12:29"
+  },
+  {
+    "title": "Full dispatch of the four output formats and the exact shape of `format=\"json\"` output.",
+    "kind": "function",
+    "target": "reasons/pg.py:_format_results",
+    "source": "function:reasons/pg.py:search",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "How `ts_rank` with `plainto_tsquery('english', \u2026)` treats stop-words and ties, since the ordering is the only determinism in the non-empty branch.",
+    "kind": "general",
+    "target": "postgresql-fts-ranking",
+    "source": "function:reasons/pg.py:search",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Parallel listing that applies visibility in Python via `_is_visible`; useful to check for drift with the SQL-based filter here.",
+    "kind": "function",
+    "target": "reasons/pg.py:get_status",
+    "source": "function:reasons/pg.py:list_nodes",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Investigate whether any caller passes `offset` without `limit`; if so, this is either a bug or relies on the silent-drop behavior.",
+    "kind": "general",
+    "target": "pagination-offset-without-limit",
+    "source": "function:reasons/pg.py:list_nodes",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Observe that access tags are **not** recomputed or dropped when justifications are removed (tag drift).",
+    "kind": "function",
+    "target": "reasons/pg.py:remove_justification",
+    "source": "function:reasons/pg.py:_inherit_access_tags",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Union-of-antecedents (AND-visibility) vs. intersection-of-antecedents (OR-visibility) is a policy decision; explore which the product actually wants.",
+    "kind": "general",
+    "target": "access-control-tag-semantics",
+    "source": "function:reasons/pg.py:_inherit_access_tags",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Inspect `ftl-reasons` on PyPI for pending or active trusted publishers linked to GitHub or another CI provider.",
+    "kind": "general",
+    "target": "PyPI trusted publishing settings",
+    "source": "general:pypi-project-settings",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Check whether another branch, repository, or external workflow uses `id-token: write` and PyPI OIDC publishing.",
+    "kind": "general",
+    "target": "GitHub Actions OIDC release workflow",
+    "source": "general:pypi-project-settings",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Determine whether maintainers publish manually with `twine`/API tokens or through an external CI system.",
+    "kind": "general",
+    "target": "release process",
+    "source": "general:pypi-project-settings",
+    "status": "pending",
+    "added": "2026-12-06T16:12:30"
+  },
+  {
+    "title": "Decide whether to keep manual versioning or adopt a tool such as setuptools-scm, bumpversion, or release-please to keep `pyproject.toml` and `CHANGELOG.md` in sync.",
+    "kind": "general",
+    "target": "version-single-source",
+    "source": "general:version-bump-policy",
+    "status": "pending",
+    "added": "2026-12-06T16:13:50"
+  },
+  {
+    "title": "What a minimal Twine/PyPI workflow needs: tag trigger, `python -m build`, `twine check`, `twine upload`, and attestation steps.",
+    "kind": "general",
+    "target": "release-pipeline-design",
+    "source": "general:release-automation",
+    "status": "pending",
+    "added": "2026-12-06T16:13:50"
+  },
+  {
+    "title": "Understanding that `.git/hooks/*.sample` files are inert and local-only clarifies why the phrase search there is a false positive and why CI is the right enforcement layer.",
+    "kind": "general",
+    "target": "git-hooks-vs-ci",
+    "source": "general:release-automation",
+    "status": "pending",
+    "added": "2026-12-06T16:13:50"
+  },
+  {
+    "title": "Decide and document whether versions increment per PR or per release; every other ambiguity in the process follows from this one.",
+    "kind": "general",
+    "target": "version-bump-granularity",
+    "source": "general:version-bump-procedure",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "snapshot `dir(reasons_lib.<module>)` before/after the change so you catch any accidentally-dropped names before cutting a release.",
+    "kind": "general",
+    "target": "dir-diff-inventory",
+    "source": "general:explicit-reexports",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "grep for `from reasons_lib.` and `import reasons_lib.` across the repo and downstream users to identify whether any of the currently-leaked names (e.g. `Storage`, `DEFAULT_DB`) are being relied on.",
+    "kind": "general",
+    "target": "consumer-import-audit",
+    "source": "general:explicit-reexports",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Locate the routine around line 979 that implements `inlist \u2227 \u00acoutlist` for SL and the consistency check for CP; confirm whether CP is fully distinct or aliased.",
+    "kind": "function",
+    "target": "reasons/network.py:_evaluate_justification",
+    "source": "general:jtms-justification-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "See the concrete code that attaches the outlist justification to the challenge node; the observations only infer it from `tests/test_dialectical.py`.",
+    "kind": "function",
+    "target": "reasons/network.py:defend",
+    "source": "general:jtms-justification-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Trace `metadata[\"supersedes\"]` (network.py:456) and `metadata[\"superseded_by\"]` (network.py:477) to see how multi-hop replacement is modelled on top of the single-step outlist flip.",
+    "kind": "general",
+    "target": "supersession-transitivity",
+    "source": "general:jtms-justification-semantics",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Explore whether production code or DB constraints rely on shared sequence behavior even if tests do not assert on it.",
+    "kind": "general",
+    "target": "postgres-sequence-isolation",
+    "source": "general:serial-sequence-isolation",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Run a reliable search across all `tests/` files for `PgApi(`, `connect(`, `cursor(`, `execute(`, and SQL keywords.",
+    "kind": "general",
+    "target": "test-suite-db-access-audit",
+    "source": "general:test-fixture-coverage",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Explains how pytest invokes `setup_method`/`teardown_method` and how optional arguments are handled.",
+    "kind": "general",
+    "target": "pytest-xunit-setup-teardown",
+    "source": "function:tests/test_llm.py:setup_method",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Describes how the optional Langfuse handler is passed into `_invoke_api()` via the `callbacks` config.",
+    "kind": "general",
+    "target": "langfuse-callback-integration",
+    "source": "function:tests/test_llm.py:setup_method",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Covers patterns for resetting module-level caches between tests.",
+    "kind": "general",
+    "target": "test-isolation-module-globals",
+    "source": "function:tests/test_llm.py:setup_method",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Pytest\u2019s discovery and invocation rules for module-level `setup_function`.",
+    "kind": "general",
+    "target": "pytest-xunit-style-setup",
+    "source": "function:tests/test_network_cache.py:setup_function",
+    "status": "pending",
+    "added": "2026-12-06T16:13:51"
+  },
+  {
+    "title": "Run `pytest --fixtures` to enumerate fixtures, including plugin-provided ones, and resolve the inconsistent `@pytest.fixture` search result.",
+    "kind": "general",
+    "target": "pytest-fixtures-inventory",
+    "source": "general:pytest-scope-and-cleanup-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Check installed pytest plugins for any session/module-scoped fixtures not visible in repo search.",
+    "kind": "general",
+    "target": "pytest-plugin-fixtures",
+    "source": "general:pytest-scope-and-cleanup-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Where the eight `DELETE FROM` statements at lines 239-248 live; understand why the child-first ordering is required.",
+    "kind": "function",
+    "target": "reasons/storage.py:SQLiteStore.clear",
+    "source": "general:foreign-key-enforcement",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Distinguish the logical retraction propagation (`network.py:149`) from relational `ON DELETE CASCADE`, since both are called \"cascade\" in the codebase.",
+    "kind": "general",
+    "target": "truth-value-cascade-vs-fk-cascade",
+    "source": "general:foreign-key-enforcement",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "How `_network_cache`, mtime, and cross-process writes interact; `clear_network_cache` is the escape hatch.",
+    "kind": "general",
+    "target": "cache-coherency",
+    "source": "function:reasons/api.py:__exit__",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Use AST or indentation-aware grep across all 646 reported `with` sites to produce actual nesting depths.",
+    "kind": "general",
+    "target": "with-nesting-audit",
+    "source": "general:context-manager-call-sites",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Add a targeted experiment where a fixture registers a finalizer and then raises during setup.",
+    "kind": "general",
+    "target": "pytest-finalizer-setup-failure",
+    "source": "general:pytest-addfinalizer-setup-failure",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Verify the installed pytest implementation of `FixtureDef.execute` / `FixtureDef.finish`.",
+    "kind": "repo",
+    "target": "pytest",
+    "source": "general:pytest-addfinalizer-setup-failure",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Learn exactly when pytest resumes a yield fixture and whether test exceptions are thrown into the generator.",
+    "kind": "general",
+    "target": "pytest-yield-fixture-teardown",
+    "source": "general:yield-fixture-try-finally",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Verify finalizer registration and LIFO ordering when mixing `request.addfinalizer` with yield-fixture teardown.",
+    "kind": "general",
+    "target": "pytest-addfinalizer-lifo",
+    "source": "general:yield-fixture-try-finally",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Explore patterns for ensuring connection close runs even if rollback/delete/commit cleanup fails.",
+    "kind": "general",
+    "target": "fixture-cleanup-failure-handling",
+    "source": "general:yield-fixture-try-finally",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Rerun fixture and yield searches across the full test tree; the current zero-count results are false negatives.",
+    "kind": "general",
+    "target": "pytest-fixture-inventory",
+    "source": "general:fixture-cleanup-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Apply a consistent checklist for resources acquired before `yield` and cleanup guaranteed after `yield`.",
+    "kind": "general",
+    "target": "setup-before-yield-audit-pattern",
+    "source": "general:fixture-cleanup-audit",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Run `pytest --version` or inspect the environment lockfile to verify the actual pytest implementation used.",
+    "kind": "general",
+    "target": "installed-pytest-version",
+    "source": "general:pytest-skip-ordering",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Inspect pytest\u2019s `pytest_runtest_setup` and skipping plugin source to confirm when `skipif` runs relative to fixture setup.",
+    "kind": "general",
+    "target": "pytest-skipif-hook-order",
+    "source": "general:pytest-skip-ordering",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
+  },
+  {
+    "title": "Understand why mark-based skips can happen before fixture setup, while `pytest.skip` inside a fixture happens during setup.",
+    "kind": "general",
+    "target": "pytest-skipif-vs-fixture-skip",
+    "source": "general:fixture-finalization",
+    "status": "pending",
+    "added": "2026-12-06T16:15:26"
   }
 ]
