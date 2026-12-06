@@ -3,8 +3,8 @@
     "schema_version": "1.0",
     "project_name": "reasons",
     "created_at": "2026-07-08T10:24:03+00:00",
-    "updated_at": "2026-12-06T06:36:14+00:00",
-    "node_count": 17823,
+    "updated_at": "2026-12-06T09:08:41+00:00",
+    "node_count": 18010,
     "generator": "reasonsforge/0.74.0"
   },
   "nodes": {
@@ -1061,6 +1061,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "accept-proposal-is-drift-safe": {
+      "text": "`accept_proposal` returns `{\"applied\": False, \"status\": \"stale\"}` when the target node or its proposed new ID changed since the proposal was filed.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "da06a76f6ecd9093d281883cb15c4afc88f0f4e66d417967b9fce77528910b8e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "accept-proposal-is-not-a-single-transaction": {
       "text": "The read, the network mutation, and the proposals-row update happen in three separate SQLite connections; the docstring's \"single write transaction\" claim is aspirational.",
       "truth_value": "IN",
@@ -1430,6 +1449,44 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-12-06T06:30:11+00:00"
+    },
+    "accept-proposal-revalidates-and-uses-pending-status-guard": {
+      "text": "`accept_proposal` re-loads and revalidates node existence, truth, and text hash, then guards its final UPDATE with `AND status = 'pending'` to prevent concurrent double-accept.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "52c3cd5f566a2f7a8890c7e95a96beb466a4cdb26619f62c84494fba75d6873e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "accept-proposal-revalidates-then-applies": {
+      "text": "`accept_proposal` re-checks truth/value/text-hash drift and `new_id` collisions before applying, marking the proposal `stale` if state changed, and races are resolved by the `WHERE status = 'pending'` guard.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fe84b23d27dee989582485e3a1595023af7c4d5e438900b4bbf28eab6085c3be",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "accept-proposal-stale-is-normal-outcome": {
       "text": "Drift and lost accept races return `{\"applied\": False, \"status\": \"stale\", ...}` rather than raising, so callers must branch on `applied`/`status`.",
@@ -2460,6 +2517,25 @@
       "metadata": {},
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "access-tags-subset-visibility": {
+      "text": "`_is_visible` requires every tag in `node.metadata[\"access_tags\"]` to appear in the caller's `visible_to` list; empty tags make a node always visible.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8c308ffed54495f0cb88702db3953153cc59cc4da0724cc6a812137f567e9263",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -12792,6 +12868,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "any-mode-pg-unsupported": {
+      "text": "Both `add_node` and `add_justification` raise `NotImplementedError` when `any_mode=True` and `pg_conninfo` is set.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9cdbe5b37e9b2c38276834cac0ccc958debf59aa760e5f5684d6eed8e9e43a90",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "any-mode-premise-count-is-one": {
       "text": "With `any_mode=True`, `add_node`'s returned `\"premise_count\"` is `1` (per unary justification), not the total number of expansions.",
       "truth_value": "OUT",
@@ -13892,6 +13987,44 @@
       },
       "created_at": "2026-11-09T08:58:40+00:00",
       "updated_at": "2026-11-09T08:58:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-check-quotes-delegates-to-check-quotes-module": {
+      "text": "`api.check_quotes` performs DB/repo plumbing and lazily imports the literal matching logic from `reasons/check_quotes.py` as `_check`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8cd5e0725087a2f7916265f9b53cdfa78319f53c43fcbd44ce7f1c0d204136cf",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-check-quotes-is-read-only-and-sqlite-only": {
+      "text": "`api.check_quotes` does not write to the database and raises `NotImplementedError` when PostgreSQL connection info is supplied.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "65d25c13543380edfe6f09b732a8309dad02026986c37e7ca9e5e75dcb948a1b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -15356,6 +15489,25 @@
       },
       "created_at": "2026-11-19T01:32:48+00:00",
       "updated_at": "2026-11-19T01:32:48+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-is-a-functional-facade": {
+      "text": "`reasons/api.py` exposes standalone functions that manage `Storage` open/save/close internally and return JSON-serializable dicts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7e1ef2a822ae59544dbaeac5f720bc33399a6e96acdf5043146693467b45de94",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -16885,6 +17037,25 @@
       "metadata": {},
       "created_at": "2026-11-18T19:38:53+00:00",
       "updated_at": "2026-11-18T19:38:53+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "api-return-dict-shapes-pinned-by-test-suite": {
+      "text": "`tests/test_api.py` asserts the return-dict shapes of public `reasons.api` functions, making it the de-facto contract specification for callers such as the CLI and MCP server.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5f10d2acba5eafb30a552371bc047023aaabbfbd4028302dc2b5b6ad7e01908c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -36607,6 +36778,1279 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "check-quotes-api-is-read-only-on-sqlite": {
+      "text": "`api.check_quotes()` must not write to the SQLite database; tests verify raw SQLite bytes are unchanged after the call.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0e285374d19dce2e5998dc47b542dd9435dc2a7696d05e98ec843eef49480ea7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-api-rejects-pg-backend": {
+      "text": "`api.check_quotes` raises `NotImplementedError` when `pg_conninfo` is supplied, so the quotation check has no PostgreSQL backend.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c86e154567e83f388b359fcc9f9e232d8dd98a6a600c7a58da4b72d9b8f2308b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-checks-typographic-and-straight-quote-delimiters": {
+      "text": "The command extracts text enclosed in `\u00ab\u2026\u00bb`, `\u201c\u2026\u201d`, and straight double quotes, collapsing whitespace on both the quotation and the source before comparison.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c2a4362fc2f6174cea0c2dda7ae4e5f581e9205093a7e352f1bb8f5a6c8cf695",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-cli-does-not-use-shared-visible-to-parser": {
+      "text": "Outdated: `cmd_check_quotes` now uses the shared `_parse_visible_to(args)` helper.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3efb8bb6aa00b8f8824d23ca66e8367d01689fed4642fea3f944e4481cf9ec1a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-cli-exit-code-1-on-missing-or-strict-unresolved": {
+      "text": "The CLI exits with code 1 when any quotation is `MISSING`, or when `--strict` is set and any quotation is `UNRESOLVED`; `UNRESOLVED` alone otherwise exits 0.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "723a58f5491616fcf166b170e0b8928cf8163dfcc2aef7a19196035a6d790088",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-cli-exit-codes": {
+      "text": "The `check-quotes` CLI exits 1 on any `MISSING` quotation, exits 0 for `UNRESOLVED` alone unless `--strict` is passed, and exits 1 for unknown node IDs.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "aef1a52c3ffccc18a425ec5d2de9b5c5a8b3335326e8a72099db29bb8e1b3a67",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-cli-forwards-visible-to": {
+      "text": "`cmd_check_quotes` passes `--visible-to` through to `api.check_quotes(visible_to=\u2026)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f4f843241ac5a132533e0afcd794c6e42109a5ecb5ecd3b979c808fb42f121c8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-cli-hidden-node-exits-1": {
+      "text": "The CLI test asserts that `check-quotes --node tagged --visible-to public` exits 1 and reports an error.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e0ef48f42a114d6d1ac7c2c4452907c347a1aad63063115e10476a857909ec96",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-converts-permission-error-to-cli-failure": {
+      "text": "`cmd_check_quotes` catches `PermissionError` alongside `KeyError`/`ValueError`, prints `Error: ...`, and exits with status 1.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7af35cf83fd03ec171af8c3a082bbe8f6ccca1bb862bebb9636a0f61fcaef5f8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-covered-by-cli-level-tests": {
+      "text": "`check-quotes` behavior is verified in `tests/test_check_quotes.py` by invoking the CLI through `run_cli(...)` rather than calling command internals directly.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-94185504-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "024c488fbe0534ce4655a93cd427555c2e9b04a96614e6db7bd22d641cadf0b7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-default-min-length-is-12": {
+      "text": "The CLI and quotation extraction default filters quotations shorter than 12 characters; `test_min_length` asserts the 12-character threshold message.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d6e2221b5fe0224f984a216e3a557b7fc0231f10034336f9a55aa2c2d7a10127",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-defaults-repos-to-network-repos": {
+      "text": "When `repos` is not supplied, `check_quotes` falls back to `net.repos`, converts each value to `Path`, and passes `db_dir` derived from resolved `db_path`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9fd3ab7fed7b50dd8d8fff19c26e313ed17665888ff8a5edf609fba66eea9b61",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-defaults-to-network-repos": {
+      "text": "When `repos` is not supplied, `check_quotes` falls back to `net.repos`, converting each value to a `Path` before passing it to the core checker; `db_dir` is derived from the resolved `db_path` and passed alongside for relative source resolution.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b932095efd5e5ba605bc3a61db7b4a39add00da77cfe4eb852f6468c3d11f8f2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-delegates-to-check-quotes-module": {
+      "text": "`api.check_quotes` performs only DB/repo plumbing (network load, `node_sources` query, repo path resolution to `Path`) and imports its literal-matching logic lazily from `reasons/check_quotes.py` as `_check`; the algorithm lives in the separate module, keeping the API wrapper thin.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1dd4de3bb892dae141f1113a3146f3fae0dfc5bd53c2d67d4f972621f2c77934",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-does-not-write-db": {
+      "text": "`api.check_quotes` leaves the SQLite database bytes unchanged, as asserted by `test_no_write_to_database`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4486fd8db8dd6a9e5b110064c5e6b70d1bbec70902823304efe390057b6ac345",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-ellipsis-pieces-match-in-order-with-word-boundaries": {
+      "text": "`check_quotes` splits quotations on ellipses and requires pieces to match in order, enforcing word boundaries when a piece starts or ends with an alphanumeric character.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e2d8df29eb7a1b29c9e3a7ad856cf63a219a7a79fa66dede0a5bf6a170e460e7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-exit-code-is-1-on-missing-or-strict-unresolved": {
+      "text": "The command exits 1 when `counts[\"MISSING\"] > 0`, or when `--strict` is set and `counts[\"UNRESOLVED\"] > 0`; without `--strict`, unresolved sources do not fail the run.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "74042ee26b348d20a276051ec442f3bc7c93ef7a2c700a66beefaf4db4dd77e2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-exit-code-policy": {
+      "text": "`check-quotes` exits 1 when `counts[\"MISSING\"] > 0`, or when `--strict` is set and `counts[\"UNRESOLVED\"] > 0`; without `--strict`, unresolved sources do not fail the run.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "13aa8ebcffad1a059517bf8768ec184b271e4205336ba84e0fe054a41d87a027",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-exit-code-signals-missing-quotes": {
+      "text": "`check-quotes` exits 1 when a quotation in belief text cannot be found in its source file (or the named `--node` is missing/inaccessible), enabling CI enforcement of quotation fidelity.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8588006c632faa22d6bee637c6da0146a277adb9a440b476a4f3d7d8084a5df0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-exits-nonzero-on-missing-quotation": {
+      "text": "`reasons check-quotes` exits with code 1 when a quotation found in belief text (`\u00ab\u2026\u00bb`, `\u201c\u2026\u201d`, or `\"\u2026\"`) does not appear in the referenced source files, making it usable as a failing CI gate.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-94185504-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "50b4aca673255b1c9941fbec083e66d2583823d388365bdcc9d59cc34848c38f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-exits-one-on-missing-or-strict-unresolved": {
+      "text": "`cmd_check_quotes` exits 1 when any quotation status is `MISSING`, and with `--strict` it also exits 1 when any status is `UNRESOLVED`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "748dcb80b3faf227b237b8e06baf27b6b5283e270ceb4d88c5d02f0503985fde",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-extraction-supports-three-quote-styles": {
+      "text": "`check_quotes.extract_quotations` recognizes guillemet, typographic curly, and straight double-quote styles, filters quotations below `min_length`, and collapses internal whitespace.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "74c3c5f93c8c5ebd71ec89bb0acea9aeaabcf038d3e3b603d4863325c6a05eed",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-extracts-bracketed-quotations": {
+      "text": "The command checks text enclosed in `\u00ab\u2026\u00bb`, `\u201c\u2026\u201d`, and straight double quotes (`\"\u2026\"`) against the node's source files, collapsing whitespace on both sides before comparison.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d13ba5361bae894c2b66a1260e5f992815c8f74d956a3e1f59a0f691ce0f1c5c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-filters-on-effective-access-tags": {
+      "text": "Visibility filtering accounts for access tags inherited through justification dependencies (as stored in node metadata by `reasons/network.py`), consistent with other `visible_to`-aware API methods.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b6eb9d0c303af0eba0cb8359c990e6cf0d97cbd0176fcd37683216ca130335cc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-has-exit-one-on-missing-quotation": {
+      "text": "`reasons check-quotes` exits with status 1 whenever a quotation in belief text is not found in the source files.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "139c4d74982ee881043a76e921b38f2bac258ce743f64245a0d38836ad5e94e4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-has-no-visibility-filtering": {
+      "text": "Outdated: the CLI now supports `--visible-to` and forwards it to the API.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6e29e4e9e63451192f680625e5d03c0e8a77d237afd260d657961bcb363efa8c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-implements-visible-to-access-tag-filter": {
+      "text": "The `check-quotes` CLI passes `--visible-to` through to `api.check_quotes`, filtering checked nodes by access-tag visibility.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0ea1d2eeef28c9796c88b5a1b7d9d5fe75356e5e8a95acd10a2e245d4149ee78",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-is-literal-no-model": {
+      "text": "`check_quotes` verifies quotations by literal, whitespace-collapsed substring search in source files and never calls a model; the extraction and matching logic is pure string/regex code.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fb0af09f1ab676b7186f8c77b3df73260c6a0048a5f05c3df1131d9012aae5bb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-is-literal-source-substring-check": {
+      "text": "`check-quotes` verifies quotations with no model by whitespace-collapsed, case-sensitive substring search of the quoted text in the node's source files (`node.source` plus `add-source` entries), and reports `MISSING` when the collapsed text is absent (even when only casing differs).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c206f18052bf86cf5b7bf6ca9d8c01e8c4712877dd6dde5fbc1273295ecc39e9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-is-read-only": {
+      "text": "`check_quotes` opens the network with `_with_network(db_path)` (no `write=True`), so it never saves; this is the mechanism behind the docstring's \"Read-only\" guarantee and its reuse of the cached network.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "45f21117a451861234dd043f5ce0c3e45f17f86adf25100333ac1e9bdc7679d5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-is-read-only-and-uses-cached-network": {
+      "text": "`check_quotes` opens the network with `_with_network(db_path)` without `write=True` and never saves.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "68e200dfe5b0f4ec1e195356fda80840003d113b7a203201dc4b5947eab181f7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-is-sqlite-only": {
+      "text": "`check_quotes` raises `NotImplementedError` when `pg_conninfo` is passed instead of dispatching to the PostgreSQL backend, matching the commit's \"SQLite only\" constraint (unlike most API functions that go through `_pg_dispatch`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1e75ff5b7f8ffc14047deef584d9ccfe7d98e7a5005cbbc034f8d9ab104b9254",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-json-output-is-full-result-dict": {
+      "text": "`reasons check-quotes --format json` prints the entire result dict with `nodes`, `counts`, `nodes_checked`, and `min_length`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "41e240fb72b713e3c5c0628b3af22ef25ba7ded6fe2e8771258dee96d10d2f87",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-min-length-must-be-at-least-one": {
+      "text": "`check_quotes` raises `ValueError` when `min_length < 1`; `extract_quotations` and `split_pieces` do not validate it themselves.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0e6eb0cc6416c387e650b196e050e286436dbfe024c19183d4934d6ae915ac7b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-multiple-sources-use-best-min-rank-status": {
+      "text": "When a node has several resolved sources, `check_quotes` computes a status per source and keeps the minimum under `_RANK`, so a quotation found in any source is not reported MISSING.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "963b8a51c5310b3d64d5e19e33a4176d0a974b36a80910f805e7b5d21d79018c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-node-id-overrides-truth-value": {
+      "text": "When `node_id` is supplied, `node_ids=[node_id]` regardless of `include_out` or the node's truth value, matching the docstring's \"check only this node (whatever its truth value)\".",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6a9319160d75d81450cdc269c32bc91a1dc79213fd84db333a0d0e96726f3729",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-node-must-satisfy-visible-to": {
+      "text": "Requesting a specific node via `--node ID` also honors `--visible-to`: an access-tagged node that doesn't match the supplied tags is treated as absent (test at line 509 exercises `--node tagged --visible-to public`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5e3dfbedb47f9c3d843da24ce389ff43281cf77d172769112b62a409ba31f029",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-pg-backend-raises-not-implemented": {
+      "text": "PostgreSQL-backed `check_quotes()` raises `NotImplementedError`; the CLI refuses `--pg` for `check-quotes` with exit code 1.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "feb5bc5ba3d6df01fcd42d1056eb26587c394279803087d1adb9629d476e3c16",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-piece-order-and-completeness-required": {
+      "text": "Ellipsis-separated quotation pieces must appear in the same order; one missing piece makes the whole quotation `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "76ad4a47abc58a0b650961be17c8321de861c1241c7a964264c0c06e46f9daf4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-pieces-must-appear-in-order": {
+      "text": "Ellipsis-separated pieces are `FOUND` only when every piece occurs in the same order as written; reverse order produces `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2ab9f4ca5aca7a83e2babc09479c6faba35e81e7a8b8531e9fdf3796874eca62",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-pinned-lines-fallback-order": {
+      "text": "Source resolution for a quotation tries an embedded `:line` suffix first, then `pinned_lines` metadata, then the raw source ref.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f03d7edda3bcf0e8a0f96e42a13d24b19978ed993bef6a497f35e40ea80ca953",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-raises-on-nonpositive-min-length": {
+      "text": "`check_quotes` raises `ValueError` when `min_length < 1`; helper functions `extract_quotations` and `split_pieces` do no such validation.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "dcea14ed3146cb4029de874db7c143a7944fb412289fe866de554cf3480f8fe3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-raises-permission-error-on-hidden-node": {
+      "text": "`api.check_quotes` raises `PermissionError` when `node_id` targets a node not visible under the supplied `visible_to` tags; list mode instead filters hidden nodes out.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c2e275f1f96f7b43ad7029bf55ee08fdb818536f182405d0e245aedee33735c1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-reads-node-sources-with-fallback": {
+      "text": "Per-node sources are loaded from the `node_sources` table as `(source_ref, pinned_lines)` tuples ordered by `rowid`, and an `OperationalError` (e.g. table absent) is swallowed to produce an empty source list rather than failing.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b8060c9c35b2069bef06c1bb4d57018b745b6602ed05ac776f4ee5f4c438706c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-reads-node-sources-with-operational-error-fallback": {
+      "text": "`check_quotes` loads `(source_ref, pinned_lines)` from `node_sources` ordered by `rowid` and swallows `OperationalError` to return an empty source list.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "75881c7db858c6afc408f346f0e0a3fbb7b4cf439b199246931723dcade04903",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-relative-source-paths-resolve-from-db-directory-or-repo-roots": {
+      "text": "Relative source paths such as `docs/guide.md` are resolved from the database directory or registered repository roots, not from the process working directory.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5fbc42e9a112a5cbd6a376a11700aacaa33fdcc18cb6f5affc15b2b63a8e3a70",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-requires-sqlite-backend": {
+      "text": "`api.check_quotes` raises `NotImplementedError` for PostgreSQL and the CLI calls `_require_sqlite(args, \"check-quotes\")`, so the command never runs against a PG backend.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "570ac9efcc69b2bc8f3fa53c53567e3e358687d9e7352815778ba47f5d83f80d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-respects-visible-to": {
+      "text": "`api.check_quotes` accepts a `visible_to` parameter and excludes nodes whose `access_tags` are not a subset of that list; `visible_to=[]` shows only untagged nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2410ead42ab6bdc302ce9c3bc1053fc33bb5855a68dd4d9ff2d99119a093d229",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-result-contains-counts-and-per-node-quotations": {
+      "text": "The API returns a dict with `counts` (keys `FOUND`, `FOUND ELSEWHERE`, `MISSING`, `UNRESOLVED`), `nodes_checked`, `min_length`, and `nodes`, each node carrying `node_id`, `truth_value`, `unresolved_sources`, and `quotations` whose entries expose `quote`, `status`, `source`, `line`, `pinned_lines`, and `pieces`; the CLI formatter reads these exact keys.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "835c72b8b04a59cf1f28e9876f2808cf4e1d1005fe2a5674a5223e96a49ea9a2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-result-shape-contract": {
+      "text": "The `check_quotes` API returns a dict with `counts` keys `FOUND`/`FOUND ELSEWHERE`/`MISSING`/`UNRESOLVED`, `nodes_checked`, `min_length`, and `nodes`; each node has `node_id`, `truth_value`, `unresolved_sources`, and `quotations`; each quotation has `quote`, `status`, `source`, `line`, `pinned_lines`, and `pieces`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "441a19da12ddaf157d259d19a58506d8dcfb945b49c0abd8126b2bfab9af5c12",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-reuses-resolve-source-path": {
+      "text": "Quotation verification resolves source refs through `resolve_source_path` imported from `check_stale`, so it shares the repo-name/db-dir/agent resolution rules (and pinning semantics) with staleness detection.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "51c76421742ed2e4312e935fad20ccde5f055d97b0bb855e05aca106fa100d17",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-reuses-resolve-source-path-from-check-stale": {
+      "text": "Quotation verification resolves source refs through `resolve_source_path` imported from `check_stale`, sharing repo-name/db-dir/agent resolution rules.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "09a91410fa470d7bcf825234bf215b5670af6b412e354fe7c51be52a89c0bc38",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-reuses-shared-visible-to-parser": {
+      "text": "`cmd_check_quotes` parses the flag via the shared `_parse_visible_to(args)` helper, keeping visibility-flag behavior consistent across CLI commands.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c988f8aec5908ebf351ea7fe00255fdec89459051bf2dde2b93e95eae4802cc8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-single-node-denial-raises-permission-error": {
+      "text": "When `node_id` is given and its tags are not a subset of `visible_to`, `check_quotes` raises `PermissionError`; batch mode instead silently drops invisible nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7e56d3019a7dcb256be08d477e49d063735b920cc0eb50a79bcb107cf3533cdc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-status-is-four-valued": {
+      "text": "`check_quotes` classifies each quotation as `FOUND`, `FOUND ELSEWHERE`, `MISSING`, or `UNRESOLVED`, where `FOUND ELSEWHERE` means found in the same source outside the pinned range and `UNRESOLVED` means the source or node source cannot be resolved.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7844d597c6228754e7fa777587b175134b6802330ff11d403cbcfb4b0f4565b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-status-ranking-prefers-found-over-elsewhere-over-missing": {
+      "text": "When a quotation is checked against multiple resolved sources, the best status is chosen by rank `FOUND` < `FOUND_ELSEWHERE` < `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "75b5ee8fec96c64c2e5fc87d31010bb5fd11c234d844986eaabfbff9a091cc1c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-statuses-are-four": {
+      "text": "JSON output\u2019s `counts` object contains exactly `FOUND`, `FOUND ELSEWHERE`, `MISSING`, and `UNRESOLVED`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d819bb934bed3d3948d58b2a520284daa71589c25092abd9d0403ebe6bbfb27d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-supports-json-and-scoped-auditing": {
+      "text": "`check-quotes` accepts `--all`, `--node ID`, `--format json`, `--strict`, and `--visible-to`, allowing output to be scoped to a single node, filtered by visibility, or consumed programmatically.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-94185504-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7595d0deaa3ff7d5051434f2efb5099a365ed8df84404bfbd32dd97f5fca7f54",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-supports-json-output": {
+      "text": "`reasons check-quotes --format json` emits the entire result dict (`nodes`, `counts`, `nodes_checked`, `min_length`) as JSON rather than the human-readable per-node report.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0390406b519036d2c04b66007712e00e51fb656be37a7e98ec442a26ab9fb637",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-supports-visible-to-filter": {
+      "text": "`reasons check-quotes` accepts `--visible-to`, and `api.check_quotes` accepts a `visible_to` list, restricting which nodes are quote-checked based on their access tags.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4c188b178ddb5d7e675b365a15ab998570279f02f277a6eb54f6303f689dbe17",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-tests-cover-api-and-cli-visible-to": {
+      "text": "`tests/test_check_quotes.py` exercises both `api.check_quotes(visible_to=...)` and the CLI `check-quotes --visible-to` flag.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "47dcaf6a2b7b9fcfee1dc4871f3bd6c42352fe9eed7ee85758fa1ec3bff7bd6a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-unresolved-not-fatal": {
+      "text": "The CLI exits `0` when only `UNRESOLVED` quotations are present unless `--strict` is passed.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e279161f0f199b7545f556a2a58971616049b17db20a66c9a31dbb1e7295c9c7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-visible-to-batch-applies-truth-value-filter": {
+      "text": "In batch mode with `visible_to`, the node list is built with `(include_out or node.truth_value == \"IN\") and _is_visible(node, visible_to)`, combining visibility with the IN/OUT predicate.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e5eec459e29fdfce76a3aa59e4fefa7b6f2309fd7a60fd3c56281f7d2b0a02ff",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-visible-to-enforces-access-tag-subset": {
+      "text": "`check_quotes(visible_to=\u2026)` only checks nodes whose `metadata[\"access_tags\"]` are all contained in `visible_to`; nodes with no `access_tags` are always included.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a732c54c97e4b5f97e55ee9d26f62dc150b8b33881f0433f5cc6650be7b65b7b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-visible-to-is-subset-filter": {
+      "text": "`--visible-to` uses access-tag subset semantics: untagged nodes are visible even with an empty tag set, while a node tagged `restricted` requires `restricted` in `visible_to`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9c25dd618848a5dbd46005f2acc9ddb2666d3f3ca57c7e925c458727b8a3c5c8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-visible-to-none-delegates-filtering": {
+      "text": "Passing `visible_to=None` leaves `node_ids=None`, so all default filtering (truth value, inclusion) is still performed by the inner `check_quotes` implementation, preserving prior behavior.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f7abdc9a333efc49bbe2d06045948084515b3f7ac837be9798161f8a2f627cd5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-quotes-visible-to-precedes-source-loading": {
+      "text": "Visibility filtering of `node_ids` happens inside the `_with_network` block before `node_sources` is read and before delegating to `reasons.check_quotes.check_quotes`, so the inner checker only sees an allowed node list.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6ab022f393634284f90f7e3daf72001b5192186ff0ea84b92f2b85df733c8826",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "check-stale-and-hash-sources-mutate-in-place": {
       "text": "Both `check_stale` (with `upgrade_hashes=True`) and `hash_sources` modify `node.source_hash` directly on the Network object; neither persists \u2014 the caller must save.",
       "truth_value": "OUT",
@@ -37092,6 +38536,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T02:15:00+00:00"
+    },
+    "check-stale-exits-1-on-stale-nodes": {
+      "text": "`cmd_check_stale` calls `sys.exit(1)` whenever any non-truncated-hash stale node is found, enabling CI failure on source-file drift.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "905692818f40fde76f29348156e4ce6ae42a7671256e7ee7c75b302b7606e137",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "check-stale-exits-nonzero": {
       "text": "`cmd_check_stale` calls `sys.exit(1)` when any stale nodes are found, making it usable as a CI or pre-commit gate.",
@@ -43544,6 +45007,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cli-backend-selection-centralizes-pg-and-domain-resolution": {
+      "text": "CLI backend selection is centralized in `_backend_kwargs`, which chooses SQLite via `db_path` or PostgreSQL via `pg_conninfo`/`domain_id`; PG is activated by `--pg` or `REASONS_PG_CONNINFO`, and domain ID resolution order is `--domain-id`, `--project-id`, `REASONS_DOMAIN_ID`, then `REASONS_PROJECT_ID`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "dc9d8530427e02a41ff520861e68099cb58351694b7a1b813733f069cd94d4f0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-backend-selection-uses-args": {
       "text": "`_backend_kwargs(args)` supplies backend parameters to each `api.*` call, making args the current dependency-injection seam rather than an injected object.",
       "truth_value": "IN",
@@ -43910,6 +45392,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-command-registration-requires-subparser-and-dispatch-entry": {
+      "text": "Adding or exposing a CLI subcommand requires both registering an argparse subparser and adding an entry in the `commands` dispatch dict.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "71a0712b3f3f25c77d202c023c8ad84dde2f41a7342580f25b94c664c4bc376a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -44619,6 +46120,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-22T03:07:54+00:00"
+    },
+    "cli-dispatches-via-commands-dict": {
+      "text": "Subcommand routing is a flat `commands: dict[str, Callable]` in `main()`; adding a new subparser without a matching dict entry will only fail at invocation time (no import-time enforcement).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b6ec149eb0d95c8e8bba059a7580fcfc7c6fe30c78416a9b8e61e269203952f2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "cli-does-not-forward-batch-callbacks": {
       "text": "`reasons/cli.py` has no observed direct handling or forwarding of `on_batch`, `on_result`, or token/chunk streaming callbacks.",
@@ -46921,6 +48441,25 @@
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
     },
+    "cli-multi-result-llm-commands-share-control-flow": {
+      "text": "Multi-result LLM CLI commands (`review-beliefs`, `review-premises`, `repair`, `repair-premises`, `propose-update`, `contradictions`) follow a shared flow of resetting the cost tracker, optionally writing a JSON report, formatting per-item findings, optionally auto-applying, and printing a cost summary.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "069ce89dcb0d86fe6f4d6c7740c3edefde2dcc810c1397e37a6bd32612d3689b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-no-op-cases-exit-zero": {
       "text": "No-op cases such as already OUT, already IN, no nodes, and no matching nodes print informative messages and return exit code 0 rather than raising errors.",
       "truth_value": "IN",
@@ -47041,6 +48580,25 @@
       },
       "created_at": "2026-11-10T04:45:59+00:00",
       "updated_at": "2026-11-10T04:45:59+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-output-channel-split-protects-machine-readable-stdout": {
+      "text": "The CLI writes data/results to stdout and warnings, cost summaries, tips, and error messages to stderr, so commands such as `export --output=-` can keep stdout machine-readable.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3b08a2d0fa1feef5a89f110962c247f0afddd7ab3c4bb4721fef97b4d8998f07",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -47229,6 +48787,25 @@
       },
       "created_at": "2026-12-01T16:32:33+00:00",
       "updated_at": "2026-12-01T16:32:33+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-pg-refusal-mechanism-is-not-uniform": {
+      "text": "Commands not ported to PostgreSQL are refused either through the `_require_sqlite` guard or through inline `pg` checks in older handlers, so the refusal mechanism is not uniformly centralized.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a968229261a2dc9308dbcdc368d237bc3bf95fbcb1c44a124674233f9a19327d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -47789,6 +49366,25 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-requires-sqlite-for-llm-commands": {
+      "text": "Every LLM-driven command (`ask`, `derive`, `accept`, `cluster-list`, `deduplicate`, `build-wiki`, `review-*`, `repair-*`, `propose-update`, `contradictions`) calls `_require_sqlite` (or an inline pg check) before any `api.*` invocation, rejecting `--pg`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1908f78189d45ac15441731833e54736304f9c29def0f07051e6e2370bfaeff7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -49268,6 +50864,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cli-verification-commands-signal-failures-with-exit-code-1": {
+      "text": "`check-stale`, `check-quotes`, and `check-integrity` exit with status 1 when they detect verification failures, enabling CI to fail on stale sources, missing quotes, or integrity mutations.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9b561a6fddcbe0517a49c3f8d1540b2cae981067c70da0db570bf9c670c646c6",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cli-version-evaluated-at-parser-construction": {
       "text": "The `--version` string in `build_parser()` evaluates `_pkg_version('ftl-reasons')` eagerly, so if the distribution is not installed the CLI raises `PackageNotFoundError` on every invocation, not only for `--version`.",
       "truth_value": "OUT",
@@ -49492,6 +51107,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-visible-to-flag-maps-to-api-visible-to": {
+      "text": "The `check-quotes --visible-to` CLI option forwards its values to `api.check_quotes(visible_to=...)`, and an inaccessible `--node` yields exit code 1 with an error message on stderr.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "69efda9de5fcf382c0e377659c1d21f607ee8c06e559f55b008ad5d702ad197e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -53359,6 +54993,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "cmd-ask-defers-mcpbridge-import": {
+      "text": "`McpBridge` is imported inside `cmd_ask`'s body, not at module top, avoiding a circular import with `reasons/mcp_client.py` (which imports this CLI module); `cmd_ask` always closes bridges in a `finally` block.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bec8674f1bfa89a427a8c1fadabe2ad8581d807045d33be8b503d420b86fd7ef",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "cmd-backfill-hashes-bypasses-backend-kwargs": {
       "text": "The handler passes `db_path=args.db` directly instead of `**_backend_kwargs(args)`, because PG mode is already excluded by the guard.",
       "truth_value": "IN",
@@ -53450,6 +55103,25 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cmd-check-quotes-catches-only-keyerror-valueerror": {
+      "text": "Outdated: the command now also catches `PermissionError`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "13a7fd6fd3425b1eed511e7f287e1bd40c74c54811bffeca5791dc3efa42c3be",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -93684,6 +95356,63 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "ellipsis-pieces-must-appear-in-order": {
+      "text": "`CollapsedText.find_sequence` searches each piece strictly after the previous piece's end, so out-of-order pieces yield `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "626880a98322e8a9b2dfbcce25584281fbc329dbc8479e0a01bba177aef6c579",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "ellipsis-pieces-must-appear-in-source-order": {
+      "text": "Pieces split around an ellipsis are matched in their textual order within the source; a piece that appears before the preceding piece is reported MISSING, making the whole quotation MISSING (or FOUND ELSEWHERE when the ordered pieces span beyond a pinned line range).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7047ba26d8554cc4d5fc81a0d0950130f13e6d82a0649446a757fcab50eff85b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "ellipsis-quotations-require-ordered-piece-matches": {
+      "text": "Quoted text split at an ellipsis is checked as pieces, and the quotation is `FOUND` only if every surviving piece appears in the source in order.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "461935c465add2e500f1beadb7dbe384d98cf135ab0e288cdcd74ecba571d40b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "embeddings-not-persisted": {
       "text": "Beliefs are parsed from markdown (`reasons/import_beliefs.py`) and embedded in-memory via `ClusterCache`; there is no DB schema or on-disk store for embeddings",
       "truth_value": "IN",
@@ -98851,6 +100580,25 @@
       "metadata": {},
       "created_at": "2026-12-06T01:00:16+00:00",
       "updated_at": "2026-12-06T01:00:16+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "explicit-inaccessible-node-raises-permission-error": {
+      "text": "Requesting a specific `node_id` that is not visible to the caller's `visible_to` set raises `PermissionError` rather than returning an empty/skipped result.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c5fb0cb28252540c36e1b904377cb3b0bb908475e5015c1aef61f3d7afb2252f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -104454,6 +106202,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "extract-quotations-pairs-typographic-marks-before-straight": {
+      "text": "`extract_quotations` finds typographic pairs (`\u00ab\u00bb`, `\u201c\u201d`) first and pairs straight quotes only outside those typographic spans, so a stray straight quote cannot shift the pairing of subsequent typographic quotations.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f66223efced09830f983caaaf40bc186962cb84d1c49fb8441365c197c3c4c23",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "extract-tool-call-body-is-not-in-observations": {
       "text": "The definition at `reasons/ask.py:111` is identified but its implementation body is not included, so current parsing behavior cannot be verified from the observations alone.",
       "truth_value": "IN",
@@ -107489,6 +109256,25 @@
       "metadata": {},
       "created_at": "2026-12-04T01:00:11+00:00",
       "updated_at": "2026-12-04T01:00:11+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "find-line-enforces-word-boundaries-for-alnum-ends": {
+      "text": "`CollapsedText.find_line` rejects a match when the piece begins or ends with a letter/digit and would sit inside a longer word, but does not impose boundary checks when the piece begins or ends with punctuation.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1327286920cbfd14b4bbaff625bddda5b7f78151a6277be0671a3b5ca0d45824",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -113506,6 +115292,101 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "fts-hyphenated-query-term-is-kept-whole-for-phrase-match": {
+      "text": "Search term extraction preserves hyphenated query words with `\\w+(?:-\\w+)*`; when quoted in the FTS query, such a term matches the indexed word as a phrase of its parts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ac7f8ada5d697951be80b186bb9daa266c18c301a81056922cab6d33e03d77b2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-index-covers-node-id-and-text": {
+      "text": "The FTS index stores both `id` and `text` columns, so hyphenated node IDs are searchable both as whole words (`cache-flush-rule`) and via stems of their parts (`flushing`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "19d37aa96f793e769815942bfaa0d0488a7c230e9b9e817457f497462fe44299",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-index-migrates-legacy-tokenizer": {
+      "text": "Loading a DB with the old `tokenchars '-_'` FTS tokenizer rebuilds `nodes_fts` without `tokenchars`, restoring porter stemming matches.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f8c24215c42822b7c38debde11793b23d2292b81fa09bfe56a08e7410becbc5f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-index-requires-porter-unicode61": {
+      "text": "`_init_schema` rebuilds `nodes_fts` when its SQL does not contain `tokenize='porter unicode61'`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3714339c6c51cbb9cf83431a56b6ea43b1edb3e49b7db879e0aed39af24ede30",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-index-uses-porter-unicode61-tokenizer": {
+      "text": "The full-text index over node IDs/texts is created with `tokenize='porter unicode61'` (no custom tokenchars), so hyphenated and underscored words are split into their parts and Porter-stemmed individually.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0840e95de497983188097d3ec168ca579f7630d6bd2fbf6ed91bd1d7d0f0512f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "fts-join-is-within-sources-db": {
       "text": "The only chunk-related SQL JOIN is `chunks_fts.rowid \u2192 chunks.id`, both inside the sources DB; there is no join crossing into node storage.",
       "truth_value": "IN",
@@ -113591,6 +115472,25 @@
       "metadata": {},
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-progressive-relaxation-is-bounded": {
+      "text": "The FTS progressive-relaxation path is bounded: a 20-term query causes at most 51 `_fts_query` calls, as pinned by `test_long_query_does_not_explode`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f32f0c78cc3be6fc03becceb66fc9e4719eb8f18a997a576d8289404c8582e62",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -113684,6 +115584,25 @@
       },
       "created_at": "2026-11-24T16:34:44+00:00",
       "updated_at": "2026-11-24T16:34:44+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-query-preserves-hyphenated-terms-as-single-phrase": {
+      "text": "`_fts_search` extracts query terms with `r'\\w+(?:-\\w+)*'`, so a hyphenated or underscored query word stays a single quoted FTS term and is interpreted as a phrase over its indexed parts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "180823a2596559e37f68ec7298bec62b251707692942daba4d76248d4851488b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -114024,6 +115943,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "fts-relaxation-capped-at-fifty": {
+      "text": "`_fts_search` relaxes by dropping query terms in decreasing-size combinations with a global budget of 50 FTS queries before giving up.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "94edff0033dbf68af61a291ffdc5a9f8ef9ce6024be11a51286604b858050598",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "fts-relaxation-capped-at-fifty-queries": {
       "text": "`_fts_search` caps progressive term relaxation at 50 FTS5 queries to prevent combinatorial explosion on long search inputs, dropping terms one at a time via `combinations` down to `len(terms) // 2`.",
       "truth_value": "OUT",
@@ -114153,6 +116091,25 @@
       },
       "created_at": "2026-11-18T18:15:47+00:00",
       "updated_at": "2026-11-18T18:15:47+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-search-keeps-hyphenated-terms-whole": {
+      "text": "`_fts_search` tokenizes the query with `\\w+(?:-\\w+)*`, preserving hyphenated words as a single term rather than splitting on the hyphen.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3d8973002d9275335d24dd9b7c39e31fbde0ece703bcce3d730bcc251f4bf5b2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -114337,6 +116294,101 @@
       "metadata": {},
       "created_at": "2026-11-20T01:00:07+00:00",
       "updated_at": "2026-11-20T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-tokenizer-change-enables-part-stem-and-whole-word-hyphen-matches": {
+      "text": "Removing `tokenchars '-_'` lets a stem of one hyphenated part find the compound word, while phrase matching still allows the whole hyphenated word to be found.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c4956d99534e511422ac57dd28f278b3c12b28fef43924e5c7e01cf84bd6dc6d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-tokenizer-change-triggers-index-rebuild": {
+      "text": "`nodes_fts` must use the `porter unicode61` tokenizer; `_init_schema()` detects an old tokenizer and drops, recreates, and repopulates the FTS table.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "56a5a70b6b9067d0980f983e597bd00022767043934b424e3c05b1bfaa0f7ddf",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-tokenizer-is-porter-unicode61": {
+      "text": "The `nodes_fts` virtual table is created with `tokenize='porter unicode61'` (no `tokenchars`), so hyphenated and underscored words are split into separate parts at index time and each part is Porter-stemmed, letting a stem of one part (e.g. \"cases\" \u2192 \"case\") match the compound word.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ddd3448f79f32cf50a44967aa711489863bf84b306abc62d2de1d41121dac52e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-tokenizer-must-not-include-hyphen-tokenchar": {
+      "text": "Correct hyphenated-word search depends on the tokenizer *not* treating `-` (and `_`) as a tokenchar; adding them makes a hyphenated word a single index token and breaks part/stem matching.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "39d7214dff32f1fcaa89e6c2faeb6c6d476ee46e9e3be1db45cdf8258547d7ee",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "fts-whole-word-match-requires-query-phrase": {
+      "text": "Matching \"feed-forward\" against the hyphenated word (rather than the two words in other order) depends on the query side not splitting on `\\w+`; the FTS query must quote the compound term so it becomes a phrase over its parts.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e6799699fb00ca2a9656af62df8efb2adba9d3deddb243cedc4c360c905411e7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -125873,6 +127925,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "hyphenated-query-issued-as-phrase-enables-whole-and-part-match": {
+      "text": "A hyphenated query term quoted in the FTS query becomes a phrase of its (stemmed) parts, matching the word as a whole while a stem of any one part still finds it.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fa5dff71aaea262e11a0169fc36db815aaa1f9477c2173f0a93a681a7d3f599c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "iap-gates-cloud-run-wiki-with-google-oauth": {
       "text": "Private enterprise wiki deployment uses Google Cloud IAP in front of a Cloud Run service serving files from a private GCS bucket, handling Google OAuth natively with access controlled per-user or per-Google-Workspace-domain via IAM.",
       "truth_value": "IN",
@@ -133113,6 +135184,25 @@
       },
       "created_at": "2026-11-21T16:41:40+00:00",
       "updated_at": "2026-11-21T16:41:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "import-json-restores-truth-values-exactly": {
+      "text": "`import_json` re-asserts each node's target `truth_value` via `net.retract`/`net.assert_node` and overwrites `reviewed_at` / `verified_at` / `retracted_at` afterward, making the export/import a lossless round-trip.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e0a3ac80779ccf1e4620c1de568e29500b5a8f190b6488a8854bf9d8595affb5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -143415,6 +145505,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "justification-requires-inlist-in-and-outlist-out": {
+      "text": "Non-monotonic justifications (`--unless`) are valid only when every inlist node is `IN` and every outlist node is `OUT`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ecf2ae1cb9297b1088831a2ddd86127c67aa89a2839ee0884979a75c2fb20686",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "justification-requires-outlist-members-to-be-out": {
       "text": "The outlist / `unless` kwarg (`reasons/api.py:302`) must be OUT for a justification to hold; this is non-monotonic and documented at `reasons/__init__.py:16-17`.",
       "truth_value": "IN",
@@ -152341,6 +154450,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "llm-invocation-batches-fixed-size": {
+      "text": "`list_negative` batches candidate beliefs and makes one `invoke_model` call per batch (120 candidates \u2192 3 calls).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8eb0e016f89d2ce5706348125c8c74179a169f4a5b17fc3f3a352cac7af289de",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "llm-invocation-gated-by-model-parameter": {
       "text": "`tests/test_report_gated.py` lines 202\u2013217 show `report_gated` calling `reasons.llm.invoke_model` only when `model` is supplied.",
       "truth_value": "IN",
@@ -154178,6 +156306,25 @@
       "metadata": {},
       "created_at": "2026-11-20T01:00:07+00:00",
       "updated_at": "2026-11-20T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "load-does-not-read-node-tags-or-sources": {
+      "text": "`Storage.load` reconstructs `Network` from nodes, justifications, nogoods, metadata, repos, and log, but not from `node_tags` or `node_sources`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "aa9e49c3f457546f2a4c9f111b077e66c04cd3ce18659c41da3736fe14409e53",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -164062,6 +166209,120 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "merge-ranked-deduplicates-node-ids": {
+      "text": "the merged output contains each node ID at most once, because `best` and `hits` are keyed by node ID across alternatives.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e1f609b53416907eef824fefdb4a774750f3797b60e752efdf84a8872a297288",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ranked-is-pure-and-unit-tested": {
+      "text": "`_merge_ranked` performs no DB or network access; it is a pure `list[list[str]] -> list[str]` helper exercised directly by `tests/test_api.py::test_merge_ranked_lists`, including the empty-list case.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "eadab2c776ad7453235f8a45156f885ecbd5377dd9b975e57db0acd52b959197",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ranked-orders-by-best-position": {
+      "text": "`_merge_ranked` orders nodes by tuple `(best position across any alternative, -hits, earliest alternative index, node id)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a779f15dc36f7f2f398c66645dadc1ce4075d65b78c7a5c8d74b494ea2e737c4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ranked-orders-by-position-hits-alternative-id": {
+      "text": "`_merge_ranked` sorts nodes by `(best position in any list, negative hit count, alternative index of best position, node ID)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "86b06bb84a9855bae2ac589a72bfd986510c84c823f485ab52380383eef175f4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ranked-tiebreak-by-id-ensures-determinism": {
+      "text": "the final `nid` key in the sort tuple makes the merged ordering fully deterministic when position, hit count, and alternative index all tie.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "c50fe87cd0d6456744ea0a2f32208853e83ba8762c7a15403a5a3f357556e423",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "merge-ranked-tracks-hits-per-node": {
+      "text": "a node matched by multiple alternatives outranks a node matched by fewer alternatives when their best positions are equal.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2a8f43bbdb01b348b644df98b9f55a9a7cf6b412006b402725be61db2f0cbb0e",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "merge-reports-in-sync-when-no-differences": {
       "text": "When the local DB and incoming network match, `merge` prints a message containing `in sync` and exits 0.",
       "truth_value": "IN",
@@ -173804,6 +176065,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "multiple-sources-pick-best-status": {
+      "text": "When a node has several resolved sources, `check_quotes` computes a status per source and keeps the minimum under `_RANK` (`FOUND` < `FOUND ELSEWHERE` < `MISSING`), so a quotation found in any source is not reported MISSING.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0a4d6b73d418bde1fabcd964f6f11637db7d46cfa2c90fa2b82a774425b7d4c5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "multiple-values-require-looping-end-index": {
       "text": "Parsing multiple concatenated JSON values with `raw_decode` requires reusing the returned end index; the observed code does not do this.",
       "truth_value": "IN",
@@ -175080,6 +177360,25 @@
       },
       "created_at": "2026-11-09T08:58:40+00:00",
       "updated_at": "2026-11-09T08:58:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "namespace-prefix-skips-fully-qualified-ids-headless": {
+      "text": "`_resolve_namespace` prefixes with `namespace:` only when the ID contains no `:` (cross-namespace references stay untouched).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "789fef397c538c9e02f98fafd3174e9af8fa3b2320e35ae6f579ddb2f2fcf133",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -179922,6 +182221,25 @@
       },
       "created_at": "2026-11-29T09:05:50+00:00",
       "updated_at": "2026-11-29T09:05:50+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "next-nogood-id-is-not-loaded": {
+      "text": "`Storage.load` skips the `next_nogood_id` key when reading `network_meta`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "19ee75c51c8103d1bc0430de4ef059e3fdb52838da27ae01abb2fee3054fadd3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -187935,6 +190253,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "node-truth-lifecycle-contract-from-api-tests": {
+      "text": "A freshly added node defaults to `IN` and is typed `premise` without SL or `SL` when `sl` is provided; `retract_node` sets `OUT` and `retracted_at`, and `assert_node` returns it to `IN` and clears `retracted_at`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8cb7eb9a09599301bedcdfdc13ea3fae55a3a8c35dd53af058f8e1f2a866ccbe",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "node-truth-semantics-are-external": {
       "text": "The rule \u201cIN iff any justification is valid\u201d is documented but not implemented inside `Node`; external reason-maintenance code must compute it.",
       "truth_value": "IN",
@@ -188041,6 +190378,25 @@
       "metadata": {},
       "created_at": "2026-12-02T01:00:13+00:00",
       "updated_at": "2026-12-02T01:00:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "nodes-fts-index-is-rebuilt-on-tokenizer-mismatch": {
+      "text": "During `Storage` schema initialization, if the SQL in `sqlite_master` for `nodes_fts` does not contain the expected tokenizer string, the table is dropped, recreated with `FTS_CREATE`, and repopulated from `nodes`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "63e5d55c06fde5015ca6fd7a115fc0bb381ab664a24305e33a812a37ecfe4750",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -188307,6 +190663,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "nodes-fts-tokenizer-splits-hyphenated-and-underscored-words": {
+      "text": "`nodes_fts` is created with `porter unicode61` and no `tokenchars '-_'`, so hyphenated and underscored words are indexed as separate parts rather than as one token.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "002efb64962c32d90e11ee634a58145e14b30152f81bbfe804e0378e9a2941b5",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "nodes-fts-tokenizer-splits-hyphenated-underscored-words": {
+      "text": "The `nodes_fts` table is created with `tokenize='porter unicode61'` and no `tokenchars '-_'`, so hyphens and underscores are index-time token separators.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b1f18f27f4c7751721b11ac35f05cbaabbf8c29cdadd9cb8c04c272ac12d9af4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "nodes-fts-uses-default-fts5-ranking": {
       "text": "`reasons/storage.py` creates `nodes_fts` as an FTS5 table without an explicit custom ranking configuration.",
       "truth_value": "IN",
@@ -188417,6 +190811,25 @@
       },
       "created_at": "2026-11-30T16:44:35+00:00",
       "updated_at": "2026-11-30T16:44:35+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "nodes-without-qualifying-quotations-are-omitted": {
+      "text": "Only nodes that extract at least one piece-length quotation appear in the returned `nodes` list, even though `nodes_checked` counts every selected node.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2d63923d2b0998dee09e3a406485b785e89e2a8f175441bbfa8e39dc14f686ae",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -189511,6 +191924,25 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "nogood-requires-backtracking-to-premise": {
+      "text": "Recording a nogood triggers dependency-directed backtracking that retracts a responsible *premise*, not an arbitrary dependent node.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "93dc737168133bbfec1c246e2db3dc8e970c26761201005d5a6c4d77f4ebe6da",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -192646,6 +195078,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "one-pending-proposal-per-target-action": {
+      "text": "Creating a newer pending proposal stales older ones on the same target with the same action, but not on different actions.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "018009690c9027f1649ea6f4cd7f13384e767a7d95fc944b58a43eeaab732b85",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "only-ci-workflow-is-tests": {
       "text": "`.github/workflows/tests.yml` is the sole workflow, and it does not perform any external-usage scan.",
       "truth_value": "OUT",
@@ -194620,6 +197071,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "or-search-falls-back-to-substring": {
+      "text": "each alternative in an OR query uses `_fts_search` first and falls back to `_substring_search` per-term when FTS returns nothing.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6df634cc04a08fc482f0bcd171eb6da14e12ced40c30490deb7a4c427e448d70",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "or-search-implements-union-semantics": {
       "text": "`_or_search` implements OR/pipeline union search: each pipe-separated term is searched independently and the results are unioned.",
       "truth_value": "IN",
@@ -194635,6 +197105,82 @@
       },
       "created_at": "2026-11-24T16:34:43+00:00",
       "updated_at": "2026-11-24T16:34:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "or-search-merges-ranked-lists": {
+      "text": "`_or_search` combines per-alternative results by delegating to `_merge_ranked` instead of taking a set-union and sorting by node ID.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "12efc5a19e840abe9019c0ed11f27b85838f0680abf9ab49e3aaf67f19f683a7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "or-search-output-is-not-id-sorted": {
+      "text": "OR/piped search results are not returned in alphabetical node-ID order; their order is `_merge_ranked`'s deterministic relevance order.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "eb86580da82bdc1a882c66cf915b192603f313729b623f4490c62867ee24248f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "or-search-preserves-per-term-relevance": {
+      "text": "piped queries (`a|b`) retain each term's bm25/relevance ordering in every output format (names-only, json, markdown, etc.), not just alphabetical ID order.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e8e4c841ba7e7ef8dbef4436ae8f6c773bd6483b8379173ce3d919bc19cc16a3",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "or-search-preserves-per-term-relevance-across-formats": {
+      "text": "Piped OR queries retain each term's relevance ordering in every output format, not just alphabetical node-ID order.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e76c2e83a54dbe66436e0c173425c32fae252fec1b15efe6f7b3c47493094b16",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -194673,6 +197219,25 @@
       },
       "created_at": "2026-11-24T16:34:43+00:00",
       "updated_at": "2026-11-24T16:34:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "or-search-uses-ranked-merge-not-set-union": {
+      "text": "`_or_search` now merges the per-term ranked lists via `_merge_ranked` instead of collecting IDs into a set and sorting, so it preserves the BM25/substring ranking of each pipe-separated term.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-9e0c2835-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "dc22e76bb80335ed8a20c7fe11a13f9beebd8e28d9767f115e33377aad1ccf82",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -214299,6 +216864,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "piece-matching-is-ordered": {
+      "text": "`CollapsedText.find_sequence` searches each ellipsis piece at or after the end of the previously located piece, so a quotation whose pieces appear in the source in reverse order is MISSING.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "48fdc4cb4bc4d6d1bf9c9d4f7856341a281a4e18c48862ca6b6f1c1e371e8cce",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "piece-matching-rejects-word-interior-matches": {
+      "text": "`CollapsedText.find` rejects a match when the piece begins/ends with an alphanumeric character and the adjacent character in the collapsed source is alphanumeric, preventing matches inside longer words.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b1f8e9d714d0f171a581051f2eb18f8b3f118be52c07e5f2c78ead544d7cd95c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pin-lines-auto-pins-sha": {
       "text": "`pin_lines` sets `pinned_sha` and `source_hash` automatically when the node was not previously pinned.",
       "truth_value": "OUT",
@@ -215974,6 +218577,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pinned-lines-accepted-from-ref-suffix-or-metadata": {
+      "text": "A pinned line range may be supplied either as a trailing `:N`/`:N-M` on the source ref (parsed by `split_source_lines` before resolution) or via `node.metadata[\"pinned_lines\"]`/`pinned_lines` on an added source; only if the ref suffix form fails to resolve does the metadata pin get used.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e06d94cbbda14279d200c8eca7b3639f2df7f3209297fe8246fca8fb4322f7d0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pinned-lines-advance-updates-verified-at": {
       "text": "When the pinned-lines fast path advances `pinned_sha`, it also updates `node.metadata[\"verified_at\"]` to the current date.",
       "truth_value": "IN",
@@ -216027,6 +218649,25 @@
       },
       "created_at": "2026-11-24T16:34:43+00:00",
       "updated_at": "2026-11-24T16:34:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-lines-cause-found-elsewhere-classification": {
+      "text": "Sources pinned via `pinned_lines` or a `:N` / `:N-M` path suffix are searched within the pinned lines first and then the whole file, so a match outside the pin is reported as `FOUND ELSEWHERE` rather than `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5cd744ad043c8e98563c58328096d665e710d70ac755f8d914597d3b1a4c9f8c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -216088,6 +218729,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pinned-lines-metadata-is-fallback-to-source-suffix": {
+      "text": "A source's embedded `:12-40` suffix takes precedence; the node's `metadata[\"pinned_lines\"]` is only consulted when `split_source_lines` yields no pin or the split path fails to resolve.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4fe7198ec1d0ebcd1925baeb4b0ae8f40ab12f3c9972aaea087247aa07372e1f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-lines-mismatch-yields-found-elsewhere": {
+      "text": "If a quotation is absent from its pinned line range but exists elsewhere in the source, it is reported as `FOUND ELSEWHERE` with the actual line while preserving the original `pinned_lines`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f5e14111e236279407e3e54a1b574c5e332fbbef1eff3b325a8386d45772e533",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pinned-lines-requires-git-aware-and-pinned-sha": {
       "text": "The range-check fast path only runs inside `if git_aware and pinned_sha:` (`reasons/check_stale.py:106`); without a `pinned_sha`, `pinned_lines` is inert.",
       "truth_value": "IN",
@@ -216122,6 +218801,25 @@
       },
       "created_at": "2026-11-01T21:33:28+00:00",
       "updated_at": "2026-11-01T21:33:28+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-lines-search-preference-yields-found-elsewhere": {
+      "text": "Sources pinned via `pinned_lines` or `:N`/`:N-M` path suffix are searched within the pinned lines first and then the whole file, so a match outside the pin is reported as `FOUND ELSEWHERE`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-cli.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "402915dd11a9c20eb550042202181e0d29222d86a359d3402c942636e0416262",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -216198,6 +218896,25 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-search-precedes-whole-file-search": {
+      "text": "Where a pin exists, the pinned line slice is searched first; a hit there yields `FOUND`, a hit only in the whole file yields `FOUND ELSEWHERE`, and no hit anywhere yields `MISSING`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fcbf1cc2a36d2772ea2673dc5f5bd3bca12a4deae905bc9ba2c29c9ee6e42047",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -221672,6 +224389,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "proposal-creation-auto-stales-older-pending-same-target-action": {
+      "text": "`propose_*` functions compute impact through `what_if_*`, never mutate truth values, and auto-stale older pending proposals for the same `(target, action)`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3843c8c6900a4813ef3f3bf80a2f54459556dd4c5cf9428821c3f92786bef149",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "proposal-dicts-have-no-status-field": {
       "text": "Parsed proposal dicts contain `id`, `action`, `proposed_text`, `failure_mode`, `basis`, `evidence`, and `comment`, with no `status` field.",
       "truth_value": "IN",
@@ -221932,6 +224668,25 @@
       },
       "created_at": "2026-11-01T21:35:06+00:00",
       "updated_at": "2026-11-01T21:35:06+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "proposal-lifecycle-is-state-machine": {
+      "text": "Proposal lifecycle transitions are tested as `pending \u2192 accepted`, `pending \u2192 rejected`, `pending \u2192 withdrawn`, and `pending \u2192 stale` via supersession or drift/collision.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0c4205d6e300177e123bcbc4c88b270d8dd81433fea33a9ff4704d30404796b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -222571,6 +225326,25 @@
       "verified_at": "",
       "retracted_at": "2026-12-06T03:13:07+00:00"
     },
+    "proposals-are-side-effect-free": {
+      "text": "`propose_retraction` / `propose_supersession` / `propose_addition` / `propose_nogood` never mutate `truth_value`; only `accept_proposal` does.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9b3de900bc6518d0bf00cbfb9a2c219ead5a495a0573d0b56487b83f0af39156",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "proposals-are-stored-in-separate-proposals-table": {
       "text": "The proposals system is independent of the belief-network graph and stores pending changes in a dedicated `proposals` table.",
       "truth_value": "IN",
@@ -222867,6 +225641,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "proposals-schema-is-not-applied-by-storage": {
+      "text": "`PROPOSALS_SCHEMA` is defined in this file but is not executed by `Storage._init_schema()`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "edd86c9b3da831fdbe6f5ab213edf5a18d7b2811e347d0d074e57eb9f0993f6a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "proposals-schema-is-not-executed-in-visible-init": {
       "text": "`reasons/storage.py:95-120` defines `PROPOSALS_SCHEMA`, but the visible `_init_schema` at line 140 executes only `SCHEMA`.",
       "truth_value": "IN",
@@ -223085,6 +225878,25 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "proposals-subsystem-uses-own-sqlite-table-created-on-demand": {
+      "text": "The proposals subsystem manages a separate SQLite `proposals` table, creating it on demand via `PROPOSALS_SCHEMA` and ALTER-adding `tags_json` if missing.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "05babafd5f815cb53e3ca881f9e8e5c7fba4ffb670b859272f1dba89bbc506ee",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -234628,6 +237440,101 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "quotation-status-has-four-values": {
+      "text": "Every checked quotation is reported as exactly one of `FOUND`, `FOUND ELSEWHERE`, `MISSING`, or `UNRESOLVED`, matching the documented `STATUSES` tuple.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d3b326f770320cb6f65df92aeef46f9713fef94abbfcf5a5f33fde5a05244a13",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "quotation-status-requires-all-pieces-in-order": {
+      "text": "`_check_pieces` returns FOUND (in the pin) or FOUND ELSEWHERE (whole file only) only when every piece is located in order; otherwise MISSING, and a MISSING quotation reports `line: None` regardless of which pieces were found.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "47fbdc640ffb7a01654b8401737e752fb66daa0afb6507aadb2b0252d217013d",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "quotation-status-requires-all-pieces-in-order-and-missing-has-no-line": {
+      "text": "`_check_pieces` returns `FOUND` (in pin) or `FOUND ELSEWHERE` (whole file only) only when every piece is located in order; otherwise `MISSING`, and a `MISSING` quotation reports `line: None`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fb8dcb6b161a44c8915b5eea68f83820bb7c6d4953348f548e7f71082950bbe8",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "quotation-status-values-are-four": {
+      "text": "Every checked quotation is reported as exactly one of `FOUND`, `FOUND ELSEWHERE`, `MISSING`, or `UNRESOLVED`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-07dd01a6-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "226060d5c1f2409d068c184d1b40f99dfe8bb07c9cfec4cea038503d59a79deb",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "quotations-are-matched-as-outermost-spans": {
+      "text": "Nested quotation marks remain literal content of the outer quotation; only outermost spans in \u00ab\u2026\u00bb, \u201c\u2026\u201d, or straight double quotes are extracted and checked.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3cb7720fc6e8797c46bd755b7a2c6b57b4fe4dce0fee5fb0e5ad2502e698cd28",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "quote-agent-id-safe-empty-is-complete-defence": {
       "text": "The entry explicitly says the server's decoded/raw path routing is not visible, so completeness of this defence cannot be confirmed.",
       "truth_value": "IN",
@@ -234819,6 +237726,25 @@
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "ranked-merge-tie-break-order-is-defined": {
+      "text": "`_merge_ranked` orders results by best position, then more matches, then earlier alternative; this tie-breaking is pinned by tests.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "f558b353a909ebcc8571c79b28a8ad0098ae9b19a4d36291b66b697d788d71e0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -235718,6 +238644,63 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "readme-commands-table-documents-check-quotes": {
+      "text": "The README Commands table includes a `reasons check-quotes` row, making the quotation-verification command part of the officially documented CLI surface alongside `check-stale`, `compact`, and `trace`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-fdc84921-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "79fc44bcafb231fa4716e1fc5a0e8d0fafcf996d9938024550ac77d07cfdfb1a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-commands-table-documents-cp-without-core-ideas": {
+      "text": "README\u2019s Commands table documents `--cp` as Conditional Proof justification, but the Core Ideas section does not define CP.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7124eb064700fd1e7bc04349ce3254c6f82d2ebd4294b58a596db06366e4ae44",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-commands-table-is-canonical-cli-surface": {
+      "text": "The README Commands table enumerates every CLI subcommand, and a command is documented as complete only once it has both a table row and a mention in the Tests coverage sentence.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-94185504-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ac7bd6b531667617eb18ea7dbb3055b9de6440a04e298695322533c132e74890",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "readme-commands-table-missing-import-json-check-integrity-backfill-hashes": {
       "text": "README's command table (starting line 159) omits `import-json`, `check-integrity`, and `backfill-hashes`, all of which appear in CLAUDE.md's command block (lines 52\u201384).",
       "truth_value": "IN",
@@ -235731,6 +238714,44 @@
       "metadata": {},
       "created_at": "2026-11-25T01:00:07+00:00",
       "updated_at": "2026-11-25T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-declares-2149-tests": {
+      "text": "The README asserts the test suite contains 2,149 tests invoked via `uv run --extra test pytest tests/ -v`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cee6fb125445ab039e436171fa4f8958b1986baf9376c7e25c54e4760da056aa",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-default-db-is-reasons-db": {
+      "text": "README documents `reasons.db` as the default database file.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cbd1f5e2c556a34ebfb61194a576a775ab98a08ad7274b72091f7b57dce10bbf",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -235765,6 +238786,25 @@
       "metadata": {},
       "created_at": "2026-12-03T01:00:07+00:00",
       "updated_at": "2026-12-03T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-distribution-and-console-script": {
+      "text": "README specifies the distribution name `ftl-reasons` and the console script `reasons`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "367e25c7aa6ae057ff4f6202c0c65fad359b722aa076aff7eadea1655ee38125",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -235838,6 +238878,25 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-12-06T03:13:07+00:00"
+    },
+    "readme-documents-cli-surface": {
+      "text": "The README's *Usage* and *Commands* sections are the behavioral contract for the `reasons` console script implemented in `reasons/cli.py`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0ee778c70c87c731474b03d5e5538311f7af158c774257ee8636e4430675aa6b",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "readme-documents-cli-surface-not-python-api": {
       "text": "`README.md` specifies ~22 CLI verbs and their flags but never names a Python module, class, or function, so it cannot be used to navigate `reasons/*.py`.",
@@ -236058,6 +239117,25 @@
       "metadata": {},
       "created_at": "2026-11-22T01:00:04+00:00",
       "updated_at": "2026-11-22T01:00:04+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-import-beliefs-auto-detects-nogoods-md": {
+      "text": "README documents that `import-beliefs` auto-detects `nogoods.md` next to `beliefs.md`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a4469ef778dbbd8e997c74e75e31a86d17dc46e388381220b4b47807ec9753bc",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -236340,6 +239418,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "readme-sl-justification-is-conjunctive-with-or-fallback": {
+      "text": "README defines an SL justification as valid only when all antecedents are IN, with multiple justifications providing OR fallback.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9ff55fe107f19b28ae05ada6ca628ddf20b708c14cd476d3dd0c12bca904967a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "readme-test-invocation-contract": {
       "text": "README specifies `uv run --extra test pytest tests/ -v` as the test invocation contract.",
       "truth_value": "IN",
@@ -236353,6 +239450,25 @@
       "metadata": {},
       "created_at": "2026-11-20T01:00:07+00:00",
       "updated_at": "2026-11-20T01:00:07+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "readme-tests-section-requires-exact-count-sync": {
+      "text": "The README Tests section states an exact test count (2,149), so any change to the test suite must update that literal number; the prior value (211) had drifted ~10x before being corrected in this commit.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-94185504-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e7d7bda70ff8b4785ee69f749b8f05b605c4e5e324be641092663a6d65e78197",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -240226,6 +243342,25 @@
       "metadata": {},
       "created_at": "2026-11-21T01:00:12+00:00",
       "updated_at": "2026-11-21T01:00:12+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "reasons-distribution-named-ftl-reasons": {
+      "text": "The PyPI distribution is `ftl-reasons`, but the importable module and console entry point are both `reasons`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "bcc73bd82bca0c3dc7b9a1d551202eaeb5bd63727921e0077f030694d3d2a8a9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -286849,6 +289984,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "retraction-cascades-to-dependents": {
+      "text": "`retract_node` returns `{\"changed\": [...]}` containing the transitive closure of justified dependents.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "1c351686f377682d303a7df220fbce8655254944a410d811942b8d28b41e2f80",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "retraction-consumes-dependents": {
       "text": "`Network.retract()` and `Network.assert_node()` use `dependents` to cascade OUT/IN state changes to downstream nodes.",
       "truth_value": "IN",
@@ -297996,6 +301150,25 @@
       },
       "created_at": "2026-12-01T16:32:33+00:00",
       "updated_at": "2026-12-01T16:32:33+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "save-rewrites-network-tables": {
+      "text": "`Storage.save` clears and rewrites `nodes`, `justifications`, `nogoods`, `repos`, `propagation_log`, and `network_meta` inside one transaction.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "2760472974630859d1938a4a6a75def39469ac7a7156cf41c4518376458db5b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -312571,6 +315744,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "source-type-validated-on-add-node": {
+      "text": "`add_node` rejects any `source_type` outside `{\"code\", \"document\", \"self-description\", \"derived\"}` with `ValueError`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "66e428392316b6023cd44ff2e63c20b0d895daafb1ae0ccb630f9712a887f1f7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "source-type-validation-is-not-universal": {
       "text": "`add_node` validates against `SOURCE_TYPES`, but `import_into_network` writes `source_type` metadata directly and `add_source` has no observed allowlist check.",
       "truth_value": "IN",
@@ -313891,6 +317083,25 @@
       },
       "created_at": "2026-11-22T16:42:23+00:00",
       "updated_at": "2026-11-22T16:42:23+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "stale-fts-index-rebuilt-from-nodes-on-open": {
+      "text": "A store whose FTS table was built with an incompatible tokenizer is rebuilt from the `nodes` table when the store is opened, so existing databases recover without manual reindexing.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "227ddb7f7f480733f1942a0a39910b330bc71c598cb7748e33d7c3626b8e7ae4",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -315479,6 +318690,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "status-rank-prefers-found-over-elsewhere-over-missing": {
+      "text": "`_RANK` orders statuses `FOUND < FOUND_ELSEWHERE < MISSING`, and multi-source selection keeps the strictly best-ranked candidate (first wins on ties).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "8beecf2b0e6e625f8e0b8966ff6bac22c40e7e3c1765ca8ccd9a604a95620ed7",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "status-total-recomputed-after-visibility-filter": {
       "text": "`get_status(..., visible_to=...)` recomputes `total` over the filtered node set rather than reporting the unfiltered count.",
       "truth_value": "IN",
@@ -316325,6 +319555,25 @@
       },
       "created_at": "2026-12-01T16:32:33+00:00",
       "updated_at": "2026-12-01T16:32:33+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "storage-enforces-foreign-keys-on-connect": {
+      "text": "`Storage` enables SQLite `foreign_keys=ON` on every connection, enforcing node references for justifications and normalized side tables.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d92ac1cddeab5e628d14b680b8ad27c4e617e42621071fb4e5932ad60206617c",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -317223,6 +320472,25 @@
       "metadata": {},
       "created_at": "2026-12-01T01:00:13+00:00",
       "updated_at": "2026-12-01T01:00:13+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "storage-load-bypasses-network-mutation-apis": {
+      "text": "`Storage.load()` reconstructs `Node` and `Justification` objects directly and inserts them into `Network.nodes` rather than calling `Network.add_node`, preserving stored truth values, timestamps, and hashes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b988dc4a22024ad7cd3e89068f1aef554e1b762834b2402dd8542a45baea64a9",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -318527,6 +321795,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "storage-proposals-schema-is-not-applied-by-storage": {
+      "text": "`Storage._init_schema()` executes only `SCHEMA`; `PROPOSALS_SCHEMA` is defined in `storage.py` but not applied by `Storage` itself, so any `proposals` table must be created by another module.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "b2a1d7ebecb0ce2923c387f27ea6f7a86891f2230f6f98b65fe7ea50ed4675ba",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "storage-py-is-single-persistence-contract": {
       "text": "All durable state in the `reasons` package flows through `storage.py`; `pg.py` is a concrete backend and domain modules should not import `pg.py` directly.",
       "truth_value": "IN",
@@ -318600,6 +321887,44 @@
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
+    },
+    "storage-rebuilds-nodes-fts-on-tokenizer-mismatch": {
+      "text": "During `Storage` schema initialization, if the stored `nodes_fts` SQL does not contain the expected tokenizer string, the table is dropped, recreated with `FTS_CREATE`, and repopulated from `nodes`.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "15fbab358283162ebac32a97921c1eb8786aff5ca830c325efbaec14b9603c45",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "storage-rebuilds-stale-fts-index-on-open": {
+      "text": "`Storage` inspects `sqlite_master` for `nodes_fts`; if the definition uses a non-default tokenizer (detected by `tokenchars` in the SQL), it drops and repopulates the index from the `nodes` table, making the tokenizer migration self-healing on store open and preserving search behavior across upgrades.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "115ea7db9424737051ce4d85e14b392958dea76f58a953b8312f1272bf7796b1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
     },
     "storage-relies-on-default-busy-timeout": {
       "text": "`reasons/storage.py:130` calls `sqlite3.connect(str(self.db_path))` without a `timeout=` argument or `PRAGMA busy_timeout`, so the connection uses Python's default 5\u2011second busy handler.",
@@ -319797,6 +323122,25 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "storage-save-rebuilds-fts-on-each-save": {
+      "text": "`Storage.save()` drops and recreates `nodes_fts` during a full network rewrite rather than incrementally updating the FTS index.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3240544f57b77e6fbba488c22dd3c09f24373c587c448033c35c872546fdcb3f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "storage-save-rebuilds-nodes-fts": {
       "text": "`Storage.save` drops and recreates `nodes_fts` at `reasons/storage.py:225-226` and inserts each node\u2019s `(id, text)` at `reasons/storage.py:258`.",
       "truth_value": "OUT",
@@ -319831,6 +323175,25 @@
       },
       "created_at": "2026-11-29T16:30:41+00:00",
       "updated_at": "2026-11-29T16:30:41+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "storage-save-recreates-nodes-fts-with-canonical-tokenizer": {
+      "text": "`Storage.save()` drops and recreates `nodes_fts` using `FTS_CREATE`, keeping the write-path reindex operation aligned with the schema and migration tokenizer.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-f675923f-reasons-storage.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7dc4267657cc0b30b8a3a5ff25f514945ff7cdce29ca4d1ceba973364264c9b0",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -320907,6 +324270,44 @@
       },
       "created_at": "2026-11-25T16:37:14+00:00",
       "updated_at": "2026-11-25T16:37:14+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "straight-quote-pairing-requires-context": {
+      "text": "A straight quote opens only after start-of-text or a non-alphanumeric character and before a non-whitespace character, and closes only after a non-whitespace character and before end-of-text or a non-alphanumeric character; a mark satisfying neither is ignored and shifts no other pairing.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "250e39da0ce83d61e380b8c37a2f868958e05f6989d9bfd44bb22ea9072088a2",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "straight-quote-pairing-requires-non-alnum-context": {
+      "text": "A straight `\"` opens only when preceded by a non-alphanumeric character (or start of text) and closes only when followed by a non-alphanumeric character (or end); a mark satisfying neither is ignored as stray.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "9e9f337ebb99beb1d0761e31e747b798d130e50c4427638eaddffcb308cac52a",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -323337,6 +326738,25 @@
       },
       "created_at": "2026-11-19T16:44:40+00:00",
       "updated_at": "2026-11-19T16:44:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "supersede-auto-id-skips-existing": {
+      "text": "Auto-generated supersede IDs increment past already-taken suffixes (`a-v2` exists \u2192 next is `a-v3`).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/tests-test_api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7c9356aae493188cc3f17675763b9863759e8f76d73dacc35cfbc8221a9f3422",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -330568,6 +333988,25 @@
       "metadata": {},
       "created_at": "2026-11-29T01:00:15+00:00",
       "updated_at": "2026-11-29T01:00:15+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "tag-filter-combines-keys-with-and-values-with-or": {
+      "text": "`_filter_by_tags` applies AND across filter keys and OR within each key's values; `tag` filters require exact match while other keys auto-prefix with the key name.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ca36a84f49fa52b06305b8fda0027d600d749aa549c51cbd7da32edd9a63901f",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -340671,6 +344110,44 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "typographic-outer-span-keeps-inner-straight-quotes": {
+      "text": "Straight quotes occurring inside a typographic quotation remain part of the outer quotation and do not break or re-pair the outer span.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "e90d45598b8c15cdc523a19fce11147033aecb4224c94760f4ff55a7df362972",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "typographic-quotes-pair-before-straight-quotes": {
+      "text": "`extract_quotations` locates typographic spans over the whole text first and pairs straight quotes only inside the gaps, so a straight-quote span can neither swallow nor hide a typographic quotation.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-534ea770-reasons-check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "574564df4454b3a2fb99f4ed36e51729f007229a5f2010cbca6694ec5da9c854",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "u0-eliminates-context-false-positives": {
       "text": "Running `git diff -U0` narrows hunk headers to changed lines only, so the overlap test is not polluted by surrounding context lines.",
       "truth_value": "IN",
@@ -348913,6 +352390,25 @@
       "verified_at": "",
       "retracted_at": "2026-11-29T02:45:26+00:00"
     },
+    "visible-to-none-disables-filtering-empty-list-is-public-only": {
+      "text": "In the `visible_to` contract used across the API (`pg.py` `_is_visible` pattern and check_quotes tests), `None` means \"no tag filtering\" (all nodes), while an empty list restricts results to untagged/public nodes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-README.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "5c8ffff63110acc444708d217f11283cc3e02865555f1640af412927545d0268",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "visible-to-none-disables-rbac-filtering": {
       "text": "Passing `visible_to=None` is the default and disables access-tag filtering for read APIs.",
       "truth_value": "OUT",
@@ -349161,6 +352657,25 @@
       "metadata": {},
       "created_at": "2026-11-24T01:00:05+00:00",
       "updated_at": "2026-11-24T01:00:05+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "visible-to-uses-list-subset-semantics": {
+      "text": "As elsewhere in the API, `visible_to=None` disables filtering, while a list restricts results to nodes whose tags are fully covered by the list (empty list \u21d2 only untagged nodes).",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "a4d1e186a260c0e41de1841d617945326d59e952cf691f0fa69022ddcf46bc61",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -350316,6 +353831,25 @@
       },
       "created_at": "2026-11-09T08:58:40+00:00",
       "updated_at": "2026-11-09T08:58:40+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "what-if-operations-deep-copy-network": {
+      "text": "All `what_if_*` functions `copy.deepcopy` the cached `Network` and use `write=False`, so simulation never persists and never corrupts the cache.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fda50828738907fd367df7de882a093b0f6912ec5d15cd0f9f3461e409b19040",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -354015,6 +357549,25 @@
       },
       "created_at": "2026-11-24T16:34:44+00:00",
       "updated_at": "2026-11-24T16:34:44+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "write-path-invalidates-cache": {
+      "text": "Every mutation function runs inside `_with_network(write=True)`, which loads fresh, saves on clean exit, and only then updates the cache.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/06/reasons-api.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "97d38b8d1e66ecd9f35f218ef453c6bc6e01bc3f1e039184c8f0e2f50a81c1f1",
+      "date": "",
+      "metadata": {
+        "accepted_at": "2026-12-06T09:07:43"
+      },
+      "created_at": "2026-12-06T09:07:43+00:00",
+      "updated_at": "2026-12-06T09:07:43+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
