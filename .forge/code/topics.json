@@ -23094,5 +23094,77 @@
     "source": "general:git-history-for-reasons-lib",
     "status": "pending",
     "added": "2026-12-05T16:16:40"
+  },
+  {
+    "title": "Trace `propose_retraction` \u2192 `what_if_retract` snapshot \u2192 `accept_proposal` re-validation \u2192 final UPDATE with `status='pending'` guard, to understand how concurrent state changes are reconciled.",
+    "kind": "general",
+    "target": "proposals-lifecycle",
+    "source": "file:reasons/api.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Explore how `_init_schema()` backfills normalized tables from `metadata_json` and rebuilds FTS indexes across releases.",
+    "kind": "general",
+    "target": "database-migration-strategy",
+    "source": "file:reasons/storage.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Concrete assertions on pairing, ellipsis ordering, word boundaries, and pinned-line precedence.",
+    "kind": "file",
+    "target": "tests/test_check_quotes.py",
+    "source": "file:reasons/check_quotes.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "How the `FOUND`/`FOUND ELSEWHERE`/`MISSING`/`UNRESOLVED` statuses feed into review, repair, and downstream trust decisions in this system.",
+    "kind": "general",
+    "target": "belief-quotation-integrity",
+    "source": "file:reasons/check_quotes.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "The list of SQLite-only commands (via `_require_sqlite` or inline checks) reveals an incomplete PostgreSQL port; tracking which commands are still SQLite-only is the natural entry point for extending PG support.",
+    "kind": "general",
+    "target": "pg-backend-coverage",
+    "source": "file:reasons/cli.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Implementation of quotation extraction, straight-quote pairing, `CollapsedText`, source resolution, and status classification exercised by this suite.",
+    "kind": "file",
+    "target": "reasons/check_quotes.py",
+    "source": "file:tests/test_check_quotes.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Public API contract for node filtering, visibility, pinned lines, multiple sources, and result aggregation.",
+    "kind": "function",
+    "target": "reasons/api.py:check_quotes",
+    "source": "file:tests/test_check_quotes.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Review the extractor\u2019s handling of stray straight quotes, nested marks, unbalanced quotes, and ellipsis order against the test matrix.",
+    "kind": "general",
+    "target": "quotation-matching-edge-cases",
+    "source": "file:tests/test_check_quotes.py",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
+  },
+  {
+    "title": "Implements the `\u00ab\u2026\u00bb` / `\u201c\u2026\u201d` / `\"\u2026\"` matching and the exit-1 contract described in the README.",
+    "kind": "function",
+    "target": "reasons/check_quotes.py:check_quotes",
+    "source": "file:README.md",
+    "status": "pending",
+    "added": "2026-12-06T09:01:57"
   }
 ]
