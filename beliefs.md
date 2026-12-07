@@ -1,8 +1,8 @@
 ---
 schema_version: "1.0"
 project_name: "reasons"
-updated_at: "2026-12-07T18:53:07+00:00"
-node_count: 18710
+updated_at: "2026-12-07T21:27:21+00:00"
+node_count: 19260
 generator: reasonsforge/0.74.0
 ---
 
@@ -46,13 +46,29 @@ Conflicts with accepted beliefs that internal modules import through `reasons_li
 This is the same exception-hierarchy claim accepted below as `http-error-is-a-urlerror-subclass`.
 - Source: summaries/2026/11/30/topic-urllib-error-handling.md
 
+### _filter-by-tags-treats-none-and-empty-identically [IN] OBSERVATION
+`_filter_by_tags` returns the input unchanged for both `None` and an empty tag filter, unlike `_get_node_tags`'s distinct empty-list semantics.
+- Source: summaries/2026/12/07/topic-visible-to-semantics.md
+
 ### _get-db-provides-lazy-db-resolution [IN] OBSERVATION
 Duplicates existing MCP DB discovery and precedence beliefs.
 - Source: summaries/2026/12/02/topic-git-grep-audit-workflow.md
 
+### _get-node-tags-empty-list-means-no-nodes [IN] OBSERVATION
+`_get_node_tags` treats `node_ids=[]` as an explicit empty set returning `{}`, while `node_ids=None` returns all tag rows.
+- Source: summaries/2026/12/07/topic-visible-to-semantics.md
+
 ### _invoke_api-returns-content-unchecked [IN] OBSERVATION
 Already covered by `llm-layer-returns-raw-text`.
 - Source: summaries/2026/11/26/topic-langchain-anthropic-response-content.md
+
+### _is-visible-requires-non-none-visible-to [IN] OBSERVATION
+`_is_visible` annotates `visible_to` as `list[str]` and immediately calls `set(visible_to)`, so callers must resolve `None` before invoking it.
+- Source: summaries/2026/12/07/topic-visible-to-semantics.md
+
+### _parse-visible-to-returns-none-or-list [IN] OBSERVATION
+`_parse_visible_to` returns `None` when the flag is absent and otherwise returns a list of comma-split, stripped values.
+- Source: summaries/2026/12/07/topic-visible-to-flag-coverage.md
 
 ### _require-sqlite-rejects-both-pg-flag-and-env [IN] OBSERVATION
 Duplicates existing belief `pg-flag-must-be-rejected-explicitly`.
@@ -350,6 +366,10 @@ Derived nodes inherit the union of antecedent `access_tags`, making them subject
 `Network._inherit_access_tags` unions `access_tags` only from antecedent nodes, not from outlist nodes.
 - Source: summaries/2026/11/19/reasons-network.md
 
+### access-tag-key-created-only-when-union-nonempty [IN] OBSERVATION
+`node.metadata["access_tags"]` is assigned only when the computed union is non-empty.
+- Source: summaries/2026/12/07/reasons-network-_inherit_access_tags.md
+
 ### access-tag-matching-is-exact-and-case-sensitive [IN] OBSERVATION
 Visibility uses set membership with no normalization, prefix matching, wildcards, or hierarchy.
 - Source: summaries/2026/11/23/reasons-api-_is_visible.md
@@ -365,6 +385,10 @@ Access-tag visibility uses exact set membership with no normalization, prefix ma
 ### access-tag-propagation-is-single-bfs-pass [IN] OBSERVATION
 `_propagate_access_tags` (`reasons/network.py:220-234`) uses a single `visited`-guarded BFS with no outer fixpoint, unlike the truth-value pass.
 - Source: summaries/2026/11/27/topic-tms-propagation-ordering.md
+
+### access-tag-propagation-requires-explicit-bfs [IN] OBSERVATION
+`_inherit_access_tags` updates only the supplied node; forwarding changes to dependents is handled separately by `_propagate_access_tags`.
+- Source: summaries/2026/12/07/reasons-network-_inherit_access_tags.md
 
 ### access-tags-and-user-tags-are-distinct [IN] OBSERVATION
 `_is_visible` reads `metadata["access_tags"]` for access control, while `_filter_by_tags` reads the `node_tags` SQL table populated from `metadata["tags"]` for user filtering; only `access_tags` affect `visible_to` decisions.
@@ -630,6 +654,14 @@ The `add-justification` CLI command takes the target node as a positional argume
 `add_justification` defaults `jtype` to `SL`, and `any_mode` expansion applies only to SL justifications with more than one antecedent.
 - Source: summaries/2026/11/20/topic-truth-maintenance-semantics.md
 
+### add-justification-delegates-to-api-add-justification [IN] OBSERVATION
+The MCP tool is a thin wrapper; all parsing, validation, and propagation live in `reasons.api.add_justification`
+- Source: summaries/2026/12/07/reasons-mcp_server-add_justification.md
+
+### add-justification-does-not-catch-generic-exceptions [IN] OBSERVATION
+`sqlite3.Error`, `OSError`, `RuntimeError`, and other non-`ValueError`/`KeyError` exceptions propagate out of the tool
+- Source: summaries/2026/12/07/reasons-mcp_server-add_justification.md
+
 ### add-justification-does-not-create-or-check-nogoods [IN] OBSERVATION
 The observed `Network.add_justification` body appends a justification and propagates truth values but does not call `add_nogood` or iterate `self.nogoods`.
 - Source: summaries/2026/12/02/topic-nogood-engine.md
@@ -686,6 +718,10 @@ When `namespace` is provided, `add_justification` prefixes the node and antecede
 `Network.add_justification()` raises `KeyError` when the target node ID does not exist.
 - Source: /home/forge/workspace/entries/2026/04/24/tests-test_add_justification.md
 
+### add-justification-passes-comma-separated-strings-verbatim [IN] OBSERVATION
+The `sl`/`unless` parameters are forwarded to the API as raw strings without splitting, stripping, or validation in this wrapper
+- Source: summaries/2026/12/07/reasons-mcp_server-add_justification.md
+
 ### add-justification-produces-changed-set [IN] OBSERVATION
 `Network.add_justification` returns a result containing `node_id`, `old_truth_value`, `new_truth_value`, and a `changed` list of affected nodes.
 - Source: summaries/2026/12/02/topic-add-justification-cascade.md
@@ -722,6 +758,10 @@ The returned `changed` list contains only truth-value changes; `_propagate_acces
 `Network.add_justification` returns a result containing `node_id`, `old_truth_value`, `new_truth_value`, and a `changed` list of affected node IDs.
 - Source: summaries/2026/12/02/topic-add-justification-cascade.md
 
+### add-justification-returns-error-dict-on-value-or-key-error [IN] OBSERVATION
+`ValueError` and `KeyError` are caught and converted to a JSON `{"error": ...}` envelope rather than being re-raised
+- Source: summaries/2026/12/07/reasons-mcp_server-add_justification.md
+
 ### add-justification-silently-skips-unknown-node-ids [IN] OBSERVATION
 Antecedent/outlist IDs absent from `self.nodes` are ignored for the `dependents` index but remain in the justification, where `_justification_valid` treats them as `OUT`.
 - Source: summaries/2026/11/20/reasons-network-add_justification.md
@@ -741,6 +781,10 @@ On success, `add-justification b --sl a` prints stdout containing `"Added justif
 ### add-justification-tests-cover-out-restoration-via-antecedent-retraction [IN] OBSERVATION
 The tests cover restoring an `OUT` node after an antecedent is retracted, not after the node itself is retracted.
 - Source: summaries/2026/11/29/topic-retracted-node-restoration-test-coverage.md
+
+### add-justification-tests-do-not-assert-supporting-justification [IN] OBSERVATION
+The observed `add_justification` tests exercise `IN`/`OUT` transitions but contain no assertions about `supporting_justification`.
+- Source: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
 
 ### add-justification-tests-do-not-retract-target-nodes [IN] OBSERVATION
 No test in `tests/test_add_justification.py` retracts the target node before calling `add_justification`.
@@ -834,6 +878,10 @@ If `_inherit_access_tags`, `_compute_truth`, `compute_content_hash`, or `_log` r
 `api.add_node` always opens the network with `write=True` and has no `dry_run` parameter, so it cannot be used for a non-mutating preview.
 - Source: summaries/2026/11/21/topic-dry-run-semantics.md
 
+### add-node-ignores-unless-without-sl-or-cp [IN] OBSERVATION
+`_parse_justifications` only attaches `outlist` to an `SL`/`CP` justification, so a bare `unless=` argument on `add_node` has no observable effect.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
+
 ### add-node-is-non-transactional [IN] OBSERVATION
 `add_node` has no rollback: if hashing, tag inheritance, truth computation, or logging fails after `self.nodes[id] = node`, the node remains inserted with partially initialized state and stale edges.
 - Source: summaries/2026/11/24/reasons-network-add_node.md
@@ -890,6 +938,10 @@ The `add_node` API sets `updated_at` to a real current timestamp, which is what 
 `add_node` preserves caller-supplied `text_hash` and justification `content_hash` values and only computes them when falsy, supporting round-trip imports.
 - Source: summaries/2026/11/24/reasons-network-add_node.md
 
+### add-node-produces-committed-transaction [IN] OBSERVATION
+On success, `add_node` calls `self.conn.commit()` before returning; the caller must not commit again.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
+
 ### add-node-raises-on-duplicate-id [IN] OBSERVATION
 `add_node` raises `ValueError` and makes no state changes if `id` is already present in `self.nodes`.
 - Source: summaries/2026/11/24/reasons-network-add_node.md
@@ -937,6 +989,10 @@ Invalid `source_type` values raise `ValueError` with a message containing `"Inva
 ### add-node-requires-existing-target-to-register-edge [IN] OBSERVATION
 `add_node` can only add a reverse edge to `net.nodes[antecedent].dependents` when that antecedent already exists in `net.nodes`.
 - Source: summaries/2026/11/30/topic-dangling-dependents.md
+
+### add-node-requires-unique-domain-scoped-id [IN] OBSERVATION
+`add_node` enforces `(node_id, domain_id)` uniqueness twice: a `SELECT 1` pre-check raising `ValueError`, backed by the DB primary key.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
 
 ### add-node-returns-premise-count [IN] OBSERVATION
 `api.add_node` returns a dict whose `"premise_count"` key holds the antecedent count for the created SL, and `0` for premise nodes.
@@ -1707,6 +1763,10 @@ Every observed cost-state mutation in `reasons/llm.py` wraps its critical sectio
 Every table in `reasons/pg.py:SCHEMA` carries `domain_id` in its primary key, so any new `PgApi` method must filter on `self.domain_id` to preserve multi-tenant isolation.
 - Source: summaries/2026/11/25/topic-PgApi-method-coverage.md
 
+### all-premises-computation-exists-in-network-and-pg-backends [IN] OBSERVATION
+Separate `all_premises` computation logic exists in `reasons/network.py` and `reasons/pg.py` outside the observed `api.retract_node` hint construction.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### all-premises-vs-surviving-premises-shape-is-asymmetric [IN] OBSERVATION
 `all_premises` is printed verbatim as a string, whereas `surviving_premises` is joined with `", "` by this function; the API producer must respect this asymmetry.
 - Source: summaries/2026/11/29/reasons-cli-_print_restoration_hints.md
@@ -1734,6 +1794,10 @@ All 15 releases in CHANGELOG.md are minor-version bumps (0.x.0); no patch-level 
 ### all-requires-test-update [IN] OBSERVATION
 Adding `__all__` to `reasons/api.py` does not change the result of `dir(api)`, so the new tests must read `api.__all__` directly to see a behavior change.
 - Source: summaries/2026/12/05/topic-__all__-introduction.md
+
+### all-results-is-mutable-list-passed-to-callbacks [IN] OBSERVATION
+`on_batch` and `on_result` callbacks are invoked with the same mutable `all_results` list instance.
+- Source: summaries/2026/12/07/topic-all-results-element-type.md
 
 ### all-star-import-count-is-33 [IN] OBSERVATION
 `find_all_star_imports` reports 33 total wildcard imports: one root shim plus 32 submodule shims.
@@ -2246,6 +2310,10 @@ Public API functions declare `db_path: str = DEFAULT_DB`, so the default value i
 DEFAULT_DB in reasons_lib/api.py is "reasons.db" and is used as the default db_path by API functions.
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-api.md
 
+### api-default-sort-is-relevance [IN] OBSERVATION
+The API parameter at `reasons/api.py:3169` defaults `sort` to `"relevance"`.
+- Source: summaries/2026/12/07/topic-sort-relevance-callers.md
+
 ### api-defers-pg-import-to-pgapi [IN] OBSERVATION
 `reasons/api.py` never imports `psycopg` directly; `_pg_dispatch` imports `PgApi` lazily and relies on `_require_psycopg()` in `pg.py` to surface the missing-dependency error.
 - Source: summaries/2026/11/22/topic-optional-dependency-guard-pattern.md
@@ -2253,6 +2321,14 @@ DEFAULT_DB in reasons_lib/api.py is "reasons.db" and is used as the default db_p
 ### api-defines-two-stop-word-sets [IN] OBSERVATION
 reasons/api.py defines _STOP_WORDS as a frozenset and _TOPIC_STOP_WORDS as a mutable set for different filtering policies.
 - Source: summaries/2026/11/29/topic-_TOPIC_STOP_WORDS-vs-_STOP_WORDS.md
+
+### api-dependents-int-is-len-dependents [IN] OBSERVATION
+Multiple API outputs set `"dependents"` to `len(...)`, an integer count (`reasons/api.py:561/628/712/720/5587`).
+- Source: summaries/2026/12/07/topic-dependents-shape.md
+
+### api-dependents-list-is-sorted-ids [IN] OBSERVATION
+When a list is emitted, it is `sorted(...dependents)`, i.e. `list[str]` of IDs (`reasons/api.py:975`, `reasons/api.py:5042`, `reasons/pg.py:727`).
+- Source: summaries/2026/12/07/topic-dependents-shape.md
 
 ### api-dependents-usage-is-output-validation-and-reparenting [IN] OBSERVATION
 `reasons/api.py` uses `node.dependents` for serialization, display, validation, iteration, and reparenting in the observed lines.
@@ -2465,6 +2541,10 @@ api.init_db() raises FileExistsError when the target SQLite database already exi
 `api.init_db()` refuses to overwrite an existing database unless `force=True` is passed.
 - Source: /home/forge/workspace/entries/2026/05/08/tests-test_api.md
 
+### api-invocations-do-not-bind-native-tools [IN] OBSERVATION
+`_invoke_api` calls `llm.invoke(prompt, config=config)` and `_invoke_openai` calls `client.responses.create(input=prompt, ...)`; neither passes a `tools` argument.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
+
 ### api-is-a-functional-facade [IN] OBSERVATION
 `reasons/api.py` exposes standalone functions that manage `Storage` open/save/close internally and return JSON-serializable dicts.
 - Source: summaries/2026/12/06/reasons-api.md
@@ -2492,6 +2572,10 @@ The API layer enforces mutation safety through four mechanisms: context-managed 
 ### api-lazy-import-pattern [IN] OBSERVATION
 Covered by existing belief `api-uses-lazy-imports`.
 - Source: entries/2026/05/08/reasons_lib-api.md
+
+### api-limit-offset-use-positional-slicing [IN] OBSERVATION
+`reasons/api.py` applies offset/limit with list slices such as `nodes[offset:]`, `nodes[:limit]`, and `nodes[offset:offset + limit]`, making pagination order-dependent.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
 
 ### api-line-149-is-the-persistence-hook [IN] OBSERVATION
 The only non-test site that calls `Storage.save` is `reasons/api.py:149` (`self.store.save(self.network)`); the CLI therefore reaches persistence only through the API layer.
@@ -2554,6 +2638,14 @@ All API mutations are atomic (write-on-success: a failed operation never corrupt
 ### api-noop-or-failed-mutations-emit-no-events [IN] OBSERVATION
 API mutations that do not change truth values, such as `set_metadata`, and mutations that raise before saving emit no pubsub events.
 - Source: summaries/2026/11/19/tests-test_pubsub.md
+
+### api-offset-limit-use-order-dependent-slicing [IN] OBSERVATION
+`reasons/api.py` applies pagination via list slices such as `nodes[offset:]`, `nodes[:limit]`, and `nodes[offset:offset + limit]`, so page contents depend on the current list order.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+
+### api-orders-rank-ascending-implicitly [IN] OBSERVATION
+The observed FTS query uses bare `ORDER BY rank LIMIT ?`, relying on default ascending sort to yield smaller-is-better ranking.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
 
 ### api-output-uses-top-level-only [IN] OBSERVATION
 API responses at `api.py:980` and `api.py:1937` emit `node.verified_at`, never `node.metadata["verified_at"]`.
@@ -2765,6 +2857,9 @@ FTS search depth=0 returns only direct matches, depth=1 adds direct antecedents,
 `search` expands results by one hop in the dependency graph (neighbors).
 - Source: /home/forge/workspace/entries/2026/04/24/reasons_lib-api.md
 
+### api-search-lookup-out-hidden-param [IN] OBSERVATION
+`api.search` and `api.lookup` accept an optional `out_hidden` list parameter; when `include_out` is false they append the IDs of matching OUT nodes to it — after visibility/tag filtering and before output truncation — so callers can report how many OUT nodes were hidden without changing normal results.
+
 ### api-search-regex-bad-pattern-raises-valueerror [IN] OBSERVATION
 `api.search(..., regex=True)` compiles the query with Python `re` and raises `ValueError` for invalid regular expressions.
 - Source: summaries/2026/11/19/tests-test_api.md
@@ -2796,6 +2891,10 @@ The API signature at `reasons/api.py:3090` defaults `sort` to `"relevance"`, and
 ### api-sort-parameter-defaults-to-relevance [IN] OBSERVATION
 The API search signature defaults `sort` to `"relevance"`, and the docstring documents that default.
 - Source: summaries/2026/11/29/topic-fts5-rank-ordering.md
+
+### api-sorts-rank-ascending-implicitly [IN] OBSERVATION
+`reasons/api.py:3323` uses bare `ORDER BY rank LIMIT ?`, relying on the default `ASC` sort to yield smaller-is-better ranking.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
 
 ### api-sources-survive-retract-and-save [IN] OBSERVATION
 Node sources survive retract/assert transitions and are not duplicated by repeated saves.
@@ -3157,12 +3256,6 @@ Architectural safety is enforced along two independent dimensions: structurally,
 The project is both externally self-contained (zero runtime dependencies at packaging and implementation levels) and internally well-structured (central network dependency safely contained within clean three-layer boundaries) — the architecture neither imports external risk nor allows internal complexity to leak across layers.
 - Depends on: project-has-zero-external-coupling, central-dependency-is-safely-contained
 
-### architecture-sustains-consistent-lifecycle-for-supported-operations [IN] DERIVED
-Architectural safety (clean layer boundaries with atomic isolated mutations) sustains consistent lifecycle management across supported operations (conservative staleness detection for IN nodes with both source fields plus propagation lifecycle awareness); supported beliefs are managed consistently for those operations, backed by structural guarantees that lifecycle operations execute atomically and without cross-layer leakage, without claiming exhaustive coverage.
-- Source: supersedes:architecture-sustains-gapless-lifecycle
-- Depends on: lifecycle-management-is-consistent-for-supported-operations, architecture-enforces-structural-and-operational-safety
-- Unless: architecture-sustains-gapless-lifecycle
-
 ### archive-dist-info-inclusion-is-unverified [IN] OBSERVATION
 No `zipfile`, `zipinfo`, `unzip`, or `namelist` usage is present to confirm any archive’s `dist-info` contents.
 - Source: summaries/2026/12/03/topic-zipapp-packaging-strategy.md
@@ -3207,6 +3300,10 @@ The tool-call loop in `ask()` has a maximum iteration count; an LLM that perpetu
 `tests/test_ask_mcp.py` asserts "MCP tool errors are captured in tool history, not raised," implying `ask()` wraps `bridge.call_tool` in a catch block (exact code not in observations)
 - Source: summaries/2026/11/19/topic-mcp-sdk-tool-result-semantics.md
 
+### ask-cli-dual-flag-requires-full-sources [IN] OBSERVATION
+The `--dual` flag is defined on the `ask` subparser and its help text states that it requires `--full-sources`.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
+
 ### ask-consumes-text-not-native-tool-calls [IN] OBSERVATION
 `reasons/ask.py:514` passes the raw model string to `extract_tool_call`, not a provider-native tool-call structure.
 - Source: summaries/2026/11/19/topic-tool-calling-json-lines-protocol.md
@@ -3218,6 +3315,10 @@ The tool-call loop in `ask()` has a maximum iteration count; an LLM that perpetu
 ### ask-dual-empty-detection-coupled-to-sentinels [IN] OBSERVATION
 Dual mode detects TMS emptiness via `NO_BELIEFS_MSG` or the substring `"don't have enough beliefs"` and FTS emptiness via `answer_fts.startswith("No relevant documents")`, so changing those prompt/sentinel strings silently breaks dual short-circuiting.
 - Source: summaries/2026/11/19/reasons-ask.md
+
+### ask-dual-requires-full-sources [IN] OBSERVATION
+The `--dual` flag is defined only on the `ask` subparser and its help text states it requires `--full-sources`.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
 
 ### ask-dual-short-circuits-if-either-path-empty [IN] OBSERVATION
 `ask()` in dual mode short-circuits the merge step if either the TMS answer or the FTS RAG answer is empty.
@@ -3292,6 +3393,10 @@ Duplicates existing `ask-falls-back-to-raw-search` and `ask-never-raises-on-llm-
 ### ask-llm-mock-targets-local-binding [IN] OBSERVATION
 `reasons/ask.py` imports `invoke_model` via `from llm import invoke_model`, so tests must patch `reasons.ask.invoke_model` rather than `reasons.llm.invoke_model` to mock LLM use inside `ask()`.
 - Source: summaries/2026/12/05/topic-unittest.md
+
+### ask-loop-caps-tool-rounds-at-three [IN] OBSERVATION
+`reasons/ask.py` defines `MAX_ITERATIONS = 3` and switches to `FINAL_ASK_PROMPT` (no tool definitions) after the cap.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
 
 ### ask-mcp-dispatch-routes-by-tool-name [IN] OBSERVATION
 When the LLM returns an MCP tool call, `ask()` dispatches it to the matching bridge's `call_tool` method and feeds the returned result back into the tool history.
@@ -3399,6 +3504,10 @@ The ask prompt instructs the model to respond with only a single JSON line when 
 `build_ask_prompt` never leaves `{{` or `}}` template markers in the generated prompt string — all placeholders are resolved before output.
 - Source: entries/2026/05/11/tests-test_ask_mcp.md
 
+### ask-prompt-requires-single-json-line-tool-call [IN] OBSERVATION
+The ask prompt instructs the model to emit a tool call as ONLY a single JSON line containing a `"tool"` key.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
+
 ### ask-prompt-tools-section-overrides-default [IN] OBSERVATION
 A caller-supplied `tools_section` fully replaces the default prompt tools block, including removing the default `"one tool available"` wording.
 - Source: summaries/2026/11/19/tests-test_ask_mcp.md
@@ -3406,6 +3515,10 @@ A caller-supplied `tools_section` fully replaces the default prompt tools block,
 ### ask-prompt-uses-unescaped-json-braces [IN] OBSERVATION
 `reasons/ask.py:53` embeds `{"tool": "search_beliefs", ...}` with single braces inside a prompt, meaning `ASK_PROMPT` is not passed through `str.format()` (or its JSON is injected post-format).
 - Source: summaries/2026/11/30/topic-prompt-template-escaping-pattern.md
+
+### ask-prompts-do-not-enumerate-source-types [IN] OBSERVATION
+The prompt constants in `reasons/ask.py` contain no `source_type` enum or backtick-delimited type list.
+- Source: summaries/2026/12/07/topic-prompt-type-list-format.md
 
 ### ask-py-delegates-to-llm [IN] OBSERVATION
 `reasons/ask.py` imports `invoke_model` from `.llm` and wraps it via `_invoke_claude` for all model calls
@@ -3516,9 +3629,17 @@ Tests patch `reasons.ask.invoke_model` or `reasons.llm.invoke_model`, so prompt 
 Visible `ask` tests replace `reasons.ask.invoke_model` via `unittest.mock.patch` and do not exercise the MCP bridge contract.
 - Source: summaries/2026/11/29/topic-bridge-duck-typing-tradeoff.md
 
+### ask-timeout-is-per-llm-call [IN] OBSERVATION
+The `ask` subparser exposes `--timeout` (`type=int`, `default=600`) described as "LLM timeout in seconds", i.e. a per-call timeout rather than a total run budget.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
+
 ### ask-tool-call-budget-is-three [IN] OBSERVATION
 The agentic `ask` loop permits at most 3 tool-call rounds before forcing synthesis via `build_final_prompt` (no tool definition), resulting in exactly 4 LLM invocations maximum.
 - Source: entries/2026/05/05/tests-test_ask.md
+
+### ask-tool-calls-are-line-scanned-json [IN] OBSERVATION
+`reasons/ask.py:extract_tool_call` only recognizes a tool call as JSON that begins a line with `{` and contains a `"tool"` key.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
 
 ### ask-tool-loop-capped-at-three [IN] OBSERVATION
 The LLM synthesis loop runs at most `MAX_ITERATIONS` (3) rounds, with `FINAL_TURN_INSTRUCTION` appended on the last iteration to force a final answer.
@@ -3773,6 +3894,14 @@ Auto mode returns at least `2` when `n_beliefs >= 2`.
 ### auto-k-floor-is-two [IN] OBSERVATION
 `_auto_k` never returns fewer than 2 clusters regardless of input size (using the `n // 5` heuristic), unless clamped by `n` itself when there are fewer beliefs than clusters.
 - Source: entries/2026/05/11/tests-test_cluster.md
+
+### auto-k-heuristic-is-n-div-5 [IN] OBSERVATION
+`_auto_k` returns `min(max(n_beliefs // 5, 2), max_k)` further clamped to `n_beliefs`; there is no `inertia_` read anywhere in `reasons/cluster.py`.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+
+### auto-k-heuristic-is-test-pinned [IN] OBSERVATION
+`tests/test_cluster.py` pins the current `_auto_k` heuristic with default, override, and max-k tests, so replacing it requires updating or preserving those tests.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
 
 ### auto-k-heuristic-n-div-5 [IN] OBSERVATION
 _auto_k uses the formula n // 5 as the base cluster count heuristic with a floor of 2 and an optional max_k cap
@@ -4242,6 +4371,10 @@ beliefs.md claim blocks use the heading format '### id [STATUS] TYPE' where STAT
 `import_beliefs.py` and `export_markdown.py` implement the `beliefs.md` interchange format, whose round-trip behavior is specified by `test_roundtrip.py`.
 - Source: summaries/2026/11/24/scan-repo.md
 
+### beliefs-md-roundtrip-format-defined-by-import-export [IN] OBSERVATION
+The `beliefs.md` round-trip format contract is defined by `reasons/import_beliefs.py` paired with `reasons/export_markdown.py`.
+- Source: summaries/2026/12/07/scan-repo.md
+
 ### beliefs-section-agents-share-sequential-rng [IN] OBSERVATION
 When `sample=True` with agents present, `_build_beliefs_section` uses one shared `random.Random(seed)` sequentially across agents, so each agent's sample depends on prior agent iteration order but remains reproducible with the same seed.
 - Source: summaries/2026/11/20/reasons-derive-_build_beliefs_section.md
@@ -4390,6 +4523,10 @@ The code assumes every MCP `Tool` has an `inputSchema` attribute because the MCP
 There is no `Protocol`, ABC, or `runtime_checkable` for the bridge; `FakeBridge` in `tests/test_ask_mcp.py:26-37` is the executable specification of the contract.
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
 
+### bridge-core-interface-requires-list-tools-get-instructions-call-tool [IN] OBSERVATION
+The minimum bridge contract used by `reasons/ask.py` is `list_tools()`, `get_instructions()`, and `call_tool(name, args)`.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
+
 ### bridge-dispatch-errors-are-caught-not-raised [IN] OBSERVATION
 Exceptions raised inside `call_tool` are captured into tool history and do not abort the `ask()` loop (`tests/test_ask_mcp.py:181-207`).
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
@@ -4397,6 +4534,10 @@ Exceptions raised inside `call_tool` are captured into tool history and do not a
 ### bridge-does-not-serialize-tool-calls [IN] OBSERVATION
 There is no lock, semaphore, or queue around `_session.call_tool` in `McpBridge`.
 - Source: summaries/2026/11/27/topic-mcp-session-concurrency.md
+
+### bridge-lifecycle-interface-requires-connect-close [IN] OBSERVATION
+CLI-managed bridges additionally require `connect()` and `close()` as shown in `reasons/cli.py:1433` and `reasons/cli.py:1452`.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
 
 ### budget-allocation-is-invariant-complete [IN] DERIVED
 The belief budget system achieves triple invariant completeness: the total allocation is bounded above (hard ceiling), bounded below (per-group floor), and computed in linear time — ensuring no agent is starved, no prompt overflows, and no quadratic blowup.
@@ -4511,6 +4652,10 @@ The function assumes raw antecedent and outlist IDs are source-local and blindly
 `build_meta()` embeds the module-global `SCHEMA_VERSION` value as the `"schema_version"` field of its returned metadata dict.
 - Source: summaries/2026/11/20/reasons-metadata-SCHEMA_VERSION.md
 
+### build-meta-enables-markdown-frontmatter [IN] OBSERVATION
+`reasons/export_markdown.py:17` uses `build_meta` to emit YAML frontmatter whose keys (`schema_version`, `node_count`, `generator`) are asserted in `TestMarkdownExportMeta`.
+- Source: summaries/2026/12/07/topic-node-metadata-schema.md
+
 ### build-meta-generator-fallback-is-unknown [IN] OBSERVATION
 `_get_generator` catches `Exception` from `importlib.metadata.version` and returns `ftl-reasons/unknown` on failure.
 - Source: summaries/2026/11/19/reasons-metadata-build_meta.md
@@ -4543,6 +4688,10 @@ The function assumes raw antecedent and outlist IDs are source-local and blindly
 `reasons/metadata.py:build_meta` constructs the canonical metadata envelope without a `retract_reason` field.
 - Source: summaries/2026/12/05/topic-retract_reason-removal-roadmap.md
 
+### build-meta-omits-tier-scoring [IN] OBSERVATION
+`reasons/metadata.py:build_meta` returns metadata fields only and contains no type-score, tier, or fallback logic.
+- Source: summaries/2026/12/07/topic-beliefs-type-score-mapping.md
+
 ### build-meta-populates-generator-via-get-generator [IN] OBSERVATION
 `build_meta()` calls `_get_generator()` when constructing the `"generator"` metadata field.
 - Source: summaries/2026/11/19/reasons-metadata-_get_generator.md
@@ -4554,6 +4703,10 @@ The function assumes raw antecedent and outlist IDs are source-local and blindly
 ### build-meta-produces-network-level-only [IN] OBSERVATION
 `reasons/metadata.py:build_meta` produces only network-level fields and is used by exporters; per-node metadata is not routed through it.
 - Source: summaries/2026/11/29/topic-metadata-serialization-and-reserved-keys.md
+
+### build-meta-produces-network-meta-only [IN] OBSERVATION
+`build_meta` returns a single six-key dict (`schema_version`, `project_name`, `created_at`, `updated_at`, `node_count`, `generator`) and never inspects individual nodes.
+- Source: summaries/2026/12/07/topic-node-metadata-schema.md
 
 ### build-meta-produces-schema-version [IN] OBSERVATION
 `build_meta()` always includes `SCHEMA_VERSION` as the `"schema_version"` field in its returned dictionary.
@@ -4759,6 +4912,10 @@ Cluster page labels are chosen as the most frequent non-stopword token after spl
 If the same node ID appears in multiple groups, `node_to_page` is built by walking groups in order, so the node is linked to the last group's page without error.
 - Source: summaries/2026/11/19/reasons-build_wiki.md
 
+### build-wiki-empty-model-disables-llm-pages [IN] OBSERVATION
+In `cmd_build_wiki`, coercing `args.model` to `""` makes `api.build_wiki` run without LLM page generation.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
 ### build-wiki-empty-network-produces-placeholder-index [IN] OBSERVATION
 When the filtered node set is empty, `build_wiki` creates `output_dir`, writes a single `index.md` containing `*No beliefs found.*`, and returns `{"pages": 0, "total_nodes": 0}` without invoking `_build_wiki`.
 - Source: summaries/2026/11/19/reasons-api-build_wiki.md
@@ -4834,6 +4991,10 @@ A topic label that slugifies to `index` is rewritten to `index-topic` so it cann
 ### build-wiki-result-omits-degraded-page-count [IN] OBSERVATION
 `build_wiki` returns `output_dir`, `pages`, and `total_nodes` but no failed/degraded/fallback page count.
 - Source: summaries/2026/11/24/topic-llm-generation-fallback.md
+
+### build-wiki-result-requires-three-keys [IN] OBSERVATION
+`cmd_build_wiki` reads `output_dir`, `total_nodes`, and `pages` from the `api.build_wiki` result, so omission of any key raises `KeyError`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
 
 ### build-wiki-return-dict-has-no-degradation-signal [IN] OBSERVATION
 `build_wiki` returns `{"output_dir", "pages", "total_nodes"}` with no field indicating how many pages fell back to raw-node rendering.
@@ -5074,6 +5235,10 @@ A callback that mutates `all_results` during the `on_batch` call changes the pro
 ### callbackhandler-definition-absent-from-observed-repo [IN] OBSERVATION
 No `CallbackHandler` definition exists in the observed project files; it comes from the installed `langfuse` package.
 - Source: summaries/2026/12/03/topic-langfuse-callback-handler-internals.md
+
+### callbacks-receive-all-results [IN] OBSERVATION
+Observed `on_batch` and `on_result` callbacks are invoked with the mutable `all_results` list itself.
+- Source: summaries/2026/12/07/topic-all-results-element-type.md
 
 ### caller-must-enforce-in-truth-value [IN] OBSERVATION
 The predicate does not check `truth_value == "IN"`; `review_justifications` applies that filter separately.
@@ -5347,6 +5512,10 @@ Moving scoring into `reasons/scoring.py` is a proposed refactor, not observed co
 The `challenge` operation defeats a target by adding the challenger node to the target's outlist, preserving the target for later restoration.
 - Source: summaries/2026/11/30/topic-outlist-mechanism.md
 
+### challenge-adds-outlist-entry-to-all-existing-justifications [IN] OBSERVATION
+`Network.challenge` appends the challenge ID to every existing justification’s `outlist` on the target, and for a premise target it creates a synthetic `SL` justification with empty antecedents and `outlist=[challenge_id]`.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-adds-premise-to-target-outlist [IN] OBSERVATION
 `Network.challenge` creates a premise node and appends it to the target node's `outlist`.
 - Source: summaries/2026/11/30/topic-doyle-1979-paper.md
@@ -5363,6 +5532,10 @@ Challenge bookkeeping is stored under `node.metadata["challenges"]`.
 `challenge` constructs `Node` directly instead of calling `add_node`, so challenge/defense nodes have no Merkle hashes, no timestamps, and no inherited `access_tags`.
 - Source: summaries/2026/11/24/reasons-network-Network.md
 
+### challenge-bypasses-add_node-hashing [IN] OBSERVATION
+The challenge node is inserted directly into `self.nodes` without invoking `add_node`, so no `text_hash`, `content_hash`, `created_at`, or `access_tags` inheritance is performed for it.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-causes-target-out [IN] OBSERVATION
 Adding a challenge node to a target's `outlist` drives the target (and its dependents) to OUT (`test_challenge_cascades`).
 - Source: summaries/2026/11/30/topic-doyle-1979-paper.md
@@ -5375,6 +5548,10 @@ If the target node was already OUT before the challenge, the changed list in the
 `challenge`'s `changed` list may be empty if the target was already OUT, so callers cannot assume the target appears in it.
 - Source: summaries/2026/11/30/reasons-api-challenge.md
 
+### challenge-converts-premise-target-to-justified [IN] OBSERVATION
+If the target has no justifications, `challenge` appends a synthetic `SL` justification with empty antecedents and the challenge in its outlist, removing the target from `trace_assumptions` leaf sets.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-converts-premises-to-justified [IN] OBSERVATION
 When a premise (node with no justifications) is challenged, it is converted to a justified node with an SL justification containing empty antecedents and the challenge in the outlist.
 - Source: entries/2026/04/23/reasons_lib-network-challenge.md
@@ -5386,6 +5563,14 @@ When a premise (node with no justifications) is challenged, it is converted to a
 ### challenge-creates-counter-node [IN] OBSERVATION
 `Network.challenge(target, reason)` creates a `challenge-<target>` node with `truth_value == IN` and retracts the target, cascading to dependents.
 - Source: summaries/2026/11/21/topic-non-monotonic-justification-semantics.md
+
+### challenge-creates-in-node-and-outlist-gate [IN] OBSERVATION
+`Network.challenge` creates an `IN` challenge premise and adds the challenge ID to the target’s outlist mechanism, making the target `OUT` until the challenge is retracted or defended.
+- Source: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
+
+### challenge-creates-in-premise-by-default [IN] OBSERVATION
+The challenge node is constructed as a justification-less premise and relies on `Node`'s default `truth_value=="IN"`; it is logged with `"IN"` immediately.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
 
 ### challenge-creates-named-first-class-node [IN] OBSERVATION
 `Network.challenge(target, reason)` creates an IN node with default ID `challenge-<target>`, metadata `challenge_target`, and `-2`/`-3` suffixes for repeated challenges.
@@ -5415,9 +5600,17 @@ The `challenge` function has no `try`/`except` and explicitly raises `KeyError` 
 When `Network.challenge` raises, `_with_network.__exit__` skips `save`, `publish`, and cache-update, leaving the on-disk network unchanged.
 - Source: summaries/2026/11/30/reasons-api-challenge.md
 
+### challenge-enables-outlist-defeat [IN] OBSERVATION
+A challenge node is appended to every existing justification's outlist on the target, causing the target to go `OUT` whenever the challenge is `IN`.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-encloses-lines-582-and-599 [IN] OBSERVATION
 Both line 582 and line 599 are inside the `challenge` function in `reasons/network.py`.
 - Source: summaries/2026/12/02/topic-import-agent-callers.md
+
+### challenge-generates-suffixed-ids [IN] OBSERVATION
+Auto-generated challenge IDs follow `challenge-{target_id}`, then `challenge-{target_id}-2`, `-3`, … on collisions; explicit IDs must be unique or `ValueError` is raised.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
 
 ### challenge-grep-contradiction-indicates-tool-defect [IN] OBSERVATION
 The escaped pattern `challenge\(` returned 0 while the symbol lookup found 1, so the escaped grep result is unreliable, not the file.
@@ -5463,6 +5656,10 @@ The challenge mechanism creates a new premise node and adds it to the target's o
 Challenge is encoded as an `SL` justification with empty antecedents and an outlist containing the challenge node ID, so it defeats the target only while the challenge is IN.
 - Source: summaries/2026/12/03/topic-justification-validity-rules.md
 
+### challenge-manually-maintains-reverse-dependents-index [IN] OBSERVATION
+`Network.challenge` explicitly adds `target_id` to the challenge node’s `dependents` set to maintain the reverse-index invariant.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-metadata-is-bidirectional [IN] OBSERVATION
 A challenge node stores `metadata["challenge_target"]`, and the target node’s `metadata["challenges"]` list contains the challenge ID.
 - Source: summaries/2026/11/24/topic-doyle-1979-truth-maintenance-system.md
@@ -5495,6 +5692,10 @@ The challenge node stores {"challenge_target": target_id} in its metadata field 
 In the 58 of 59 lines read from `reasons/__init__.py`, only `Justification`, `Node`, and `Nogood` are declared; `challenge` is not re-exported at package level.
 - Source: summaries/2026/11/30/topic-callers-of-challenge.md
 
+### challenge-on-premise-converts-it-to-justified-node [IN] OBSERVATION
+Challenging a premise adds a synthetic `SL` justification to that target, so the target no longer behaves as a premise in `trace_assumptions`.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-premise-starts-in-and-defeats-target [IN] OBSERVATION
 A challenge creates a new premise node that starts IN, and adding it to the target's outlist makes the target go OUT until defended.
 - Source: /home/forge/workspace/entries/2026/04/23/topic-outlist-semantics.md
@@ -5511,6 +5712,10 @@ Pubsub events fire only on a successful write with subscribers registered; the `
 `Network.challenge` raises `KeyError` when the target node does not exist, as asserted by `test_challenge_nonexistent_raises`.
 - Source: summaries/2026/11/30/topic-doyle-1979-paper.md
 
+### challenge-recomputes-target-and-returns-changed-list [IN] OBSERVATION
+`Network.challenge` recomputes the target’s truth value, propagates changes, and returns a dict containing `challenge_id`, `target_id`, and `changed`.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
+
 ### challenge-records-target-and-back-reference [IN] OBSERVATION
 Challenge creation records `challenge_target` on the challenge node and back-references the challenge in the target node's metadata under `challenges`.
 - Source: summaries/2026/11/20/topic-doyle-section-6-tms.md
@@ -5522,6 +5727,10 @@ After a challenge, the challenge node's dependents set includes the target_id so
 ### challenge-requires-existing-target [IN] OBSERVATION
 `Network.challenge` raises `KeyError` for a nonexistent target (`test_challenge_nonexistent_raises`).
 - Source: summaries/2026/11/30/topic-doyle-1979-paper.md
+
+### challenge-requires-existing-target-and-unique-explicit-id [IN] OBSERVATION
+`Network.challenge` raises `KeyError` if the target is missing and `ValueError` if an explicitly supplied `challenge_id` already exists.
+- Source: summaries/2026/12/07/reasons-network-challenge.md
 
 ### challenge-requires-outlist-defeat [IN] OBSERVATION
 Because a challenge places the target OUT while `challenge-<target>` is IN, the dialectical mechanism must be lowering challenges into the SL/outlist defeat layer described in `README.md:15`.
@@ -5983,6 +6192,10 @@ The changelog uses only `Added`, `Fixed`, and `Changed` change categories, with 
 `CHANGELOG.md` has no entries for releases between its latest documented version and the version declared in `pyproject.toml`, so it is stale relative to packaging metadata.
 - Source: summaries/2026/12/06/topic-reasons-rename-history.md
 
+### char-count-enables-o-1-current-tokens [IN] OBSERVATION
+`_char_count` (`reasons/compact.py:66-71`) is incremented per appended line so `_current_tokens()` at line 74 returns `max(1, _char_count // 4)` without re-joining `lines`.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
+
 ### chars-over-four-undercounts-urls-by-three-to-four-times [IN] OBSERVATION
 The quantified 3-4x undercount for URLs is an illustrative estimate, not a measured codebase invariant or enforced behavior.
 - Source: summaries/2026/11/24/topic-bpe-tokenization.md
@@ -6360,6 +6573,13 @@ check_stale categorizes results as content_changed when the hash differs and sou
 `check_stale` classifies source drift into `content_changed`, `truncated_hash`, or `source_deleted`.
 - Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
 
+### check-stale-cli-reports-moved-and-lines-hash-state [IN] OBSERVATION
+reasons check-stale prints MOVED entries separately from STALE, reports lines_backfilled and lines_unhashed counts, and exits 0 when only moved nodes exist (exit 1 only for genuinely stale nodes). api.check_stale returns additional moved, lines_unhashed, and lines_backfilled keys alongside the existing stale, checked, stale_count, upgraded, and sha_bumped keys.
+
+### check-stale-collapses-diff-and-error-exit-status [IN] OBSERVATION
+`reasons/check_stale.py` branches on `result.returncode != 0`, so it does not distinguish a real difference (`1`) from a Git error (`>1`) at that check.
+- Source: summaries/2026/12/07/topic-git-diff-quiet-exit-status.md
+
 ### check-stale-commits-upgrades [IN] OBSERVATION
 When upgrades are queued, the method issues `UPDATE rms_nodes SET source_hash = ...` and calls `self.conn.commit()` before returning.
 - Source: summaries/2026/11/27/reasons-pg-check_stale.md
@@ -6480,21 +6700,17 @@ The provided grep results show no `urlsplit`, `urlparse`, or `unquote` usage in 
 `reasons/check_stale.py` stores the full SHA-256 of the source file's raw bytes as the freshness hash.
 - Source: summaries/2026/12/04/topic-proposed-entries-hash-semantics.md
 
-### check-stale-implements-mechanical-source-change-detection [IN] OBSERVATION
-`check_stale.check_stale` compares stored `source_hash` against `hash_file`’s SHA-256 of the current source.
-- Source: summaries/2026/12/02/topic-source-divergence-verification.md
-
 ### check-stale-imports-network-with-relative-import [IN] OBSERVATION
 `reasons/check_stale.py` imports `Network` using the package-relative form `from .network import Network`.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
 
+### check-stale-invokes-git-diff-quiet-as-argv-list [IN] OBSERVATION
+`reasons/check_stale.py` invokes `git diff --quiet` as separate argv tokens rather than as a single shell string.
+- Source: summaries/2026/12/07/topic-git-diff-quiet-exit-status.md
+
 ### check-stale-invokes-git-diff-u0 [IN] OBSERVATION
 `check_stale`'s line-change probe runs `git diff -U0 <since_sha> -- <file>` to compute old-line changed ranges.
 - Source: summaries/2026/12/03/topic-git-diff-U0-generation.md
-
-### check-stale-is-read-only [IN] OBSERVATION
-`check_stale` never mutates the network; it returns a list of stale-node dicts and leaves all nodes unchanged — staleness detection is separated from staleness resolution.
-- Source: entries/2026/04/23/reasons_lib-check_stale-check_stale.md
 
 ### check-stale-iterates-sorted-node-ids [IN] OBSERVATION
 Both check_stale and hash_sources iterate sorted(network.nodes.items()) to guarantee deterministic output ordering for stable diffs in exported belief files
@@ -6511,6 +6727,10 @@ Multiple nodes referencing the same deleted source file each produce their own i
 ### check-stale-mutates-in-place-caller-persists [IN] OBSERVATION
 `check_stale`, `hash_sources`, and all `pin_*` functions mutate `Node.source_hash` and/or `Node.metadata` in place; callers are responsible for saving the network.
 - Source: summaries/2026/11/19/reasons-check_stale.md
+
+### check-stale-mutates-metadata-for-lines-hash [IN] OBSERVATION
+check_stale may mutate node metadata during staleness detection: it stores pinned_lines_hash, bumps pinned_sha, and updates source_hash via store_source_hashes. It does not persist changes to disk itself — the caller saves the network.
+- Source: entries/2026/04/23/reasons_lib-check_stale-check_stale.md
 
 ### check-stale-mutates-network-in-place [IN] OBSERVATION
 `check_stale`, `hash_sources`, and all `pin_*` functions write to `node.source_hash` / `node.metadata` directly; the caller must persist the network.
@@ -6560,8 +6780,8 @@ When pinned lines are unchanged, `check_stale` continues without emitting a stal
 `check_stale` and `pin_sources` skip any node whose `truth_value` is not `"IN"`.
 - Source: summaries/2026/11/19/reasons-check_stale.md
 
-### check-stale-produces-tuple [IN] OBSERVATION
-`reasons/check_stale.py:check_stale` returns `(stale_results, upgraded_count, sha_bumped_count)` and only examines nodes with `truth_value == "IN"`, `source`, and `source_hash` set.
+### check-stale-produces-tuple-with-moved-entries [IN] OBSERVATION
+check_stale.py:check_stale returns (results, upgraded_count, sha_bumped_count) and only examines nodes with truth_value == 'IN', source, and source_hash set; results may include lines_moved entries (reason 'lines_moved') which are not stale.
 - Source: summaries/2026/12/02/topic-audit-implementation-location.md
 
 ### check-stale-propagates-errors-without-catch [IN] OBSERVATION
@@ -6736,6 +6956,10 @@ No `urlsplit`, `urlparse`, or `unquote` usage is observed in `check_stale`.
 Duplicate of the accepted belief `check-stale-invokes-git-diff-u0`.
 - Source: summaries/2026/12/03/topic-git-diff-zero-count-semantics.md
 
+### check-stale-uses-file-and-line-level-hashing [IN] OBSERVATION
+check_stale compares stored source_hash against the current file's SHA-256 for whole-file staleness, and for nodes pinned to lines compares pinned_lines_hash against the hash of those specific lines via locate_pinned_lines.
+- Source: summaries/2026/12/02/topic-source-divergence-verification.md
+
 ### check-stale-uses-git-diff-quiet-for-file-changes [IN] OBSERVATION
 `reasons/check_stale.py:file_changed_since` runs `git diff --quiet HEAD -- <file>` and returns `True` on non-zero exit.
 - Source: summaries/2026/12/04/topic-gitportable-vs-porcelain.md
@@ -6800,6 +7024,10 @@ Searches for `chunks` in `reasons/`, `reasons/lib/`, and `scripts/` each returne
 Neither the SQLite storage schema nor the PostgreSQL schema defines `chunks` or `chunks_fts`, so normal persistence initialization cannot create the RAG index.
 - Source: summaries/2026/12/01/topic-chunks-ingest-pipeline.md
 
+### chunks-cluster-column-populated-externally [IN] OBSERVATION
+The `chunks` table exposes a `cluster` column (`reasons/ask.py:239`) whose writer is not in `reasons/cluster.py`.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
+
 ### chunks-db-is-separate-from-network-db [IN] OBSERVATION
 FTS chunk search opens its own `sources_db` SQLite file, distinct from the belief-network database that stores `node_id` values.
 - Source: summaries/2026/11/25/topic-chunks-to-premises-link.md
@@ -6832,6 +7060,10 @@ No `CREATE TRIGGER` or `TRIGGER` matches exist in the observed codebase.
 Only the `text` column is indexed by `chunks_fts`; `filename`, `section`, and `cluster` are read from `chunks` through the join.
 - Source: summaries/2026/11/25/topic-fts5-schema-and-rank.md
 
+### chunks-fts-is-external-content [IN] OBSERVATION
+The test fixtures (`tests/test_search_sources.py:23`, and four sites in `tests/test_ask.py`) declare `chunks_fts` with `content=chunks, content_rowid=id`, so only the `text` column is indexed and only one weight is meaningful.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
+
 ### chunks-fts-is-external-content-fts5-over-chunks [IN] OBSERVATION
 Every fixture (`tests/test_ask.py:365,620,732,785`; `tests/test_report_belief.py:172`; `tests/test_search_sources.py:23`) declares `CREATE VIRTUAL TABLE chunks_fts USING fts5(text, content=chunks, content_rowid=id)`, making `chunks` the content table and `chunks.id` the rowid mapping.
 - Source: summaries/2026/11/29/topic-sources-db-ingestion.md
@@ -6855,6 +7087,10 @@ The observed `chunks_fts` definitions use FTS5 with `content=chunks`, so it is a
 ### chunks-fts-matches-only-text-not-payload-columns [IN] OBSERVATION
 `chunks_fts` indexes only the `text` column; `cluster`, `filename`, and `section` are payload columns read from `chunks`, not `MATCH`-searchable fields.
 - Source: summaries/2026/11/24/topic-chunks-fts-schema.md
+
+### chunks-fts-populated-by-rebuild-not-triggers [IN] OBSERVATION
+In the observed tests, the only population mechanism used alongside a fresh schema is `INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')` (`tests/test_ask.py:367, 622, 734, 787`), and `CREATE TRIGGER` has zero matches repo-wide.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
 
 ### chunks-fts-production-ddl-missing [IN] OBSERVATION
 No production DDL or migration in the observed files defines `chunks` or `chunks_fts`; their only observed definitions are in tests.
@@ -6907,6 +7143,10 @@ The `chunks_fts` fixtures in `tests/test_ask.py`, `tests/test_report_belief.py`,
 ### chunks-fts-uses-rebuild-command-in-tests [IN] OBSERVATION
 Test fixtures that insert into `chunks` follow up with `INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')`
 - Source: summaries/2026/11/21/topic-source-chunk-indexing-pipeline.md
+
+### chunks-fts-writer-absent-from-production [IN] OBSERVATION
+No module under `reasons/` contains `INSERT INTO chunks`, `INSERT INTO chunks_fts(...) VALUES('rebuild')`, or `CREATE TRIGGER`; those patterns appear only in `tests/test_ask.py`, `tests/test_search_sources.py`, and `tests/test_report_belief.py`.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
 
 ### chunks-population-not-in-observed-production [IN] OBSERVATION
 The provided search results contain no production `INSERT`, `CREATE`, or `rebuild` statements for `chunks` or `chunks_fts`; all such statements appear in tests.
@@ -7172,6 +7412,10 @@ The `.strip().lower()` normalization in `classify_defeat_reason` is outside the 
 Both exact-match and substring-match operate on `result.strip().lower()`, so model output in any case is accepted if it contains a canonical slug.
 - Source: summaries/2026/11/20/reasons-review-classify_defeat_reason.md
 
+### classify-defeat-reason-produces-defeat-reason-type [IN] OBSERVATION
+`classify_defeat_reason` returns one of `DEFEAT_REASON_TYPES` or an empty string on failure.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
+
 ### classify-defeat-reason-prompt-definition-location [IN] OBSERVATION
 `CLASSIFY_DEFEAT_REASON_PROMPT` is defined in `reasons/review.py:95`.
 - Source: summaries/2026/11/24/topic-defeat-reason-type-taxonomy.md
@@ -7179,6 +7423,10 @@ Both exact-match and substring-match operate on `result.strip().lower()`, so mod
 ### classify-defeat-reason-prompt-is-a-format-template [IN] OBSERVATION
 `CLASSIFY_DEFEAT_REASON_PROMPT` is used with `.format(...)` at `reasons/review.py:120`, so it is a template rather than a fully rendered prompt.
 - Source: summaries/2026/11/29/topic-prompt-list-sync-test.md
+
+### classify-defeat-reason-prompt-is-formatted-template [IN] OBSERVATION
+`CLASSIFY_DEFEAT_REASON_PROMPT` is used with `.format(...)` in `reasons/review.py`, so allowed types can be injected through a placeholder instead of hand-copied.
+- Source: summaries/2026/12/07/topic-prompt-generation-vs-prompt-assertion.md
 
 ### classify-defeat-reason-prompt-single-use-site [IN] OBSERVATION
 `CLASSIFY_DEFEAT_REASON_PROMPT` is formatted only in the observed `classify_defeat_reason` call site.
@@ -7191,6 +7439,10 @@ Both exact-match and substring-match operate on `result.strip().lower()`, so mod
 ### classify-defeat-reason-returns-empty-on-unrecognized [IN] OBSERVATION
 `classify_defeat_reason` returns `""` when the LLM output is unrecognized or errors.
 - Source: summaries/2026/11/24/topic-defeater-taxonomy.md
+
+### classify-defeat-reason-returns-type-or-empty [IN] OBSERVATION
+`classify_defeat_reason` returns a value from `DEFEAT_REASON_TYPES` or an empty string on failure.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
 
 ### classify-defeat-reason-types-dangling-defeats-node-is-silent [IN] OBSERVATION
 If a defeater's `defeats_node` points to a missing node, `classify_defeat_reason_types` passes an empty defeated text to the LLM and records no error for the dangling reference.
@@ -7215,6 +7467,10 @@ The observed classification flow only reads `defeater_type` for filtering and wr
 ### classify-defeat-reason-types-dry-run-writes-nothing [IN] OBSERVATION
 With `dry_run=True`, classifications appear in the result but the defeater's `metadata["defeat_reason_type"]` remains absent (`test_dry_run_classifies_without_writing`)
 - Source: summaries/2026/11/19/topic-truth-maintenance-structured-defeaters.md
+
+### classify-defeat-reason-types-empty-result-is-error [IN] OBSERVATION
+`classify_defeat_reason_types` treats an empty classifier result as an error rather than a successful classification.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
 
 ### classify-defeat-reason-types-filters-by-exact-defeater-type [IN] OBSERVATION
 `classify_defeat_reason_types` skips nodes whose metadata `defeater_type` does not exactly equal `defeater_type_filter` (`reasons/api.py:1760-1761`).
@@ -7252,9 +7508,17 @@ There is no try/except around `classify_defeat_reason`, so an LLM exception abor
 `classify_defeat_reason_types` only considers nodes with truthy `metadata["defeats_node"]`; plain beliefs and challengers without defeater metadata are silently ignored.
 - Source: summaries/2026/11/20/reasons-api-classify_defeat_reason_types.md
 
+### classify-defeat-reason-types-persists-metadata [IN] OBSERVATION
+`classify_defeat_reason_types` writes successful classifications into node metadata as `defeat_reason_type` when `dry_run=False`.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
+
 ### classify-defeat-reason-types-persists-one-set-metadata-per-node [IN] OBSERVATION
 When `dry_run=False`, `classify_defeat_reason_types` calls `set_metadata` once per classified node, causing a full load-mutate-save-publish cycle per classification rather than a batched write.
 - Source: summaries/2026/11/20/reasons-api-classify_defeat_reason_types.md
+
+### classify-defeat-reason-types-persists-successful-classification [IN] OBSERVATION
+The `classify_defeat_reason_types` batch wrapper writes successful classifications into node metadata under `defeat_reason_type` when `dry_run=False`.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
 
 ### classify-defeat-reason-types-requires-llm [IN] OBSERVATION
 It depends on `reasons.llm.shutil.which`/`subprocess.run`; classification failures land in `result["errors"]` and produce no metadata write.
@@ -7327,6 +7591,10 @@ The function directly indexes `result["classified"]`, `result["skipped"]`, and `
 ### classify-review-result-precedence-unverified [IN] OBSERVATION
 The body of `_classify_review_result` is absent from the observations, so the exact four-way branch order cannot be verified.
 - Source: summaries/2026/11/25/topic-_review_result-priority.md
+
+### claude-and-gemini-p-flags-have-different-semantics [IN] OBSERVATION
+Claude's `-p` (`--print`) and Gemini's `-p` (`--prompt`) share a flag name but require different call shapes; the empty-string hack only exists for Gemini.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
 
 ### claude-branch-collapses-cache-tokens-into-input-tokens [IN] OBSERVATION
 `cache_creation_input_tokens` and `cache_read_input_tokens` are added to `input_tokens`, so reported token breakdown does not distinguish cache hits from fresh input.
@@ -7725,6 +7993,10 @@ Every CLI handler threads args.db (defaulting to api.DEFAULT_DB) through to the 
 `reasons/cli.py:cmd_defeat_with_scope` exits with an error if either `scope_findings` is empty or `missing_property` is blank in the supplied JSON file.
 - Source: summaries/2026/12/01/topic-full-review-metadata-grep.md
 
+### cli-defeater-type-choices-are-four-values [IN] OBSERVATION
+The CLI `--type` argument restricts user-supplied defeater types to `invalid-inference`, `over-generalizes`, `duplicate-of`, and `superseded-by`.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
+
 ### cli-delegates-to-api [IN] OBSERVATION
 Every visible `cmd_*` in `reasons/cli.py` calls `api.<method>` (e.g. `api.init_db`, `api.add_node`, `api.retract_node`) and formats the returned dict; the module docstring on line 2 states this contract.
 - Source: summaries/2026/12/01/topic-boundary-refactor-design.md
@@ -7886,6 +8158,10 @@ The `export-markdown` CLI command (`reasons/cli.py:cmd_export_markdown`, line 10
 The CLI exposes namespace functionality through a `--namespace` option.
 - Source: summaries/2026/11/26/topic-namespace-any-mode-interaction.md
 
+### cli-exposes-retract-hint-premise-sets [IN] OBSERVATION
+`reasons/cli.py:131` and `reasons/cli.py:133` print `surviving_premises` and `all_premises` from a retraction hint.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### cli-flags-override-env-vars [IN] OBSERVATION
 `_backend_kwargs` gives precedence to CLI `--pg`/`--project-id` flags over `REASONS_PG_CONNINFO`/`REASONS_PROJECT_ID` environment variables when both are present
 - Source: entries/2026/05/11/tests-test_pg_dispatch.md
@@ -7909,6 +8185,10 @@ The CLI calls `format_cost_summary()` after the observed command executions.
 ### cli-getattr-reads-optional-argparse-fields [IN] OBSERVATION
 In `reasons/cli.py`, observed `getattr(args, ...)` calls read optional argparse namespace fields rather than dispatching to warning functions.
 - Source: summaries/2026/12/05/topic-warnings-aliases-and-indirect-use.md
+
+### cli-handler-falls-back-to-relevance [IN] OBSERVATION
+The CLI handler at `reasons/cli.py:1381` uses `getattr(args, "sort", "relevance")`, so a missing `args.sort` becomes relevance.
+- Source: summaries/2026/12/07/topic-sort-relevance-callers.md
 
 ### cli-handler-functions-consume-preparsed-args [IN] OBSERVATION
 `reasons/cli.py` command handlers are `cmd_*` functions that read already-parsed attributes from `args` via `getattr`; they do not define argparse arguments themselves.
@@ -8106,6 +8386,10 @@ Commands supporting `--json`, such as `stats --json` and `sync-status --json`, e
 CLI JSON report paths are constructed as `report_dir / f"...json"` in `reasons/cli.py` at lines 1722, 2511, 2739, 2851, and 2940.
 - Source: summaries/2026/12/04/topic-alternate-directory-identifiers.md
 
+### cli-lacks-outer-deadline-imports [IN] OBSERVATION
+`reasons/cli.py` does not import `signal`, `asyncio`, `concurrent.futures`, or `subprocess`, so it has no in-module mechanism for an outer wall-clock deadline.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
+
 ### cli-layer-owns-default-output-path [IN] OBSERVATION
 Any default output path (for `reasons.db`, `beliefs.md`, proposal files) must be decided by the CLI wiring, which is absent from the observations.
 - Source: summaries/2026/12/04/topic-output-path-contract.md
@@ -8121,6 +8405,10 @@ Any default output path (for `reasons.db`, `beliefs.md`, proposal files) must be
 ### cli-log-display-requires-four-fields [IN] OBSERVATION
 `reasons/cli.py:872` formats `entry["timestamp"]`, `entry["action"]`, `entry["target"]`, and `entry["value"]` for log entries.
 - Source: summaries/2026/11/24/topic-dangling-dependents-log-schema.md
+
+### cli-machine-readable-output-is-per-subcommand [IN] OBSERVATION
+The CLI has no global `--json` flag; instead, JSON output is opt-in per subcommand via `--json` (cli.py:3386, 3886, 3935) or `--format json` (cli.py:3734, 3776, 3806, 3831, 3861, 4055).
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
 
 ### cli-main-command-dispatch-claim [IN] OBSERVATION
 The scan says `cli.main` “likely” dispatches commands, which is exploratory speculation rather than a factual claim from code exploration.
@@ -8202,6 +8490,10 @@ _parse_visible_to returns None rather than an empty list when --visible-to is ab
 Duplicate of the existing `command-dispatch-uses-parallel-dict` belief.
 - Source: summaries/2026/11/21/topic-cli-grammar-dispatch-parity.md
 
+### cli-parser-default-sort-is-relevance [IN] OBSERVATION
+The CLI argument at `reasons/cli.py:3778` defaults `--sort` to `"relevance"` with choices relevance/newest/oldest.
+- Source: summaries/2026/12/07/topic-sort-relevance-callers.md
+
 ### cli-parser-includes-cache-tokens-in-input [IN] OBSERVATION
 `_parse_cli_json` at `reasons/llm.py:150` counts `cache_creation_input_tokens` and `cache_read_input_tokens` as part of `input_tokens`, establishing the reconciliation convention the API path must match.
 - Source: summaries/2026/12/03/topic-langchain-usage-metadata.md
@@ -8243,6 +8535,10 @@ Several commands (`derive`, `deduplicate`, `contradictions`) follow a three-phas
 CLI handlers catch `PermissionError` and print an `Access denied: {e}` message to stderr.
 - Source: summaries/2026/11/20/topic-cli-access-control.md
 
+### cli-prints-retraction-hint-premise-sets [IN] OBSERVATION
+The CLI prints both `surviving_premises` and `all_premises` from a retraction hint.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### cli-produces-error-messages-on-stderr [IN] OBSERVATION
 All error paths in `reasons/cli.py` write `f"Error: {e}"` to `file=sys.stderr` and exit with code 1, matching `assert "Error" in err` in CLI tests.
 - Source: summaries/2026/11/25/topic-partial-failure-handling.md
@@ -8254,6 +8550,10 @@ All error paths in `reasons/cli.py` write `f"Error: {e}"` to `file=sys.stderr` a
 ### cli-propose-update-routes-through-api-propose-update [IN] OBSERVATION
 The `propose-update` CLI handler does not call the library `propose_updates` directly; it calls `api.propose_update`.
 - Source: summaries/2026/11/22/topic-propose-update-cli-entrypoint.md
+
+### cli-provider-token-accounting-includes-cache-token-counters [IN] OBSERVATION
+The CLI provider-token path adds `cache_creation_input_tokens` and `cache_read_input_tokens` into input-token accounting.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
 
 ### cli-provides-machine-orchestratable-interface [IN] DERIVED
 The CLI provides a machine-orchestratable interface contract: binary exit codes (0/1 only) enable trivial status detection, stdout/stderr stream separation allows programmatic parsing of data vs. diagnostics, and the pure-formatter design (no business logic in the CLI layer) guarantees that output structure is stable and predictable for automated consumers.
@@ -8283,6 +8583,10 @@ The `status`, `show`, `explain`, `trace`, and `trace-access-tags` CLI commands e
 ### cli-reasons-console-script [IN] OBSERVATION
 The `reasons` command is registered as a console script entry point (`reasons = reasons_lib.cli:main`) in pyproject.toml
 - Source: /home/forge/workspace/entries/2026/05/08/reasons_lib-cli.md
+
+### cli-regex-flag-passes-to-api-search [IN] OBSERVATION
+The CLI `--regex` flag is read from `args.regex` and forwarded as `regex=regex` into the API search call.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
 
 ### cli-registered-as-reasons [IN] OBSERVATION
 The CLI entry point is registered as the 'reasons' command via the [project.scripts] section in pyproject.toml; no other module in the codebase imports cli.py
@@ -8474,6 +8778,10 @@ The summary line at `reasons/cli.py:2317` appends `{result['total_nodes']} nodes
 0.18.0 documents 63 CLI tests covering 27 commands, establishing `reasons/cli.py` as the authoritative command list.
 - Source: summaries/2026/11/23/CHANGELOG.md
 
+### cli-surfaces-rag-fts-path-without-writing [IN] OBSERVATION
+`reasons/cli.py:3816`, `:3828`, `:3904` expose the `rag_fts.db` path only as argument help text for read commands; no corresponding write command or ingestion subcommand is present in the observations.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
+
 ### cli-test-suite-is-absent-from-project-structure-test-list [IN] OBSERVATION
 CHANGELOG references a 63-test CLI suite, but `tests/test_cli.py` is not among the test files listed in CLAUDE.md’s Project Structure.
 - Source: summaries/2026/11/24/topic-claude-md-drift-audit.md
@@ -8490,8 +8798,8 @@ Covered by existing `each-cli-test-creates-isolated-db`.
 CLI integration tests populate the database by sequentially calling run_cli('add', ...) rather than direct storage manipulation, exercising the same code path users experience
 - Source: /home/forge/workspace/entries/2026/05/08/tests-test_cli.md
 
-### cli-tests-cover-commands-readme-omits [IN] OBSERVATION
-`tests/test_cli.py` exercises `what-if`, `supersede`, `check-integrity`, `backfill-hashes`, `convert-to-premise`, `add-repo`/`repos`, `import-json`, `summarize`, `import-agent`/`sync-agent`/`namespaces`, `deduplicate`, `derive`, `accept`, `lookup`, `trace-access-tags`, the full `propose-*`/`accept-proposal`/`reject-proposal`/`withdraw-proposal`/`propose-nogood`/`propose-update` family, and `--format names-only`, none of which appear in `README.md`.
+### cli-tests-cover-commands-readme-omits-post-343 [IN] OBSERVATION
+`tests/test_cli.py` exercises `what-if`, `supersede`, `check-integrity`, `backfill-hashes`, `convert-to-premise`, `add-repo`/`repos`, `import-json`, `summarize`, `import-agent`/`sync-agent`/`namespaces`, `deduplicate`, `derive`, `accept`, `trace-access-tags`, the full `propose-*`/`accept-proposal`/`reject-proposal`/`withdraw-proposal`/`propose-nogood`/`propose-update` family, and `--format names-only`, none of which appear in `README.md`. After PR #343, `lookup` is now documented in README and is no longer omitted.
 - Source: summaries/2026/11/21/topic-readme-code-drift-audit.md
 
 ### cli-tests-exercise-commands-through-main [IN] OBSERVATION
@@ -8565,6 +8873,10 @@ CLI handlers print `Access denied: {e}` to stderr when a permission failure esca
 ### cli-treats-idempotent-noop-as-success [IN] OBSERVATION
 `cmd_retract` prints `"<id> is already OUT"` and exits 0 when `result["changed"]` is falsy, and `test_retract_already_out`/`test_assert_already_in` in `tests/test_cli.py` assert exit code 0.
 - Source: summaries/2026/11/25/topic-partial-failure-handling.md
+
+### cli-type-choices-constrain-user-supplied-defeater-types [IN] OBSERVATION
+The CLI `--type` argument is restricted to `invalid-inference`, `over-generalizes`, `duplicate-of`, and `superseded-by`.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
 
 ### cli-update-errors-without-text-or-source [IN] OBSERVATION
 The CLI `update` command returns an error when neither a text nor a source flag is provided.
@@ -8653,6 +8965,10 @@ The `--version` value comes from `importlib.metadata.version("ftl-reasons")` at 
 ### cli-visible-to-flag-maps-to-api-visible-to [IN] OBSERVATION
 The `check-quotes --visible-to` CLI option forwards its values to `api.check_quotes(visible_to=...)`, and an inaccessible `--node` yields exit code 1 with an error message on stderr.
 - Source: summaries/2026/12/06/diff-ef34ec54-tests-test_check_quotes.md
+
+### cli-visible-to-flows-through-parse-visible-to [IN] OBSERVATION
+Every confirmed command (`search`, `lookup`, `export`, `compact`, `trace-access-tags`) forwards `visible_to=_parse_visible_to(args)` into its `api.*` call; there is no additional filtering between the CLI and `reasons.api`.
+- Source: summaries/2026/12/07/topic-visible-to-flag-coverage.md
 
 ### cli-what-if-command-maps-to-cmd-what-if [IN] OBSERVATION
 The CLI registers the hyphenated command `"what-if"` to `cmd_what_if`, which calls the public API and prints through `_print_what_if_results`.
@@ -8746,10 +9062,6 @@ For owned `autocommit=False` connections, closing without a preceding `commit()`
 ### close-without-commit-rolls-back-owned-open-transactions [IN] OBSERVATION
 For owned `autocommit=False` connections, `close()` without a preceding `commit()` discards uncommitted work (the psycopg close-without-commit behavior).
 - Source: summaries/2026/12/01/topic-psycopg-v3-transaction-semantics.md
-
-### closed-loop-is-origin-agnostic [IN] DERIVED
-The minimality-sustained closed maintenance loop operates identically across all belief origins — external beliefs achieve full integration parity within the same forward-computation and backward-revision cycle as internally-derived beliefs, making the maintenance loop source-agnostic.
-- Depends on: minimality-sustains-closed-loop-maintenance, external-beliefs-achieve-integration-parity, minimality-sustains-supported-closed-loop-maintenance
 
 ### closes-16-not-found-in-markdown [IN] OBSERVATION
 Searching markdown for `Closes #16` returns zero matches in the observations.
@@ -8943,6 +9255,10 @@ Covered by existing `cluster-cache-no-recompute`.
 `ClusterCache.embed` invalidates cached embeddings when belief text changes by keying entries on `(node_id, sha256(text)[:16])`.
 - Source: summaries/2026/11/19/reasons-cluster.md
 
+### cluster-cache-keys-use-truncated-sha256 [IN] OBSERVATION
+`reasons/cluster.py` imports `sha256` and builds cache keys from truncated SHA-256 hex digests.
+- Source: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+
 ### cluster-cache-loads-sentence-transformer-in-init [IN] OBSERVATION
 `ClusterCache.__init__` loads a `SentenceTransformer` and owns `self._cache`, so re-instantiating it discards cached embeddings and reloads the model.
 - Source: summaries/2026/11/30/topic-exhaust-mode-cache-lifecycle.md
@@ -8974,6 +9290,10 @@ When a clustering helper receives `cluster_cache=None`, it constructs a new `Clu
 ### cluster-cache-uses-text-hash-not-mtime [IN] OBSERVATION
 `ClusterCache.embed` keys embeddings on `(node_id, sha256(text)[:16])`, so text changes force re-embedding but stale text is reused silently.
 - Source: summaries/2026/11/26/topic-network-cache-invalidation.md
+
+### cluster-count-coupled-to-sampling-budget [IN] OBSERVATION
+`cluster_beliefs` and `cluster_beliefs_intra` pass `max_k=min(budget // 3, 20)` into `_auto_k`, coupling the sampling budget to the cluster-count ceiling.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
 
 ### cluster-count-heuristic-avoids-elbow-silhouette [IN] OBSERVATION
 Clustering uses KMeans with a count heuristic; no elbow or silhouette logic is implemented.
@@ -9115,6 +9435,10 @@ The final cluster count `k` is clamped to `[1, len(beliefs)]` so KMeans never re
 `reasons/cluster.py` lines 58, 67, and 73 build 16-hex keys as `sha256(text)[:16]` for in-memory clustering, not persisted entry identities.
 - Source: summaries/2026/12/04/topic-proposed-entries-hash-semantics.md
 
+### cluster-kmeans-uses-n-init-10-and-seed [IN] OBSERVATION
+All `KMeans` constructions in `reasons/cluster.py` use `n_init=10` and pass `random_state=seed`.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+
 ### cluster-kmeans-uses-seeded-n-init-10 [IN] OBSERVATION
 All observed KMeans call sites use `KMeans(n_clusters=k, random_state=seed, n_init=10)`.
 - Source: summaries/2026/11/29/topic-elbow-silhouette-evaluation.md
@@ -9187,9 +9511,17 @@ Every public clustering function calls `_require_cluster_deps()` before its fast
 All public clustering functions call `_require_cluster_deps()` before their small-input fast paths, so missing optional dependencies raise `ImportError` even when clustering would be skipped.
 - Source: summaries/2026/11/19/reasons-cluster.md
 
+### cluster-py-clusters-beliefs-not-chunks [IN] OBSERVATION
+All observed `KMeans` and `embed` calls in `reasons/cluster.py` operate on belief dicts rather than chunk texts.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
+
 ### cluster-py-clusters-beliefs-not-source-chunks [IN] OBSERVATION
 `reasons/cluster.py:90` (`cluster_beliefs`) and `:169` (`cluster_beliefs_intra`) embed and cluster `beliefs` dicts keyed by `node_id`, never rows from `chunks`.
 - Source: summaries/2026/11/29/topic-sources-db-ingestion.md
+
+### cluster-py-has-no-chunk-code [IN] OBSERVATION
+All `KMeans` and `embed` calls in `reasons/cluster.py` (lines 43, 64, 118, 122, 174, 178, 233, 237) operate on belief dicts, not chunk texts.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
 
 ### cluster-remainder-favors-largest-clusters [IN] OBSERVATION
 When the sampling budget does not divide evenly across clusters, `cluster_beliefs` allocates remainder slots to the largest clusters first, sorted by descending size.
@@ -9287,6 +9619,10 @@ cluster.py uses the all-MiniLM-L6-v2 SentenceTransformer model by default for te
 `reasons/cluster.py` uses `sha256(text)[:16]` as an in-memory clustering/deduplication key, not as a persisted entry identity.
 - Source: summaries/2026/12/04/topic-proposed-entries-hash-semantics.md
 
+### clustercache-embed-requires-node-id [IN] OBSERVATION
+`ClusterCache.embed` caches by `(node_id, sha256(text)[:16])`, so chunks cannot be embedded through it without synthesized node IDs.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
+
 ### clustercache-importerror-conflates-missing-dependency-with-bug [IN] OBSERVATION
 The `ImportError` handler treats any import-time failure inside `.cluster` or `ClusterCache.__init__` as a missing optional dependency, so an internal import bug can be reported as a missing package.
 - Source: summaries/2026/11/22/reasons-cli-L1696.md
@@ -9302,6 +9638,10 @@ Any `ImportError` raised by the `.cluster` import or by `ClusterCache.__init__` 
 ### clustercache-non-importerror-propagates [IN] OBSERVATION
 `RuntimeError`, `OSError`, `ValueError`, and other non-`ImportError` exceptions from `ClusterCache(...)` are not caught by this handler and propagate as tracebacks.
 - Source: summaries/2026/11/22/reasons-cli-L1696.md
+
+### clustercache-requires-node-id [IN] OBSERVATION
+`ClusterCache.embed` (line 43) caches by `(node_id, sha256(text)[:16])`, so chunks cannot be embedded through it without synthesizing node ids.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
 
 ### cmd-add-catches-only-valueerror [IN] OBSERVATION
 `cmd_add` catches only `ValueError` from `api.add_node`; all other exception types propagate.
@@ -9383,6 +9723,26 @@ The command emits exactly two stdout lines reporting `Nodes updated: N` and `Jus
 The command calls `_require_sqlite` before any API work, so `--pg` or `REASONS_PG_CONNINFO` causes `sys.exit(1)` with a stderr message.
 - Source: summaries/2026/12/03/reasons-cli-cmd_backfill_hashes.md
 
+### cmd-build-wiki-prints-cost-to-stderr [IN] OBSERVATION
+When a model is used and `format_cost_summary()` returns a non-empty string, that line goes to stderr (not stdout), keeping the two success lines clean for piping.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
+### cmd-build-wiki-propagates-api-exceptions [IN] OBSERVATION
+`cmd_build_wiki` has no try/except around `api.build_wiki`, so file, LLM, or result-shape errors propagate to the CLI caller.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
+### cmd-build-wiki-requires-sqlite [IN] OBSERVATION
+`cmd_build_wiki` exits with status 1 when PostgreSQL mode is active, via `_require_sqlite(args, "build-wiki")`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
+### cmd-build-wiki-resets-cost-tracker-conditionally [IN] OBSERVATION
+`reset_cost_tracker()` is called only when `model` is non-empty, immediately before the API call.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
+### cmd-build-wiki-visible-to-parses-comma-string [IN] OBSERVATION
+`args.visible_to` is a comma-separated string parsed by `_parse_visible_to` into a list of stripped non-empty tags, or `None` when absent.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+
 ### cmd-check-quotes-catches-only-keyerror-valueerror [IN] OBSERVATION
 Outdated: the command now also catches `PermissionError`.
 - Source: summaries/2026/12/06/diff-ef34ec54-reasons-cli.md
@@ -9463,6 +9823,22 @@ cmd_propagate is the only CLI handler that directly instantiates Storage, loads 
 `cmd_propose_update` is the CLI handler registered in the dispatch table for the `propose-update` subcommand.
 - Source: summaries/2026/11/22/topic-propose-update-cli-entrypoint.md
 
+### cmd-retract-catches-only-keyerror [IN] OBSERVATION
+`cmd_retract` catches only `KeyError`; any `ValueError` or backend error raised by `api.retract_node` propagates uncaught to the CLI process.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
+
+### cmd-retract-conditionally-prints-restoration-hints [IN] OBSERVATION
+After a successful retraction, `cmd_retract` prints restoration hints only when `result.get("restoration_hints")` is truthy.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
+
+### cmd-retract-delegates-backend-selection [IN] OBSERVATION
+`cmd_retract` does not know whether it is talking to SQLite or Postgres; `_backend_kwargs` decides and may itself exit when `--pg` is passed without a domain id.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
+
+### cmd-retract-exits-with-code-1-on-missing-node [IN] OBSERVATION
+A `KeyError` from `api.retract_node` causes `cmd_retract` to print to stderr and terminate the process with exit code 1.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
+
 ### cmd-review-beliefs-bridges-scope-findings-to-defeat-with-scope [IN] OBSERVATION
 `cmd_review_beliefs` invokes `api.review_beliefs`, reads each result's `scope_findings`, and dispatches non-empty results to `defeat_with_scope`.
 - Source: summaries/2026/11/30/topic-review-entry-point.md
@@ -9471,8 +9847,8 @@ cmd_propagate is the only CLI handler that directly instantiates Storage, loads 
 `reasons/cli.py:2496` (`cmd_review_beliefs`) is the only non-test caller that both invokes `api.review_beliefs` (line 2547) and consumes `scope_findings` (lines 2633–2639).
 - Source: summaries/2026/11/30/topic-review-entry-point.md
 
-### cmd-search-delegates-to-api-search [IN] OBSERVATION
-`cmd_search` in the CLI is a thin wrapper that forwards `args.query` and `args.show_out` to `api.search`.
+### cmd-search-adds-out-hidden-tracking [IN] OBSERVATION
+cmd_search forwards args to api.search and also passes an out_hidden list, then calls _print_out_hidden() to emit a stderr hint about how many matching OUT nodes were left out.
 - Source: summaries/2026/11/26/topic-audit-tooling-search-scope.md
 
 ### cmd-search-sources-accepts-query-db-top-k-format [IN] OBSERVATION
@@ -9503,6 +9879,26 @@ On zero matches, `cmd_search_sources` prints `"No matching chunks found."` regar
 `cmd_search_sources` always returns `None`; all output is emitted through `print` to stdout.
 - Source: summaries/2026/11/21/reasons-cli-cmd_search_sources.md
 
+### cmd-set-metadata-catches-only-keyerror [IN] OBSERVATION
+`cmd_set_metadata` catches `KeyError` from `api.set_metadata` and converts it to stderr output plus `sys.exit(1)`, but other exceptions propagate.
+- Source: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+
+### cmd-set-metadata-passes-backend-kwargs [IN] OBSERVATION
+The command forwards `_backend_kwargs(args)` to `api.set_metadata`, so backend selection follows the global `--pg` / `--domain-id` and SQLite `--db` rules.
+- Source: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+
+### cmd-set-metadata-passes-value-as-string [IN] OBSERVATION
+The CLI parser defines `value` as a positional argument with no type conversion, so `api.set_metadata` receives the value as a string.
+- Source: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+
+### cmd-set-metadata-prints-api-return-values [IN] OBSERVATION
+The success confirmation uses `result['key']` and `result['node_id']` from the API result rather than the original CLI arguments.
+- Source: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+
+### cmd-set-metadata-returns-none-on-success [IN] OBSERVATION
+On success the handler has no explicit return value and prints `Set <key> on <node_id>` to stdout.
+- Source: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+
 ### cmd-show-assumes-metadata-is-a-dict [IN] OBSERVATION
 `cmd_show` assumes `node["metadata"]` is a dict (not `None`); calling `.get` on a `None` value would raise `AttributeError`.
 - Source: summaries/2026/11/22/reasons-cli-cmd_show.md
@@ -9526,6 +9922,26 @@ Timestamp display order is hard-coded to `created_at, updated_at, reviewed_at, v
 ### cmd-stats-delegates-to-api-get-stats [IN] OBSERVATION
 `cmd_stats` obtains all numeric fields from `api.get_stats(**_backend_kwargs(args))` rather than computing counts inside the CLI layer.
 - Source: summaries/2026/11/29/diff-2524d7e5-tests-test_cli.md
+
+### cmd-status-delegates-to-api-get-status [IN] OBSERVATION
+All querying, filtering, and pagination math is performed by `api.get_status`; `cmd_status` only formats the returned dict.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### cmd-status-has-no-exception-handler [IN] OBSERVATION
+Unlike sibling handlers such as `cmd_show`, `cmd_status` has no `try/except`, so any exception raised by `api.get_status` (including `PermissionError` from `visible_to`) propagates uncaught out of `main()`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### cmd-status-offset-does-not-trigger-listing [IN] OBSERVATION
+Passing `--offset` without `--all`, `--namespace`, `--status`, `--premises`, or `--limit` does not activate the node-listing branch, so no nodes are printed even though the API still applies the offset.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### cmd-status-summary-ignores-filters [IN] OBSERVATION
+The IN/OUT/premises/derived summary header reflects whole-network counts regardless of the `--status`, `--namespace`, or `--premises` filters; only the node listing is filter-scoped.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### cmd-status-writes-only-stdout [IN] OBSERVATION
+`cmd_status` performs no database writes, filesystem I/O, or state mutations; all output is via `print`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
 
 ### cmd-update-prevalidates-one-field [IN] OBSERVATION
 `cmd_update` validates that at least one of `--text`, `--source`, or `--source-url` is provided before calling the API.
@@ -9614,6 +10030,10 @@ A code-expert update run produced 242 new beliefs, bringing the total to 542, wi
 ### code-fences-are-literal-backtick-strings [IN] OBSERVATION
 Code fences are emitted and handled as literal `"```json"` / `"```"` strings across modules, and tests strip backticks explicitly.
 - Source: summaries/2026/11/29/topic-markdown-linkify-boundaries.md
+
+### code-fences-are-prompt-literal-not-stripped [IN] OBSERVATION
+```json fences in `propose_update.py`, `repair_premises.py`, `review.py`, and `verify.py` are authored prompt text, not a sanitization step on responses.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
 
 ### code-has-no-literal-reasons-lib-imports [IN] OBSERVATION
 The Python source grep for `reasons_lib` returns zero matches.
@@ -9819,6 +10239,10 @@ The public `compact()` API and the CLI `compact --budget` option both default to
 When compact() stops adding items because the budget would overflow, it appends a ... (N more omitted) sentinel and ends that section.
 - Source: /home/forge/workspace/entries/2026/04/29/reasons_lib-compact.md
 
+### compact-budget-accounting-uses-char-div-4-heuristic [IN] OBSERVATION
+Compact's current-token accounting uses the same `_char_count // 4` approximation for budget checks.
+- Source: summaries/2026/12/07/topic-names-only-900x-claim-provenance.md
+
 ### compact-budget-applies-to-all-output-sections [IN] OBSERVATION
 The compact output budget applies to nogoods, OUT, and IN sections using a running character counter.
 - Source: /home/forge/workspace/entries/2026/04/24/defect-resolution-clean-network.md
@@ -9847,6 +10271,10 @@ A 200-token budget test allows output below 250 estimated tokens and expects omi
 ### compact-budget-is-soft-and-post-budget-lines-can-exceed [IN] OBSERVATION
 The token budget is soft: omission lines, blank lines, hidden-summary lines, and the final footer are appended without budget checks, so the returned string can exceed `budget`.
 - Source: summaries/2026/11/24/reasons-compact-compact.md
+
+### compact-budget-is-token-budget-approximated-from-char-count [IN] OBSERVATION
+`compact` documents `budget` as a token budget using a `chars/4` BPE approximation and computes current tokens as `_char_count // 4`.
+- Source: summaries/2026/12/07/topic-names-only-900x-claim-provenance.md
 
 ### compact-budget-omits-entries-with-more-omitted-message [IN] OBSERVATION
 Each compact output section independently respects the token budget and emits a `more … omitted` message when entries are dropped.
@@ -9928,6 +10356,10 @@ Compact and export together form a bounded, faithful output pipeline: compact is
 ### compact-filtered-network-shares-node-references [IN] OBSERVATION
 `compact`'s filtered `Network` shares node objects with the cached network rather than deep-copying them, so mutating those nodes would corrupt the cache.
 - Source: summaries/2026/11/24/reasons-api-compact.md
+
+### compact-filters-nogoods-by-visible-node-ids [IN] OBSERVATION
+`compact` uses `visible_to` to filter nogoods based on visible node IDs.
+- Source: summaries/2026/12/07/topic-cli-visible-to-access-control.md
 
 ### compact-filters-nogoods-transitively [IN] OBSERVATION
 When filtering occurs, a `Nogood` is retained only if every node ID it references survives the filter.
@@ -10083,6 +10515,10 @@ The compact output is a faithful bounded projection of the belief network: it ne
 The final `Token count:` line is appended after budget enforcement and is not rechecked against `_over_budget`.
 - Source: summaries/2026/11/29/topic-context-window-safety.md
 
+### compact-over-budget-omission-uses-char-estimate [IN] OBSERVATION
+`_over_budget` in `reasons/compact.py` uses `estimate_tokens`, so chars/4 estimation bias directly controls which beliefs are omitted from compact summaries.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
+
 ### compact-prioritizes-nogoods-then-out-then-in [IN] OBSERVATION
 Sections are emitted in that order and share a single `budget`, so nogoods can exhaust the budget before OUT/IN appear.
 - Source: summaries/2026/11/19/reasons-compact.md
@@ -10106,6 +10542,10 @@ Compact output renders dependencies as `<- <antecedent-id>` and nodes with depen
 ### compact-renders-out-section-header-only-when-requested [IN] OBSERVATION
 `api.compact` emits the literal header `"OUT (retracted)"` if and only if `include_out=True`.
 - Source: summaries/2026/11/19/tests-test_hide_out.md
+
+### compact-reserves-footer-tokens-before-filling-content [IN] OBSERVATION
+The footer token estimate is precomputed and added to every over-budget check so the trailer cannot overflow the budget.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
 
 ### compact-resolves-db-lazily-via-get-db [IN] OBSERVATION
 The DB path is obtained from `_get_db()`, which caches `_db` at module scope on first use.
@@ -10183,6 +10623,10 @@ Summary nodes are emitted with a [summary] prefix and a '(covers N nodes)' suffi
 OUT nodes with `stale_reason` in their metadata include the reason string in the compact output.
 - Source: entries/2026/04/29/tests-test_compact.md
 
+### compact-tests-enforce-character-based-estimate [IN] OBSERVATION
+`tests/test_compact.py:TestEstimateTokens` asserts token estimates equal `len(text) // 4` and differ from word count.
+- Source: summaries/2026/12/07/topic-names-only-900x-claim-provenance.md
+
 ### compact-tests-lock-chars-over-four-estimator [IN] OBSERVATION
 `tests/test_compact.py` asserts `estimate_tokens(text) == len(text) // 4` and related exact outputs, so replacing the heuristic with a real tokenizer breaks tests.
 - Source: summaries/2026/11/24/topic-bpe-tokenization.md
@@ -10202,6 +10646,14 @@ The `compact` output is organized into three markdown sections: `## IN (active)`
 ### compact-token-count-line-appended-after-budget-enforcement [IN] OBSERVATION
 `compact()` appends its final `Token count:` line after budget enforcement and does not re-check that line against `_over_budget`.
 - Source: summaries/2026/11/29/topic-context-window-safety.md
+
+### compact-token-estimate-is-chars-div-4 [IN] OBSERVATION
+`estimate_tokens` in `reasons/compact.py` returns `max(1, len(text) // 4)`.
+- Source: summaries/2026/12/07/topic-names-only-900x-claim-provenance.md
+
+### compact-token-estimate-is-chars-over-4-without-tokenizer-target [IN] OBSERVATION
+`compact.py` estimates tokens with a `chars/4` BPE approximation and does not target a specific tokenizer.
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
 
 ### compact-treats-any-non-in-truth-value-as-out [IN] OBSERVATION
 `compact` puts a node in the IN section only when `truth_value == "IN"`; every other truth value is rendered as OUT.
@@ -10231,9 +10683,21 @@ When `truncate=True` (the default), node text longer than 80 characters is cut t
 When the token budget forces node omission, the compact output includes explicit markers such as 'more IN nodes omitted', 'more OUT nodes omitted', or 'more nogoods omitted'
 - Source: /home/forge/workspace/entries/2026/04/24/tests-test_compact.md
 
+### compact-uses-chars-per-4-approximation [IN] OBSERVATION
+`compact.py:32` documents token budget as `chars/4 BPE approximation`, with no tokenizer-specific target
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
 ### compact-uses-estimate-tokens-for-budget-checks [IN] OBSERVATION
 `reasons/compact.py:compact` uses it to reserve footer space and test candidate lines against the budget.
 - Source: summaries/2026/11/20/reasons-compact-estimate_tokens.md
+
+### compact-uses-forward-coverage-to-hide-covered-nodes [IN] OBSERVATION
+`compact()` builds `covered_by_summary` from `summarizes` and filters regular nodes against it; the observed compact code does not read `summarized_by`.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+
+### compact-uses-summarizes-not-summarized-by [IN] OBSERVATION
+`reasons/compact.py` reads `node.metadata.get("summarizes")` and does not reference `summarized_by`.
+- Source: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
 
 ### compact-view-appends-dependent-count [IN] OBSERVATION
 The compact CLI view appends a dependent count to a node’s display when its `dependents` set is non-empty.
@@ -11166,12 +11630,6 @@ The setup command `pip install -e ".[test]"` requires pyproject.toml to define a
 The system converges to equilibrium states where truth evaluation is transformation-invariant: regardless of the mutation path taken — order of additions, retractions, challenges, imports — the converged state evaluates all beliefs identically, because autonomous convergence reaches deterministic stable states and truth evaluation is agnostic to both temporal context and structural origin.
 - Depends on: system-autonomously-converges-and-self-corrects, truth-evaluation-is-transformation-invariant, system-autonomously-converges-and-self-corrects-for-supported-cases
 
-### convergent-equilibria-are-documented-and-indefinitely-auditable-for-supported-cases [IN] DERIVED
-The system's convergent equilibria are simultaneously trajectory-documented (every path to equilibrium generates deterministic identifiable artifacts with negation-transparent final states) and indefinitely auditable for supported invariants (every invariant within supported cases is independently verifiable without temporal degradation), providing operational transparency across both the convergence journey and the resulting stable state for supported cases.
-- Source: supersedes:convergent-equilibria-are-documented-and-indefinitely-auditable
-- Depends on: supported-preservation-is-indefinitely-auditable
-- Unless: convergent-equilibria-are-documented-and-indefinitely-auditable
-
 ### convert-to-premise-changed-list-contains-only-actual-flips [IN] OBSERVATION
 The returned `changed` list contains only IDs whose truth value actually flipped, so `node_id` is absent if it was already `"IN"`.
 - Source: summaries/2026/11/29/reasons-network-convert_to_premise.md
@@ -11240,6 +11698,10 @@ The convert_to_premise method strips all justifications from a derived node, tur
 `Network.convert_to_premise` sets the node's `truth_value` to `"IN"` regardless of its prior value.
 - Source: summaries/2026/11/29/reasons-network-convert_to_premise.md
 
+### convert-to-premise-unregisters-former-parents [IN] OBSERVATION
+`convert_to_premise` must remove the converted node from its former parents’ `dependents` sets (`test_after_convert_to_premise`).
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+
 ### copied-functions-keep-source-globals [IN] OBSERVATION
 Functions re-exported into `reasons_lib` retain their original `reasons.*` module globals, so internal lookups use the source module.
 - Source: summaries/2026/11/28/topic-star-import-rebinding-semantics.md
@@ -11291,12 +11753,6 @@ TMS truth propagation is synchronous within a single process; the core inference
 ### core-runtime-is-dependency-free-with-optional-integration-extras [IN] OBSERVATION
 `pyproject.toml` declares no required runtime dependencies for the core; SQLite uses the standard library, and Postgres, LLM providers, MCP, clustering, HuggingFace, and Langfuse support are optional extras.
 - Source: summaries/2026/11/22/repo-overview-4.md
-
-### core-system-guarantees-have-supported-convergent-independent-observability [IN] DERIVED
-Core system guarantees have convergent independent observability paths for supported operations: verified correctness is independently observable, and supported self-sustaining invariants are independently verifiable.
-- Source: supersedes:core-system-guarantees-have-convergent-independent-observability
-- Depends on: supported-self-sustaining-invariants-are-independently-verifiable
-- Unless: core-system-guarantees-have-convergent-independent-observability
 
 ### cost-aggregate-breakdown-validation-absent [IN] OBSERVATION
 No observed script, test, or CI check validates that cost-file top-level aggregates equal the sum of `by_model` entries.
@@ -11542,6 +11998,10 @@ Among `_cost_tracker`, `_langfuse_handler`, and `_db`, only `_cost_tracker` has 
 `reasons/cli.py` calls `reset_cost_tracker()` before command execution at lines 1667, 2145, 2181, 2214, and 2325.
 - Source: summaries/2026/11/26/topic-cost-lock-contention-test.md
 
+### cost-tracker-lacks-estimate-linkage [IN] OBSERVATION
+`_cost_tracker` stores only aggregate provider integers, not source text or estimated tokens, so offline estimate-vs-provider comparison is impossible today.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
+
 ### cost-tracker-reads-writes-are-lock-protected [IN] OBSERVATION
 `_record_cost()` mutates `_cost_tracker` under `_cost_lock`, and `get_cost_summary()` returns a `copy.deepcopy` snapshot while holding the same lock.
 - Source: summaries/2026/11/21/topic-cost-tracking.md
@@ -11549,6 +12009,10 @@ Among `_cost_tracker`, `_langfuse_handler`, and `_db`, only `_cost_tracker` has 
 ### cost-tracker-requires-lock-protection [IN] OBSERVATION
 `_record_cost`, `reset_cost_tracker`, `get_cost_summary`, and `format_cost_summary` all acquire `_cost_lock`; any new writer that bypasses it would break thread safety.
 - Source: summaries/2026/12/03/topic-usage-counter-normalization.md
+
+### cost-tracker-reset-discards-token-history [IN] OBSERVATION
+`reset_cost_tracker` discards aggregate token data, so per-call provider-token history is not retained for offline analysis.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
 
 ### cost-tracker-summary-returns-deep-copy [IN] OBSERVATION
 A deep copy of `_cost_tracker` is returned for summary formatting.
@@ -11690,9 +12154,17 @@ The only observed literal `count == 0` condition is at `reasons/check_stale.py:2
 No `coverage.xml`, `.coverage`, or coverage JSON file appears in the observed root inventory.
 - Source: summaries/2026/12/02/topic-reasons-coverage-report.md
 
+### covered-node-backrefs-use-summarized-by-without-duplicates [IN] OBSERVATION
+Each covered node appends covering summary IDs to `metadata["summarized_by"]` without duplicating an already-present summary ID.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+
 ### covered-node-invalidates-summary [IN] OBSERVATION
 Retracting any node in a summary's covered set drives the summary OUT via ordinary SL propagation, and re-asserting restores it (tests: `test_summary_out_when_covered_node_out`, `test_summary_restored_when_covered_restored`).
 - Source: summaries/2026/11/29/topic-summary-node-lifecycle.md
+
+### covered-nodes-store-backrefs-in-summarized-by [IN] OBSERVATION
+Each covered node stores summary IDs under `metadata["summarized_by"]`, appending without duplicating the same summary ID.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
 
 ### cp-and-sl-evaluated-identically [IN] OBSERVATION
 CP and SL justifications use the same validity check in `_justification_valid`; the distinction is semantic (support vs. consistency), not computational.
@@ -11797,6 +12269,10 @@ CP is represented as `Justification(type="CP")` and is accepted by the API, CLI,
 ### cp-is-a-justification-type [IN] OBSERVATION
 CP is represented as `Justification(type="CP")` and is accepted by the API, CLI, DB schema, and network code.
 - Source: summaries/2026/11/22/topic-cp-justification-semantics.md
+
+### cp-justification-is-alternate-support [IN] OBSERVATION
+A node may be supported by SL and/or CP justifications, and adding a CP justification can restore an OUT node.
+- Source: summaries/2026/12/07/topic-sld-resolution-semantics.md
 
 ### cp-justification-type-is-cp [IN] OBSERVATION
 `Justification.type` is a plain string that takes the value `"CP"` (or `"SL"`) and is set by `--cp`/`--sl` in `api.py:331,334,444`.
@@ -11949,6 +12425,10 @@ The payload's `organization`/`name` derive from `parsed_id.split("/", 1)`, so ex
 ### create-repo-tests-409-empty-body [IN] OBSERVATION
 The 409 test supplies `BytesIO(b"")`, so no test validates real conflict-body parsing.
 - Source: summaries/2026/11/27/topic-huggingface-repos-create-api.md
+
+### create-table-if-not-exists-does-not-add-new-constraints [IN] OBSERVATION
+A pre-existing database does not gain a new primary-key constraint merely because the current schema string contains `CREATE TABLE IF NOT EXISTS`.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
 
 ### created-at-is-immutable-after-init [IN] OBSERVATION
 The `created_at` metadata field is written once at `init_db` time and is never overwritten by subsequent `add_node`, `save`, or other mutations — it is a permanent audit timestamp.
@@ -12305,6 +12785,10 @@ In `tests/conftest.py`, `DATABASE_URL` presence toggles `pg_available`; when it 
 `tests/conftest.py` reads `os.environ["DATABASE_URL"]` and passes it to `PgApi`, whose constructor forwards string conninfo to `psycopg.connect`.
 - Source: summaries/2026/12/04/topic-database-url-secret-handling.md
 
+### database-url-presence-enables-postgres-tests [IN] OBSERVATION
+`tests/conftest.py:13` derives `pg_available` from `DATABASE_URL`, and line 14 uses it for the `skip_no_pg` marker.
+- Source: summaries/2026/12/07/topic-environment-gated-tests.md
+
 ### database-url-without-psycopg-causes-error-not-skip [IN] OBSERVATION
 Setting `DATABASE_URL` without `psycopg` installed causes `PgApi` initialization to raise `ImportError` rather than skip.
 - Source: summaries/2026/12/04/topic-postgres-integration-test-fixtures.md
@@ -12626,6 +13110,10 @@ The `if defeater_id not in justification.outlist` guard at api.py:1386 presumes 
 `api.defeat_justification` validates its `justification_index` against the live `node.justifications` list before using it.
 - Source: summaries/2026/12/03/topic-justification-index-staleness.md
 
+### defeat-justification-is-non-destructive-outlist-append [IN] OBSERVATION
+`api.defeat_justification` creates an `IN` defeater node and appends its ID to the targeted justification's `outlist` instead of deleting or modifying the justification.
+- Source: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
+
 ### defeat-justification-manually-updates-dependents [IN] OBSERVATION
 Because premises have no justifications, the reverse edge `defeater.dependents.add(node_id)` is added explicitly rather than derived by `add_node`.
 - Source: summaries/2026/11/20/reasons-api-defeat_justification.md
@@ -12753,6 +13241,14 @@ Tests assert `DEFEAT_REASON_TYPES` contains exactly seven values and each contai
 ### defeat-reason-types-is-closed-seven-element-set [IN] OBSERVATION
 `DEFEAT_REASON_TYPES` contains exactly 7 kebab-case strings; the parser performs a membership check against this set, so any new classification type must be added to this constant before the LLM prompt can reference it.
 - Source: summaries/2026/11/01/tests-test_classify_defeaters.md
+
+### defeat-reason-types-is-source-of-truth [IN] OBSERVATION
+`DEFEAT_REASON_TYPES` at `reasons/review.py:85` is the canonical list used both for post-LLM validation (line 130) and for the loop at line 132
+- Source: summaries/2026/12/07/topic-prompt-generation-vs-prompt-assertion.md
+
+### defeat-reason-types-known-values-include-three-tested-members [IN] OBSERVATION
+`unsupported-conjunct`, `over-generalizes`, and `scope-mismatch` are confirmed members of `DEFEAT_REASON_TYPES` by tests.
+- Source: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
 
 ### defeat-reason-types-used-for-result-validation [IN] OBSERVATION
 `DEFEAT_REASON_TYPES` is used to validate or extract `classify_defeat_reason` results rather than to construct the classification prompt.
@@ -13257,6 +13753,10 @@ The `dependents` field on `Node` (`reasons/__init__.py:38`) and `Network._rebuil
 The `dependents` set is a caller-maintained reverse index; `Node` never updates it automatically.
 - Source: summaries/2026/11/28/reasons-__init__-Node.md
 
+### dependents-is-reverse-index [IN] OBSERVATION
+`Node.dependents` is a set of node IDs that reference the node through justification `antecedents` or `outlist` entries (`reasons/__init__.py:38`).
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+
 ### dependents-is-reverse-index-of-invalidatable-justifications [IN] OBSERVATION
 `Node.dependents` records node IDs whose justification validity is a function of this node's truth value, not forward dependency edges.
 - Source: summaries/2026/11/24/topic-tms-nonmonotonic-outlist-semantics.md
@@ -13280,6 +13780,10 @@ The `dependents` set is a caller-maintained reverse index; `Node` never updates 
 ### dependents-manual-discards-are-limited-to-network-api-and-test [IN] OBSERVATION
 The observed manual `dependents.discard(...)` sites are in `reasons/network.py`, `reasons/api.py`, and one integrity test.
 - Source: summaries/2026/11/29/topic-reverse-dependents-invariant.md
+
+### dependents-mirrors-antecedents-plus-outlist [IN] OBSERVATION
+For every node `X`, `X.dependents` equals the set of `Y` such that `X ∈ j.antecedents ∪ j.outlist` for some `j ∈ Y.justifications`.
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
 
 ### dependents-not-self-enforced [IN] OBSERVATION
 The `Node.dependents` reverse index is not maintained by the data model itself; `network.py` is responsible for keeping it consistent with justification references (antecedents and outlists).
@@ -13514,6 +14018,10 @@ The codebase uses “depth” for two different concepts: derivation distance fr
 The derive pipeline resolves the tension between strategic flexibility and deterministic reproducibility: three budget strategies (alphabetical truncation, random sampling, semantic clustering) provide diverse exploration approaches, while fixed-seed deterministic sampling and accurate proportional allocation ensure each strategy produces identical results across runs.
 - Depends on: derive-budget-is-flexible-and-efficient, derive-prompt-is-deterministic-and-reproducible
 
+### derive-agent-budget-floor-is-five [IN] OBSERVATION
+Per-agent budget is at least 5 before capping at the agent’s available belief count.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
+
 ### derive-agent-count-increment-moved-outside-loop [IN] OBSERVATION
 `_build_beliefs_section` was fixed by moving the belief-count increment outside the per-belief loop, preventing count inflation and non-agent budget shrinkage.
 - Source: /home/forge/workspace/entries/2026/04/24/defect-resolution-clean-network.md
@@ -13623,6 +14131,10 @@ The belief budget system guarantees that no agent or the local belief pool is ev
 The derivation budget reserves at least 5 slots via `remaining = max(5, max_beliefs - count)` at `reasons/derive.py:303`.
 - Source: summaries/2026/11/30/topic-multi-agent-budget-pathology.md
 
+### derive-budget-is-belief-count-not-tokens [IN] OBSERVATION
+`_build_beliefs_section` (`derive.py:222`) budgets by `max_beliefs` count; the chars/token ratio only applies to `compact.py`
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
 ### derive-budget-is-efficient-and-floor-bounded [IN] DERIVED
 The derive pipeline's per-agent budget allocation is both computationally efficient (O(N) linear accumulation, not quadratic) and representation-safe (each agent and local group guaranteed at least 5 belief slots), ensuring proportional allocation never starves minority agents.
 - Depends on: derive-budget-count-is-linear, derive-budget-floor-five
@@ -13672,6 +14184,14 @@ Test implementation detail (regex parsing of `"showing N"` headers), not a produ
 `_build_beliefs_section` supports three budget strategies — alphabetical truncation (default), random sampling (`sample=True`), and semantic clustering (`cluster=True`) — all controlled by a single `max_beliefs` parameter.
 - Source: entries/2026/05/08/reasons_lib-derive.md
 
+### derive-budget-uses-actual-agent-selections [IN] OBSERVATION
+The remaining local budget is based on the number of agent beliefs actually selected, not the nominal per-agent quota.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
+
+### derive-budget-uses-actual-selected-agent-count [IN] OBSERVATION
+The remaining local belief budget is based on the number of agent beliefs actually selected, not the nominal per-agent quota.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
+
 ### derive-build-beliefs-groups-by-id-prefix [IN] OBSERVATION
 Without agents, `_build_beliefs_section` groups beliefs by the first ID segment before `-`.
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-derive.md
@@ -13699,6 +14219,10 @@ build_prompt defaults to a budget of 300 beliefs shown to the LLM, capping the p
 ### derive-cluster-import-is-lazy [IN] OBSERVATION
 `cluster` is imported lazily inside `_build_beliefs_section` only when `cluster=True`.
 - Source: /home/forge/workspace/entries/2026/05/11/reasons_lib-derive.md
+
+### derive-cluster-path-selects-before-agent-grouping [IN] OBSERVATION
+In the cluster path, `selected_ids` are chosen globally across `in_nodes` before grouping by agent, so per-agent quota is not guaranteed to apply in that path.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
 
 ### derive-clustering-uses-in-non-derived-beliefs [IN] OBSERVATION
 `_build_beliefs_section` filters to `truth_value == "IN"` nodes excluding derived nodes before passing `{id: text}` to clustering.
@@ -13872,6 +14396,10 @@ The derive pipeline's LLM integration boundary is protected by multiple independ
 The derive module's LLM interaction is isolated at three independent process boundaries: subprocess spawning (no shared memory), environment-variable stripping (no cross-process state leakage), and CLI-binary invocation instead of SDK (no interface-level coupling) — ensuring LLM failure cannot propagate beyond the process boundary.
 - Source type: derived
 - Depends on: derive-one-round-spawns-llm-subprocess, derive-strips-claudecode-env, derive-uses-subprocess-not-sdk
+
+### derive-local-belief-floor-is-five [IN] OBSERVATION
+Local beliefs receive at least 5 slots even when agents already meet or exceed the nominal `max_beliefs`.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
 
 ### derive-loop-produces-only-sl [IN] OBSERVATION
 `derive.apply_proposals` always calls `api.add_node(..., sl=sl, unless=unless, ...)`, so even `GATE` proposals become SL-with-outlist justifications, never CP.
@@ -14300,6 +14828,14 @@ Duplicate of existing `reasons-lib-requires-reasons-package` / `shim-fails-fast-
 `_derive_one_round` explicitly removes the `CLAUDECODE` environment variable before spawning the model subprocess, preventing recursive Claude Code invocation.
 - Source: entries/2026/04/23/reasons_lib-cli.md
 
+### derive-tokenizer-does-not-split-dots-or-underscores [IN] OBSERVATION
+`_tokenize_id` leaves `.` and `_` inside tokens, unlike the stated `[-._:]` split in `_assign_topics`.
+- Source: summaries/2026/12/07/topic-node-id-charset.md
+
+### derive-tokenizer-normalizes-colons-to-hyphens [IN] OBSERVATION
+`reasons/derive.py:_tokenize_id` lowercases IDs, replaces `:` with `-`, and splits only on `-`.
+- Source: summaries/2026/12/07/topic-node-id-charset.md
+
 ### derive-topic-filter-ors-keywords [IN] OBSERVATION
 `_filter_by_topic` treats space-separated keywords as OR conditions so any keyword match passes.
 - Source: /home/forge/workspace/entries/2026/05/08/reasons_lib-derive.md
@@ -14308,6 +14844,10 @@ Duplicate of existing `reasons-lib-requires-reasons-package` / `shim-fails-fast-
 The derive pipeline establishes a deliberate three-stage trust boundary: (1) validate_proposals performs semantic validation (duplicate-ID rejection, Jaccard retraction guard, min-antecedent checks) as a caller-responsibility gate, (2) apply_proposals trusts validated input but isolates per-proposal errors via try/except accumulation, and (3) api.add_node() enforces last-resort structural invariants (ValueError on duplicate, KeyError on missing references) — each layer catches what the previous one does not.
 - Source type: derived
 - Depends on: derive-validate-rejects-duplicate-ids, derive-apply-isolates-per-proposal-errors, api-add-node-duplicate-raises-valueerror, derive-validate-blocks-retracted-rediscovery
+
+### derive-unused-agent-quota-goes-to-local-beliefs [IN] OBSERVATION
+When an agent has fewer beliefs than its proportional target, the unused slots are available to local beliefs.
+- Source: summaries/2026/12/07/topic-agent-budget-fairness.md
 
 ### derive-unused-imports [IN] OBSERVATION
 Dead code observation (`subprocess`, `sys`, `Path` imported but unused) — unstable detail that will change when cleaned up.
@@ -14466,9 +15006,17 @@ Tag inheritance through justifications means `explain_node` on a derived node ra
 Version 0.18.0 establishes that derived nodes automatically inherit the union of their parents' access tags, and that adding justifications propagates tags forward to existing dependents.
 - Source: summaries/2026/12/06/CHANGELOG.md
 
+### derived-nodes-receive-source-type-derived [IN] OBSERVATION
+`tests/test_source_type.py` expects `apply_proposals` to set `metadata["source_type"]` to `"derived"` on derived nodes.
+- Source: summaries/2026/12/07/topic-beliefs-type-score-mapping.md
+
 ### derived-nodes-require-valid-justification [IN] OBSERVATION
 A derived node is IN iff at least one of its justifications is valid, with inlist antecedents IN and outlist antecedents OUT.
 - Source: summaries/2026/12/06/repo-overview-4.md
+
+### derived-nodes-set-source-type-derived [IN] OBSERVATION
+`reasons/derive.py:663` sets `source_type="derived"` on derived nodes.
+- Source: summaries/2026/12/07/topic-prompt-type-list-format.md
 
 ### derived-out-is-transient-under-recompute [IN] OBSERVATION
 A node that is `"OUT"` only because its current justifications fail will be recomputed back to `"IN"` on a later `recompute_all()` once a valid justification exists.
@@ -15341,6 +15889,10 @@ Higher-level API functions at `reasons/api.py:4352`, `4625`, and `4689` call the
 The function at `reasons/api.py:3791` returns `"dry_run": True` (line `3860`) when invoked in dry-run mode and `"dry_run": False` (line `3905`) otherwise.
 - Source: summaries/2026/11/25/topic-dry_run-grep-discrepancy.md
 
+### dual-ask-rejects-missing-sources-db [IN] OBSERVATION
+`ask(..., dual=True)` raises `ValueError("--dual requires --full-sources")` when `sources_db` is falsey, before any LLM call.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
+
 ### dual-backend-atomicity-is-feature-complete [IN] DERIVED
 Both storage backends provide atomic isolated operations with complete API coverage — the SQLite backend's context-managed mutations and PgApi's per-method transactions cover the same full set of operations
 - Depends on: api-layer-ensures-atomic-isolated-mutations, pgapi-is-sql-native-multi-tenant
@@ -15364,6 +15916,10 @@ Dual mode makes three LLM calls with `simple=True` and up to five with `simple=F
 ### dual-mode-detects-emptiness-via-prompt-substrings [IN] OBSERVATION
 Dual mode classifies an empty TMS answer via the exact `NO_BELIEFS_MSG` string or the substring `"don't have enough beliefs"`, coupling it to prompt wording.
 - Source: summaries/2026/11/19/reasons-ask.md
+
+### dual-mode-runs-tms-and-rag-then-merges [IN] OBSERVATION
+Dual mode runs TMS and FTS RAG separately and then merges the results.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
 
 ### dual-package-distribution-has-shadowed-import-surfaces [IN] DERIVED
 Shipping `reasons` and `reasons_lib` together creates shadowed import surfaces because the legacy package is a near-duplicate mirror and its API submodule is an import-time star re-export of the canonical API.
@@ -15421,10 +15977,6 @@ Belief quality is enforced by two independent mechanisms that cannot interfere: 
 - Depends on: complete-system-is-self-correcting-for-supported-cases
 - Unless: dual-quality-enforcement-spans-automated-and-explicit
 
-### dual-quality-gates-are-complementary-and-non-mutating [IN] DERIVED
-The system enforces belief quality through dual non-mutating gates targeting complementary validity dimensions: review validates logical soundness of derived beliefs (scoped to justified nodes, dry-run gated auto-retraction), while staleness checking validates source currency of all IN beliefs (conservative CI gate with nonzero exit on drift) — neither gate can corrupt network state.
-- Depends on: review-pipeline-is-scoped-and-mutation-safe, staleness-is-conservative-ci-gate
-
 ### dual-requires-sources-db [IN] OBSERVATION
 `ask(..., dual=True)` without `sources_db` raises `ValueError` with `--dual requires --full-sources`.
 - Source: summaries/2026/11/19/tests-test_ask.md
@@ -15432,6 +15984,14 @@ The system enforces belief quality through dual non-mutating gates targeting com
 ### dual-returns-merge-response [IN] OBSERVATION
 The value returned by `ask(..., dual=True)` is the third LLM call's output (the merge step), not either leg's response.
 - Source: summaries/2026/11/29/tests-test_ask-test_dual_calls_three_times.md
+
+### dual-runs-three-llm-calls-in-tested-simple-path [IN] OBSERVATION
+`test_dual_calls_three_times` calls `ask` with `simple=True, dual=True` and expects three model invocations.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
+
+### dual-runs-tms-and-rag-then-merges [IN] OBSERVATION
+Per the `--dual` help text, dual mode runs TMS and FTS RAG separately and then merges the results, implying at least one call per branch plus a merge.
+- Source: summaries/2026/12/07/topic-dual-mode-latency-budget.md
 
 ### dual-simple-false-can-use-five-llm-calls [IN] OBSERVATION
 With `simple=False`, dual mode can consume up to three TMS tool-loop rounds plus one FTS call plus one merge call.
@@ -15441,9 +16001,17 @@ With `simple=False`, dual mode can consume up to three TMS tool-loop rounds plus
 With `simple=True` and `dual=True`, `ask()` makes exactly 3 `invoke_model` calls (TMS + FTS + merge), as asserted by `tests/test_ask.py:792`.
 - Source: summaries/2026/11/23/topic-timeout-budgeting.md
 
+### dual-tms-leg-receives-natural-flag [IN] OBSERVATION
+The `dual` branch at `reasons/ask.py:412-422` forwards `natural` only to the recursive `ask(...)` TMS call, never to `_fts_rag_answer` or `_merge_answers`.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
+
 ### dual-tms-subcall-propagates-natural [IN] OBSERVATION
 The dual path's TMS sub-call is a recursive `ask(...)` invocation at `reasons/ask.py:408–409` that explicitly passes `natural=natural`, so the TMS answer receives the same belief-ID stripping as the single-path TMS call.
 - Source: summaries/2026/11/29/topic-natural-flag-propagation.md
+
+### dual-valid-path-uses-three-llm-calls-in-tested-simple-mode [IN] OBSERVATION
+In the tested `simple=True, dual=True` path, dual mode performs three LLM invocations.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
 
 ### dunder-and-wildcard-imports-share-grep-blind-spot [IN] OBSERVATION
 This is a general static-analysis limitation rather than a codebase-specific architectural claim.
@@ -15501,13 +16069,25 @@ Adding the same nogood node set twice yields the base ID and then a numeric-suff
 `duplicate_of` is stored as node metadata by `api.mark_duplicate` and consumed by wiki and markdown export renderers.
 - Source: summaries/2026/12/04/topic-proposed-entries-idempotency.md
 
+### duplicate-of-metadata-does-not-drive-slug-suffixes [IN] OBSERVATION
+`duplicate_of` metadata is rendered as page text and is separate from filename collision handling.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
+
 ### duplicate-of-parser-not-in-observations [IN] OBSERVATION
 The provided `duplicate_of` search results contain no match in `reasons/import_beliefs.py`.
 - Source: summaries/2026/11/22/topic-beliefs-md-import-normalization.md
 
+### duplicate-slug-assignment-depends-on-groups-insertion-order [IN] OBSERVATION
+Which label receives the unsuffixed slug depends on iteration order of the `groups` dict because slug assignment does not sort labels.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
+
 ### duplicate-slug-collision-produces-distinct-pages [IN] OBSERVATION
 `tests/test_build_wiki.py:TestBuildWiki.test_duplicate_slug_collision` expects two labels that normalize to the same slug to produce two distinct non-index wiki files.
 - Source: summaries/2026/11/29/topic-slug-collision-handling.md
+
+### duplicate-slug-suffix-repeats-minus-two [IN] OBSERVATION
+For filename collisions, `build_wiki` repeatedly appends `-2` to the current slug until unused, yielding suffixes like `foo-2-2` rather than incrementing to `-3`.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
 
 ### duplicate-subscriptions-are-not-deduplicated [IN] OBSERVATION
 `subscribe()` appends every registration and `publish()` concatenates global and scoped lists without deduplication, so duplicate registrations cause duplicate callbacks.
@@ -15739,6 +16319,10 @@ An existing empty source file with a mismatched stored hash produces a `content_
 A filter value list of `[]` makes `any(...)` return `False`, so the corresponding group fails for every node; the function does not validate against this.
 - Source: summaries/2026/11/22/reasons-api-_filter_by_tags.md
 
+### empty-fts-query-returns-empty-result [IN] OBSERVATION
+An empty FTS query returns `[]` by design, while a stop-word-only query still executes a search.
+- Source: summaries/2026/12/07/topic-grep-tooling-configuration.md
+
 ### empty-mcp-instructions-produce-no-prompt-section [IN] OBSERVATION
 `_build_mcp_instructions` returns `""` for empty instructions, and `build_ask_prompt` then omits the `"Data Source Instructions"` header entirely.
 - Source: summaries/2026/11/19/tests-test_ask_mcp.md
@@ -15746,6 +16330,10 @@ A filter value list of `[]` makes `any(...)` return `False`, so the correspondin
 ### empty-mode-greps-do-not-imply-no-submodules [IN] OBSERVATION
 The zero counts for `grep_git_mode_160000` and `grep_submodule_references` are consistent with both a clean repo and one containing accidental gitlinks.
 - Source: summaries/2026/12/04/topic-gitlink-vs-directory.md
+
+### empty-model-disables-llm-pages [IN] OBSERVATION
+An empty `model` string (the result of coercing `None` to `""`) causes `api.build_wiki` to run in non-LLM "structured dump" mode.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
 
 ### empty-node-ids-list-short-circuits-to-empty-dict [IN] OBSERVATION
 Passing `node_ids=[]` returns `{}` directly without executing any query, distinct from `node_ids=None` which loads all tags.
@@ -15827,6 +16415,10 @@ A node created without an `sl` argument receives no justification and is treated
 An empty result from check_stale cannot distinguish all source files being fresh from no nodes having source tracking.
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-check_stale-check_stale.md
 
+### empty-string-llm-response-suppresses-wiki-fallback [IN] OBSERVATION
+If `generate_wiki_page` returns an empty string, `build_wiki` stores it in `generated_content` and still takes the LLM-content branch, so the deterministic fallback is not used.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
+
 ### empty-string-status-sentinel-means-all [IN] OBSERVATION
 In MCP listing tools, `status=""` and `proposal_status=""` are sentinel values meaning “no filter / all statuses”, not an error or empty-result request.
 - Source: summaries/2026/11/19/tests-test_mcp_server.md
@@ -15874,6 +16466,10 @@ Repeated calls for the same `agent_name` never duplicate and never update the `a
 ### ensure-agent-nodes-not-atomic-on-partial-failure [IN] OBSERVATION
 If `active` is added but adding `inactive` raises, `active` remains in the network because the helper has no rollback.
 - Source: summaries/2026/12/01/reasons-import_agent-_ensure_agent_nodes.md
+
+### ensure-namespace-breaks-add-node-atomicity [IN] OBSERVATION
+Because `ensure_namespace` commits its own transaction before the main insert, a subsequent failure in `add_node` leaves the newly created `namespace:active` premise persisted.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
 
 ### ensure-namespace-creates-active-premise-in-write-context [IN] OBSERVATION
 `ensure_namespace` enters a writable `_with_network` context before checking for and creating the `{namespace}:active` premise when missing.
@@ -16160,6 +16756,10 @@ In that pattern, `\{` and `\}` cause the regex to match literal braces instead o
 Assessment/opinion rather than a factual code invariant.
 - Source: summaries/2026/11/25/topic-regex-escaping-in-grep.md
 
+### estimate-token-budget-consumed-by-compact-over-budget [IN] OBSERVATION
+`_over_budget` (compact.py:77) uses `estimate_tokens`, so estimation bias directly controls which beliefs are omitted from the summary.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
+
 ### estimate-token-floor-prevents-zero [IN] OBSERVATION
 `max(1, ...)` is applied at `reasons/compact.py:15`, `:74` and `reasons/pg.py:1929`, `:1940`, so the heuristic never returns 0 for empty/short text.
 - Source: summaries/2026/11/29/topic-tokenizer-choice.md
@@ -16175,6 +16775,10 @@ It uses a character-count heuristic rather than an actual BPE tokenizer or model
 ### estimate-tokens-has-no-zero [IN] OBSERVATION
 The `max(1, ...)` wrapper means the estimator never returns 0, even for empty strings (`tests/test_compact.py:16`)
 - Source: summaries/2026/11/24/topic-bpe-tokenization.md
+
+### estimate-tokens-implements-chars-over-four [IN] OBSERVATION
+`estimate_tokens` (`reasons/compact.py:13-15`) returns `max(1, len(text) // 4)`, and `tests/test_compact.py:12,16-17` assert this exact formula.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
 
 ### estimate-tokens-is-chars-over-four [IN] OBSERVATION
 `reasons/compact.py:15` and `reasons/pg.py:1929` both compute token counts as `max(1, len(text) // 4)`
@@ -16200,9 +16804,17 @@ Passing `None` or an object without `__len__` raises `TypeError` from `len`.
 `estimate_tokens` returns `max(1, len(text) // 4)`, so empty and very short strings estimate as one token rather than zero.
 - Source: summaries/2026/11/24/topic-bpe-token-estimation.md
 
+### estimate-tokens-returns-min-1 [IN] OBSERVATION
+Both `estimate_tokens` and `_current_tokens` clamp to a minimum of 1 token, so empty lines and empty state still cost one token each.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
 ### estimate-tokens-uses-char-count [IN] OBSERVATION
 The tests require `estimate_tokens(text)` to equal `len(text) // 4` with a minimum return value of `1`.
 - Source: summaries/2026/11/19/tests-test_compact.md
+
+### estimate-tokens-uses-chars-over-four-floor-one [IN] OBSERVATION
+`estimate_tokens` returns `max(1, len(text) // 4)`, and tests pin this chars/4 approximation with a floor of 1.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
 
 ### estimate-tokens-uses-integer-division [IN] OBSERVATION
 `estimate_tokens` returns `max(1, len(text) // 4)` in `reasons/compact.py:15`, so it is a character-count heuristic rather than a tokenizer call.
@@ -16293,12 +16905,6 @@ The `example` field is stored as the exact string provided (no trimming, escapin
 ### exception-args-are-not-accessed [IN] OBSERVATION
 The observed `.args([|)]` search has zero matches, meaning caught exceptions are not inspected through their argument tuple.
 - Source: summaries/2026/12/03/topic-exception-string-parsing.md
-
-### exception-safety-spans-tms-and-supported-source-lifecycle [IN] DERIVED
-The system handles failures safely across TMS exceptions and supported source-lifecycle operations: the TMS core resolves exceptional conditions (contradictions via backtracking, challenges via deterministic propagation), while the source integrity pipeline handles its failure modes (missing files, changed content, deleted sources) for supported IN nodes with both source fields — no supported exception in either domain is claimed to produce inconsistent or undefined state, without claiming exhaustive source detection or gapless coverage.
-- Source: supersedes:exception-safety-spans-tms-and-source-lifecycle
-- Depends on: source-lifecycle-is-fail-safe-and-supported
-- Unless: exception-safety-spans-tms-and-source-lifecycle
 
 ### execution-fallback-chain-three-strategies [IN] OBSERVATION
 CLI execution follows a prescribed three-step fallback chain: try the installed `reasons` binary → `cd <repo> && uv run reasons …` → `uvx --from ftl-reasons reasons …`, with the agent trying each in order until one succeeds.
@@ -16398,6 +17004,38 @@ No `ExitStack` or `AsyncExitStack` matches are reported (`total_count: 0`).
 No `ExitStack` or `AsyncExitStack` usage was found; observed teardown relies on lexical `with`/`async with` nesting.
 - Source: summaries/2026/12/06/topic-context-manager-call-sites.md
 
+### expand-neighbors-excludes-matched-ids [IN] OBSERVATION
+The returned neighbor list never contains any ID present in `matched_ids` because of the explicit set subtraction.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-follows-antecedents-not-outlist [IN] OBSERVATION
+Expansion pulls anchors' `antecedents` and all dependents referencing the anchors, but not outlist targets owned by the anchors themselves.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-follows-antecedents-not-own-outlist [IN] OBSERVATION
+`_expand_neighbors` collects anchors’ antecedents and nodes that reference the anchors via antecedents or outlist, but it does not pull in outlist targets owned by the anchors themselves.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-is-read-only [IN] OBSERVATION
+`_expand_neighbors` performs only SELECTs and never commits, rolls back, or logs; it relies on the caller's open transaction.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-query-count-is-linear-in-matched-ids [IN] OBSERVATION
+Because `_find_dependents` runs one query per matched ID, `_expand_neighbors` issues `O(1 + |matched_ids|)` SQL statements.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-requires-list-for-any-param [IN] OBSERVATION
+`matched_ids` is passed directly to `= ANY(%s)`, so callers must supply a list (psycopg-adaptable), not an arbitrary iterable.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-scoped-to-domain [IN] OBSERVATION
+The fetch filters by `self.domain_id`, so referenced IDs that don't exist in the current domain are silently omitted.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
+### expand-neighbors-scoped-to-domain-and-silently-drops-missing-refs [IN] OBSERVATION
+The neighbor fetch filters by `self.domain_id`, so referenced IDs that do not exist in the current domain are silently omitted rather than raising.
+- Source: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+
 ### expected-dependents-are-derived-from-antecedents-and-outlists [IN] OBSERVATION
 Both `Justification.antecedents` and `Justification.outlist` contribute expected entries to the reverse index.
 - Source: summaries/2026/11/20/reasons-network-verify_dependents.md
@@ -16465,6 +17103,10 @@ A truthy `pg_conninfo` routes the call to `PgApi.explain_node` and completely ig
 ### explain-node-pg-path-ignores-db-path [IN] OBSERVATION
 When `pg_conninfo` is truthy, `explain_node` routes through `_pg_dispatch` and does not pass `db_path` to the PostgreSQL backend.
 - Source: summaries/2026/11/20/reasons-api-explain_node.md
+
+### explain-node-propagates-visible-to-recursively [IN] OBSERVATION
+`explain_node` passes `visible_to` into `_explain_recursive`, so recursive explain output respects visibility filtering.
+- Source: summaries/2026/12/07/topic-cli-visible-to-access-control.md
 
 ### explain-node-raises-instead-of-returning-errors [IN] OBSERVATION
 Missing nodes raise `KeyError` and access denials raise `PermissionError`; the function does not return an error dict like some sibling APIs (e.g. `search`, `lookup`).
@@ -17146,6 +17788,10 @@ A nogood is exported only if every referenced node is present in `net.nodes` and
 `export_network` never saves; it opens the network via `_with_network(db_path)` without `write=True` and performs only reads.
 - Source: summaries/2026/11/24/reasons-api-export_network.md
 
+### export-network-is-the-json-exporter [IN] OBSERVATION
+The exported JSON function called in round-trip tests is `api.export_network`, not `export_json`; the only `export_json` match is the CLI test name at `tests/test_cli.py:443`.
+- Source: summaries/2026/12/07/topic-json-export-roundtrip.md
+
 ### export-network-json-serialization-sorts-keys [IN] OBSERVATION
 Exported network JSON is serialized with `indent=2, sort_keys=True`, so JSON key ordering is normalized in the output.
 - Source: summaries/2026/11/21/topic-export-format-compatibility.md
@@ -17271,11 +17917,6 @@ External belief integration is safely idempotent: infrastructure nodes are check
 - Source type: derived
 - Depends on: import-agent-ensure-idempotent, import-agent-deferred-retraction, api-write-on-success-only
 
-### external-belief-lifecycle-is-complete [IN] DERIVED
-The system manages external beliefs across their full lifecycle: import/sync provides dual reconciliation modes with heterogeneous truth state handling and namespace auto-wiring, while staleness checking detects source drift for CI gating — beliefs are tracked from initial ingestion through ongoing validity monitoring.
-- Depends on: import-provides-complete-reconciliation, staleness-is-conservative-ci-gate
-- Unless: missing-source-file-is-silent
-
 ### external-belief-management-is-complete-for-supported-in-nodes [IN] DERIVED
 External beliefs are managed across the trust boundary and supported lifecycle: safely integrated through defensive validation pipelines (including LLM and agent imports), lifecycle-managed through import reconciliation and staleness checking, and actively kept current for supported IN beliefs when both source fields are present—reducing unvalidated entry, undetected drift, and unmonitored persistence without claiming exhaustive coverage from ingestion through retirement.
 - Source: supersedes:external-belief-management-is-complete
@@ -17363,23 +18004,9 @@ External beliefs' rich governance lifecycle is embedded within a source-integrit
 - Depends on: source-governance-loop-is-dually-grounded-and-deterministic-by-revision
 - Unless: external-lifecycle-embedded-in-dually-grounded-integrity
 
-### external-lifecycle-is-bounded-and-automatically-maintained [IN] DERIVED
-External beliefs achieve lifecycle management across dual reconciliation modes with heterogeneous truth handling and automated repeated sync with idempotent cascade preservation; source staleness coverage is bounded to supported IN nodes with both source fields, enabling automated maintenance without claiming exhaustive or gapless coverage.
-- Source: supersedes:external-lifecycle-is-complete-and-automatically-maintained
-- Depends on: automated-sync-provides-bounded-lifecycle-coverage, external-belief-lifecycle-is-complete
-- Unless: external-lifecycle-is-complete-and-automatically-maintained
-
-### external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations [IN] DERIVED
-External beliefs follow a deterministic lifecycle for supported operations from ingestion through ongoing maintenance, enclosed within verified trust boundaries at every external phase: structural verification with trust-bounded bidirectional flow control at the perimeter, and architecturally-grounded lifecycle management governing internal state trajectories for supported operations without claiming exhaustive lifecycle coverage.
-- Source: supersedes:external-lifecycle-is-deterministic-and-trust-bounded
-- Depends on: lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations
-- Unless: external-lifecycle-is-deterministic-and-trust-bounded
-
-### external-lifecycle-operates-within-rich-governance-for-supported-operations [IN] DERIVED
-External beliefs achieve bounded automated lifecycle management within a metadata-enabled, source-grounded governance framework: dual reconciliation modes, heterogeneous truth handling, repeated idempotent sync with cascade preservation, and staleness detection for supported IN nodes with both source fields, without claiming complete, exhaustive, or gapless lifecycle coverage.
-- Source: supersedes:external-lifecycle-operates-within-rich-governance
-- Depends on: external-lifecycle-is-bounded-and-automatically-maintained
-- Unless: external-lifecycle-operates-within-rich-governance
+### external-mtime-change-invalidates-cache [IN] OBSERVATION
+Changing the db file mtime causes the next read-only load to refresh `_network_cache[db][0]`.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
 
 ### external-only-dependencies-become-premises [IN] OBSERVATION
 A claim whose `depends_on` and `unless` are all out of batch is imported with `justifications=None`, i.e., as a grounded premise.
@@ -17479,6 +18106,10 @@ The observed ask flow calls `extract_tool_call` at `reasons/ask.py:514` and `rea
 `extract_tool_call` catches only `json.JSONDecodeError`; a line that parses to a non-iterable JSON value such as `42` causes an uncaught `TypeError` on the `"tool" in obj` check.
 - Source: summaries/2026/11/22/topic-llm-json-response-parsing.md
 
+### extract-tool-call-line-scans-json [IN] OBSERVATION
+`extract_tool_call` only treats a line beginning with `{` as a candidate tool call and requires a `"tool"` key, so prefixed or multi-line JSON is ignored.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
+
 ### extract-tool-call-only-catches-jsondecodeerror [IN] OBSERVATION
 Catches and skips `json.JSONDecodeError`; non-string inputs such as `None` or `bytes` can still raise `AttributeError` or `TypeError`.
 - Source: summaries/2026/11/22/reasons-ask-extract_tool_call.md
@@ -17555,6 +18186,10 @@ The observation search for `failed_groups` returns no matches in the codebase.
 A subprocess exception inside a batch is caught and produces no results for that batch without aborting the run.
 - Source: summaries/2026/11/19/tests-test_review_premises.md
 
+### failed-llm-generation-does-not-abort-build [IN] OBSERVATION
+Exceptions from `generate_wiki_page` are caught per-label in `build_wiki` and logged to stderr, so one failing topic page does not prevent other pages from being written.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
+
 ### failed-write-prevents-cache-population [IN] OBSERVATION
 An exception raised inside a `write=True` context leaves the prior cache entry untouched (`test_write_exception_does_not_poison_cache`).
 - Source: summaries/2026/11/19/tests-test_network_cache.md
@@ -17602,6 +18237,10 @@ Grep results show `FAILURE_MODES` only at its definition and validator usage, so
 ### fakebridge-implements-mcp-bridge-contract [IN] OBSERVATION
 `FakeBridge` in `tests/test_ask_mcp.py` defines `list_tools`, `get_instructions`, and `call_tool`.
 - Source: summaries/2026/11/29/topic-bridge-duck-typing-tradeoff.md
+
+### fallback-is-keyed-by-membership [IN] OBSERVATION
+A page falls back to `_format_node` output iff its label is absent from `generated_content`, regardless of whether the absence came from disabling the LLM or from an exception.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
 
 ### falsy-explicit-params-fallback-to-environment [IN] OBSERVATION
 Passing `None` or `""` for a config parameter causes `_resolve_config` to read its environment variable, defaulting to an empty string.
@@ -17775,8 +18414,8 @@ All observed `os.listdir` filesystem enumeration occurs in tests such as `tests/
 The `.forge/proposed-entries.json` entries prove files exist on disk, but do not prove `importlib.import_module` will succeed, since imports can fail on missing extras, circular deps, or import-time side effects.
 - Source: summaries/2026/11/28/topic-import-smoke-test.md
 
-### file-lines-changed-since-diffs-sha-against-worktree [IN] OBSERVATION
-`file_lines_changed_since` runs `git diff -U0 <since_sha> -- <file>` against the working tree, so it captures both committed changes after `since_sha` and uncommitted edits.
+### file-lines-changed-since-delegates-to-git-locate [IN] OBSERVATION
+file_lines_changed_since delegates to git_locate_pinned_lines, which runs git diff -U0 and uses parse_diff_hunks_full + map_lines_through_hunks to track line movement through hunks. A pure insertion between pinned lines now counts as a change instead of being skipped.
 - Source: summaries/2026/11/22/reasons-check_stale-file_lines_changed_since.md
 
 ### file-lines-changed-since-invalid-range-returns-false [IN] OBSERVATION
@@ -18191,6 +18830,26 @@ This is a design recommendation/opinion from the entry, not a factual claim abou
 The `max(5, ...)` floor at `reasons/derive.py:283` can make the sum of per-agent quotas exceed `max_beliefs` when there are many agents.
 - Source: summaries/2026/11/24/topic-proportional-budget-allocation.md
 
+### flush-results-noop-on-empty-results [IN] OBSERVATION
+When `results` is empty or falsy, `_flush_results` performs no file I/O and returns `header_written` unchanged.
+- Source: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+
+### flush-results-noop-without-output-path [IN] OBSERVATION
+When `output_path` is falsy, `_flush_results` performs no file I/O and returns `header_written` unchanged.
+- Source: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+
+### flush-results-propagates-write-exceptions [IN] OBSERVATION
+`_flush_results` does not catch exceptions from `write_contradiction_plan`; callers catch them at the batch level.
+- Source: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+
+### flush-results-returns-true-after-successful-write [IN] OBSERVATION
+After a successful `write_contradiction_plan` call, `_flush_results` returns `True`.
+- Source: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+
+### flush-results-uses-header-written-as-append-flag [IN] OBSERVATION
+`_flush_results` passes `header_written` directly as the `append` argument to `write_contradiction_plan`.
+- Source: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+
 ### focus-cluster-rotates-by-round-num-mod-k [IN] OBSERVATION
 The focus cluster is selected as `round_num % k` over clusters sorted by descending size.
 - Source: summaries/2026/11/20/reasons-cluster-cluster_beliefs_intra.md
@@ -18210,6 +18869,14 @@ The final footer template (`Token count: ~{budget} / {budget} budget`, compact.p
 ### footer-token-count-excludes-footer [IN] OBSERVATION
 The final `Token count` line reports `_current_tokens()` before appending the footer, so it excludes the footer's own characters.
 - Source: summaries/2026/11/24/reasons-compact-compact.md
+
+### footer-tokens-is-a-reservation [IN] OBSERVATION
+`footer_tokens` is computed once using `budget` in place of the final `_current_tokens()`, so the actual trailer length can differ by a few characters from the reserved amount.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### footer-tokens-reserved-before-content [IN] OBSERVATION
+`footer_tokens` is pre-computed at `compact.py:64` and added to every `_over_budget` check at `compact.py:77`, preventing the trailer from overflowing the budget.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
 
 ### force-init-cache-clear-is-recommendation [IN] OBSERVATION
 This is a prescriptive recommendation that `init_db(force=True)` should call `clear_network_cache`, not an observed code invariant.
@@ -18715,6 +19382,10 @@ Neighbor texts are emitted in ascending lexicographic order because the helper i
 ### format-node-defeater-rendering-is-gated-by-all-details [IN] OBSERVATION
 Defeater rendering in `_format_node` is entirely skipped unless `all_details` is truthy, even if the node has outlist entries.
 - Source: summaries/2026/11/20/reasons-build_wiki-_format_node.md
+
+### format-node-defeater-section-requires-all-details [IN] OBSERVATION
+`_format_node` renders the `**Defeated by:**` section only when `all_details` is supplied, and `build_wiki` passes `all_details=node_details` for the fallback.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
 
 ### format-node-has-no-defeater-sorting [IN] OBSERVATION
 Defeaters are emitted in outlist iteration order and are not deduplicated.
@@ -19384,6 +20055,10 @@ On successful retrieval, _fts_rag_answer returns invoke_model(...).strip().
 _search_source_chunks catches sqlite3.OperationalError and sqlite3.DatabaseError and returns an empty string, causing _fts_rag_answer to return its no-documents sentinel for those errors.
 - Source: summaries/2026/11/24/reasons-ask-_fts_rag_answer.md
 
+### fts-ranked-queries-order-by-rank-before-limit [IN] OBSERVATION
+In `reasons/ask.py` and the ranked FTS query in `reasons/pg.py`, `LIMIT` follows `ORDER BY` rank, so candidate selection is relevance-ordered.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+
 ### fts-rebuild-is-distinct-from-rebuild-dependents [IN] OBSERVATION
 The FTS rebuild occurs in `Storage.save`; `Network._rebuild_dependents` is a separate dependents-index rebuild called elsewhere.
 - Source: summaries/2026/12/02/topic-fts5-tokenizer-config.md
@@ -19400,6 +20075,10 @@ Progressive FTS5 search relaxation — dropping query terms via combinations whe
 `_fts_search` relaxes by dropping query terms in decreasing-size combinations with a global budget of 50 FTS queries before giving up.
 - Source: summaries/2026/12/06/reasons-api.md
 
+### fts-search-applies-progressive-relaxation [IN] OBSERVATION
+`_fts_search` (`reasons/api.py:3351`) loosens the query across stages and merges via `_merge_ranked` (`:3412`), so the SQLite "top-20" is not equivalent to a plain `bm25` top-20.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
+
 ### fts-search-filters-single-character-terms [IN] OBSERVATION
 `_fts_search` discards terms of length ≤ 1 in both its primary stop-word filter and its fallback filter, so a single-character query always returns `[]`.
 - Source: summaries/2026/11/20/reasons-api-_fts_search.md
@@ -19410,6 +20089,10 @@ Full-text search functions as a shared retrieval mechanism across the identified
 ### fts-search-keeps-hyphenated-terms-whole [IN] OBSERVATION
 `_fts_search` tokenizes the query with `\w+(?:-\w+)*`, preserving hyphenated words as a single term rather than splitting on the hyphen.
 - Source: summaries/2026/12/06/diff-f675923f-reasons-api.md
+
+### fts-search-progressive-relaxation-obscures-plain-bm25-ranking [IN] OBSERVATION
+`_fts_search` progressively relaxes queries and merges relaxed ranked lists via `_merge_ranked`, so SQLite top results are not equivalent to a plain `bm25` top-N.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
 
 ### fts-search-relaxation-budget-is-shared-50-query-cap [IN] OBSERVATION
 `_fts_search` uses a single 50-query relaxation budget shared across all term-count levels, issuing at most 51 FTS `MATCH` statements per invocation.
@@ -19471,6 +20154,18 @@ FTS5 BM25 rank values are numerically smaller for better matches, so ascending `
 The `chunks_fts` virtual table is created with `content=chunks, content_rowid=id`, meaning FTS5 stores only the inverted index and all row data (filename, section, cluster) must be read back from the `chunks` content table via JOIN.
 - Source: summaries/2026/11/01/tests-test_search_sources.md
 
+### fts5-node-index-uses-porter-unicode61 [IN] OBSERVATION
+`nodes_fts` is created with `tokenize='porter unicode61'` at `reasons/storage.py:22` and `:78`, and migrated/rebuilt if a different tokenizer is detected in `_init_schema`.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
+
+### fts5-node-index-uses-porter-unicode61-tokenizer [IN] OBSERVATION
+The SQLite `nodes_fts` index is created with `tokenize='porter unicode61'`.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
+
+### fts5-rank-is-negated-bm25 [IN] OBSERVATION
+SQLite's `rank` column for FTS5 virtual tables returns the negation of the BM25 score, so ascending `ORDER BY rank` places the strongest matches first.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
+
 ### fts5-rank-maps-to-bm25 [IN] OBSERVATION
 In SQLite FTS5, the hidden `rank` column is populated by the default `bm25()` ranking function.
 - Source: summaries/2026/11/29/topic-fts5-bm25-ranking.md
@@ -19504,12 +20199,6 @@ Fully characterized knowledge equilibria are maintained within permanent, resour
 - Source: supersedes:knowledge-equilibria-operate-within-resource-efficient-permanent-bounds
 - Depends on: knowledge-equilibria-are-characterized-for-supported-corrections
 - Unless: knowledge-equilibria-operate-within-resource-efficient-permanent-bounds
-
-### fully-characterized-loop-sustains-indefinitely-for-supported-operations [IN] DERIVED
-The fully characterized, origin-agnostic, observable, and minimality-sustained self-maintaining loop can operate without temporal bound for supported operations because self-correction is resource-sustainable within a deterministic, structurally sound supported lifecycle; exhaustive coverage for every possible belief is not claimed.
-- Source: supersedes:fully-characterized-loop-sustains-indefinitely
-- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
-- Unless: fully-characterized-loop-sustains-indefinitely
 
 ### func-metadata-produces-tool-input-schema [IN] OBSERVATION
 `FuncMetadata.arg_model.model_json_schema()` produces each tool's `inputSchema` in the MCP `tools/list` response.
@@ -19636,6 +20325,10 @@ The `gemini` CLI is not declared as a package dependency; it is treated as an ex
 The gemini CLI contract is fully expressed as a literal argv list at `reasons/llm.py:51` and `:186-188`, with no runtime validation of flag support.
 - Source: summaries/2026/11/30/topic-version-pinning.md
 
+### gemini-command-defined-in-two-places [IN] OBSERVATION
+The Gemini command is duplicated in `MODEL_COMMANDS` and the submodel branch of `resolve_model_cmd`, so changes must be applied in both places.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+
 ### gemini-invocation-argv-is-locked [IN] OBSERVATION
 `resolve_model_cmd("gemini")` returns exactly `["gemini", "--skip-trust", "-o", "json", "-p", ""]`, with submodels adding `-m <model>`.
 - Source: summaries/2026/12/03/topic-cli-vendor-capabilities.md
@@ -19648,9 +20341,17 @@ The gemini CLI contract is fully expressed as a literal argv list at `reasons/ll
 The Gemini JSON fixture tests assert the parsed response text but do not assert the extracted token totals.
 - Source: summaries/2026/11/25/topic-gemini-cli-json-schema.md
 
+### gemini-model-command-uses-empty-prompt-value [IN] OBSERVATION
+`MODEL_COMMANDS["gemini"]` includes `-p` with a literal empty-string value.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+
 ### gemini-parser-reads-tokens-input-and-candidates [IN] OBSERVATION
 `reasons/llm.py:143-144` reads `tokens["input"]` and `tokens["candidates"]` for Gemini model usage.
 - Source: summaries/2026/11/30/topic-gemini-cli-contract.md
+
+### gemini-path-depends-on-empty-prompt-idiom [IN] OBSERVATION
+The Gemini invocation is only correct if the CLI treats `-p ""` as "non-interactive mode, read prompt from stdin."
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
 
 ### gemini-prefix-check-is-redundant [IN] OBSERVATION
 The `or model.startswith("gemini:")` clause is unreachable because `"gemini:..."` already starts with `"gemini"`.
@@ -19735,6 +20436,10 @@ Node IDs absent from `node_details`, or mapped to a falsy detail, are silently o
 `.gitignore` excludes `*.pyc`, `*.db`, `dist/`, `build/`, `network.json`, `beliefs.md`, `logs/`, and `.coverage`, and `SKILL.md:209` confirms `beliefs.md` is a generated snapshot.
 - Source: summaries/2026/12/05/topic-warnings-search-scope.md
 
+### generated-content-exception-only [IN] OBSERVATION
+The fallback is triggered only by an exception or by `model` being empty; an empty-string model response is stored in `generated_content` and suppresses the fallback.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
+
 ### generated-content-is-local-to-build-wiki [IN] OBSERVATION
 Successfully generated LLM content is tracked only in the local `generated_content` dict and is discarded after page writing.
 - Source: summaries/2026/11/29/topic-wiki-output-contract.md
@@ -19814,6 +20519,10 @@ Existing generator tests assert the `ftl-reasons/` prefix and non-empty version 
 ### generic-node-in-rule-is-in-network-py [IN] OBSERVATION
 `reasons/network.py:963` states the generic rule that a node is IN if any justification is valid.
 - Source: summaries/2026/12/04/topic-CP-consistency-check.md
+
+### generic-pg-query-orders-by-node-id-before-limit [IN] OBSERVATION
+The generic SQL query in `reasons/pg.py` appends `LIMIT/OFFSET` after `ORDER BY n.id`, so SQL selects candidates by node ID before any later Python sort.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
 
 ### generic-reasons-lib-search-zero-is-authoritative [IN] OBSERVATION
 The generic search returned zero despite known occurrences in `pyproject.toml`, the shim, and docs, so its zero result is unreliable for audits.
@@ -20162,6 +20871,10 @@ The observations do not include actual `git tag -l` or `git show-ref --tags` out
 ### git-diff-invocation-not-locatable [IN] OBSERVATION
 The current observations cannot identify where `git diff` or `-U0` is invoked.
 - Source: summaries/2026/11/26/topic-git-diff-u0-semantics.md
+
+### git-diff-quiet-collapses-difference-and-error [IN] OBSERVATION
+The check at `reasons/check_stale.py:244` does not distinguish exit status `1` from exit statuses greater than `1`.
+- Source: summaries/2026/12/07/topic-git-diff-quiet-exit-status.md
 
 ### git-directory-contains-non-semantic-ftl-reasons-hits [IN] OBSERVATION
 A repository-wide search for `ftl-reasons` returns many hits under `.git/` that are not semantic references to the package.
@@ -20670,18 +21383,6 @@ This is a meta-observation about unreliable tool output, not an architectural or
 ### grounded-dialectics-achieve-complete-bidirectional-assurance [IN] DERIVED
 Dialectical operations achieve both semantic grounding (through evaluation purity and uniform semantics) and operational completeness (forward reliability of challenge/defend with backward recovery of defeat reversal) — grounding ensures the operations are well-founded while bidirectional reliability ensures they work correctly in both directions.
 - Depends on: dialectics-are-dually-grounded-by-purity-and-uniformity, dialectics-achieve-forward-reliability-and-backward-recovery, dialectics-grounded-by-purity-uniformity-and-rich-revision
-
-### growth-converges-with-topology-and-supported-assurance [IN] DERIVED
-Knowledge growth preserves supported multidimensional assurance and universal operational safety, and converges deterministically with topology preservation and guided recovery — the expanding knowledge base reaches stable states where structural relationships are maintained and safety guarantees hold universally, while assurance is guaranteed within supported operations without claiming exhaustive coverage.
-- Source: supersedes:growth-converges-with-topology-and-assurance
-- Depends on: growth-preserves-supported-assurance-and-universal-operational-safety
-- Unless: growth-converges-with-topology-and-assurance
-
-### growth-preserves-supported-assurance-and-universal-operational-safety [IN] DERIVED
-The system grows its knowledge base exhaustively within hardened boundaries — through deterministic reasoning and LLM-driven derivation with guaranteed termination — while maintaining supported multidimensional assurance spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion; operational safety remains universal across layers, backends, and adverse conditions, and growth does not compromise assurance within supported operations, without claiming gapless or exhaustive assurance coverage.
-- Source: supersedes:growth-preserves-universal-assurance
-- Depends on: system-assurance-is-supported-multidimensional-and-universally-operationally-safe
-- Unless: growth-preserves-universal-assurance
 
 ### guarded-update-not-observed [IN] OBSERVATION
 The `find_guarded_update` search returned zero matches for `UPDATE|WHERE|status`.
@@ -21506,6 +22207,10 @@ Duplicate of existing `active-not-in-antecedents`.
 `reasons/import_agent.py:223` and `:62` produce string IDs via f-string / `active_id`, which the `json.dumps` in `_add_node_raw` faithfully stores as JSON strings.
 - Source: summaries/2026/12/04/topic-node-id-json-encoding.md
 
+### import-agent-calls-rebuild-dependents-after-bulk-justification-construction [IN] OBSERVATION
+`reasons/import_agent.py` calls `_fixup_dependents()` after both import paths because bulk `Justification` construction bypasses `add_justification`, leaving the reverse index stale until rebuilt.
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
+
 ### import-agent-checks-file-existence-before-backend-dispatch [IN] OBSERVATION
 `import_agent` validates `beliefs_file` and any explicit `nogoods_file` for existence before dispatching to either SQLite or PostgreSQL.
 - Source: summaries/2026/12/01/reasons-api-import_agent.md
@@ -21645,6 +22350,10 @@ Duplicates existing `kill-switch-uses-outlist-not-antecedent` and `active-inacti
 ### import-agent-infra-nodes-excluded-from-removal [IN] OBSERVATION
 `_sync_claims()` filters out infrastructure nodes (active/inactive) via `infra_ids` before computing the removal set, so the kill-switch pair is never retracted by remote-wins sync.
 - Source: entries/2026/04/29/reasons_lib-import_agent.md
+
+### import-agent-is-not-json-roundtrip-path [IN] OBSERVATION
+`reasons/import_agent.py` is an agent-namespaced ingestion path, not the export/import fidelity path used to verify `_retracted` and `access_tags` round-tripping.
+- Source: summaries/2026/12/07/topic-json-export-roundtrip.md
 
 ### import-agent-is-only-importer-with-namespacing [IN] OBSERVATION
 This duplicates existing namespace-isolation beliefs such as `import-namespace-provides-isolation-and-kill-switch`.
@@ -21811,6 +22520,10 @@ Both `_normalize_markdown()` and `_normalize_json()` produce identical intermedi
 `reasons/import_agent.py` `_normalize_nogoods_markdown` handles the markdown-to-network import side for nogoods.
 - Source: summaries/2026/12/01/topic-nogood-text-export.md
 
+### import-agent-only-builds-sl-justifications [IN] OBSERVATION
+`reasons/import_agent.py` constructs `Justification(type="SL", ...)` only, so import handling for a new justification type is not automatic.
+- Source: summaries/2026/12/07/topic-justification-type-extension-pathway.md
+
 ### import-agent-only-in-excludes-out-beliefs [IN] OBSERVATION
 With `only_in=True`, `import_agent` skips STALE/OUT beliefs entirely so they are absent from the database.
 - Source: /home/forge/workspace/entries/2026/04/24/tests-test_import_agent.md
@@ -21947,6 +22660,14 @@ Sync removal processing iterates `sorted(removed_ids)`, making removal order det
 `import_agent` expects caller-normalized claim and nogood dicts with required keys; it does not parse raw markdown or JSON.
 - Source: summaries/2026/12/01/reasons-pg-import_agent.md
 
+### import-agent-requires-rebuild [IN] OBSERVATION
+Agent import paths call `_fixup_dependents(network)`, which invokes `network._rebuild_dependents()`, after loading (`reasons/import_agent.py:31`, `reasons/import_agent.py:316`, `reasons/import_agent.py:481`).
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+
+### import-agent-requires-rebuild-dependents [IN] OBSERVATION
+`reasons/import_agent.py:_fixup_dependents` calls `network._rebuild_dependents()` at the end of import paths (lines 316, 481) because bulk `Justification` construction bypasses `add_justification`.
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
+
 ### import-agent-resync-reads-retracted-flag [IN] OBSERVATION
 `reasons/import_agent.py` reads `_retracted` during incremental sync to decide whether to stamp or clear the flag.
 - Source: summaries/2026/11/25/topic-_retracted-flag-lifecycle.md
@@ -21974,6 +22695,10 @@ The `claims_propagated` field in the return value is hardcoded to `0` and does n
 ### import-agent-sets-retracted-directly-to-lock-out-with-justifications [IN] OBSERVATION
 Agent import sets `_retracted` directly instead of using `retract_after` to keep OUT nodes with justifications locked.
 - Source: summaries/2026/11/25/topic-_retracted-flag-lifecycle.md
+
+### import-agent-sets-retracted-from-truth-value [IN] OBSERVATION
+`import_agent.py` sets or clears `_retracted` based on truth-value evaluation, not by treating a preserved metadata flag as authoritative.
+- Source: summaries/2026/12/07/topic-json-export-roundtrip.md
 
 ### import-agent-shim-star-import-does-not-forward-all [IN] OBSERVATION
 Because `from reasons.import_agent import *` binds names but not `__all__`, `reasons_lib.import_agent.__all__` is absent unless the canonical `__all__` explicitly includes `"__all__"`, so downstream wildcard imports from the shim use the non-underscore rule instead of the canonical `__all__` contract.
@@ -22046,6 +22771,10 @@ Imported agent beliefs carry `agent:inactive` in their outlist rather than being
 ### import-agent-uses-suffix-to-select-parser [IN] OBSERVATION
 The `.json` suffix is the sole discriminator between JSON and markdown parsing; file content is never sniffed.
 - Source: summaries/2026/12/01/reasons-api-import_agent.md
+
+### import-agent-writes-retracted-flag-without-timestamp [IN] OBSERVATION
+`reasons/import_agent.py` sets `metadata["_retracted"]` at multiple sites (311, 412, 426, 467, 478, 485, 498) without any paired write to `retracted_at`, so imported retractions can silently leave `retracted_at` empty.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
 
 ### import-api-auto-initializes-sqlite [IN] OBSERVATION
 For SQLite backends, `import_api` initializes a missing database unconditionally; the `init` flag does not gate that branch.
@@ -22155,6 +22884,10 @@ Nogoods are imported only when at least 2 of their referenced nodes exist in the
 `import_into_network` builds `claim_by_id` as a last-wins dict, so duplicate claim IDs in one input collapse to the final occurrence.
 - Source: summaries/2026/11/19/reasons-import_beliefs.md
 
+### import-beliefs-emits-claim-dicts-not-chunks [IN] OBSERVATION
+`reasons/import_beliefs.py` emits claim dicts and then `Network` nodes; it does not construct a `chunks` collection with a `section` field.
+- Source: summaries/2026/12/07/topic-chunk-section-detection.md
+
 ### import-beliefs-first-free-line-is-claim-text [IN] OBSERVATION
 parse_beliefs treats the first non-metadata, non-empty line after a claim header as the claim's human-readable text.
 - Source: /home/forge/workspace/entries/2026/04/29/reasons_lib-import_beliefs.md
@@ -22220,6 +22953,14 @@ Unknown `- ` metadata lines in belief markdown are silently skipped via a `pass`
 `reasons/import_beliefs.py:parse_repos` reads a `## Repos` section from a provided `beliefs.md` file, so any test of that parser needs a committed fixture that bypasses the line-15 ignore rule.
 - Source: summaries/2026/12/04/topic-gitignore-anchoring.md
 
+### import-beliefs-parses-claims-by-h3-prefix [IN] OBSERVATION
+`reasons/import_beliefs.py` recognizes belief and nogood blocks with `###`-anchored regexes, not generic `#{1,6}` markdown heading parsing.
+- Source: summaries/2026/12/07/topic-chunk-section-detection.md
+
+### import-beliefs-parses-h3-only [IN] OBSERVATION
+`reasons/import_beliefs.py` parses markdown using `^###`-anchored regex patterns, not `^#{1,6}`, and therefore does not implement generic heading-level chunking.
+- Source: summaries/2026/12/07/topic-chunk-section-detection.md
+
 ### import-beliefs-parses-markdown-and-adds-nodes [IN] OBSERVATION
 `reasons/import_beliefs.py:import_into_network` parses beliefs and calls `network.add_node` without resolving Python module names.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
@@ -22227,6 +22968,10 @@ Unknown `- ` metadata lines in belief markdown are silently skipped via a `pass`
 ### import-beliefs-parses-repos-until-next-header [IN] OBSERVATION
 parse_repos extracts the ## Repos section into a name-to-path mapping and stops parsing at the next ## header.
 - Source: /home/forge/workspace/entries/2026/04/29/reasons_lib-import_beliefs.md
+
+### import-beliefs-parses-source-type-prefix [IN] OBSERVATION
+`reasons/import_beliefs.py:115` extracts source type by removing the exact prefix `- Source type: `.
+- Source: summaries/2026/12/07/topic-prompt-type-list-format.md
 
 ### import-beliefs-populates-beliefs-type-from-claim-type [IN] OBSERVATION
 `reasons/import_beliefs.py:248` assigns `metadata["beliefs_type"] = claim["type"]`.
@@ -22287,6 +23032,10 @@ The `Unless:` parser mirrors `Depends on:` parsing with the same exact-prefix, c
 ### import-beliefs-uses-package-relative-imports [IN] OBSERVATION
 `reasons/import_beliefs.py` imports its siblings via `from . import Justification, Node, Nogood` and `from .network import Network`, both `level=1` relative imports.
 - Source: summaries/2026/11/28/topic-python-ast-importfrom-level.md
+
+### import-beliefs-uses-split-newline-not-splitlines [IN] OBSERVATION
+The belief importer tokenizes text with `str.split("\n")`; `splitlines()` is not used in the belief-ingestion path.
+- Source: summaries/2026/12/07/topic-chunk-section-detection.md
 
 ### import-builds-full-graph-via-storage [IN] OBSERVATION
 The `beliefs.md` import path builds the full graph and writes through storage rather than invoking per-node `reasons add`.
@@ -22630,6 +23379,10 @@ After `net.add_node` computes a truth value, `import_json` compares it to the ex
 ### import-json-returns-nodes-imported-count [IN] OBSERVATION
 `api.import_json` returns a dict containing at minimum `nodes_imported` and `nogoods_imported`, both integer counts.
 - Source: summaries/2026/11/19/tests-test_import_json.md
+
+### import-json-round-trip-tests-cover-retracted-via-truth-value [IN] OBSERVATION
+`tests/test_import_json.py:99-118` (`test_round_trip_retracted_state`) verifies retracted state via `truth_value == "OUT"` after import, not by asserting `metadata["_retracted"]` directly.
+- Source: summaries/2026/12/07/topic-json-export-roundtrip.md
 
 ### import-json-silently-allows-dangling-refs [IN] OBSERVATION
 Justifications referencing nodes absent from both the import and the target domain insert successfully because the FK is on `rms_justifications.node_id`, not on JSONB antecedent content.
@@ -23186,15 +23939,17 @@ Incremental truth propagation reaches every node whose truth value should change
 - Depends on: propagation-is-safe-and-terminating, outlist-semantics-are-fully-specified
 - Unless: outlist-nodes-not-in-dependents-index
 
-### indefinite-self-correction-is-fully-auditable-for-supported-operations [IN] DERIVED
-The system's indefinitely sustainable self-correction for supported lifecycle operations produces a fully auditable history without temporal degradation: every self-correction, maintenance action, and belief revision within supported operations is traceable through nogoods, retraction records, and staleness metadata, conditional on propagation soundness; exhaustive coverage beyond supported operations is not claimed.
-- Source: supersedes:indefinite-self-correction-is-fully-auditable
-- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
-- Unless: indefinite-self-correction-is-fully-auditable
+### index-config-must-match-query-config [IN] OBSERVATION
+`idx_rms_nodes_fts` indexes `to_tsvector('english', text)`; queries must keep `'english'` in both `to_tsvector` and `plainto_tsquery` for the GIN index to be used.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
 
 ### index-page-name-is-reserved [IN] OBSERVATION
 `tests/test_build_wiki.py:TestBuildWiki.test_index_slug_collision` expects a topic label `index` to produce `index-topic.md` while `index.md` remains the wiki index.
 - Source: summaries/2026/11/29/topic-slug-collision-handling.md
+
+### index-sorting-does-not-affect-slug-assignment [IN] OBSERVATION
+The sorted index-rendering loop runs after `label_to_file` is populated and therefore does not change filename suffixes.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
 
 ### information-boundaries-are-controlled-at-internal-levels-and-for-tracked-external-sources [IN] DERIVED
 The system controls information flow internally at every boundary through access-tag authorization gating and token-budget constraints on output, and externally for tracked sources through bidirectional bounds on LLM input/output quality and defensive belief ingestion pipelines.
@@ -23408,11 +24163,6 @@ The review/inspection layer operates as a pure function of exported network stat
 Both inspection mechanisms — belief review and staleness checking — produce normalized, schema-consistent, fail-safe output with deterministic structure suitable for automated consumption.
 - Depends on: review-output-is-uniform-and-fail-safe, check-stale-output-is-deterministic-and-structured
 
-### inspection-to-repair-enforces-read-mutate-separation [IN] DERIVED
-The self-correction pipeline enforces strict phase separation: all diagnostic phases (review, check-stale) are purely read-only with zero mutation, and the sole mutation phase (repair) preserves existing outlist governance, ensuring no pipeline stage can silently corrupt network state or bypass established controls.
-- Source type: derived
-- Depends on: review-justifications-is-read-only-diagnosis, check-stale-is-read-only, repair-preserves-outlist-on-added-justification
-
 ### install-counts-require-external-source [IN] OBSERVATION
 The codebase contains zero install, download-count, PyPI, or adoption telemetry; such numbers must come from outside the repository.
 - Source: summaries/2026/12/02/topic-pypi-download-statistics.md
@@ -23517,6 +24267,10 @@ Any `__getattr__`/`importlib`-based lazy resolver added to `reasons_lib/__init__
 Any `action` value outside `{"update", "retract"}` (including missing) is normalized to `"update"`, never `"retract"`.
 - Source: summaries/2026/12/02/topic-proposal-json-schema.md
 
+### invalid-bridge-behavior-is-untested [IN] OBSERVATION
+Observed tests use `FakeBridge` with required methods but do not test invalid bridge objects.
+- Source: summaries/2026/12/07/topic-exception-semantics.md
+
 ### invalid-failure-mode-normalizes-to-empty-string [IN] OBSERVATION
 Any `failure_mode` outside the six-value `FAILURE_MODES` set is replaced with `""`, consistent with the `TEXT DEFAULT ''` column in `reasons/storage.py`.
 - Source: summaries/2026/12/02/topic-proposal-json-schema.md
@@ -23525,6 +24279,10 @@ Any `failure_mode` outside the six-value `FAILURE_MODES` set is replaced with `"
 When multiple review flags are false, `_classify_review_result` reports `"invalid"` first, then `"insufficient"`, then `"unnecessary"`.
 - Source: summaries/2026/12/01/reasons-api-_classify_review_result.md
 
+### invalid-inference-is-default-defeater-type [IN] OBSERVATION
+Both API defaults and CLI fallback paths default `defeater_type` to `invalid-inference`.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
+
 ### invalid-json-is-silent-empty-batch [IN] OBSERVATION
 `parse_review_response` returns `[]` when no valid JSON array is found, so malformed LLM output produces zero results without raising.
 - Source: summaries/2026/11/25/topic-llm-classification-round-trip.md
@@ -23532,12 +24290,6 @@ When multiple review flags are false, `_classify_review_result` reports `"invali
 ### invalid-proposal-enums-default [IN] OBSERVATION
 Invalid `basis`, `failure_mode`, and `action` values normalize to `"prior-knowledge"`, `""`, and `"update"` respectively.
 - Source: summaries/2026/11/19/tests-test_propose_update.md
-
-### invariant-preservation-is-supported-and-self-sustaining [IN] DERIVED
-Invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.
-- Source: supersedes:invariant-preservation-is-total-and-self-sustaining
-- Depends on: supported-invariant-preservation-encompasses-supported-external-beliefs
-- Unless: invariant-preservation-is-total-and-self-sustaining
 
 ### invariants-are-structurally-and-dynamically-preserved-for-supported-cases [IN] DERIVED
 System invariants are preserved through two complementary layers: architectural grounding provides structural enforcement via clean layer boundaries and atomic mutations, while minimality-enforced self-correction for supported cases actively detects and resolves violations through contradiction resolution, staleness detection for tracked IN nodes with both source fields, and exception handling — preserving invariants within supported coverage without claiming universal self-correction coverage.
@@ -23631,6 +24383,10 @@ CLI invocations pass the prompt through stdin via `subprocess.run(input=prompt)`
 All mutations of `_cost_tracker` and its nested `by_model` dict go through `_cost_lock`, so concurrent calls do not corrupt cost counters.
 - Source: summaries/2026/11/27/topic-llm-concurrency-and-timeout.md
 
+### invoke-model-defaults-to-claude [IN] OBSERVATION
+`reasons/llm.py:invoke_model` defaults to `model="claude"`, and the `api:` and `vertex:` branches construct Anthropic clients.
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
 ### invoke-model-docstring-overstates-timeout-guarantee [IN] OBSERVATION
 The docstring's "Raises subprocess.TimeoutExpired on timeout" is accurate for CLI and `api:`/`vertex:` but not for `openai:`.
 - Source: summaries/2026/11/27/topic-llm-concurrency-and-timeout.md
@@ -23659,6 +24415,10 @@ The mocked `invoke_model(prompt, model="claude", timeout=300)` in `tests/test_as
 `invoke_model` is the shared LLM I/O utility imported from `.llm` across many modules, showing a central-module convention exists for LLM I/O but not for JSON parsing.
 - Source: summaries/2026/12/04/topic-json-response-contract.md
 
+### invoke-model-is-string-only [IN] OBSERVATION
+`reasons/llm.py:invoke_model` accepts only `(prompt: str, model: str, timeout: int)` and returns `str`; there is no `tools` parameter anywhere in the LLM layer.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
+
 ### invoke-model-is-the-established-shared-utility [IN] OBSERVATION
 30 import sites across the package import from `.llm`, showing a shared-utility convention already exists for LLM I/O that could be mirrored for JSON.
 - Source: summaries/2026/12/04/topic-json-response-contract.md
@@ -23666,6 +24426,14 @@ The mocked `invoke_model(prompt, model="claude", timeout=300)` in `tests/test_as
 ### invoke-model-per-model-elapsed-only-after-cost-entry [IN] OBSERVATION
 `invoke_model` updates `_cost_tracker["by_model"][model]["elapsed_seconds"]` only when a `by_model` entry already exists from a prior `_record_cost` call.
 - Source: summaries/2026/11/19/reasons-llm-invoke_model.md
+
+### invoke-model-pipes-prompt-only-via-stdin [IN] OBSERVATION
+`invoke_model` passes the prompt through `subprocess.run(..., input=prompt)` and never places prompt content on argv.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+
+### invoke-model-pipes-prompt-via-stdin [IN] OBSERVATION
+`invoke_model` delivers the prompt through `subprocess.run(..., input=prompt)` at `reasons/llm.py:302`, never via argv.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
 
 ### invoke-model-propagates-timeout-exceptions [IN] OBSERVATION
 `invoke_model` does not catch `subprocess.TimeoutExpired` and never returns a structured error value; timeout exceptions propagate to callers.
@@ -23962,6 +24730,10 @@ The JSON parsing search is truncated and mostly shows metadata loads, so its cou
 ### json-pg-dispatch-assertions-incomplete [IN] OBSERVATION
 `TestImportAgentDispatch::test_dispatches_json` and `TestSyncAgentDispatch::test_dispatches_markdown` do not assert on `claims`/`nogoods` kwargs, so the JSON-side parity behavior is currently untested
 - Source: summaries/2026/11/25/topic-pg-sqlite-parity.md
+
+### json-raw-decode-avoids-requiring-backtick-stripping [IN] OBSERVATION
+`propose_update`, `repair_premises`, and `review` parse via `json.JSONDecoder.raw_decode` at each `[`, so markdown fences are skipped rather than stripped.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
 
 ### json-schema-is-not-present [IN] OBSERVATION
 `search_schema_contract_json` found 0 matches, and `pyproject.toml` has no `jsonschema` dependency.
@@ -24407,6 +25179,10 @@ Both `export_markdown` and `export_card` classify nodes as premises vs. derived 
 Justification kinds include SL (in-list all IN), CP (assumption list consistent), and an outlist for non-monotonic "believe X unless Y" reasoning, per the README command table.
 - Source: summaries/2026/12/06/repo-overview-4.md
 
+### k-selection-coupled-to-budget [IN] OBSERVATION
+`cluster_beliefs` and `cluster_beliefs_intra` pass `max_k=min(budget // 3, 20)` into `_auto_k`, so the sampling budget determines the cluster count ceiling.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+
 ### kept-node-tiebreaks-by-largest-id [IN] OBSERVATION
 On ties in dependents count, `max(..., key=(dependents, nid))` picks the *largest* node ID, not the smallest.
 - Source: summaries/2026/11/20/reasons-api-deduplicate.md
@@ -24422,6 +25198,10 @@ The `agent:inactive` node is placed in each imported belief's outlist (not antec
 ### kmeans-is-not-cached [IN] OBSERVATION
 `cluster_beliefs` and `cluster_beliefs_intra` run `KMeans.fit_predict` every call even when embeddings are reused from `ClusterCache`.
 - Source: summaries/2026/11/26/topic-exhaust-round-loop.md
+
+### kmeans-n-init-is-10 [IN] OBSERVATION
+All three `KMeans(...)` constructions in `reasons/cluster.py` use `n_init=10` and pass `random_state=seed`.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
 
 ### kmeans-runs-every-cluster-call-despite-embedding-cache [IN] OBSERVATION
 `cluster_beliefs` and `cluster_beliefs_intra` run `KMeans.fit_predict` on every call even when embeddings are reused from `ClusterCache`.
@@ -24439,39 +25219,15 @@ Knowledge growth converges to negation-transparent equilibria with propagation f
 - Depends on: specified-corrections-and-self-correction-converge-on-accurate-topology
 - Unless: knowledge-equilibria-are-correction-convergent-and-topology-accurate
 
-### knowledge-equilibria-are-invariant-preserving-and-self-sustaining-for-supported-beliefs [IN] DERIVED
-Knowledge growth converges to negation-transparent equilibria with complete propagation fidelity where invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; the system can grow its knowledge base indefinitely while supported invariants remain actively maintained, without claiming total no-escape coverage for every possible belief.
-- Source: supersedes:knowledge-equilibria-are-invariant-preserving-and-self-sustaining
-- Depends on: invariant-preservation-is-supported-and-self-sustaining
-- Unless: knowledge-equilibria-are-invariant-preserving-and-self-sustaining
-
 ### knowledge-expansion-is-exhaustive-within-hardened-boundaries [IN] DERIVED
 Exhaustive knowledge expansion — deterministic reversible reasoning combined with complete LLM-driven derivation with guaranteed termination — is achieved through production-hardened LLM integration operating within controlled information boundaries, ensuring the system discovers all derivable conclusions while maintaining robustness guarantees at every stage of the pipeline.
 - Depends on: exhaustive-knowledge-expansion-within-controlled-boundaries, llm-integration-is-production-hardened, exhaustive-knowledge-expansion-within-controlled-boundaries-for-tracked-sources
-
-### knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting-for-supported-operations [IN] DERIVED
-The system's knowledge base growth achieves deterministic convergence with topology preservation, universal multidimensional assurance, and sustainable self-correction for supported lifecycle operations, enabling autonomous long-running operation within supported operations without claiming exhaustive indefinite correction outside them.
-- Source: supersedes:knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting
-- Depends on: sustainable-growth-is-indefinitely-self-correcting-for-supported-operations
-- Unless: knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting
 
 ### knowledge-growth-is-exhaustive-and-information-governed-for-tracked-sources [IN] DERIVED
 Exhaustive knowledge expansion — deterministic reversible reasoning combined with complete LLM-driven derivation with guaranteed termination within hardened integration boundaries — operates under bidirectional information governance within controlled boundaries and for tracked sources: inbound data passes through production-hardened LLM integration with process isolation and fail-soft semantics, while outbound information is constrained by access-tag authorization and token-budget limits, without claiming exhaustive external-source coverage.
 - Source: supersedes:knowledge-growth-is-exhaustive-and-information-governed
 - Depends on: information-flow-is-controlled-in-both-directions-for-tracked-sources, knowledge-expansion-is-exhaustive-within-hardened-boundaries
 - Unless: knowledge-growth-is-exhaustive-and-information-governed
-
-### knowledge-growth-reaches-transparent-equilibria-for-supported-operations [IN] DERIVED
-The system's knowledge growth converges to equilibria that are simultaneously negation-transparent and propagation-complete, with sustainable self-correction for supported lifecycle operations ensuring these equilibrium properties are maintained across unbounded operational time within supported operations, without claiming exhaustive indefinite correction outside them.
-- Source: supersedes:knowledge-growth-reaches-transparent-equilibria
-- Depends on: knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting-for-supported-operations
-- Unless: knowledge-growth-reaches-transparent-equilibria
-
-### knowledge-revision-converges-to-self-sustaining-equilibria-for-supported-beliefs [IN] DERIVED
-Knowledge revision — evaluation-invariant and indefinitely self-correcting — converges for supported beliefs to equilibria that are invariant-preserving, with supported external beliefs self-sustaining through minimality's fixed-point property, forming a closed loop where revision quality and supported equilibrium stability mutually reinforce.
-- Source: supersedes:knowledge-revision-converges-to-self-sustaining-equilibria
-- Depends on: knowledge-equilibria-are-invariant-preserving-and-self-sustaining-for-supported-beliefs
-- Unless: knowledge-revision-converges-to-self-sustaining-equilibria
 
 ### label-is-per-justification-metadata-not-truth-participant [IN] OBSERVATION
 `label` is a per-justification annotation separate from node text and does not participate in truth evaluation.
@@ -24842,10 +25598,6 @@ Redistributors must include the copyright and permission notice in all copies or
 A single root LICENSE governs the entire tree; there are no per-file license headers in `reasons/` or `reasons_lib/`.
 - Source: summaries/2026/12/05/LICENSE.md
 
-### lifecycle-awareness-spans-checking-and-propagation [IN] DERIVED
-Both read-only inspection and mutation-driven propagation respect node lifecycle consistently: staleness checking skips OUT nodes and never mutates state, while propagation skips retracted nodes and preserves trigger identity — lifecycle state is honored across the system regardless of whether the operation is read or write.
-- Depends on: staleness-is-conservative-ci-gate, propagation-respects-node-lifecycle
-
 ### lifecycle-blocks-on-shutdown-event-after-ready [IN] OBSERVATION
 After setting `_ready`, the coroutine remains suspended at `await self._shutdown.wait()` until `close()` sets the event.
 - Source: summaries/2026/12/03/reasons-mcp_client-_session_lifecycle.md
@@ -24856,40 +25608,6 @@ The `except Exception` clause catches normal exceptions but does not catch `asyn
 
 ### lifecycle-governance-achieves-gap-free-source-coverage-v2 [IN] OBSERVATION
 Metadata-enabled lifecycle governance with deterministic source integrity and exception-safe recoverability supports robust source coverage — source files are verified through collision-resistant SHA-256 hashing within clean three-layer boundaries, lifecycle decisions about staleness and belief currency rest on verifiable source state, and exception-safe recoverable revision mechanics mitigate the risk of silent source gaps undermining those governance decisions.
-
-### lifecycle-governance-has-deterministic-source-integrity [IN] DERIVED
-Metadata-enabled lifecycle governance is backed by deterministic, architecturally-grounded source integrity — lifecycle decisions about staleness and belief currency rest on collision-resistant SHA-256 hashing within clean three-layer boundaries, ensuring that the source-grounding of lifecycle governance is itself structurally sound and deterministic.
-- Depends on: lifecycle-governance-is-metadata-enabled-and-source-grounded, source-integrity-is-deterministic-and-architecturally-grounded, lifecycle-governance-is-metadata-enabled-and-supported-source-grounded
-
-### lifecycle-governance-is-exception-safe-and-supported-source-grounded [IN] DERIVED
-Metadata-enabled supported-source-grounded lifecycle governance is backed by exception-safe recoverable revision mechanics — lifecycle decisions about staleness and source integrity for supported IN nodes with both source fields are protected by the same exception handling that safeguards contradiction resolution and dialectical transformation.
-- Source: supersedes:lifecycle-governance-is-exception-safe-and-source-grounded
-- Depends on: lifecycle-governance-is-metadata-enabled-and-supported-source-grounded
-- Unless: lifecycle-governance-is-exception-safe-and-source-grounded
-
-### lifecycle-governance-is-metadata-enabled-and-supported-source-grounded [IN] DERIVED
-Rich lifecycle governance — extending beyond binary IN/OUT truth through extensible metadata carrying retraction flags, stale reasons, access tags, and challenges — is concretely grounded in fail-safe source integrity for supported cases: the source pipeline (convention-based resolution, collision-resistant SHA-256 hashing, CI-ready drift detection) populates and verifies metadata state for supported IN nodes with both source fields, grounding lifecycle governance in source verification without claiming exhaustive detection or gapless coverage.
-- Source: supersedes:lifecycle-governance-is-metadata-enabled-and-source-grounded
-- Depends on: source-lifecycle-is-fail-safe-and-supported, metadata-enables-lifecycle-governance-beyond-binary-truth
-- Unless: lifecycle-governance-is-metadata-enabled-and-source-grounded
-
-### lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations [IN] DERIVED
-Lifecycle management consistent across supported operations is triply reinforced: deterministic reasoning ensures predictable state trajectories for premise sets, architectural grounding provides structural enforcement via clean layer boundaries, and the underlying architecture is verified free of hidden fragilities for supported operations, reducing behavioral unpredictability and structural failure modes for supported lifecycle operations without claiming exhaustive coverage.
-- Source: supersedes:lifecycle-is-deterministic-grounded-and-structurally-sound
-- Depends on: lifecycle-operates-on-unfragile-architecture-for-supported-operations
-- Unless: lifecycle-is-deterministic-grounded-and-structurally-sound
-
-### lifecycle-management-is-consistent-for-supported-operations [IN] DERIVED
-The system manages belief lifecycle consistently across supported operations: staleness checking conservatively checks IN nodes with both source fields, propagation respects node lifecycle states, and read and write paths enforce lifecycle semantics for those operations—without claiming exhaustive detection or coverage of every possible lifecycle gap.
-- Source: supersedes:lifecycle-management-is-gapless
-- Depends on: staleness-gate-catches-all-drift-v2, lifecycle-awareness-spans-checking-and-propagation
-- Unless: lifecycle-management-is-gapless
-
-### lifecycle-operates-on-unfragile-architecture-for-supported-operations [IN] DERIVED
-Lifecycle management consistent across supported operations — including conservative staleness detection for IN nodes with both source fields, propagation lifecycle awareness, and consistent read/write lifecycle semantics for those operations — operates on an architecture verified to have no hidden fragility points, ensuring supported lifecycle operations cannot be undermined by latent structural weaknesses in the central dependency or layer boundaries.
-- Source: supersedes:lifecycle-operates-on-unfragile-architecture
-- Depends on: lifecycle-management-is-consistent-for-supported-operations
-- Unless: lifecycle-operates-on-unfragile-architecture
 
 ### lifecycle-term-absent [IN] OBSERVATION
 No Python, docs, or test file contains a "lifecycle"/"life-cycle"/"life cycle" string; equivalent state concepts are named `truth_value`, `status`, or TMS vocabulary.
@@ -24962,6 +25680,10 @@ If `content` contains the exact link prefix `[nid](`, `_linkify` skips replacing
 ### linkify-is-not-markdown-aware [IN] OBSERVATION
 `_linkify` applies regex substitution to the full page text and may match IDs inside code, URLs, or existing Markdown syntax if boundary conditions allow.
 - Source: summaries/2026/11/24/reasons-build_wiki-_linkify.md
+
+### linkify-preserves-prebuilt-format-node-links [IN] OBSERVATION
+`_linkify` skips node IDs already wrapped in markdown links, so `_format_node`'s prebuilt links survive post-processing.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
 
 ### linkify-regex-boundary-only-protects-lowercase-alnum-hyphen [IN] OBSERVATION
 The boundary regex only treats adjacent lowercase ASCII letters, digits, and hyphens as part of an identifier; uppercase letters, underscores, dots, slashes, and other characters do not block a match.
@@ -25359,10 +26081,6 @@ A `list[str] | None = None` parameter (`belief_ids` at `reasons/mcp_server.py:26
 `DEFEAT_REASON_TYPES` is used at `reasons/review.py:130-132` for result validation/extraction, not for constructing the prompt.
 - Source: summaries/2026/11/24/topic-defeat-reason-type-taxonomy.md
 
-### listing-search-export-compact-filter-silently [IN] OBSERVATION
-`list_nodes`, `lookup`, `search`, `get_status`, `export_network`, `export_markdown`, and `compact` exclude invisible data without raising.
-- Source: summaries/2026/11/19/tests-test_access_tags.md
-
 ### literal-braces-require-doubling [IN] OBSERVATION
 Templates formatted with `.format(...)` must use `{{` and `}}` for literal braces, as instructed at `reasons/derive.py:562`.
 - Source: summaries/2026/11/24/topic-custom-prompt-template-contract.md
@@ -25468,6 +26186,10 @@ The observed `reasons/llm.py` cost tracker has no generation/reset-epoch field; 
 ### llm-cost-tracker-mutations-are-lock-protected [IN] OBSERVATION
 `_cost_tracker` mutations happen under `_cost_lock`; the LLM call itself is not held under the lock.
 - Source: summaries/2026/11/19/reasons-llm.md
+
+### llm-default-is-anthropic-claude [IN] OBSERVATION
+`invoke_model` defaults to `claude` (`llm.py:249`), and both `api:`/`vertex:` branches build Anthropic LangChain clients
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
 
 ### llm-degradation-contract-is-uniform-mechanism-diverse [IN] DERIVED
 Every LLM-touching module (derive, review, ask) independently guarantees "no exception on LLM failure" through structurally distinct fallback strategies — empty-list return, empty-array return, raw-search fallback, silent batch skip — yet the observable contract is identical
@@ -25770,6 +26492,18 @@ The `try/except (json.JSONDecodeError, ValueError)` around `json.loads(output)` 
 ### llm-parse-cli-json-parses-envelope-not-response [IN] OBSERVATION
 `llm.py:_parse_cli_json` unwraps the CLI `--output-format json` envelope (`result`/`response` + usage) and falls back to raw stdout on `JSONDecodeError`; it does not validate the model's semantic JSON.
 - Source: summaries/2026/11/21/topic-llm-json-parsing-strategy.md
+
+### llm-parser-does-not-strip-markdown-fences [IN] OBSERVATION
+Fenced JSON passes through `json.loads` as invalid and is returned with fences intact.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
+### llm-parser-requires-dict-top-level [IN] OBSERVATION
+Non-dict JSON (arrays, scalars) is returned verbatim rather than inspected.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
+### llm-parser-returns-raw-output-on-json-decode-failure [IN] OBSERVATION
+`_parse_cli_json` returns the original string unchanged whenever `json.loads` raises `JSONDecodeError` or `ValueError`.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
 
 ### llm-path-prepends-title-and-summary [IN] OBSERVATION
 In the LLM path, `report_gated()` prepends `# Gated Beliefs Report` and the generated-date summary before the LLM content.
@@ -26091,16 +26825,16 @@ A node can match in `lookup` because a dependent ID contains the query term, sin
 Because `_match([])` returns all blocks (`all([])` is truthy), an empty or stop-word-only query returns up to 20 beliefs instead of nothing.
 - Source: summaries/2026/11/29/reasons-api-lookup.md
 
+### lookup-id-matches-ranked-first [IN] OBSERVATION
+Nodes whose ID the query names come first (exact > case-insensitive > segment match), then text-only matches follow in lexicographic ID order.
+- Source: summaries/2026/12/03/reasons-api-_match.md
+
 ### lookup-match-empty-terms-matches-all [IN] OBSERVATION
 Because `all([]) == True`, calling `_match` with an empty `terms` list returns every node in `blocks`.
 - Source: summaries/2026/12/03/reasons-api-_match.md
 
 ### lookup-match-is-substring-and [IN] OBSERVATION
 `_match` returns a node only if every term in `terms` appears as a (case-sensitive) substring of that node's pre-built block text.
-- Source: summaries/2026/12/03/reasons-api-_match.md
-
-### lookup-match-preserves-blocks-order [IN] OBSERVATION
-Results appear in the pre-built `blocks` order (lexicographic by node ID), since the comprehension preserves iteration order.
 - Source: summaries/2026/12/03/reasons-api-_match.md
 
 ### lookup-match-relies-on-lowercased-blocks [IN] OBSERVATION
@@ -26190,12 +26924,6 @@ Importing `reasons.mcp_server` fails with `ImportError` if the `mcp` package is 
 ### main-shares-db-with-get-db [IN] OBSERVATION
 `main` and `_get_db` intentionally share the module global `_db`, and `_get_db`'s `None`-check makes the eager assignment in `main` idempotent.
 - Source: summaries/2026/11/19/reasons-mcp_server-main.md
-
-### maintenance-loop-is-fully-observable [IN] DERIVED
-The minimality-sustained closed maintenance loop has complete observability: every self-correction leaves traceable history (nogoods, retraction records, staleness reports), enabling full audit of how the system maintains itself over time.
-- Depends on: minimality-sustains-closed-loop-maintenance, self-correction-has-complete-traceable-history, minimality-sustains-supported-closed-loop-maintenance
-- Unless: propagate-assumes-dependents-exist
-- Superseded by: maintenance-loop-is-supported-observable
 
 ### maintenance-operations-are-non-destructive-by-design [IN] DERIVED
 The system's maintenance operations follow a uniform non-destructive principle: import skips existing nodes (one-time, non-overwriting), review is purely read-only with no storage writes, and what-if simulates without persisting — actual mutation is reserved exclusively for explicit apply/defend/retract actions.
@@ -26346,6 +27074,10 @@ When `export_markdown` sees an `OUT` node with `stale_reason` or `retract_reason
 Markdown frontmatter emits `schema_version: "1.0"` with the version value quoted.
 - Source: summaries/2026/11/19/tests-test_metadata_extended.md
 
+### markdown-export-uses-source-type-prefix [IN] OBSERVATION
+`reasons/export_markdown.py:70` writes source type as `- Source type: {value}`.
+- Source: summaries/2026/12/07/topic-prompt-type-list-format.md
+
 ### markdown-export-writes-duplicate-of-bullet [IN] OBSERVATION
 `export_markdown` emits `- Duplicate of: <id>` when `metadata["duplicate_of"]` exists (`reasons/export_markdown.py:106-107`).
 - Source: summaries/2026/11/22/topic-beliefs-md-import-normalization.md
@@ -26417,6 +27149,10 @@ Markdown export unions dependencies across all justifications and import builds 
 ### markdown-roundtrip-preserves-accepted-pr-metadata [IN] OBSERVATION
 The Markdown export→import pipeline preserves an `accepted_pr` value stored in `node.metadata`.
 - Source: summaries/2026/11/19/tests-test_roundtrip.md
+
+### markdown-source-type-prefix-is-exact-import-export-contract [IN] OBSERVATION
+`reasons/export_markdown.py` writes source type as `- Source type: {value}`, and `reasons/import_beliefs.py` parses it by stripping exactly `- Source type: `.
+- Source: summaries/2026/12/07/topic-prompt-type-list-format.md
 
 ### markdown-stale-is-an-alias-for-out-retracted [IN] OBSERVATION
 `import_beliefs.py` treats `[STALE]` and `[OUT]` as retracted `OUT` nodes, and `export_markdown.py` emits `[STALE]` for `OUT` nodes carrying `stale_reason` or `retract_reason`.
@@ -26498,6 +27234,10 @@ MCP `add` and `add_justification` expose only `sl`/`unless`/`label` and cannot e
 `mcp_server.add` (line 127) exposes only `node_id/text/sl/unless/label`, so agents cannot create CP justifications, namespaced nodes, `any_mode` OR-justifications, or `access_tags` that `api.add_node` supports.
 - Source: summaries/2026/11/26/topic-mcp-tool-surface.md
 
+### mcp-add-justification-wrapper-omits-any-mode [IN] OBSERVATION
+`reasons/mcp_server.py:204` exposes an `add_justification` wrapper signature without `any_mode`, unlike `reasons.api.add_justification`.
+- Source: summaries/2026/12/07/topic-any-mode-justification.md
+
 ### mcp-assert-belief-renames-cli-assert [IN] OBSERVATION
 The MCP tool for asserting a belief is named `assert_belief`, not `assert`, which is the CLI subcommand name.
 - Source: summaries/2026/12/02/topic-claude-skill-reasons.md
@@ -26538,6 +27278,10 @@ The MCP tool for asserting a belief is named `assert_belief`, not `assert`, whic
 The observed production caller of `McpBridge.call_tool` is `reasons/ask.py`, so MCP tool invocation is wired through the ask pipeline.
 - Source: summaries/2026/11/27/topic-ask.md
 
+### mcp-bridge-calls-are-duck-typed [IN] OBSERVATION
+Call sites invoke `list_tools`, `get_instructions`, and `call_tool` directly on objects in `mcp_servers` without a central validation layer.
+- Source: summaries/2026/12/07/topic-exception-semantics.md
+
 ### mcp-bridge-close-joins-thread-with-5s-timeout [IN] OBSERVATION
 `close()` signals `_shutdown`, joins the background thread with a 5-second timeout, then closes the event loop.
 - Source: /home/forge/workspace/entries/2026/05/11/reasons_lib-mcp_client.md
@@ -26565,6 +27309,10 @@ The observed production caller of `McpBridge.call_tool` is `reasons/ask.py`, so 
 ### mcp-bridge-connect-startup-timeout [IN] OBSERVATION
 `connect()` waits up to 30 seconds for server readiness and raises `TimeoutError` if `_ready` is not set.
 - Source: summaries/2026/11/19/reasons-mcp_client.md
+
+### mcp-bridge-construction-uses-mcpbridge [IN] OBSERVATION
+`reasons/cli.py:1432` constructs `McpBridge(cmd)` and appends it after `connect()`.
+- Source: summaries/2026/12/07/topic-exception-semantics.md
 
 ### mcp-bridge-contract-is-tested-via-fakebridge-not-protocol [IN] OBSERVATION
 The bridge contract has no `Protocol`, ABC, or `runtime_checkable` declaration; `FakeBridge` in `tests/test_ask_mcp.py` is the executable specification.
@@ -26606,6 +27354,14 @@ The ask module's MCP dispatch expects any bridge object to implement `list_tools
 `McpBridge` implements `__enter__` and `__exit__`, enabling `with McpBridge(command) as bridge:` for automatic connect/close.
 - Source: /home/forge/workspace/entries/2026/05/11/reasons_lib-mcp_client.md
 
+### mcp-bridge-implements-core-and-lifecycle-interface [IN] OBSERVATION
+`McpBridge` in `reasons/mcp_client.py:30` implements `list_tools`, `get_instructions`, `call_tool`, `connect`, and `close`.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
+
+### mcp-bridge-implements-core-and-lifecycle-methods [IN] OBSERVATION
+`McpBridge` provides `list_tools`, `get_instructions`, `call_tool`, `connect`, and `close`.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
+
 ### mcp-bridge-is-concrete-bridge-implementation [IN] OBSERVATION
 `McpBridge` is the only production class in `reasons/mcp_client.py` implementing the three-method contract, and it is not imported by `reasons/ask.py`.
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
@@ -26626,6 +27382,10 @@ MCP bridge operations are timeout-bounded at both connection establishment (30s)
 ### mcp-bridge-is-uncovered-by-tests [IN] OBSERVATION
 `McpBridge` in `reasons/mcp_client.py` (which uses `stdio_client` at line 69) is replaced by `FakeBridge` in `tests/test_ask_mcp.py`, so no test exercises the real stdio transport.
 - Source: summaries/2026/12/03/topic-protocol-level-tests.md
+
+### mcp-bridge-list-tools-returns-name-description-input-schema [IN] OBSERVATION
+`McpBridge.list_tools` returns mappings containing `"name"`, `"description"`, and `"input_schema"`.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
 
 ### mcp-bridge-owns-one-background-event-loop [IN] OBSERVATION
 `McpBridge` creates one persistent asyncio event loop in a daemon thread, and all tool calls are scheduled onto that loop.
@@ -27015,6 +27775,10 @@ The `mcp` package is guarded by try/except at import time; `_require_mcp()` defe
 Objects returned by `list_tools()` are consumed as dicts with `name`, `description`, and `input_schema` keys.
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
 
+### mcp-managed-bridge-requires-connect-and-close [IN] OBSERVATION
+CLI-managed MCP bridges require `connect()` and `close()` in addition to the core ask-facing methods.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
+
 ### mcp-maps-count-to-stored-count [IN] OBSERVATION
 `reasons/mcp_server.py:308` maps `store_result["count"]` to `output["stored_count"]`.
 - Source: summaries/2026/11/25/topic-store-llm-proposals-shape.md
@@ -27022,6 +27786,10 @@ Objects returned by `list_tools()` are consumed as dicts with `name`, `descripti
 ### mcp-names-only-handled-locally-for-lists [IN] OBSERVATION
 `list_beliefs`, `status`, and `list_gated` implement `output_format="names-only"` by post-processing API results, whereas `search` and `compact` forward `output_format` into the API.
 - Source: summaries/2026/11/19/reasons-mcp_server.md
+
+### mcp-names-only-output-returns-bare-node-ids [IN] OBSERVATION
+MCP `output_format="names-only"` reduces payloads to bare node IDs and is covered by MCP server tests.
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
 
 ### mcp-nogood-passes-node-ids-directly-to-api [IN] OBSERVATION
 The `nogood` MCP tool forwards `node_ids` directly to `api.add_nogood` without an MCP-layer length check.
@@ -27094,6 +27862,14 @@ Wrapped MCP tools return `{"error": ...}` JSON on `KeyError`/`ValueError` (e.g. 
 ### mcp-schema-does-not-enforce-min-arity [IN] OBSERVATION
 The `nogood` input schema allows zero or one `node_ids`, while the tool itself rejects fewer than two; minimum arity is enforced only in Python.
 - Source: summaries/2026/11/30/topic-mcp-tool-schema-derivation.md
+
+### mcp-schemas-are-flattened-to-prompt-examples [IN] OBSERVATION
+`_build_tools_section` in `reasons/ask.py` converts MCP `input_schema.properties` into `{"tool": ..., "param": "<description>"}` example lines, discarding `type` and `required`.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
+
+### mcp-schemas-flattened-to-prompt-examples [IN] OBSERVATION
+`_build_tools_section` converts MCP `input_schema.properties` into example JSON lines and drops `type`, `required`, `enum`, and defaults.
+- Source: summaries/2026/12/07/topic-native-tool-schema-integration.md
 
 ### mcp-sdk-failed-tool-call-contract-is-known [IN] OBSERVATION
 The observations do not establish whether the MCP SDK raises `McpError`, returns an `isError` result, or both for failed tool calls.
@@ -27243,6 +28019,10 @@ The entry also notes that `main()` is outside the observed excerpt, so a repo-wi
 Every `@mcp.tool()` in `reasons/mcp_server.py` calls a `reasons.api` function with `db_path=_get_db()`.
 - Source: summaries/2026/11/25/topic-chunks-schema-provenance.md
 
+### mcp-server-implements-machine-readable-mode [IN] OBSERVATION
+`reasons/mcp_server.py` exposes `output_format` parameters (defaults `"json"` on list_beliefs/status/list_gated, `"markdown"` on search, `"default"` on compact) and returns `json.dumps(...)` strings for every tool.
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
+
 ### mcp-server-import-failure-precedes-fastmcp-module-binding [IN] OBSERVATION
 Duplicates the existing eager-guard belief about `mcp_server.py`; the added detail is not a separate claim.
 - Source: summaries/2026/11/26/topic-eager-vs-lazy-import-guard-policy.md
@@ -27307,6 +28087,10 @@ For `list_beliefs`, `status`, and `list_gated`, the MCP server handles `"names-o
 `mcp_server.py` exposes the library over MCP and `mcp_client.py` consumes external MCP tools, forming the protocol boundary of the project.
 - Source: summaries/2026/11/22/repo-overview.md
 
+### mcp-server-passes-through-reviewed-key [IN] OBSERVATION
+`reasons/mcp_server.py` copies `result["reviewed"]` into its own result envelope, confirming a `reviewed` key exists upstream.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
 ### mcp-server-preserves-count-for-general-tools [IN] OBSERVATION
 Non-proposal MCP tools generally return API results unchanged, and tests assert plain `count` fields at `tests/test_mcp_server.py:310`, `:313`, `:335`, and elsewhere.
 - Source: summaries/2026/11/30/topic-api-response-schema-consistency.md
@@ -27334,6 +28118,10 @@ All tool registration in `reasons/mcp_server.py` goes through the single module-
 ### mcp-server-registers-tools-via-decorator [IN] OBSERVATION
 All tool schemas originate from `@mcp.tool()` decorators (e.g., `search`, `show`, `add`, `retract`) in `reasons/mcp_server.py`.
 - Source: summaries/2026/11/27/topic-fastmcp-tool-schema-serialization.md
+
+### mcp-server-requires-cwd-ancestor-db [IN] OBSERVATION
+`reasons/mcp_server.py:31-34` locates `reasons.db` by walking up from `os.getcwd()`, so a cwd outside the project tree produces no DB.
+- Source: summaries/2026/12/07/topic-grep-tooling-configuration.md
 
 ### mcp-server-requires-mcp-extra-package [IN] OBSERVATION
 `reasons/mcp_server.py` raises `ImportError` on load if the `mcp` package is absent and instructs installing `ftl-reasons[mcp]`.
@@ -27499,6 +28287,10 @@ McpBridge normalizes an MCP tool's `inputSchema` into the internal `input_schema
 When a MCP tool has zero parameters, `_build_tools_section` renders the JSON example as `'{"tool": "name"}'` (no trailing comma), preventing LLM JSON-parser failures.
 - Source: summaries/2026/11/01/tests-test_ask_mcp.md
 
+### mcp-tool-mappings-require-name-key [IN] OBSERVATION
+`reasons/ask.py` indexes returned tool entries as `tool["name"]`, so each tool mapping must include a `"name"` key.
+- Source: summaries/2026/12/07/topic-mcp-bridge-contract.md
+
 ### mcp-tool-metadata-is-serialized-into-prompt-text [IN] OBSERVATION
 `reasons/ask.py` iterates `bridge.list_tools()` at lines 356 and 487 to render MCP tool metadata into prompt text rather than passing native tool schemas to `invoke_model`.
 - Source: summaries/2026/11/29/topic-mcp-tool-integration.md
@@ -27558,6 +28350,10 @@ Tools that can fail (`show`, `explain`, `retract`, `add`) convert exceptions int
 ### mcp-tools-entries-have-exactly-name-description-input-schema [IN] OBSERVATION
 Each entry in `McpBridge._tools` contains exactly the keys `name`, `description`, and `input_schema` in insertion order.
 - Source: summaries/2026/12/03/reasons-mcp_client-L82.md
+
+### mcp-tools-expose-output-format-defaults [IN] OBSERVATION
+MCP tools expose `output_format` with tool-specific defaults: `json` for `list_beliefs`/`status`/`list_gated`, `markdown` for `search`, and `default` for `compact`.
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
 
 ### mcp-tools-invoke-write-apis-synchronously [IN] OBSERVATION
 Every `@mcp.tool()` handler in `reasons/mcp_server.py` calls `api.*` synchronously on the caller's thread; the file contains no `run_in_executor` or `asyncio.to_thread` offloading.
@@ -28051,10 +28847,6 @@ API/import/Pg code checks `schema_version`, `project_name`, and `created_at` at 
 If the caller passes a non-empty `created_at` string, it is preserved verbatim as the original creation timestamp; if empty or `None`, current UTC time is used. `updated_at` is always current UTC regardless of caller input, so the two diverge on re-export.
 - Source: summaries/2026/11/01/reasons-metadata.md
 
-### metadata-enables-lifecycle-governance-beyond-binary-truth [IN] DERIVED
-Node metadata enables lifecycle governance capabilities that transcend the binary IN/OUT truth model: extensible metadata provides structured lifecycle state (retraction flags, stale reasons, access tags, supersession markers) that actively governs both read and write paths, while staleness information is preserved and surfaced in compact output despite having no dedicated truth state in the TMS data model.
-- Depends on: metadata-provides-extensible-lifecycle-governance, staleness-is-surfaced-despite-binary-truth-model
-
 ### metadata-fallback-hides-not-found [IN] OBSERVATION
 `_get_generator` in `reasons/metadata.py` (lines 15–20) catches all exceptions from `version("ftl-reasons")` and substitutes `"unknown"`, so exports never fail on a missing distribution.
 - Source: summaries/2026/11/27/topic-PackageNotFoundError-behavior.md
@@ -28082,10 +28874,6 @@ Node metadata enables lifecycle governance capabilities that transcend the binar
 ### metadata-governance-flows-through-safe-topology [IN] DERIVED
 Metadata-carried lifecycle state (retraction flags, stale reasons, access tags) actively governs truth propagation that is itself topology-complete and inconsistency-safe — lifecycle decisions propagate through all transitive dependencies including outlist-connected paths, even in the presence of dangling references, without runtime errors.
 - Depends on: metadata-actively-governs-truth-propagation, propagation-is-topology-complete-and-inconsistency-safe
-
-### metadata-governs-lifecycle-across-read-and-write-paths [IN] DERIVED
-Node lifecycle state carried in metadata actively governs both mutation behavior (retracted nodes skipped during truth propagation, sticky retraction surviving recompute) and inspection behavior (staleness checking skips OUT nodes, compact surfaces stale reasons) — a single metadata mechanism controls the system's complete operational surface.
-- Depends on: metadata-actively-governs-truth-propagation, lifecycle-awareness-spans-checking-and-propagation
 
 ### metadata-helper-catches-version-errors [IN] OBSERVATION
 `reasons/metadata.py:_get_generator` catches any exception from `version("ftl-reasons")` and returns `ftl-reasons/unknown`.
@@ -28139,10 +28927,6 @@ The metadata code only resolves the distribution version through `importlib.meta
 ### metadata-only-api-mutation-produces-no-events [IN] OBSERVATION
 The API test `test_no_event_when_no_change` asserts that `api.set_metadata` produces zero pubsub events.
 - Source: summaries/2026/12/01/topic-pubsub-events-on-metadata-writes.md
-
-### metadata-provides-extensible-lifecycle-governance [IN] DERIVED
-Node metadata is simultaneously the universal extension mechanism for network state (carrying all structured lifecycle properties with consistent audit tracking) and the active governor of truth propagation behavior across both read and write paths — retracted and stale nodes are skipped in propagation and staleness checking respectively, driven by the same metadata fields.
-- Depends on: network-state-is-extensible-and-consistently-tracked, metadata-governs-lifecycle-across-read-and-write-paths
 
 ### metadata-py-is-schema-version-authority [IN] OBSERVATION
 `SCHEMA_VERSION` is defined in `reasons/metadata.py` and imported/reused at `reasons/storage.py:195,326` and `reasons/pg.py:151`, making `metadata.py` the single local source of the schema version.
@@ -28469,8 +29253,16 @@ review-beliefs: The claim that both paths "converge on the same underlying mutat
 After migration, a node stays `OUT` because the new `migrated-retraction-*` defeater holds it out, not because of the `_retracted` flag.
 - Source: summaries/2026/11/25/topic-_retracted-flag-lifecycle.md
 
+### migrated-retraction-is-not-cli-selectable-defeater-type [IN] OBSERVATION
+`migrated-retraction` is used by migration code but is absent from the CLI `--type` choice list.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
+
 ### migrated-retraction-minimality-produces-uniformity-and-determinism-j0 [IN] OBSERVATION
 review-beliefs: Antecedent 1 establishes minimality→uniformity, but antecedent 2 presents minimality and determinism as co-existing properties that are *unified* in the system, not as one generating the other — the BFS fixpoint and conservative failure semantics are independent operational design choices, not consequences of semantic minimality, so the claim that minimality is the 'shared generative root' of determinism is an unsupported causal upgrade from co-occurrence to generation. (defeats minimality-produces-uniformity-and-determinism justification 0)
+
+### migrated-retraction-not-in-cli-type-choices [IN] OBSERVATION
+`migrated-retraction` appears in migration/default ID code but is absent from the CLI `--type` choice list.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
 
 ### migrated-retraction-premise-identity-is-inherently-transient-j0 [IN] OBSERVATION
 review-beliefs: The claim references 'dialectical challenge' and 'defend' as transformation mechanisms while the antecedents only establish add_justification, and the 'irreversibly' qualifier is not established — convert-to-premise could reverse the transformation (defeats premise-identity-is-inherently-transient justification 0)
@@ -28478,6 +29270,14 @@ review-beliefs: The claim references 'dialectical challenge' and 'defend' as tra
 ### migrated-retraction-preserves-original-reason-as-defeater-text [IN] OBSERVATION
 The original `retract_reason` text is preserved as the defeater node's text while the legacy metadata field is cleared.
 - Source: summaries/2026/12/04/topic-defeater-migration-strategy.md
+
+### migrated-retraction-produces-defeater-id-and-metadata [IN] OBSERVATION
+Migration code constructs defeater IDs prefixed `migrated-retraction-` and writes `defeater_type` metadata value `migrated-retraction`.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
+
+### migrated-retraction-produces-migration-defeater-ids-and-metadata [IN] OBSERVATION
+Migration code writes IDs prefixed `migrated-retraction-` and metadata `defeater_type` value `migrated-retraction`.
+- Source: summaries/2026/12/07/topic-defeater-type-values.md
 
 ### migrated-retraction-propagation-automatically-cascades-on-all-truth-changes-j0 [IN] OBSERVATION
 review-beliefs: The inference relies on the unstated assumption that propagation traverses the dependents index to reach all affected nodes — TMS background knowledge not captured in either antecedent (defeats propagation-automatically-cascades-on-all-truth-changes justification 0)
@@ -28776,30 +29576,6 @@ Minimal guided recovery can support auditability by being traceable through sour
 ### minimal-guided-recovery-source-revision-dag-topology-traceability-requires-robust-propagation-v2 [IN] OBSERVATION
 Minimal guided recovery supports simultaneous traceability through source provenance, revision/defeat reversal, DAG ancestry, and backend-topology reach, and the minimal architecture supports DAG-grounded and revision/backend-topology coverage.
 
-### minimality-generates-supported-auditable-bidirectionally-traceable-recovery [IN] DERIVED
-Minimality’s supported self-sustaining maintenance loop, fully auditable self-maintenance, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior in supported cases.
-- Source: supersedes:minimality-generates-auditable-bidirectionally-traceable-recovery
-- Depends on: minimality-is-supported-self-sustaining
-- Unless: minimality-generates-auditable-bidirectionally-traceable-recovery
-
-### minimality-generates-supported-correction-auditable-bidirectionally-traceable-recovery [IN] DERIVED
-Minimality’s self-sustaining maintenance loop, fully auditable self-maintenance for supported corrections, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior for supported corrections.
-- Source: supersedes:minimality-generates-auditable-bidirectionally-traceable-recovery
-- Depends on: minimality-is-supported-self-sustaining
-- Unless: minimality-generates-auditable-bidirectionally-traceable-recovery
-
-### minimality-is-supported-self-sustaining [IN] DERIVED
-Minimality is a fixed point for supported operations: it generates the supported closed forward/backward maintenance loop and the self-correction mechanisms that actively maintain that loop, so the generative principle sustains itself through its own consequences in supported cases, without claiming a no-escape path for every possible belief.
-- Source: supersedes:minimality-is-self-sustaining
-- Depends on: minimality-sustains-supported-closed-loop-maintenance
-- Unless: minimality-is-self-sustaining
-
-### minimality-sustains-supported-closed-loop-maintenance [IN] DERIVED
-Minimality generates forward computation properties (uniformity, determinism) and backward revision properties (universal safety), while supported lifecycle management keeps generated beliefs under active maintenance for supported operations; together they form a self-sustaining architecture for those supported cases, without claiming a no-escape path for every possible belief.
-- Source: supersedes:minimality-sustains-closed-loop-maintenance
-- Depends on: revision-and-lifecycle-form-supported-closed-loop
-- Unless: minimality-sustains-closed-loop-maintenance
-
 ### minor-bumps-carry-breaking-changes-at-0-x [IN] OBSERVATION
 Current version is `0.18.0` (`CHANGELOG.md:7`), so any "wait one minor" rule is a project convention not enforced by semver major-version protection.
 - Source: summaries/2026/12/05/topic-shim-deprecation-lifecycle.md
@@ -28863,6 +29639,10 @@ Keys present only in `after` get `old_truth_value=None`.
 ### missing-bridge-method-causes-attribute-error [IN] OBSERVATION
 A bridge missing any of the three methods fails with `AttributeError` at the call site in `ask.py`, not at construction time.
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
+
+### missing-bridge-method-causes-attributeerror [IN] OBSERVATION
+If an object in `mcp_servers` lacks `list_tools`, `get_instructions`, or `call_tool`, the first corresponding call in `reasons/ask.py` raises `AttributeError`.
+- Source: summaries/2026/12/07/topic-exception-semantics.md
 
 ### missing-cli-fields-fall-through-as-text [IN] OBSERVATION
 When the `result` (Claude) or `response` (Gemini) key is absent, `_parse_cli_json` returns the entire JSON envelope as "text", and cost is recorded with zeroed tokens.
@@ -28951,6 +29731,10 @@ APIs that require justifications reject premise nodes with “no justifications�
 ### missing-mcp-bridge-method-fails-with-attribute-error-at-call-site [IN] OBSERVATION
 A bridge missing `list_tools`, `get_instructions`, or `call_tool` fails with `AttributeError` at the `ask.py` call site rather than at construction or validation time.
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
+
+### missing-mcp-bridge-method-raises-attributeerror [IN] OBSERVATION
+If an object in `mcp_servers` lacks `list_tools`, `get_instructions`, or `call_tool`, `reasons/ask.py` raises `AttributeError` at the first corresponding call.
+- Source: summaries/2026/12/07/topic-exception-semantics.md
 
 ### missing-mind-config-causes-runtime-error [IN] OBSERVATION
 Missing Mind configuration is surfaced as a `RuntimeError` with the missing field names, not as a silent default.
@@ -29096,6 +29880,22 @@ Zero-match search results are scope-dependent and do not establish a codebase in
 No workspace matches exist for `32-bit mode`, `16 bits`, `st_mode`, or `mode is limited`.
 - Source: summaries/2026/12/04/topic-git-index-format.md
 
+### model-commands-accessor-returns-shared-object [IN] OBSERVATION
+The model-command accessor returns `MODEL_COMMANDS[model]` directly without copying.
+- Source: summaries/2026/12/07/topic-mutable-model-commands.md
+
+### model-commands-accessor-returns-shared-value [IN] OBSERVATION
+The code at `reasons/llm.py:182` returns `MODEL_COMMANDS[model]` directly without copying.
+- Source: summaries/2026/12/07/topic-mutable-model-commands.md
+
+### model-commands-contains-gemini-empty-prompt [IN] OBSERVATION
+`MODEL_COMMANDS["gemini"]` at `reasons/llm.py:51` includes a literal empty string as the value of `-p`.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+
+### model-commands-list-copies-keys-not-values [IN] OBSERVATION
+`list(MODEL_COMMANDS)` creates a new list of dictionary keys and does not copy per-model command lists.
+- Source: summaries/2026/12/07/topic-mutable-model-commands.md
+
 ### model-empty-and-model-failed-produce-identical-output [IN] OBSERVATION
 A wiki built with `model=""` and a wiki where every LLM call raised produce structurally identical raw-node pages.
 - Source: summaries/2026/11/24/topic-llm-generation-fallback.md
@@ -29225,6 +30025,10 @@ Multiple EEM repositories can be imported into a single reasons.db, where shared
 A node with multiple justifications stays IN when one justification’s antecedent is retracted but another valid justification remains.
 - Source: summaries/2026/11/29/topic-any-mode-semantics.md
 
+### multiple-justifications-encode-disjunction-any [IN] OBSERVATION
+The engine treats separate justifications as alternative support, so a node remains `IN` if any valid justification exists.
+- Source: summaries/2026/12/07/topic-any-mode-justification.md
+
 ### multiple-justifications-provide-alternative-support [IN] OBSERVATION
 A node with multiple justifications remains IN as long as any one justification is valid, going OUT only when all fail
 - Source: summaries/2026/11/26/.claude-skills-reasons-SKILL.md
@@ -29309,6 +30113,18 @@ The "900x compression" text at `reasons/mcp_server.py:258` is prose; no observed
 The “900x compression” claim for names-only in `mcp_server` is prose only; no observed code or test computes or asserts that ratio.
 - Source: summaries/2026/11/29/topic-token-budget-heuristics.md
 
+### names-only-does-not-deduplicate [IN] OBSERVATION
+Overlap between `matched_ids` and `neighbor_ids` causes duplicate IDs in the output.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
+### names-only-fallback-requires-empty-combined-list [IN] OBSERVATION
+The function returns `"No results found."` only when the combined `all_ids` list is empty, not when IDs are empty strings.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
+### names-only-fallback-uses-combined-list-truthiness [IN] OBSERVATION
+`_format_names_only` returns `"No results found."` only when the combined `all_ids` list is empty, not when IDs are empty strings.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
 ### names-only-format-concatenates-matched-and-neighbors [IN] OBSERVATION
 `_format_names_only` concatenates matched IDs with sorted neighbor IDs, relying on the matched/neighbor disjointness invariant to avoid duplicates.
 - Source: summaries/2026/12/02/topic-search-neighbor-expansion.md
@@ -29321,9 +30137,21 @@ When `--format names-only` is used, the output contains only bare node IDs with 
 `--format names-only` prints bare identifiers only; tests assert absence of `"Beliefs:"`, `"Status"`, or `[` markers.
 - Source: summaries/2026/11/29/tests-test_cli.md
 
+### names-only-formatter-is-pure [IN] OBSERVATION
+`_format_names_only` performs no I/O, database access, validation, or mutation of its inputs; it only joins strings.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
+### names-only-is-pure [IN] OBSERVATION
+The function performs no I/O, mutation, validation, or database access.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
 ### names-only-output-format-is-plain-newline-list [IN] OBSERVATION
 Tools supporting `output_format="names-only"` return newline-separated identifiers without JSON brackets.
 - Source: summaries/2026/11/19/tests-test_mcp_server.md
+
+### names-only-preserves-matched-order [IN] OBSERVATION
+`_format_names_only` preserves the order of `matched_ids` and appends `neighbor_ids` in sorted order.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
 
 ### namespace-active-creation-is-lazy [IN] OBSERVATION
 `ensure_namespace_active` lazily creates the `{namespace}:active` premise when a namespace is first used.
@@ -29484,9 +30312,41 @@ The defeater-creation APIs default `defeater_type` to `"invalid-inference"` and 
 The observed design sends the same text prompt to every backend and has no per-provider native tool-schema adapter.
 - Source: summaries/2026/11/24/topic-prompt-tool-protocol.md
 
+### natural-flag-does-not-change-tool-definitions [IN] OBSERVATION
+In the tool-loop path, `natural` changes the citation rule and result sanitization, but does not remove or alter the `search_beliefs` tool section.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### natural-flag-does-not-remove-tool-definitions [IN] OBSERVATION
+In the tool-loop path, `natural=True` changes the citation rule and sanitizes results but does not remove or alter the `search_beliefs` tool section.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### natural-flag-modifies-prompts-not-synthesis-path [IN] OBSERVATION
+`natural` is a boolean that changes prompt citation rules and belief-context sanitization; it does not select a separate synthesis path.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
 ### natural-flag-selects-citation-rule [IN] OBSERVATION
 `natural=True` substitutes `_CITE_RULE_NATURAL`; otherwise it substitutes `_CITE_RULE`.
 - Source: summaries/2026/11/29/reasons-ask-build_simple_prompt.md
+
+### natural-flag-selects-cite-rule [IN] OBSERVATION
+In all three prompt builders, `natural=True` substitutes `_CITE_RULE_NATURAL` for `_CITE_RULE` in the `{cite_rule}` placeholder.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### natural-flag-selects-natural-citation-rule [IN] OBSERVATION
+All three ask prompt builders substitute `_CITE_RULE_NATURAL` for `_CITE_RULE` when `natural=True`.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### natural-flag-strips-belief-metadata-before-prompting [IN] OBSERVATION
+When `natural=True`, `ask()` applies `_strip_belief_metadata` to belief context and tool results before building prompts.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### natural-mode-preserves-source-filenames [IN] OBSERVATION
+Under current code, `natural=True` strips belief IDs and belief metadata but does not remove `[filename]` citations coming from source-document results.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
+
+### natural-mode-suppresses-belief-ids-not-filenames [IN] OBSERVATION
+Under current code, `natural=True` only swaps in `_CITE_RULE_NATURAL` ("Do not cite belief IDs") and runs `_strip_belief_metadata` on belief context; `[filename]` citations from the FTS leg are never removed.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
 
 ### natural-production-is-tms-only [IN] OBSERVATION
 In the `--natural --dual` combination, the only actual scrubbing is that performed inside the recursive TMS `ask()` call (`reasons/ask.py:439, 464, 525, 532`), plus the swapped `_CITE_RULE_NATURAL` in the prompt builders at `ask.py:107, 150, 172`.
@@ -29623,6 +30483,10 @@ Duplicates existing belief `node-in-if-any-justification-valid`.
 ### network-cache-clear-enables-isolation [IN] OBSERVATION
 `clear_network_cache(db)` removes only that db entry, while `clear_network_cache()` empties the cache.
 - Source: summaries/2026/12/02/topic-global-cache-test-isolation.md
+
+### network-cache-coordinated-at-api-layer [IN] OBSERVATION
+Network cache behavior is coordinated in `reasons/api.py` through `_with_network`, `_network_cache`, and `clear_network_cache`, not in the observed `reasons.network` module.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
 
 ### network-cache-has-no-explicit-locking [IN] OBSERVATION
 The observed `_network_cache` and `_with_network` code contain no synchronization primitive around cache reads/writes.
@@ -29797,6 +30661,10 @@ Network.defend is implemented by calling self.challenge on the challenge node, c
 Duplicates existing beliefs `dependents-bidirectional-index` and `dependents-is-manual-reverse-index`.
 - Source: entries/2026/04/24/reasons_lib-network.md
 
+### network-dependents-is-set-str [IN] OBSERVATION
+`Network.nodes[*].dependents` is stored as a `set` of node-ID strings (`reasons/network.py:34`).
+- Source: summaries/2026/12/07/topic-dependents-shape.md
+
 ### network-depth-15-with-437-derived [IN] OBSERVATION
 The belief network operates at depth 15 with 437 derived beliefs
 - Source: /home/forge/workspace/entries/2026/05/05/epistemology-of-derived-beliefs.md
@@ -29865,6 +30733,10 @@ For IN nodes, `Network.explain` selects `supporting_justification` if valid, oth
 ### network-explain-missing-node-raises-keyerror [IN] OBSERVATION
 `Network.explain` raises `KeyError` before any recursion guard when the requested `node_id` is absent from `self.nodes`.
 - Source: summaries/2026/11/27/reasons-network-explain.md
+
+### network-explain-reasons-use-justification-type [IN] OBSERVATION
+`Network.explain` formats its valid/invalid reason strings using the justification's `j.type`.
+- Source: summaries/2026/12/07/topic-justification-type-extension-pathway.md
 
 ### network-explain-recurses-valid-justification [IN] OBSERVATION
 For an IN node, `explain()` finds the valid justification and recursively explains its antecedents; for an OUT node, it lists failed antecedents and violated outlist items.
@@ -29986,6 +30858,10 @@ The Network propagation log records add, retract, and propagate events with thei
 Observed `network_meta` stores `schema_version`, `project_name`, `created_at`, and `updated_at`, with no explicit generation counter for cache invalidation.
 - Source: summaries/2026/11/30/topic-cache-invalidation-token.md
 
+### network-meta-persisted-in-network-meta-table [IN] OBSERVATION
+Network-level metadata is stored as key/value rows in the SQLite `network_meta` table, verified by `TestSqliteMeta` and `TestSqliteMetaExtended`.
+- Source: summaries/2026/12/07/topic-node-metadata-schema.md
+
 ### network-meta-seed-uses-insert-or-ignore [IN] OBSERVATION
 `_init_schema` seeds `network_meta` for new databases with `INSERT OR IGNORE`, so existing metadata values are not overwritten.
 - Source: summaries/2026/12/01/reasons-storage-_init_schema.md
@@ -30065,6 +30941,10 @@ Every network mutation simultaneously maintains dual invariants: the audit log r
 ### network-mutations-are-in-memory-only [IN] OBSERVATION
 `Network.add_node`, `Network.retract`, and `Network.assert_node` in `reasons/network.py:71-200` mutate truth values and dependents without SQLite calls.
 - Source: summaries/2026/12/02/topic-proposal-transaction-boundaries.md
+
+### network-mutations-can-null-supporting-justification [IN] OBSERVATION
+Network code explicitly assigns `None` at `reasons/network.py:685` and `reasons/network.py:973`, so invalidation is an intentional state.
+- Source: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
 
 ### network-no-external-deps [IN] OBSERVATION
 `network.py` depends only on stdlib (`deque`, `datetime`) and project dataclasses; it has zero external package dependencies.
@@ -30157,6 +31037,10 @@ Normal `Network.retract()` sets both `metadata["_retracted"]` and `retracted_at`
 ### network-retract-sets-retracted-flag [IN] OBSERVATION
 `reasons/network.py:163` is the canonical write that sets `metadata["_retracted"] = True` during retraction.
 - Source: summaries/2026/11/25/topic-_retracted-flag-lifecycle.md
+
+### network-retract-writes-retracted-flag-and-timestamp-together [IN] OBSERVATION
+`Network.retract` sets `metadata["_retracted"]` and `node.retracted_at` in adjacent statements, and its restore path clears both.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
 
 ### network-serialization-excludes-tags-and-sources-as-collections [IN] OBSERVATION
 `Network.__init__` defines `nodes`, `nogoods`, `repos`, `log`, `meta` only; tags and sources live per-node in `Node.metadata` / `Node.source*`.
@@ -30418,6 +31302,10 @@ The tests directory contains only `.py` files and no binary fixture files such a
 All 67 entries under `tests/` are `.py` files, and every `fixtures?` match is a `@pytest.fixture` decorator rather than a serialized asset.
 - Source: summaries/2026/12/05/topic-pickle-qualified-name-scan.md
 
+### no-bm25-weights-configured [IN] OBSERVATION
+No `bm25(...)` invocation or weight tuple exists in the observed code, so `nodes_fts(id, text)` is ranked with equal column weight (1.0, 1.0).
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
+
 ### no-build-artifacts-observed [IN] OBSERVATION
 The root listing contains no `dist/` or `build/` directory, and the CI workflow grep found no build commands.
 - Source: summaries/2026/11/28/topic-published-wheel-contents.md
@@ -30537,6 +31425,10 @@ No `CREATE TRIGGER` match exists under `reasons/`; production FTS syncing is not
 ### no-cross-backend-parity-test-observed [IN] OBSERVATION
 No observed test compares `Network._entrenchment` output directly with `PgApi._entrenchment` output.
 - Source: summaries/2026/11/27/topic-entrenchment-parity-tests.md
+
+### no-cross-backend-ranking-test-exists [IN] OBSERVATION
+`tests/test_search_sources.py` and `tests/test_pg.py:TestSearch` use disjoint fixtures and neither asserts top-K composition across backends.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
 
 ### no-cross-declaration-invariant-tests-exist [IN] OBSERVATION
 Searches for `assert.*(__all__|COMMANDS|KEYS|DEFAULT|VERSION|ROUTES|registry|choices)` and `CLI|cli|without running` in `tests/` returned `total_count: 0`.
@@ -31342,6 +32234,10 @@ The only filesystem search implementations are the six `os.listdir` calls in `te
 The observed LLM code has no refusal-detection mechanism; no transport requests a structured refusal field, sentinel, response format, or stop sequence.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 
+### no-regex-text-replacement-in-any-of-the-four-parsers [IN] OBSERVATION
+None of the four parse/format functions perform regex-based text substitution; the only text replacement is `str.replace('"', '\\"')` in `format_proposal_markdown`.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
+
 ### no-registry-symbol-defined [IN] OBSERVATION
 Searching for `Registry` found zero definitions in the observed codebase.
 - Source: summaries/2026/12/02/topic-pubsub-concurrency-contract.md
@@ -31514,6 +32410,14 @@ Pattern search for `shell=True`, `/bin/sh`, `/bin/bash`, `sh -c`, and `bash -c` 
 The repository contains zero calls to `silhouette_score` or reads of `km.inertia_`; offline experiments must compute these metrics in new code
 - Source: summaries/2026/11/29/topic-elbow-silhouette-evaluation.md
 
+### no-silhouette-score-implementation [IN] OBSERVATION
+`reasons/cluster.py` contains no import of `silhouette_score` and no call site; the entire 255-line file was returned and does not reference it.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+
+### no-silhouette-score-in-cluster-module [IN] OBSERVATION
+`reasons/cluster.py` contains no import or call of `silhouette_score`.
+- Source: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+
 ### no-source-level-dunder-path-usage [IN] OBSERVATION
 No application code references `__path__`; submodule lookup relies on Python's package import machinery.
 - Source: summaries/2026/12/05/topic-python-import-resolution.md
@@ -31642,6 +32546,10 @@ A grep for `reasons_lib` across `tests/` returns zero matches, so no test curren
 The `find_threading_locks` and `find_lock_usage` patterns returned zero matches across the observed files, so no lock site is visible in the evidence.
 - Source: summaries/2026/12/03/topic-thread-safety-of-shared-counters.md
 
+### no-tiktoken-dependency [IN] OBSERVATION
+`pyproject.toml` lists no `tiktoken`; `cl100k_base`/`o200k_base` are unavailable without adding an optional extra
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
 ### no-tool-call-serialization-lock [IN] OBSERVATION
 The observed bridge does not acquire a lock around `self._session.call_tool` in `_call_tool_async` at `reasons/mcp_client.py:106-107`.
 - Source: summaries/2026/11/27/topic-mcp-client-session-concurrency.md
@@ -31765,6 +32673,38 @@ The `node_count` metadata field reflects the total number of nodes in the networ
 ### node-count-tracks-exported-nodes [IN] OBSERVATION
 `export_network` metadata `node_count` equals `len(data["nodes"])`, including retracted nodes still present in the export.
 - Source: summaries/2026/11/19/tests-test_metadata_extended.md
+
+### node-data-consumers-read-justifications-and-supporting-justification [IN] OBSERVATION
+`reasons/derive.py` reads both `justifications` and `supporting_justification` from the same node-data dict, so both keys must be present.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-created-at-must-be-nonempty [IN] OBSERVATION
+The API test asserts that exported node data contains `created_at` and that its value is non-empty.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-output-comes-from-export-network [IN] OBSERVATION
+The canonical node-data dict is the per-node value of `api.export_network()["nodes"]`, as documented in the docstrings of `contradictions.py:128` and five other modules.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-requires-justifications-and-supporting-justification [IN] OBSERVATION
+`reasons/derive.py:125-126` reads `node_data["justifications"]` and `node_data["supporting_justification"]` from the same dict, so both keys must be present.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-requires-nonempty-created-at [IN] OBSERVATION
+`tests/test_api.py:1233-1234` asserts `"created_at" in node_data` and that the value is non-empty.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-requires-truth-value [IN] OBSERVATION
+`reasons/cli.py:2673` branches on `node_data.get("truth_value") == "OUT"`, so exported dicts must carry `truth_value`.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-requires-truth-value-for-cli-out-filter [IN] OBSERVATION
+The CLI branches on `node_data.get("truth_value") == "OUT"`, so exported node-data dicts must carry `truth_value`.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### node-data-shape-is-export-network-node-entry [IN] OBSERVATION
+The canonical per-node data dict is the value under `api.export_network()["nodes"]`, as documented by modules that consume exported network data.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
 
 ### node-dataclass-defaults-truth-value-to-in [IN] OBSERVATION
 `Node.truth_value` is a `str` field defaulting to `"IN"` in the dataclass definition.
@@ -31935,6 +32875,14 @@ A node’s recursive Merkle hash includes its supporting justification’s conte
 `Node.metadata` is annotated `dict` without parameters, so pyright reports it as `dict[Unknown, Unknown]` under `basic` and errors under `strict`.
 - Source: summaries/2026/11/28/topic-pyright-strict-run.md
 
+### node-metadata-is-free-form-dict [IN] OBSERVATION
+Each serialized node carries its own `"metadata": {}` field alongside `text`, `truth_value`, `justifications`, `source`, and `date`.
+- Source: summaries/2026/12/07/topic-node-metadata-schema.md
+
+### node-metadata-is-separate-from-build-meta [IN] OBSERVATION
+`build_meta` constructs only the network-level metadata block and does not inspect or serialize per-node metadata.
+- Source: summaries/2026/12/07/topic-node-metadata-schema.md
+
 ### node-mutable-defaults-fresh-but-supplied-mutables-by-reference [IN] OBSERVATION
 Omitted `justifications`, `dependents`, and `metadata` get fresh per-instance containers, but supplied mutable objects are stored by reference.
 - Source: summaries/2026/11/28/reasons-__init__-Node.md
@@ -32021,6 +32969,10 @@ Duplicates existing beliefs `node-in-if-any-justification-valid`, `truth-is-disj
 A node is IN if ANY of its justifications is valid (disjunctive semantics); adding a justification to a node can never cause it to go OUT.
 - Source: entries/2026/05/05/reasons_lib-__init__.md
 
+### node-truth-is-or-of-justifications [IN] OBSERVATION
+A node remains IN if at least one of its justifications is valid, so duplicate or alternate justifications can prevent a single bad justification from flipping the node.
+- Source: summaries/2026/12/07/topic-sld-resolution-semantics.md
+
 ### node-truth-is-or-over-justifications [IN] OBSERVATION
 A node with at least one justification is IN iff at least one justification is valid; a bare premise with zero justifications is IN unconditionally until a justification is attached (`tests/test_add_justification.py`, `tests/test_dialectical.py::TestChallenge::test_challenge_premise`).
 - Source: summaries/2026/12/03/topic-justification-validity-rules.md
@@ -32049,9 +33001,21 @@ A node can carry multiple SL justifications, allowing mixed representations such
 All observed `nodes_fts` references are in production files; no `tests/` file references `nodes_fts`.
 - Source: summaries/2026/12/01/topic-nodes-fts-test-coverage.md
 
+### nodes-fts-id-is-not-unique [IN] OBSERVATION
+The `nodes_fts` virtual table at `reasons/storage.py:77` has an `id` column but no `PRIMARY KEY` or `UNIQUE` constraint.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
+
 ### nodes-fts-index-is-rebuilt-on-tokenizer-mismatch [IN] OBSERVATION
 During `Storage` schema initialization, if the SQL in `sqlite_master` for `nodes_fts` does not contain the expected tokenizer string, the table is dropped, recreated with `FTS_CREATE`, and repopulated from `nodes`.
 - Source: summaries/2026/12/06/diff-f675923f-reasons-storage.md
+
+### nodes-fts-indexes-id-and-text [IN] OBSERVATION
+The `nodes_fts` schema indexes both the `id` and `text` columns, so `id` token matches contribute to `rank` unless weighted down.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
+
+### nodes-fts-indexes-id-column [IN] OBSERVATION
+The `nodes_fts` schema declared in `reasons/storage.py:22` and `:78` indexes both the `id` and `text` columns, meaning `id` token matches contribute to `rank` unless weighted down.
+- Source: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
 
 ### nodes-fts-is-derived-from-in-memory-network [IN] OBSERVATION
 The FTS rows are rebuilt from `network.nodes.values()` during `Storage.save`; no triggers or incremental FTS update path are used.
@@ -32100,6 +33064,14 @@ The `nodes_fts` table is created with `tokenize='porter unicode61'` and no `toke
 ### nodes-fts-uses-drop-and-recreate [IN] OBSERVATION
 `reasons/storage.py:Storage.save` drops and recreates `nodes_fts` and inserts directly on every save, with no `'rebuild'` command at lines 225–252
 - Source: summaries/2026/11/21/topic-source-chunk-indexing-pipeline.md
+
+### nodes-id-primary-key-does-not-declare-not-null [IN] OBSERVATION
+The `nodes.id TEXT PRIMARY KEY` declaration omits `NOT NULL`, so SQLite's non-`INTEGER` primary-key NULL semantics apply unless changed elsewhere.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
+
+### nodes-id-primary-key-enforces-unique-non-null-ids [IN] OBSERVATION
+`nodes.id` is declared `TEXT PRIMARY KEY` at `reasons/storage.py:25`, so SQLite rejects duplicate non-NULL node IDs.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
 
 ### nodes-store-scalar-truth-value [IN] OBSERVATION
 The `nodes` table schema in `reasons/storage.py` defines a single `truth_value` column and no environments/labels table, so each node has one scalar `IN`/`OUT` belief state.
@@ -32543,6 +33515,14 @@ The `# noqa: F401,F403` annotation is ignored by the Python interpreter and only
 The `# noqa: F401,F403` comments explicitly suppress `F403` ("unable to detect undefined names"), meaning the shim's surface can drift silently whenever `reasons/api.py` renames or removes a public name.
 - Source: summaries/2026/11/20/topic-star-import-reexport-pitfalls.md
 
+### normal-ask-mode-tool-loop-can-add-llm-calls [IN] OBSERVATION
+Non-simple, non-dual asks use `ASK_PROMPT` and can make additional LLM calls when the model requests tool searches.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
+
+### normal-mode-has-variable-call-count [IN] OBSERVATION
+Non-simple, non-dual asks use `ASK_PROMPT` and can make additional LLM calls when the model requests tool searches.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
+
 ### normalization-drops-unknown-refs [IN] OBSERVATION
 Both `_normalize_markdown` and `_normalize_json` silently drop antecedent/outlist references to IDs not present in the import set, preventing dangling edges in the dependency graph.
 - Source: entries/2026/04/24/reasons_lib-import_agent.md
@@ -32847,9 +33827,17 @@ The inline comment in `invoke_model` explicitly labels the ollama `"Thinking...\
 Only models with the `ollama:` prefix strip `Thinking...`/`...done thinking.` markers; Claude and Gemini outputs pass through unnormalized.
 - Source: summaries/2026/11/22/topic-llm-json-response-parsing.md
 
+### ollama-thinking-stripping-is-substring-split [IN] OBSERVATION
+Thinking-marker removal is a literal `"Thinking...\n"` / `"...done thinking.\n"` split, flagged as fragile in a source comment.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
 ### ollama-thinking-stripping-requires-both-markers [IN] OBSERVATION
 output lacking either `Thinking...` or `...done thinking.` is returned unchanged, and Claude output is never stripped.
 - Source: summaries/2026/11/19/tests-test_llm.md
+
+### ollama-thinking-stripping-uses-literal-markers [IN] OBSERVATION
+Ollama thinking-marker removal is a literal split on `"Thinking...\n"` and `"...done thinking.\n"`, not a generalized parser.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
 
 ### omission-line-is-unbudgeted [IN] OBSERVATION
 `_build_derived_section` appends `"... N more derived conclusions omitted"` at derive.py:358 *after* `count >= max_derived` fires, so the omission line is emitted in addition to the cap and is never subtracted from any budget.
@@ -32866,6 +33854,10 @@ Every truncated section emits an `... (N more X omitted)` line; the tests `test_
 ### omitted-example-omits-metadata-key [IN] OBSERVATION
 Adding a node without `example` leaves the metadata without an `"example"` key.
 - Source: summaries/2026/11/19/tests-test_example.md
+
+### omitted-sentinels-not-budgeted [IN] OBSERVATION
+The `... (N more … omitted)` lines, blank `_add_line("")` separators, and the summary‑hidden line are added without a prior `_over_budget` call, so total output may exceed `budget` slightly.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
 
 ### omitting-importfrom-level-collapses-relative-imports [IN] OBSERVATION
 A dumper that serializes only `ImportFrom.module` cannot distinguish `from .network import X` from `from network import X`; `ImportFrom.level` is required to preserve that distinction.
@@ -32918,6 +33910,10 @@ Creating a newer pending proposal stales older ones on the same target with the 
 ### only-ci-workflow-is-tests-yml [IN] OBSERVATION
 `.github/workflows/` contains exactly one file, `tests.yml`; no deploy/production/docker/helm manifests exist in the repo.
 - Source: summaries/2026/11/30/topic-mind-service-deployment-docs.md
+
+### only-compact-path-has-token-budget [IN] OBSERVATION
+In the observed code, `compact.py` is the only path with a token budget; `derive.py`'s `_build_beliefs_section` budgets by belief count instead.
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
 
 ### only-github-workflow-is-tests [IN] OBSERVATION
 The repository has a single GitHub Actions workflow, `.github/workflows/tests.yml`.
@@ -33083,51 +34079,15 @@ Observed `operation` matches are comments/docstrings, not serialized production 
 Negative claim based on incomplete search excerpts; insufficient to establish absence.
 - Source: summaries/2026/12/05/topic-costs-json-writer-search.md
 
-### operational-assurance-is-resource-efficient-for-supported-operations [IN] DERIVED
-The system's operational assurance for supported operations — spanning deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — is achieved within a resource-efficient pipeline that minimizes footprint at every lifecycle phase, without claiming gapless or exhaustive coverage.
-- Source: supersedes:operational-assurance-is-resource-efficient
-- Depends on: system-assurance-spans-correction-reliability-and-control-for-supported-operations
-- Unless: operational-assurance-is-resource-efficient
-
 ### operational-guarantees-span-safety-and-trust-for-tracked-sources [IN] DERIVED
 The system's operational guarantees span two enforcement dimensions: safety that is universal and condition-independent (holding across all layers, backends, and adverse conditions), and trust boundaries enforced internally at every level and externally for tracked sources (architectural self-containment and information flow control within controlled boundaries) — together ensuring no operational path within those controlled boundaries can compromise system integrity, without claiming exhaustive external-source coverage.
 - Source: supersedes:operational-guarantees-span-safety-and-trust
 - Depends on: trust-and-information-boundaries-are-enforced-internally-and-for-tracked-sources
 - Unless: operational-guarantees-span-safety-and-trust
 
-### operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations [IN] DERIVED
-The system's operational profile achieves universal operational safety (defense-in-depth reinforced across LLM and system boundaries with resource-efficient layered defenses) and supported operational assurance (spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds within efficient pipeline bounds) — for supported operations, neither safety nor assurance requires resource trade-offs against the other, without claiming gapless or exhaustive assurance coverage.
-- Source: supersedes:operational-profile-is-safe-assured-and-resource-bounded
-- Depends on: operational-assurance-is-resource-efficient-for-supported-operations
-- Unless: operational-profile-is-safe-assured-and-resource-bounded
-
-### operational-profile-is-traceable-through-equilibria-for-supported-evaluations [IN] DERIVED
-The system's safe, assured, resource-bounded operational profile produces supported evaluations that are traceable from individual computation through system-wide convergence to documented equilibria, with reproducibility for supported cases; traceability for unsupported evaluations is not claimed.
-- Source: supersedes:operational-profile-is-traceable-through-equilibria
-- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
-- Unless: operational-profile-is-traceable-through-equilibria
-
-### operational-profile-is-traceable-through-equilibria-for-supported-operations [IN] DERIVED
-The system's operational profile is universally safe and support-assured within resource bounds for supported operations, and its evaluations are traceable from individual computation through system-wide convergence to documented equilibria; supported operational guarantees persist longitudinally along those trajectories, without claiming gapless or exhaustive assurance coverage.
-- Source: supersedes:operational-profile-is-traceable-through-equilibria
-- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
-- Unless: operational-profile-is-traceable-through-equilibria
-
-### operational-profile-spans-all-backends-with-supported-assurance [IN] DERIVED
-The safe operational profile holds across all storage backends — SQLite and PostgreSQL — with universal operational safety, and supported assurance and resource-efficiency guarantees apply to supported operations across both backends, without claiming gapless or exhaustive assurance coverage.
-- Source: supersedes:operational-profile-spans-all-backends
-- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
-- Unless: operational-profile-spans-all-backends
-
 ### operational-safety-is-defense-in-depth-reinforced [IN] DERIVED
 The system's operational safety guarantees — universal across all architectural layers and condition-independent — are concretely reinforced by defense-in-depth at every external boundary: LLM integration applies layered defenses (bounded execution, fail-soft handling, subprocess isolation) and system boundaries enforce validation, resilience, and resource constraints simultaneously
 - Depends on: operational-guarantees-span-safety-and-trust, defense-in-depth-spans-llm-and-system-boundaries, operational-guarantees-span-safety-and-trust-for-tracked-sources
-
-### operational-traceability-enables-supported-efficient-self-correction [IN] DERIVED
-For supported operations, the system's traceable operational profile and quality-complete self-correction operating within an efficient pipeline ensure that supported corrections and their cascades are simultaneously traceable and resource-bounded from individual computation through stable-state convergence; unsupported corrections are not claimed.
-- Source: supersedes:operational-traceability-enables-efficient-self-correction
-- Depends on: supported-self-correction-completeness-has-efficient-pipeline
-- Unless: operational-traceability-enables-efficient-self-correction
 
 ### optional-backend-shims-can-leak-third-party-imports [IN] OBSERVATION
 Because `reasons_lib` shims for optional backends such as `llm.py`, `pg.py`, and `mcp_server.py` use star imports, non-underscore module-scope imports in those canonical backends become attributes of the corresponding shim module.
@@ -33277,32 +34237,13 @@ The string `orchestrator` appears exactly once, at `reasons/repair.py:9`, inside
 Because SQLite sorts ascending by default and FTS5 BM25 values are smaller for better matches, `ORDER BY rank` returns best matches first.
 - Source: summaries/2026/11/29/topic-fts5-bm25-ranking.md
 
+### ordered-fts-limit-follows-rank [IN] OBSERVATION
+`reasons/ask.py` and the ranked FTS query in `reasons/pg.py` apply `LIMIT` after `ORDER BY` rank, so their candidate selection is relevance-ordered.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+
 ### ordering-search-results-are-unreliable [IN] OBSERVATION
 `find_publish_tests` and `find_publish_call_sites` returned zero matches despite `tests/test_pubsub.py` containing `publish` identifiers and calls, indicating the search did not cover the relevant file.
 - Source: summaries/2026/11/26/topic-pubsub-ordering-tests.md
-
-### origin-agnostic-guarantees-are-source-auditable-for-supported-operations [IN] DERIVED
-For supported operations, origin-agnostic, self-sustaining guarantees are source-auditable through the fully observable maintenance loop; auditability for unsupported cases is not claimed.
-- Source: supersedes:origin-agnostic-guarantees-are-source-auditable
-- Depends on: origin-agnostic-guarantees-are-verifiable-and-self-sustaining-for-supported-operations, maintenance-loop-is-fully-observable
-- Unless: origin-agnostic-guarantees-are-source-auditable
-
-### origin-agnostic-guarantees-are-verifiable-and-self-sustaining-for-supported-operations [IN] DERIVED
-For supported operations, the origin-agnostic closed loop delivers trustworthiness and invariant grounding from a single architectural source, and those supported guarantees are independently verifiable through the same self-sustaining maintenance loop's observability; verification of unsupported cases is not claimed.
-- Source: supersedes:origin-agnostic-guarantees-are-verifiable-and-self-sustaining
-- Depends on: supported-self-sustaining-invariants-are-independently-verifiable
-- Unless: origin-agnostic-guarantees-are-verifiable-and-self-sustaining
-
-### origin-agnostic-self-sustaining-guarantees-encompass-supported-external-beliefs [IN] DERIVED
-Origin-agnostic, verifiable, self-sustaining guarantees encompass supported external beliefs because supported self-sustaining preservation already includes supported externally integrated beliefs.
-- Source: supersedes:origin-agnostic-self-sustaining-guarantees-encompass-external-beliefs
-- Depends on: self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases
-- Unless: origin-agnostic-self-sustaining-guarantees-encompass-external-beliefs
-
-### origin-agnostic-trustworthiness-is-fully-verifiable [IN] DERIVED
-The system's complete revision trustworthiness holds identically across all belief origins and is independently verifiable through full maintenance loop observability — trustworthiness is not merely claimed but provable through origin-agnostic audit trails — provided propagation's dependents invariant holds.
-- Depends on: revision-achieves-complete-trustworthiness, closed-loop-is-origin-agnostic, maintenance-loop-is-fully-observable
-- Unless: propagate-assumes-dependents-exist
 
 ### origin-url-is-benthomasson-ftl-reasons [IN] OBSERVATION
 `.git/config` sets the `origin` remote URL to `git@github.com:benthomasson/ftl-reasons.git`.
@@ -33612,9 +34553,37 @@ All system output is comprehensively governed (normalized schemas with determini
 `_count_local_shown` and `_count_agent_shown` parse exact header patterns such as `Local beliefs (N beliefs, showing M)` and `Agent: name (N beliefs, showing M)`.
 - Source: summaries/2026/11/19/tests-test_derive_budget.md
 
+### over-budget-accepts-exact-fit [IN] OBSERVATION
+`_over_budget` uses a strict `>` comparison, so a candidate line that makes the estimate exactly equal to `budget` is accepted rather than treated as over budget.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
 ### over-budget-check-omits-newline-for-next-line [IN] OBSERVATION
 `_over_budget` estimates a candidate line without the `+1` newline that `_add_line` later adds.
 - Source: summaries/2026/11/20/topic-soft-budget-algorithm.md
+
+### over-budget-exempts-sentinels-and-headers [IN] OBSERVATION
+The `_over_budget` check is not applied to the top `# Belief State Summary` header, omitted-sentinel lines, blank separators, or the hidden-count line, so those can push output past `budget`.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### over-budget-has-no-side-effects [IN] OBSERVATION
+`_over_budget` performs no mutations or I/O; it is a pure read over `_char_count`, `footer_tokens`, `budget`, and `line`.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### over-budget-is-look-ahead [IN] OBSERVATION
+`_over_budget` returns `True` only when the current char/4 estimate plus the candidate line plus the reserved footer strictly exceeds `budget`; a perfect fit (`== budget`) is accepted.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### over-budget-is-pure-read [IN] OBSERVATION
+`_over_budget` only reads closure state (`_char_count`, `footer_tokens`, `budget`) and does not mutate lines or counters; mutation happens later in `_add_line`.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### over-budget-reserves-footer-tokens-once [IN] OBSERVATION
+`_over_budget` adds a `footer_tokens` reservation computed once using `budget` as the proxy for the final token count, so the reserved footer size can differ slightly from the actual trailer.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
+
+### over-budget-uses-char-four-token-estimate [IN] OBSERVATION
+`_over_budget` measures both committed output and candidate lines with the chars/4 heuristic, via `_current_tokens()` and `estimate_tokens(line)`.
+- Source: summaries/2026/12/07/reasons-compact-_over_budget.md
 
 ### overview-3-inferred-runtime-dependencies [IN] OBSERVATION
 Claims such as a Postgres driver, LLM SDK, MCP SDK, and pub/sub backend are inferred from test filenames rather than confirmed imports, so they are too speculative for a belief.
@@ -33744,6 +34713,10 @@ Distinct labels can map to the same slug, so `_page_name` itself does not ensure
 If sanitization leaves an empty slug, `_page_name` returns `"other"`.
 - Source: summaries/2026/11/24/reasons-build_wiki-_page_name.md
 
+### page-name-is-ascii-only-slug [IN] OBSERVATION
+`_page_name` lowercases labels and replaces every character outside `[a-z0-9]`, so non-ASCII labels collapse or become `other`.
+- Source: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+
 ### page-name-normalization-is-many-to-one [IN] OBSERVATION
 `_page_name` normalizes multiple distinct labels to the same slug and therefore cannot guarantee unique page filenames by itself.
 - Source: summaries/2026/11/29/topic-slug-collision-handling.md
@@ -33755,6 +34728,10 @@ If sanitization leaves an empty slug, `_page_name` returns `"other"`.
 ### page-name-output-is-lowercase-slug-invariant [IN] OBSERVATION
 For normal string input, `_page_name` returns a non-empty slug matching `[a-z0-9]+(-[a-z0-9]+)*`.
 - Source: summaries/2026/11/24/reasons-build_wiki-_page_name.md
+
+### page-name-sanitization-lowercases-and-hyphenates [IN] OBSERVATION
+`_page_name` lowercases the label, replaces non-alphanumeric runs with `-`, strips leading/trailing `-`, and falls back to `other`.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
 
 ### page-name-treats-unicode-as-separators [IN] OBSERVATION
 Non-ASCII characters are treated as invalid separators, so labels composed only of non-ASCII characters fall back to `"other"`.
@@ -33903,6 +34880,10 @@ No input (short of a non-`str` argument) causes `parse_beliefs` to raise; malfor
 `_parse_cli_json` calls `json.loads(output)` inside a `try` block.
 - Source: summaries/2026/11/25/topic-json-loads-grep-discrepancy.md
 
+### parse-cli-json-does-not-strip-markdown-fences [IN] OBSERVATION
+Fenced JSON fails `json.loads` and is returned with the markdown fences intact.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
 ### parse-cli-json-extracts-result-and-cost [IN] OBSERVATION
 `_parse_cli_json` returns `data["result"]` and records `data["total_cost_usd"]` plus summed token counts via `_record_cost`.
 - Source: summaries/2026/11/25/topic-claude-cli-json-schema.md
@@ -33947,6 +34928,10 @@ In the Claude/default branch, `_parse_cli_json` records input tokens as `usage.i
 In the Gemini branch, `_parse_cli_json` sums `tokens.input` and `tokens.candidates` across `stats.models` and calls `_record_cost` with `cost_usd=0.0`.
 - Source: summaries/2026/11/21/reasons-llm-_parse_cli_json.md
 
+### parse-cli-json-returns-non-dict-json-verbatim [IN] OBSERVATION
+`_parse_cli_json` returns non-dict JSON values such as arrays or scalars verbatim as raw text rather than inspecting them.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
 ### parse-cli-json-returns-only-text [IN] OBSERVATION
 `_parse_cli_json` extracts `result` (Claude) or `response` (Gemini) strings and discards any hypothetical tool-call structure.
 - Source: summaries/2026/11/26/topic-cli-tool-support.md
@@ -33958,6 +34943,10 @@ Missing `stats`, `models`, `tokens`, `input`, or `candidates` keys default to `0
 ### parse-cli-json-swallows-schema-drift [IN] OBSERVATION
 `_parse_cli_json` returns the raw stdout on JSON parse failure and falls back to raw output when the expected `response` key is missing, so a gemini schema rename is not detected.
 - Source: summaries/2026/11/30/topic-version-pinning.md
+
+### parse-cli-json-tests-omit-fenced-and-prose-wrapped-json [IN] OBSERVATION
+`tests/test_llm.py` `TestParseCliJson` covers invalid, missing-result, and array cases but not fenced, prose-wrapped, or multiline JSON.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
 
 ### parse-cli-json-trusts-envelope-field-types [IN] OBSERVATION
 `_parse_cli_json` does not validate parsed envelope field types, so non-dict `stats`/`usage` or non-numeric token/cost fields can raise `AttributeError` or `TypeError`.
@@ -34043,10 +35032,6 @@ Assumes input markdown with `## Cluster …` headers and `- [KEEP|RETRACT] \`<id
 `parse_premise_review_response` defaults `accurate` and `well_scoped` to `True` when the LLM omits them.
 - Source: summaries/2026/11/19/tests-test_review_premises.md
 
-### parse-diff-hunks-consumer-checks-overlap [IN] OBSERVATION
-The sole known consumer tests range overlap via `hunk_end >= line_start and hunk_start <= line_end`, so a skipped insertion hunk never marks any pinned range stale (`reasons/check_stale.py:284-285`).
-- Source: summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md
-
 ### parse-diff-hunks-defaults-omitted-old-count-to-one [IN] OBSERVATION
 When the old-side `,<count>` portion of a hunk header is omitted, `parse_diff_hunks` treats the count as `1`.
 - Source: summaries/2026/11/22/reasons-check_stale-parse_diff_hunks.md
@@ -34063,6 +35048,10 @@ Its output is what allows `check_stale` to skip content hashing for line-pinned 
 Tests assert that `@@ -89,0 +90,3 @@` yields no hunk range.
 - Source: summaries/2026/11/26/topic-unified-diff-hunk-header-grammar.md
 
+### parse-diff-hunks-full-keeps-pure-insertions [IN] OBSERVATION
+parse_diff_hunks in check_stale.py still discards hunks with old_count=0 (pure insertions). parse_diff_hunks_full extracts (old_start, old_count, new_start, new_count) for all hunks including pure insertions, and is used by map_lines_through_hunks and git_locate_pinned_lines.
+- Source: summaries/2026/12/03/topic-git-diff-zero-count-semantics.md
+
 ### parse-diff-hunks-has-explicit-zero-count-branch [IN] OBSERVATION
 `parse_diff_hunks` contains an explicit `if count == 0:` branch, so zero-length hunks/ranges have special handling.
 - Source: summaries/2026/12/03/topic-hunk-parser-zero-count-edge-cases.md
@@ -34078,10 +35067,6 @@ The regex at `reasons/check_stale.py:257` consumes but does not capture `+new_st
 ### parse-diff-hunks-ignores-new-side-ranges [IN] OBSERVATION
 The regex matches `+C[,D]` but does not capture or use the new-file start or count.
 - Source: summaries/2026/11/26/topic-unified-diff-hunk-header-grammar.md
-
-### parse-diff-hunks-is-only-unified-diff-parser [IN] OBSERVATION
-The codebase’s only unified-diff parser is `parse_diff_hunks` in `reasons/check_stale.py`; `_compute_sync_diff` in `reasons/api.py` is unrelated.
-- Source: summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md
 
 ### parse-diff-hunks-is-pure [IN] OBSERVATION
 The function performs no I/O, spawns no subprocesses, and mutates no external state.
@@ -34126,10 +35111,6 @@ The end value is computed as `start + count - 1`, so tuples are inclusive closed
 ### parse-diff-hunks-silently-ignores-nonmatching-lines [IN] OBSERVATION
 Lines that don't match the hunk header regex (context, `\ No newline...`, renames) are skipped without error.
 - Source: summaries/2026/11/22/reasons-check_stale-parse_diff_hunks.md
-
-### parse-diff-hunks-skips-old-count-zero [IN] OBSERVATION
-`parse_diff_hunks` in `reasons/check_stale.py:251` discards hunks whose old-side count is 0 (pure insertions) before returning ranges.
-- Source: summaries/2026/12/03/topic-git-diff-zero-count-semantics.md
 
 ### parse-diff-hunks-skips-pure-insertions [IN] OBSERVATION
 Hunks with old-side count `0` are dropped so that pure insertions (`@@ -N,0 +M,K @@`) never mark old lines as changed.
@@ -34711,9 +35692,29 @@ The codebase has explicit `raise ImportError` sites at `reasons/cluster.py:28`, 
 `path_in_repo` is interpolated raw into the URL, so slashes act as nested-path separators but reserved/whitespace characters are not escaped.
 - Source: summaries/2026/11/30/topic-huggingface-upload-api.md
 
+### path-name-used-as-git-pathspec-with-parent-cwd [IN] OBSERVATION
+In `reasons/check_stale.py`, git log/diff subprocesses run with `cwd=filepath.parent` and pass `str(filepath.name)` after `--` as the pathspec, scoping the command to that file.
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+
 ### path-ops-pattern-search-is-empty [IN] OBSERVATION
 The combined regex `.resolve\(|expanduser\(|mkdir\(|makedirs\(|\.parent\b|parents=True` returns zero matches across all four scanned targets.
 - Source: summaries/2026/12/02/topic-db-path-normalization.md
+
+### path-resolve-parent-derives-repo-dir [IN] OBSERVATION
+`Path(source_path).resolve().parent` produces the absolute repo directory string stored in `network.repos` (import_agent.py:271, 344)
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+
+### path-resolve-parent-keys-network-repos-by-directory [IN] OBSERVATION
+`reasons/import_agent.py` stores `str(Path(source_path).resolve().parent)` in `network.repos[agent_name]`, so repo entries are keyed by absolute directory rather than file.
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+
+### path-stem-omits-suffix [IN] OBSERVATION
+`Path.stem` strips the extension and is the fallback `project_name` in `storage.py:210` and `:344`
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+
+### path-stem-omits-suffix-for-project-name-fallback [IN] OBSERVATION
+`reasons/storage.py` uses `self.db_path.stem` as a fallback `project_name`, yielding the database filename without its suffix.
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
 
 ### paths-is-not-a-parameter-in-api [IN] OBSERVATION
 The only `paths`-like identifiers in `reasons/api.py` are local `repo_paths` variables at lines 2709–2713, 2774–2778, 2802–2806, 2828–2832, and 2859–2863; they are not a public parameter of any grep-like function.
@@ -34873,6 +35874,18 @@ The observed PostgreSQL dispatch mechanism operates at the function level: each 
 `PgApi.add_justification` returns `node_id`, `old_truth_value`, `new_truth_value`, and `changed`.
 - Source: summaries/2026/12/01/topic-backend-parity-contract-tests.md
 
+### pg-add-node-commits-before-return [IN] OBSERVATION
+A successful `add_node` calls `self.conn.commit()` before returning, so callers must not rely on pending transaction state.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
+
+### pg-add-node-drops-unless-without-sl-or-cp [IN] OBSERVATION
+`_parse_justifications` silently drops `unless` when both `sl` and `cp` are empty, so no exception is raised for that passing-unless case.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
+
+### pg-add-node-ensure-namespace-commits-before-node-insert [IN] OBSERVATION
+`add_node` calls `ensure_namespace`, which commits its own transaction before the node insert, so the namespace premise survives if the subsequent node insert fails.
+- Source: summaries/2026/12/07/reasons-pg-add_node.md
+
 ### pg-add-node-rejects-any-mode [IN] OBSERVATION
 `api.add_node` raises `NotImplementedError` for `any_mode` before dispatching to `PgApi`, so the PG `add_node` path only runs with `any_mode=False`.
 - Source: summaries/2026/12/03/topic-pg-vs-sqlite-add-node-return-shape.md
@@ -34993,6 +36006,18 @@ The `pg_api` fixture deletes test rows from real Postgres tables during cleanup,
 The fixture cleanup deletes rows from five `rms_*` tables for the test’s unique `domain_id` after yielding.
 - Source: summaries/2026/11/30/topic-tests-reasons-imports.md
 
+### pg-api-fixture-cleans-up-test-data [IN] OBSERVATION
+After each test, the `pg_api` fixture deletes rows for its unique `domain_id` from all PostgreSQL tables (tests/conftest.py lines 31–39).
+- Source: summaries/2026/12/07/topic-dual-implementation-test-layout.md
+
+### pg-api-fixture-depends-on-pg-available [IN] OBSERVATION
+`tests/conftest.py:pg_api` skips when `pg_available` is false, so fixture behavior depends on the environment at conftest import time.
+- Source: summaries/2026/12/07/topic-pytest-hook-order.md
+
+### pg-api-fixture-enforces-skip-guard [IN] OBSERVATION
+`tests/conftest.py:pg_api` calls `pytest.skip("DATABASE_URL not set")` before importing `reasons.pg` or opening a connection.
+- Source: summaries/2026/12/07/topic-environment-gated-tests.md
+
 ### pg-api-fixture-has-database-url [IN] OBSERVATION
 `tests/conftest.py::pg_api` skips when `DATABASE_URL` is unset and deletes rows by `domain_id` across five tables for cleanup.
 - Source: summaries/2026/12/05/topic-unittest.md
@@ -35032,6 +36057,14 @@ The `pg_api` fixture calls `init_db()` on the UUID-scoped `PgApi` instance befor
 ### pg-api-fixture-isolates-by-domain-id [IN] OBSERVATION
 Duplicates existing belief `pg-domain-id-cleanup-provides-row-level-not-full-isolation`.
 - Source: summaries/2026/12/06/topic-serial-sequence-isolation.md
+
+### pg-api-fixture-isolates-tests-by-domain-id [IN] OBSERVATION
+The `pg_api` fixture in `tests/conftest.py` creates a fresh `uuid.uuid4()` `domain_id`, calls `init_db()`, and deletes rows from all six `rms_*` tables on teardown, so any node-data fixture built on top of it is scoped per test.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
+
+### pg-api-fixture-isolates-tests-by-fresh-domain-id [IN] OBSERVATION
+The `pg_api` fixture creates a fresh `uuid.uuid4()` `domain_id`, calls `init_db()`, and cleans up on teardown so PG-backed tests are scoped per test.
+- Source: summaries/2026/12/07/topic-rms-nodes-schema.md
 
 ### pg-api-fixture-manages-postgres-lifecycle [IN] OBSERVATION
 `tests/conftest.py` defines a `pg_api` fixture that creates a `PgApi` with a unique `domain_id`, calls `init_db()`, and cleans up `rms_*` rows; it does not define the schema contract.
@@ -35201,9 +36234,17 @@ All tests in test_pg.py are skipped unless a PostgreSQL connection is available,
 Asserting a PgApi node restores transitive dependents whose justifications are satisfied but does not restore nodes that were independently retracted.
 - Source: /home/forge/workspace/entries/2026/05/05/tests-test_pg.md
 
+### pg-availability-computed-at-conftest-import [IN] OBSERVATION
+`tests/conftest.py` computes `pg_available` from `DATABASE_URL` at module import time, before `pytest_configure` runs and before collection begins.
+- Source: summaries/2026/12/07/topic-pytest-hook-order.md
+
 ### pg-availability-is-captured-at-import-time [IN] OBSERVATION
 `pg_available` at `tests/conftest.py:13` and `skip_no_pg` at line 14 are evaluated once when `conftest.py` is imported.
 - Source: summaries/2026/11/20/topic-pytest-fixture-lifecycle.md
+
+### pg-availability-is-computed-at-conftest-import [IN] OBSERVATION
+`tests/conftest.py:13` sets `pg_available` from `DATABASE_URL` during conftest import, before `pytest_configure` executes.
+- Source: summaries/2026/12/07/topic-pytest-hook-order.md
 
 ### pg-availability-is-import-time [IN] OBSERVATION
 `pg_available` and `skip_no_pg` are evaluated when `tests/conftest.py` is imported, not inside `pytest_configure`.
@@ -35630,6 +36671,10 @@ For an `OUT` node, `PgApi.explain_node` emits one step per justification with fa
 `PgApi.explain_node` opens a cursor, calls `_explain_recursive` with a fresh `visited` set, and returns `{"steps": steps}` without committing.
 - Source: summaries/2026/11/27/reasons-pg-_explain_recursive.md
 
+### pg-explain-reasons-use-justification-type [IN] OBSERVATION
+The PostgreSQL `explain_node` path has parallel valid/invalid reason strings that format using `jtype`.
+- Source: summaries/2026/12/07/topic-justification-type-extension-pathway.md
+
 ### pg-explain-recursive-invisible-returns-empty-but-reference-leaks [IN] OBSERVATION
 When `_explain_recursive` encounters a node not visible to `visible_to`, it returns no expansion for that node, but the parent step still lists the antecedent ID, so access filtering is partial unless callers post-filter.
 - Source: summaries/2026/11/27/reasons-pg-_explain_recursive.md
@@ -35778,6 +36823,10 @@ Each `pg_api` test fixture partitions its data by a unique UUID v4 `project_id` 
 `cmd_mark_duplicate`, `cmd_mark_superseded`, `cmd_defeat_justification`, `cmd_defeat_with_scope`, `cmd_migrate_defeaters`, and `cmd_classify_defeaters` all short-circuit with an error when `args.pg` is set or `REASONS_PG_CONNINFO` is present, meaning `--pg` is a global flag whose validity depends on the subcommand.
 - Source: summaries/2026/11/27/topic-argparse-parser-definition.md
 
+### pg-fts-index-and-query-must-share-english-config [IN] OBSERVATION
+`reasons/pg.py` defines `idx_rms_nodes_fts` over `to_tsvector('english', text)` and queries with `plainto_tsquery('english', ...)`, so changing either config can prevent index use.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+
 ### pg-fts-is-a-gin-index-not-a-shadow-table [IN] OBSERVATION
 `reasons/pg.py` `INDEXES` creates `idx_rms_nodes_fts ON rms_nodes USING gin(to_tsvector('english', text))`, so there is no shadow table to synchronize or rebuild.
 - Source: summaries/2026/12/01/topic-chunks-ingestion-pipeline.md
@@ -35827,6 +36876,10 @@ PostgreSQL storage exposes both `add_node` and `_add_node_raw`, and `_add_node_r
 ### pg-helper-accepts-none-metadata [IN] OBSERVATION
 `reasons/pg.py:169` has a `metadata=None` parameter, so at least one persistence helper accepts `None` at its boundary.
 - Source: summaries/2026/12/01/topic-network-metadata-nullability.md
+
+### pg-ilike-domain-query-has-unordered-limit [IN] OBSERVATION
+The `rms_nodes` ILIKE query in `reasons/pg.py` applies `LIMIT 20` without an `ORDER BY`, making its selected set order-unstable.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
 
 ### pg-implements-storage [IN] OBSERVATION
 `pg.py` depends on `storage.py`; no domain module imports `pg.py` directly.
@@ -35924,6 +36977,10 @@ When `add_node` references a nonexistent node in `sl=` or `unless=`, PgApi raise
 The PostgreSQL backend raises `PermissionError` with an "Access denied for node ..." message when visibility checks fail.
 - Source: summaries/2026/11/20/topic-cli-access-control.md
 
+### pg-limit-applied-after-id-order [IN] OBSERVATION
+`reasons/pg.py` appends `LIMIT %s OFFSET %s` after `ORDER BY n.id`, so the generic SQL path selects candidates by id order before any later Python sort.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+
 ### pg-list-gated-excludes-satisfied-gates [IN] OBSERVATION
 PgApi list_gated excludes satisfied gates, where a gate is satisfied when its blocker is OUT.
 - Source: /home/forge/workspace/entries/2026/05/05/tests-test_pg.md
@@ -35955,6 +37012,10 @@ Registering `pg` does not skip tests or read `DATABASE_URL`.
 ### pg-marker-is-registered-in-conftest [IN] OBSERVATION
 `tests/conftest.py:pytest_configure` registers the `pg` marker.
 - Source: summaries/2026/11/30/topic-test-count-recompute.md
+
+### pg-marker-is-selection-only-not-runtime-gate [IN] OBSERVATION
+The `pg` marker is used for selection/grouping only; PostgreSQL availability is enforced by the `pg_api` fixture via `pg_available`, not by the marker.
+- Source: summaries/2026/12/07/topic-pytest-markers.md
 
 ### pg-marker-registered-in-conftest [IN] OBSERVATION
 The `pg` marker is registered via `pytest_configure` in `tests/conftest.py`, enabling `-m pg` / `-m "not pg"` selection.
@@ -36114,6 +37175,14 @@ The PostgreSQL backend's propagation achieves the same topology-complete, termin
 `psycopg` (v3) is soft-imported with fallback to `None`; `_require_psycopg()` raises `ImportError` with install instructions at `PgApi` construction time, mirroring the `mcp_client.py` lazy-guard pattern.
 - Source: entries/2026/05/11/reasons_lib-pg.md
 
+### pg-py-duplicates-compact-heuristic [IN] OBSERVATION
+`reasons/pg.py:1928-1943` reimplements `_estimate_tokens`, `_char_count`, and `_over_budget` identically to `compact.py`, so token-budget logic exists in two parallel copies.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
+
+### pg-py-duplicates-compact-token-budget-heuristic [IN] OBSERVATION
+`reasons/pg.py` reimplements `_estimate_tokens`, `_char_count`, and `_over_budget` identically to `compact.py`, leaving token-budget logic in two parallel copies.
+- Source: summaries/2026/12/07/topic-budget-call-sites.md
+
 ### pg-py-line-1338-mirrors-api-topic-dicts [IN] OBSERVATION
 `reasons/pg.py:1338` uses the same topic-count dictionary construction as `reasons/api.py:3557`.
 - Source: summaries/2026/11/26/topic-topic-generation.md
@@ -36177,6 +37246,14 @@ Retracting an already-OUT node in PgApi returns an empty changed list.
 `PgApi.retract_node` writes `metadata["_retracted"] = True` and includes `metadata["retract_reason"]` when a retract reason is provided.
 - Source: summaries/2026/12/01/topic-backend-parity-contract-tests.md
 
+### pg-retract-writes-flag-and-timestamp-together [IN] OBSERVATION
+`PgApi.retract_node` and `PgApi.assert_node` update the `metadata._retracted` boolean and the `retracted_at` column inside the same SQL transaction (`pg.py:373/381/390`, `421/425`).
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
+
+### pg-retract-writes-retracted-flag-and-timestamp-in-one-transaction [IN] OBSERVATION
+`PgApi.retract_node` and `PgApi.assert_node` update the `_retracted` metadata boolean and the `retracted_at` column within the same SQL transaction.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
+
 ### pg-retracted-pin-prevents-cascade-restore [IN] OBSERVATION
 A node explicitly retracted (pinned OUT) stays OUT even when its antecedent is re-asserted, because assertion restores only non-pinned nodes in the cascade
 - Source: /home/forge/workspace/entries/2026/05/11/tests-test_pg.md
@@ -36225,9 +37302,21 @@ PostgreSQL full-text search via `plainto_tsquery` includes 1-hop neighbor expans
 `PgApi.search` caps the SQL query at 20 rows *before* `OUT` and `visible_to` filtering, so the returned `count` can be smaller than the number of qualified matches.
 - Source: summaries/2026/11/29/topic-pg-backend-export-parity.md
 
+### pg-search-neighbor-expansion-respects-visible-to [IN] OBSERVATION
+`reasons/pg.py` search passes `visible_to` into `_expand_neighbors`, so visibility filtering applies to expanded neighbors as well as direct matches.
+- Source: summaries/2026/12/07/topic-cli-visible-to-access-control.md
+
 ### pg-search-ranking-is-dialect-specific [IN] OBSERVATION
 `PgApi.search` orders by Postgres `ts_rank`, while SQLite uses FTS5 `bm25`, so top-20 selection and order can diverge across backends.
 - Source: summaries/2026/11/29/topic-pg-backend-export-parity.md
+
+### pg-search-ranks-with-ts-rank-english-vector [IN] OBSERVATION
+`PgApi.search()` is the only observed `ts_rank` call site and ranks results using `to_tsvector('english', text)`.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
+
+### pg-search-uses-ts-rank-with-english-dict [IN] OBSERVATION
+The only Postgres ranking path is `ORDER BY ts_rank(to_tsvector('english', text), ...)` at `reasons/pg.py:748`.
+- Source: summaries/2026/12/07/topic-search-order-parity.md
 
 ### pg-search-uses-tsvector-gin-not-nodes-fts [IN] OBSERVATION
 PostgreSQL search uses a GIN index on `to_tsvector('english', text)` rather than the SQLite `nodes_fts` FTS5 table.
@@ -36325,6 +37414,10 @@ PostgreSQL tests marked with the `pg` marker are still collected when `DATABASE_
 `reasons/pg.py` constructs topic-count dictionaries with the same `{"topic": t, "count": word_counts[t]}` shape used in `reasons/api.py`.
 - Source: summaries/2026/11/26/topic-topic-generation.md
 
+### pg-topics-sorts-before-limit [IN] OBSERVATION
+`reasons/pg.py:topics` sorts `word_counts` in Python and then slices `[:limit]`, applying the limit after ranking.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+
 ### pg-trace-access-tags-has-dispatch-parity [IN] OBSERVATION
 `trace_access_tags` is dispatched to the PostgreSQL backend at the API layer, so tag inspection is not SQLite-only.
 - Source: summaries/2026/12/05/topic-postgres-backend-parity.md
@@ -36382,6 +37475,10 @@ Every `PgApi` query includes `project_id` in its WHERE clause, providing multi-t
 In `reasons/pg.py`, access-tag visibility filtering is applied only when `visible_to` is non-`None`; omitting the argument returns unfiltered results.
 - Source: summaries/2026/12/02/topic-mcp-access-control-gap.md
 
+### pg-visible-to-defaults-to-none [IN] OBSERVATION
+All observed `reasons/pg.py` methods that accept `visible_to` default it to `None`, and `None` disables the visibility check.
+- Source: summaries/2026/12/07/topic-cli-visible-to-access-control.md
+
 ### pg-visible-to-none-omits-param-empty-list-serializes [IN] OBSERVATION
 `PgApi` appends `json.dumps(visible_to)` only when `visible_to is not None`, so `[]` is transmitted as a JSON array while `None` adds no filter parameter.
 - Source: summaries/2026/11/29/topic-access-tag-filtering-semantics.md
@@ -36422,6 +37519,10 @@ Every API function checks `if pg_conninfo:` and dispatches to `_pg_dispatch` bef
 ### pgapi-add-node-classifies-premise-vs-derived [IN] OBSERVATION
 `PgApi.add_node` returns `{node_id, truth_value, type}` and classifies nodes as `premise` when `sl` is omitted and `derived` when `sl` is supplied.
 - Source: summaries/2026/11/19/tests-test_pg.md
+
+### pgapi-add-node-duplicate-check-precedes-insert [IN] OBSERVATION
+`PgApi.add_node` raises `ValueError` for an existing node before performing any insert, so that validation path leaves no uncommitted write.
+- Source: summaries/2026/12/07/topic-connection-reuse-after-failure.md
 
 ### pgapi-add-node-inherits-access-tags-from-antecedents [IN] OBSERVATION
 PgApi.add_node inherits access tags from a node's antecedents.
@@ -36487,6 +37588,10 @@ The real `PgApi` class is defined at `reasons/pg.py:98`; `reasons_lib/pg.py` onl
 `PgApi` owns and closes the connection only when `conninfo` is a string DSN; borrowed `psycopg.Connection` objects are not closed but are rolled back on exception.
 - Source: summaries/2026/11/29/reasons-pg-PgApi.md
 
+### pgapi-connects-with-autocommit-disabled [IN] OBSERVATION
+`reasons/pg.py` constructs psycopg connections with `autocommit=False`, so `PgApi` method bodies run inside implicit transactions until commit, rollback, or close.
+- Source: summaries/2026/12/07/topic-psycopg3-transaction-semantics.md
+
 ### pgapi-constructor-accepts-connection-string-or-psycopg-connection [IN] OBSERVATION
 The PgApi constructor accepts either a PostgreSQL connection string or an existing psycopg connection, plus a project_id.
 - Source: /home/forge/workspace/entries/2026/04/29/reasons_lib-pg.md
@@ -36543,6 +37648,10 @@ The observed grep results show no test calling `PgApi._entrenchment`.
 Entrenchment scoring for backtracking priority orders premises above derived nodes, sourced nodes above unsourced, and nodes with more dependents as more entrenched; the least-entrenched culprit is retracted first
 - Source: /home/forge/workspace/entries/2026/05/05/reasons_lib-pg.md
 
+### pgapi-exit-does-not-commit-on-success [IN] OBSERVATION
+Normal exit of a `with PgApi(...)` block only calls `close()`; committing is the responsibility of each method (e.g. `init_db`) or the caller of `_add_node_raw`.
+- Source: summaries/2026/12/07/topic-psycopg3-transaction-semantics.md
+
 ### pgapi-exit-has-no-pubsub-hook [IN] OBSERVATION
 `PgApi.__exit__` performs rollback on exception and close, with no event-diff or publish logic.
 - Source: summaries/2026/11/23/topic-pg-backend-pubsub.md
@@ -36550,6 +37659,10 @@ Entrenchment scoring for backtracking priority orders premises above derived nod
 ### pgapi-exit-rollback-failure-skips-close [IN] OBSERVATION
 `PgApi.__exit__` has no `try/finally` around `rollback()`, so if rollback raises, `close()` is skipped.
 - Source: summaries/2026/11/23/topic-pg-api-lifecycle.md
+
+### pgapi-exit-rolls-back-before-close [IN] OBSERVATION
+`PgApi.__exit__` calls `self.conn.rollback()` before `self.close()` whenever the block raised.
+- Source: summaries/2026/12/07/topic-psycopg3-transaction-semantics.md
 
 ### pgapi-exit-rolls-back-only-on-exception [IN] OBSERVATION
 `PgApi.__exit__` calls `rollback()` only when an exception is raised; a clean exit leaves transaction handling to the caller or connection close.
@@ -36779,6 +37892,10 @@ PgApi search uses `plainto_tsquery` instead of manually quoted `to_tsquery` to h
 The `_pg_dispatch` helper instantiates `PgApi(conninfo, domain_id)` inside a `with` block, so `PgApi` must implement `__enter__`/`__exit__`; exceptions inside the block propagate (not suppressed).
 - Source: summaries/2026/11/01/tests-test_pg_dispatch.md
 
+### pgapi-uses-manual-commit [IN] OBSERVATION
+`PgApi.__init__` opens psycopg with `autocommit=False`, and public mutation methods call `self.conn.commit()` only on success.
+- Source: summaries/2026/12/07/topic-connection-reuse-after-failure.md
+
 ### pgapi-uses-psycopg-v3 [IN] OBSERVATION
 `PgApi` uses psycopg v3 as its PostgreSQL driver, and psycopg is an optional dependency not required by CLI users.
 - Source: /home/forge/workspace/entries/2026/04/28/reasons_lib-pg.md
@@ -36847,10 +37964,6 @@ The auto-pin block is gated on `not node.metadata.get("pinned_sha")`; an existin
 `pin_lines` raises `KeyError` when `node_id` is not in `network.nodes`, and `ValueError` when the resolved node has no `source`.
 - Source: summaries/2026/11/26/reasons-check_stale-pin_lines.md
 
-### pin-lines-sets-pinned-lines-before-git-work [IN] OBSERVATION
-`node.metadata["pinned_lines"]` is written before any git or hashing work, so it survives subsequent exceptions but leaves partial state on failure.
-- Source: summaries/2026/11/26/reasons-check_stale-pin_lines.md
-
 ### pin-lines-sets-source-hash-without-sha [IN] OBSERVATION
 `node.source_hash = hash_file(path)` runs whenever the path resolves, even if `get_file_commit_sha` returned `None`, producing a node with a hash but no pinned SHA.
 - Source: summaries/2026/11/26/reasons-check_stale-pin_lines.md
@@ -36858,6 +37971,10 @@ The auto-pin block is gated on `not node.metadata.get("pinned_sha")`; an existin
 ### pin-lines-uses-1-indexed-inclusive-ranges [IN] OBSERVATION
 Line ranges in `pin_lines` are 1-indexed and inclusive (e.g., `"89-93"` covers lines 89 through 93); the function raises `ValueError` for `start < 1` or `start > end`, and `KeyError` for nonexistent node IDs.
 - Source: summaries/2026/11/01/tests-test_pin_sources.md
+
+### pin-lines-validates-eof-before-setting-metadata [IN] OBSERVATION
+pin_lines validates that line_end does not exceed the file's total line count before setting metadata, raising ValueError if the range is past EOF. It then sets pinned_lines, auto-pins SHA if missing, and stores both source_hash and pinned_lines_hash via store_source_hashes.
+- Source: summaries/2026/11/26/reasons-check_stale-pin_lines.md
 
 ### pin-metadata-verified-at-differs-from-node-verified-at [IN] OBSERVATION
 `pin_sources()` writes `node.metadata["verified_at"]`, which is distinct from the first-class `Node.verified_at` column exposed by `PgApi`.
@@ -36963,10 +38080,6 @@ URLs not matching the exact `https://github.com/<owner>/<repo>/blob/` prefix or 
 `source_hash` is only written when previously falsy; refreshing a stale hash requires a separate `hash_sources(force=True)` call.
 - Source: summaries/2026/11/25/reasons-check_stale-pin_sources.md
 
-### pin-sources-backfills-source-hash [IN] OBSERVATION
-`pin_sources` writes `source_hash = hash_file(path)` whenever an `IN` node being pinned has no existing source hash, coupling git pinning to content-hash backfill.
-- Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
-
 ### pin-sources-count-includes-error-results [IN] OBSERVATION
 The `count` returned by `pin_sources` is `len(results)` from `check_stale.pin_sources`, not the number of successful pins, so error entries are included.
 - Source: summaries/2026/11/25/reasons-api-pin_sources.md
@@ -37063,6 +38176,10 @@ The observed `TestPinSources` tests create nodes via `Network.add_node(...)`, so
 `pin_sources(net, db_dir=...)` writes a 40-char SHA into `metadata["pinned_sha"]` using the local repo at `db_dir`, as shown by `TestPinSources.test_pins_node_with_source` and `TestPinUpdate.test_updates_pinned_sha`.
 - Source: summaries/2026/12/01/topic-source-url-pinning-strategy.md
 
+### pin-sources-uses-store-source-hashes [IN] OBSERVATION
+pin_sources calls store_source_hashes(node, path) to set both source_hash (whole-file SHA-256) and pinned_lines_hash (line-range SHA-256 for nodes with pinned_lines) whenever an IN node being pinned has no existing source hash.
+- Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
+
 ### pin-sources-writes-pinned-sha-and-verified-at [IN] OBSERVATION
 For each successfully pinned node, `pin_sources` sets `metadata["pinned_sha"]` and `metadata["verified_at"]`.
 - Source: summaries/2026/11/25/reasons-api-pin_sources.md
@@ -37143,9 +38260,8 @@ Sources pinned via `pinned_lines` or a `:N` / `:N-M` path suffix are searched wi
 Malformed `pinned_lines` (`check_stale.py:110-113`) and git errors inside `file_lines_changed_since` (docstring `check_stale.py:273`) both force content-hash comparison, which is only correct because the pinned-lines path keeps `source_hash` fresh.
 - Source: summaries/2026/11/24/topic-git-aware-pinning.md
 
-### pinned-lines-fast-path-skips-hashing-on-no-overlap [IN] OBSERVATION
-When `pinned_lines` is present and no diff hunk overlaps the pinned range, `check_stale` continues without calling `hash_file`.
-- Source: summaries/2026/11/19/topic-git-aware-staleness.md
+### pinned-lines-hash-staleness [IN] OBSERVATION
+pin-lines stores pinned_lines_hash (SHA-256 of the pinned lines' text) in node metadata and refuses a range past the end of the source file. check-stale judges a pinned node stale only when that lines text changes; text that stands at other line numbers is reported as lines_moved (with old_lines, new_lines, and match count) rather than stale. Binary or non-UTF-8 files are checked against the whole file.
 
 ### pinned-lines-malformed-falls-back-to-hashing [IN] OBSERVATION
 During `check_stale`, malformed `metadata["pinned_lines"]` silently falls through to whole-file hash checking, while `pin_lines` itself validates line ranges on write.
@@ -37158,10 +38274,6 @@ A source's embedded `:12-40` suffix takes precedence; the node's `metadata["pinn
 ### pinned-lines-mismatch-yields-found-elsewhere [IN] OBSERVATION
 If a quotation is absent from its pinned line range but exists elsewhere in the source, it is reported as `FOUND ELSEWHERE` with the actual line while preserving the original `pinned_lines`.
 - Source: summaries/2026/12/06/diff-998e4565-tests-test_check_quotes.md
-
-### pinned-lines-requires-git-aware-and-pinned-sha [IN] OBSERVATION
-The range-check fast path only runs inside `if git_aware and pinned_sha:` (`reasons/check_stale.py:106`); without a `pinned_sha`, `pinned_lines` is inert.
-- Source: summaries/2026/11/24/topic-git-aware-pinning.md
 
 ### pinned-lines-requires-pinned-sha [IN] OBSERVATION
 The line-range staleness fast path in `check_stale` only activates when `pinned_sha` exists in node metadata; `pin_lines` auto-creates `pinned_sha` (and `verified_at`) if missing, establishing a strict dependency where `pinned_lines` implies `pinned_sha`.
@@ -37179,9 +38291,17 @@ When `file_lines_changed_since` finds no overlapping hunk, `check_stale` `contin
 `pinned_lines` is stored as a start-end string in `node.metadata`, and `check_stale` reads it from metadata.
 - Source: summaries/2026/11/24/topic-git-aware-pinning.md
 
+### pinned-lines-use-locate-for-fresh-moved-changed [IN] OBSERVATION
+When pinned lines have a lines hash, check_stale calls locate_pinned_lines to determine if the text is fresh (at same lines), moved (intact at different lines), or changed (nowhere in the file). Moved nodes are reported with new line numbers but are not stale.
+- Source: summaries/2026/11/19/topic-git-aware-staleness.md
+
 ### pinned-lines-value-is-start-end-string [IN] OBSERVATION
 `pin_lines` stores `pinned_lines` as a `"start-end"` string (e.g. `"89-93"`), and `check_stale` parses it by splitting on `-`.
 - Source: summaries/2026/11/26/topic-git-diff-old-vs-new-side.md
+
+### pinned-lines-work-without-git-aware [IN] OBSERVATION
+The line-range staleness check activates whenever a node has pinned_lines and pinned_lines_hash, regardless of git_aware or pinned_sha. The git_aware+pinned_sha path provides an additional fast path that can also backfill a lines hash from the pinned commit.
+- Source: summaries/2026/11/24/topic-git-aware-pinning.md
 
 ### pinned-search-precedes-whole-file-search [IN] OBSERVATION
 Where a pin exists, the pinned line slice is searched first; a hit there yields `FOUND`, a hit only in the whole file yields `FOUND ELSEWHERE`, and no hit anywhere yields `MISSING`.
@@ -37210,6 +38330,18 @@ Determining whether auto-accept is wired in requires locating the actual forge p
 ### pipeline-references-are-derive-or-fixture [IN] OBSERVATION
 All 8 matches for `pipeline|step_name|job_name|workflow_name` are docstrings or test-fixture strings, not runtime name construction.
 - Source: summaries/2026/12/04/topic-dynamic-string-construction.md
+
+### plainto-tsquery-ands-tokens [IN] OBSERVATION
+`plainto_tsquery` joins lexemes with `&`, so multi-word queries narrow rather than broaden; this is consistent with `TestSearch` only asserting substring/ID presence.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+
+### plainto-tsquery-choice-prevents-user-input-syntax-errors [IN] OBSERVATION
+`reasons/pg.py` deliberately uses `plainto_tsquery` instead of `to_tsquery` for search because `plainto_tsquery` tolerates arbitrary user input without tsquery syntax errors.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+
+### plainto-tsquery-narrows-multi-word-queries [IN] OBSERVATION
+`plainto_tsquery` combines extracted lexemes with AND, so multi-word searches narrow rather than broaden.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
 
 ### plan-ceremony-requires-explicit-accept-step [IN] OBSERVATION
 `write_dedup_plan` does not apply its own output; a separate CLI invocation must parse and apply the file (`reasons/cli.py:1437-1441` vs `:1480`).
@@ -37387,6 +38519,10 @@ The `premise_count` field in add results is N for a conjunctive SL with N antece
 ### premise-count-requires-absent-justifications [IN] OBSERVATION
 In `get_stats`, a node is a premise iff it appears in `nodes` but not in `SELECT DISTINCT node_id FROM justifications`; `derived_count` is then `total - premise_count`, matching `get_status`'s "no justifications ⇒ premise" invariant.
 - Source: summaries/2026/11/29/diff-2a9e9a34-reasons-api.md
+
+### premise-count-tip-gated-on-any [IN] OBSERVATION
+The multi-premise tip in `_warn_multi_premise` fires only when `premise_count >= 3 and not any_mode` (`cli.py:35-37`), keyed off the same `args.any` value used to build justifications.
+- Source: summaries/2026/12/07/topic-any-flag-cli-plumbing.md
 
 ### premise-count-zero-for-premises [IN] OBSERVATION
 A premise node (created without an SL justification) returns premise_count == 0 in the API response
@@ -37821,6 +38957,10 @@ The belief prompt allocation is predictably bounded (hard cap on total beliefs),
 - Source type: derived
 - Depends on: derive-budget-is-hard-cap-on-prompt, derive-budget-count-is-linear, derive-budget-conservation-holds
 
+### prompt-builders-embed-literal-json-code-fences [IN] OBSERVATION
+The prompt builders in `propose_update`, `repair_premises`, `review`, and `verify` include literal JSON code fences as authored prompt text, not as a response-cleaning step.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
+
 ### prompt-builders-gate-tool-definitions-and-citation [IN] OBSERVATION
 Prompt builders gate tool definitions: only `build_ask_prompt` includes `search_beliefs`; simple mode defaults to citation instructions and switches to plain natural language when `natural=True`.
 - Source: summaries/2026/11/19/tests-test_ask.md
@@ -38114,6 +39254,10 @@ Truth propagation achieves correctness even when the dependency graph contains d
 ### propagation-is-topology-complete-and-inconsistency-safe [IN] DERIVED
 Truth propagation is both topologically complete — reaching all transitively dependent nodes including those connected through outlist entries, not just antecedent references — and safe under graph inconsistency, skipping dangling dependent references with structured warnings rather than crashing, ensuring correct cascading even in networks with imperfect structural integrity such as nodes deleted without full reference cleanup.
 - Depends on: incremental-propagation-is-fully-complete, propagation-is-safe-under-graph-inconsistency
+
+### propagation-iterates-dependents [IN] OBSERVATION
+`Network._propagate` walks `dependents` to cascade truth-value changes, so any missing edge silently skips re-evaluation and any dangling edge is guarded by a `"warn"` log (tests/test_dangling_dependents.py).
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
 
 ### propagation-iterates-dependents-uniformly [IN] OBSERVATION
 `_propagate` (reasons/api.py:745) does not distinguish antecedent vs. outlist edges; both trigger re-evaluation through the same `current.dependents` loop.
@@ -38438,6 +39582,10 @@ The `### DERIVE`/`### GATE` markdown format constitutes a stable cross-version c
 - Source type: derived
 - Depends on: derive-parse-dual-format, derive-prompt-round-trippable
 
+### proposals-id-primary-key-is-in-proposals-schema [IN] OBSERVATION
+`proposals.id` is declared `TEXT PRIMARY KEY` at `reasons/storage.py:103` inside `PROPOSALS_SCHEMA`, separate from the main `SCHEMA`.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
+
 ### proposals-impact-json-defaults-to-empty-json-object [IN] OBSERVATION
 The proposals table declares `impact_json TEXT DEFAULT '{}'`.
 - Source: summaries/2026/11/25/topic-proposal-impact-flow.md
@@ -38586,6 +39734,10 @@ Before inserting, it marks existing pending proposals for the same target and `a
 `test_basic_propose` asserts `proposal_id`, `target_id`, `action`, `status`, and `impact.total_affected`.
 - Source: summaries/2026/12/01/topic-proposal-drift-tests.md
 
+### propose-retraction-delegates-persistence-to-pg-dispatch [IN] OBSERVATION
+`reasons/api.py:5745`'s `propose_retraction` calls `_pg_dispatch(pg_conninfo, domain_id, "propose_retraction", ...)` at line 5763, so any timestamp it writes is set inside the PG-side handler, not the wrapper.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
+
 ### propose-retraction-dispatches-to-postgres [IN] OBSERVATION
 `reasons/api.py:5235` dispatches `propose_retraction` through `_pg_dispatch` using the operation name.
 - Source: summaries/2026/11/26/topic-postgres-proposal-parity.md
@@ -38677,6 +39829,10 @@ Before inserting a new row, every existing `pending` supersede proposal for the 
 ### propose-time-and-accept-time-cascades-can-diverge [IN] OBSERVATION
 Because the advisory cascade is a snapshot and the command-triggered cascade re-runs against current DB state.
 - Source: summaries/2026/11/22/topic-accept-flow.md
+
+### propose-update-and-propose-retraction-are-separate-layers [IN] OBSERVATION
+`propose_updates` is an LLM prompt/parse pipeline while `propose_retraction` is a PG-backed API operation in separate modules.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
 
 ### propose-update-assumes-store-result-has-stored-skipped-count [IN] OBSERVATION
 `propose_update` assumes `api.store_llm_proposals` returns a mapping with `stored`, `skipped`, and `count`; a missing key becomes a caught `KeyError` and an error JSON response.
@@ -38830,6 +39986,10 @@ The `id` field returned by `parse_update_proposals` is the belief id, whereas th
 `parse_update_proposals` coerces invalid `failure_mode` values to an empty string and invalid `basis` values to `"prior-knowledge"` instead of rejecting the proposal.
 - Source: summaries/2026/11/26/topic-llm-tool-call-parsing.md
 
+### propose-update-is-stateless-and-persists-nothing [IN] OBSERVATION
+`reasons/propose_update.py` builds prompts, parses LLM output, and returns proposal dicts without persisting anything.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
+
 ### propose-update-loop-is-non-interactive [IN] OBSERVATION
 The `propose_updates` batch loop has no interactive approval step and continues after batch failures by logging warnings.
 - Source: summaries/2026/11/24/topic-forge-propose-update-loop.md
@@ -38857,6 +40017,10 @@ Lines 0–199 of `reasons/propose_update.py` define only the prompt, `format_bel
 ### propose-update-module-is-read-only-proposal-generator [IN] OBSERVATION
 `reasons/propose_update.py` only produces proposal dicts and markdown; it does not apply accepted changes to storage.
 - Source: summaries/2026/11/19/reasons-propose_update.md
+
+### propose-update-module-is-stateless [IN] OBSERVATION
+`reasons/propose_update.py` contains no `datetime`, `timezone`, or timestamp references and does not perform any database writes; `propose_updates` returns proposal dicts and is pure with respect to persistence.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
 
 ### propose-update-module-produces-markdown-not-json-manifest [IN] OBSERVATION
 `reasons/propose_update.py`'s `format_proposals_file` emits markdown `## UPDATE/RETRACT` sections with suggested `reasons update/retract` CLI commands, not the flat path→hash JSON mapping.
@@ -38921,6 +40085,10 @@ The module's output contract is a markdown document containing ready-to-paste CL
 ### propose-update-prompt-does-not-annotate-detected-contradiction-tier [IN] OBSERVATION
 The proposal prompt gives `detected-contradiction` no explicit cheap-to-accept or needs-scrutiny annotation.
 - Source: summaries/2026/11/19/topic-gate-policy.md
+
+### propose-update-prompt-duplicates-failure-modes-and-bases-with-descriptions [IN] OBSERVATION
+`PROPOSE_UPDATE_PROMPT` in `reasons/propose_update.py` repeats each `FAILURE_MODES`/`BASES` value with a description, so deriving prompt text from bare sets would drop required explanations.
+- Source: summaries/2026/12/07/topic-prompt-generation-vs-prompt-assertion.md
 
 ### propose-update-prompt-has-single-beliefs-placeholder [IN] OBSERVATION
 `PROPOSE_UPDATE_PROMPT` must contain exactly one substitution placeholder, `{beliefs}`, with all literal JSON braces doubled so `.format(beliefs=...)` succeeds.
@@ -39014,6 +40182,10 @@ When `sample` is set, `propose_update` uses `random.sample` without a seed, so t
 `reasons/propose_update.py` extracts JSON arrays by trying `raw_decode` at each `[` offset in the response string.
 - Source: summaries/2026/11/23/topic-robust-llm-json-parsing.md
 
+### propose-update-shim-re-exports-reasons-package [IN] OBSERVATION
+`reasons_lib/propose_update.py` is a one-line re-export (`from reasons.propose_update import *`) plus `# noqa:`; it contains no logic of interest.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
+
 ### propose-update-shim-requires-canonical-module [IN] OBSERVATION
 Importing the shim requires `reasons.propose_update` to be importable, and any failure there propagates with no interception.
 - Source: summaries/2026/11/19/reasons_lib-propose_update.md
@@ -39037,6 +40209,10 @@ The entry states the relevant file bodies were not read due to a path-prefix mis
 ### propose-update-tests-cover-update-and-retract-actions [IN] OBSERVATION
 `tests/test_propose_update.py` asserts proposal actions `update` and `retract`, not pending lifecycle transitions.
 - Source: summaries/2026/11/25/topic-proposal-state-machine-tests.md
+
+### propose-update-tests-do-not-assert-timestamps [IN] OBSERVATION
+`tests/test_propose_update.py` contains no assertions on `created_at`, `updated_at`, `utcnow`, or timezone handling.
+- Source: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
 
 ### propose-update-tests-exercise-in-memory-pure-functions [IN] OBSERVATION
 `tests/test_propose_update.py` imports formatting/parsing/propose functions, and the observed tests do not write `.forge/proposed-entries.json`.
@@ -39358,6 +40534,10 @@ Provider selection in `invoke_model` is a flat `startswith` cascade (`api:`, `ve
 When `install_wheel` receives a non-`None` requested-entry-points set, non-matching entry points are never handed to `ScriptMaker` and therefore produce no files.
 - Source: summaries/2026/12/02/topic-pip-scriptmaker-shims.md
 
+### provider-token-extraction-is-two-pronged [IN] OBSERVATION
+CLI tokens come from `_parse_cli_json` (llm.py:149-153) including cache counters, while API tokens come from `response.usage` (llm.py:269-270).
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
+
 ### public-data-model-classes-are-justification-node-nogood [IN] OBSERVATION
 The domain classes defined in `reasons/__init__.py` are `Justification`, `Node`, and `Nogood`.
 - Source: summaries/2026/12/06/topic-reasons-public-api-surface.md
@@ -39521,6 +40701,10 @@ On success, `publish_hf` uploads exactly `network.json`, `beliefs.md`, and `READ
 ### publish-isolates-subscriber-exceptions [IN] OBSERVATION
 A subscriber exception is caught and logged by `publish()`, and other subscribers still receive the event batch.
 - Source: summaries/2026/11/19/reasons-pubsub.md
+
+### publish-logs-subscriber-exceptions-and-continues [IN] OBSERVATION
+`publish` catches subscriber exceptions, logs them via `logger.exception`, and does not propagate them.
+- Source: summaries/2026/12/07/topic-pubsub-subscribers.md
 
 ### publish-passes-same-events-list-to-all-subscribers [IN] OBSERVATION
 Every subscriber in one `publish` call receives the same `list[ChangeEvent]` object; `ChangeEvent` is frozen, but the list wrapper is mutable.
@@ -39766,6 +40950,14 @@ Modules may publish changes through `pubsub.py`, but no core operation blocks on
 `pubsub.py` provides in-process or cross-process notification of propagation events.
 - Source: summaries/2026/12/06/repo-overview.md
 
+### pubsub-publish-copies-target-lists-before-dispatch [IN] OBSERVATION
+`reasons/pubsub.py:publish` builds a local `targets` list from global and db-scoped subscriber lists before invoking callbacks.
+- Source: summaries/2026/12/07/topic-pubsub-caller-audit.md
+
+### pubsub-publish-dispatches-change-event-batches [IN] OBSERVATION
+`reasons.pubsub.publish()` dispatches batches of `ChangeEvent` objects to global and db-scoped subscribers.
+- Source: summaries/2026/12/07/topic-pubsub-subscribers.md
+
 ### pubsub-publish-dispatches-global-and-exact-db-path [IN] OBSERVATION
 Duplicates existing accepted beliefs about global and exact-`db_path` subscriber matching.
 - Source: summaries/2026/11/25/topic-with-network-pubsub-call-site.md
@@ -39806,6 +40998,10 @@ Events are published only when `write=True` **and** the SQLite `Storage` object 
 `publish` copies the global and db-scoped subscriber lists with `list(...)` before invoking callbacks.
 - Source: summaries/2026/11/29/topic-subscriber-concurrency-and-lifecycle.md
 
+### pubsub-publish-snapshots-target-lists-before-dispatch [IN] OBSERVATION
+`reasons.pubsub.publish()` builds local target lists from global and db-scoped subscribers before invoking callbacks.
+- Source: summaries/2026/12/07/topic-pubsub-caller-audit.md
+
 ### pubsub-publish-targets-local-registry-only [IN] OBSERVATION
 `publish()` dispatches only to callbacks found in the current process’s `_subscribers` dict.
 - Source: summaries/2026/11/25/topic-cross-process-pubsub.md
@@ -39821,6 +41017,18 @@ Events are published only when `write=True` **and** the SQLite `Storage` object 
 ### pubsub-registry-has-no-thread-synchronization [IN] OBSERVATION
 `reasons/pubsub.py` stores subscribers in a plain global dict and uses no lock or other synchronization in subscribe, unsubscribe, has_subscribers, or publish.
 - Source: summaries/2026/11/26/topic-pubsub-thread-safety.md
+
+### pubsub-registry-is-keyed-by-db-path [IN] OBSERVATION
+`reasons/pubsub.py` stores subscriber lists in `_subscribers` keyed by `db_path`.
+- Source: summaries/2026/12/07/topic-pubsub-caller-audit.md
+
+### pubsub-registry-is-unlocked-global-dict [IN] OBSERVATION
+`reasons/pubsub.py` stores subscribers in a module-level `_subscribers` dict and performs all registry reads/writes without a lock.
+- Source: summaries/2026/12/07/topic-pubsub-caller-audit.md
+
+### pubsub-registry-is-unlocked-module-level-dict [IN] OBSERVATION
+`reasons/pubsub.py` stores subscribers in a module-level `_subscribers` dict and performs registry reads and writes without any lock.
+- Source: summaries/2026/12/07/topic-pubsub-caller-audit.md
 
 ### pubsub-registry-is-unsynchronized [IN] OBSERVATION
 `reasons/pubsub.py` performs every read and mutation of `_subscribers` without a lock, and the repo contains no threading primitives in that module.
@@ -40229,6 +41437,10 @@ The top-level packaging scan lists `pyproject.toml` but no `setup.py`, `setup.cf
 ### pyproject-lacks-static-type-checker-config [IN] OBSERVATION
 `pyproject.toml` has no `[tool.mypy]`, `[tool.pyright]`, or `py.typed` marker, so the shim cannot be statically verified as faithfully re-exporting canonical names.
 - Source: summaries/2026/11/20/topic-backwards-compatibility-shim.md
+
+### pyproject-lacks-tiktoken-dependency [IN] OBSERVATION
+`pyproject.toml` has no `tiktoken` dependency, so `cl100k_base` and `o200k_base` token counts require adding an optional extra.
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
 
 ### pyproject-langfuse-dependency-has-no-upper-bound [IN] OBSERVATION
 Both the `langfuse` and `llm` extras in `pyproject.toml` constrain Langfuse with `langfuse>=2.0` and no upper bound.
@@ -40754,9 +41966,25 @@ The `find_quoted_on_mentions` search returned zero matches for `"on"` or `'on'`.
 The observed CLI surface presents `rag_fts.db` as an input path example; no observed non-test source file opens it for write.
 - Source: summaries/2026/11/29/topic-sources-db-ingestion.md
 
+### rag-fts-path-is-exposed-only-to-read-commands [IN] OBSERVATION
+The CLI exposes `rag_fts.db` paths via `--sources-db` and related flags for read commands; no ingestion or write command is present in the observed CLI surface.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
+
+### rag-fts-reader-joins-chunks-fts-rowid-to-chunks-id [IN] OBSERVATION
+`reasons/ask.py` joins `chunks_fts` to `chunks` on `chunks.id = chunks_fts.rowid`, so any writer must keep FTS rowids aligned with `chunks.id`.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
+
+### rag-fts-reader-requires-chunks-table [IN] OBSERVATION
+`reasons/ask.py:240-243` joins `chunks_fts` to `chunks` on `chunks.id`, so any writer must create the base `chunks` table and keep its `id` in sync with `chunks_fts.rowid`.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
+
 ### rag-fts-rebuild-is-only-observed-in-tests [IN] OBSERVATION
 Every `INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')` match (`tests/test_ask.py:367,622,734,787`) is a test fixture; no non-test call site appears in the observations.
 - Source: summaries/2026/11/29/topic-sources-db-ingestion.md
+
+### rag-fts-writer-schema-requires-five-chunks-columns [IN] OBSERVATION
+The tests define the intended `chunks` base table with columns `id, text, cluster, filename, section`, which the missing writer must create.
+- Source: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
 
 ### random-sample-requires-materialized-population [IN] OBSERVATION
 `reasons/api.py:4574`, `4715`, `4935`, and `5226` sort and materialize candidate keys before calling `random.sample`.
@@ -40855,6 +42083,10 @@ Both the read path (staleness checking detects source drift for nodes with both 
 ### read-contexts-reuse-network-cache [IN] OBSERVATION
 Read-only contexts whose `db_path`/mtime pair matches `_network_cache` skip `Storage(db_path)` entirely (`self.store` stays `None`), avoiding a DB handle open.
 - Source: summaries/2026/12/02/topic-snapshot-publish-lifecycle.md
+
+### read-only-loads-share-cached-network [IN] OBSERVATION
+Two valid read-only `_with_network(db)` loads return the same `Network` object.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
 
 ### read-only-network-invariant-is-social [IN] OBSERVATION
 In the observations, the “never mutate read-only `Network`” invariant is maintained by developer convention and local defensive copying, not by runtime validation.
@@ -41497,6 +42729,10 @@ Importing agent-import functionality through reasons_lib while reasons_lib re-ex
 ### reasons-check-stale-is-canonical [IN] OBSERVATION
 The implementation lives in `reasons/check_stale.py`, and the shim docstring directs users to `from reasons.check_stale`.
 - Source: summaries/2026/11/20/topic-backwards-compatibility-shim-migration-plan.md
+
+### reasons-cli-and-mcp-are-console-entrypoints [IN] OBSERVATION
+`pyproject.toml` defines two console entry points: `reasons` maps to `reasons.cli:main`, and `reasons-mcp` exposes the MCP server.
+- Source: summaries/2026/12/07/scan-repo.md
 
 ### reasons-cli-and-mcp-converge-on-shared-api-gateway [IN] DERIVED
 CLI and MCP are distinct console entry points but converge on reasons.api as the shared gateway for user-facing capabilities.
@@ -44813,9 +46049,17 @@ Star-importing names from `reasons` into `reasons_lib` does not change the shim 
 Each `reasons_lib/<name>.py` shim re-exports every non-underscore name from `reasons.<name>` because no `__all__` exists in the target submodule.
 - Source: summaries/2026/12/05/topic-wildcard-import-semantics.md
 
+### reasons-lib-modules-are-backwards-compatibility-shims [IN] OBSERVATION
+`reasons_lib/verify.py`, `reasons_lib/derive.py`, and `reasons_lib/storage.py` each re-export from `reasons.*`.
+- Source: summaries/2026/12/07/topic-score-equality-semantics.md
+
 ### reasons-lib-modules-are-compatibility-shims [IN] OBSERVATION
 Observed `reasons_lib/*.py` files import from `reasons.<module>` on line 2.
 - Source: summaries/2026/11/28/topic-grep-dialect-and-ignore-rules.md
+
+### reasons-lib-modules-are-shims [IN] OBSERVATION
+Every file in `reasons_lib/` observed is a 3-line re-export (`from reasons.X import *`) and contains no independent logic.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
 
 ### reasons-lib-modules-re-export-from-reasons [IN] OBSERVATION
 `reasons_lib/storage.py` and `reasons_lib/derive.py` are 3-line `from reasons.* import *` shims, so implementations live under the `reasons/` package.
@@ -45035,6 +46279,10 @@ The docstring directs new code to `reasons.pg`, meaning `reasons_lib.pg` exists 
 ### reasons-lib-pg-is-a-re-export-shim [IN] OBSERVATION
 `reasons_lib/pg.py` contains no logic beyond a docstring and `from reasons.pg import *`.
 - Source: summaries/2026/11/19/reasons_lib-pg.md
+
+### reasons-lib-pg-is-a-shim [IN] OBSERVATION
+`reasons_lib/pg.py` re-exports from `reasons.pg` and is a backwards-compatibility shim.
+- Source: summaries/2026/12/07/topic-dual-implementation-test-layout.md
 
 ### reasons-lib-pg-requires-reasons-pg [IN] OBSERVATION
 Importing `reasons_lib.pg` fails at import time if `reasons.pg` is unimportable.
@@ -46229,6 +47477,10 @@ A zero-match search for `reasons_lib` imports conflicts with accepted beliefs th
 `_parse_cli_json` is defined in `reasons/llm.py` at line 123.
 - Source: summaries/2026/11/25/topic-json-loads-grep-discrepancy.md
 
+### reasons-llm-has-no-regex-extraction [IN] OBSERVATION
+`reasons/llm.py` contains no regex extraction; its LLM-output parsing is JSON-first with raw-string fallback.
+- Source: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+
 ### reasons-llm-import-requires-package-init [IN] OBSERVATION
 `import reasons.llm as llm_module` at `tests/test_llm.py:10` requires `reasons/__init__.py` to execute before `reasons/llm.py` is loaded, unless `reasons` is already cached.
 - Source: summaries/2026/12/05/topic-python-import-resolution.md
@@ -46361,6 +47613,10 @@ Repo-wide `#16\b` matches occur only in `CHANGELOG.md` and `tests/test_import_ag
 ### reasons-package-defines-no-all [IN] OBSERVATION
 Neither `reasons/__init__.py`, `reasons/api.py`, `reasons/cli.py`, nor any observed shim defines `__all__`, so `import *` re‑exports every non‑underscore module‑level name.
 - Source: summaries/2026/12/05/topic-reasons-package-surface.md
+
+### reasons-package-does-not-use-filesystem-glob [IN] OBSERVATION
+The `reasons/` package contains no use of `glob`, `fnmatch`, `iglob`, `rglob`, or `Path.glob`; filesystem paths are resolved manually or through `Path.resolve().parent`.
+- Source: summaries/2026/12/07/topic-grep-tooling-configuration.md
 
 ### reasons-package-export-boundaries-are-systemically-undefined [IN] DERIVED
 Package and API export boundaries are systemically undefined because core and shim modules omit __all__, so star imports leak incidental names.
@@ -46851,6 +48107,14 @@ If a node's own justification lists that node in `antecedents` or `outlist`, `_r
 `_rebuild_dependents()` wipes all existing dependent sets before recomputing from justifications, so stale entries are always removed rather than incrementally patched
 - Source: entries/2026/04/29/tests-test_dependents_integrity.md
 
+### rebuild-dependents-clears-before-reconstructing [IN] OBSERVATION
+`Network._rebuild_dependents()` clears every node's `dependents` set before re-scanning all justifications to reconstruct the reverse index.
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
+
+### rebuild-dependents-clears-then-reconstructs [IN] OBSERVATION
+`Network._rebuild_dependents()` sets every `node.dependents` to `set()` before re-scanning justifications, so it repairs stale/phantom entries (tested by `test_rebuild_clears_stale_entries`).
+- Source: summaries/2026/12/07/topic-reverse-index-invariant.md
+
 ### rebuild-dependents-clears-then-repopulates [IN] OBSERVATION
 `Network._rebuild_dependents()` clears every node's `dependents` set and repopulates it from justification antecedents and outlist entries.
 - Source: summaries/2026/11/29/topic-dependents-field-usage.md
@@ -46942,6 +48206,10 @@ Calling `_rebuild_dependents()` after a non-empty `verify_dependents()` result m
 ### rebuild-dependents-reports-no-consistency-signal [IN] OBSERVATION
 `_rebuild_dependents` returns `None`, logs nothing, and provides no changed/fixed summary, so callers cannot tell whether dangling references were dropped during rebuild.
 - Source: summaries/2026/11/20/reasons-network-_rebuild_dependents.md
+
+### rebuild-dependents-resets-and-recomputes [IN] OBSERVATION
+`Network._rebuild_dependents()` clears every node’s `dependents` set before rebuilding from justifications (`reasons/network.py:27`).
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
 
 ### rebuild-dependents-runs-at-import-and-storage-boundaries [IN] OBSERVATION
 `_rebuild_dependents` is called from `reasons/import_agent.py` and `reasons/storage.py`.
@@ -47187,6 +48455,10 @@ This is general Python regex semantics, not a codebase-specific architectural or
 `reasons/contradictions.py:81`, `reasons/derive.py:395`, `reasons/derive.py:420`, `reasons/api.py:4024`, and `reasons/pg.py:1144` use regex `finditer` rather than `raw_decode`.
 - Source: summaries/2026/11/25/topic-llm-json-extraction-pattern.md
 
+### regex-flag-maps-to-api-search [IN] OBSERVATION
+The CLI `--regex` flag sets `args.regex`, which `reasons/cli.py:1385-1389` passes as `regex=regex` into the API search call.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
+
 ### regex-literals-use-raw-strings [IN] OBSERVATION
 Observed regex literals generally use raw strings, e.g. `reasons/ask.py:226`, `reasons/pg.py:1144`, and `tests/test_derive_budget.py:56`.
 - Source: summaries/2026/12/03/topic-python-regex-escaping.md
@@ -47198,6 +48470,14 @@ Observed regex literals generally use raw strings, e.g. `reasons/ask.py:226`, `r
 ### regex-search-is-gated-by-experimental-warning [IN] OBSERVATION
 `_regex_search` (`api.py:3333`) is only reachable after `_warn_regex_experimental()` (`api.py:3133`), so the repo already treats regex as unstable.
 - Source: summaries/2026/12/05/topic-ast-export-inspection.md
+
+### regex-search-uses-python-re [IN] OBSERVATION
+`reasons/api.py:_regex_search` compiles the query with `re.compile(query, re.IGNORECASE)`, not grep basic or extended regex.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
+
+### regex-search-uses-python-re-compile [IN] OBSERVATION
+The regex search path compiles the user query with Python `re.compile(query, re.IGNORECASE)` rather than using grep BRE/ERE syntax.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
 
 ### regex-usage-is-confined-to-non-python-text-formats [IN] OBSERVATION
 All observed `re.*` usage parses diffs, markdown, JSON, URLs, or query tokens, never Python source structure.
@@ -47294,6 +48574,10 @@ Every relative import shown (`from .metadata`, `from .network`, `from .storage`,
 ### relative-imports-are-pervasive-inside-reasons [IN] OBSERVATION
 The `^\s*from\s+\.+` search found `140` matches, including `reasons/ask.py:14` and `reasons/network.py:14`.
 - Source: summaries/2026/12/06/topic-public-code-search-query-design.md
+
+### relative-source-paths-resolve-against-db-parent [IN] OBSERVATION
+Relative source paths are resolved against the database file's parent directory, not against the process working directory.
+- Source: summaries/2026/12/07/topic-grep-tooling-configuration.md
 
 ### relative-source-resolution-is-tested-separately [IN] OBSERVATION
 `tests/test_check_stale.py:48` defines `test_resolve_relative_to_db_dir`, which covers relative source-path resolution rather than Python module-name resolution.
@@ -47519,6 +48803,10 @@ Calling Network.remove_justification on a premise node raises ValueError because
 `remove_justification` has no `namespace` parameter, so callers must pass a fully qualified node ID when the node is namespaced.
 - Source: summaries/2026/11/21/reasons-api-remove_justification.md
 
+### remove-justification-requires-reference-counted-dependents-removal [IN] OBSERVATION
+When removing a justification, a parent must be removed from the node’s `dependents` set only if no remaining justification of that node still references that parent.
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+
 ### remove-justification-return-dict-contract [IN] OBSERVATION
 `Network.remove_justification` returns a dict with keys `removed` (the justification), `remaining` (int count), `old_truth_value`, `new_truth_value`, and `changed` (collection of node IDs whose truth flipped).
 - Source: summaries/2026/11/01/tests-test_remove_justification.md
@@ -47610,6 +48898,10 @@ In reasoning-removal paths, `removed['label']` carries reasoning metadata rather
 ### removing-last-justification-is-rejected [IN] OBSERVATION
 `remove_justification` raises `ValueError` on the final justification; callers must use `convert_to_premise` or `retract` to change a derived node into a premise.
 - Source: summaries/2026/11/19/reasons-network.md
+
+### removing-reasons-lib-requires-pyproject-package-list-edit [IN] OBSERVATION
+`pyproject.toml` lists `reasons_lib` under `[tool.setuptools] packages`, so removing the shim requires updating that package list.
+- Source: summaries/2026/12/07/topic-external-reasons_lib-usage-audit.md
 
 ### removing-tests-init-changes-module-names-under-prepend [IN] OBSERVATION
 Under the default `prepend` mode, removing `tests/__init__.py` changes test modules from `tests.test_*` to top-level `test_*` and prepends `tests/` to `sys.path`.
@@ -48339,6 +49631,10 @@ The `repair_smuggled_beliefs` function communicates domain-level failures throug
 ### repair_beliefs-orchestrator [IN] OBSERVATION
 `reasons/repair.py:repair_beliefs` triages invalid beliefs via `TRIAGE_PROMPT` into `{search_and_link, soften, abandon, research}` and drives repair execution.
 - Source: summaries/2026/11/21/topic-issue-16-resurrection-bug.md
+
+### repeated-retract-refreshes-retracted-at [IN] OBSERVATION
+Repeated retraction of an already-OUT node updates `retracted_at` again while `_retracted` stays true, so the timestamp records the last retract call rather than the first retraction.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
 
 ### replay-identifier-absent-from-grep-sample [IN] OBSERVATION
 The search results contain no `replay` matches, so any replay-like behavior must be composed from the markdown-parse (`import_beliefs`), apply (`derive.apply_proposals`), or subprocess (`llm.invoke_model`) primitives rather than a named function.
@@ -49494,6 +50790,10 @@ The `research` branch is the only pattern that writes both `repair_action=resear
 `reasons/cli.py:4027` registers `research` as a deprecated alias parser pointing to `repair`.
 - Source: summaries/2026/12/02/topic-deprecation-coverage-gap.md
 
+### reserved-index-slug-maps-to-index-topic [IN] OBSERVATION
+A sanitized label equal to `index` is rewritten to `index-topic` before collision handling.
+- Source: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
+
 ### reserved-slug-index-rewrites-to-index-topic [IN] OBSERVATION
 A group label whose slug is `index` (the reserved slug) is rewritten to `index-topic` before file I/O.
 - Source: summaries/2026/11/19/reasons-build_wiki.md
@@ -49809,18 +51109,6 @@ Resource-efficient permanent knowledge equilibria under self-reinforcing univers
 - Depends on: fully-characterized-knowledge-equilibria-operate-within-supported-resource-efficient-bounds
 - Unless: resource-efficient-equilibria-are-reference-validated
 
-### resource-efficient-guarantees-are-supported-and-self-sustaining [IN] DERIVED
-Resource efficiency, self-sustainability, and auditability form a self-reinforcing triad for supported auditability, maintaining supported traceability indefinitely without resource exhaustion; universal resource-efficient auditability across all belief types is not claimed.
-- Source: supersedes:resource-efficient-guarantees-are-universal-and-permanent
-- Depends on: system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability
-- Unless: resource-efficient-guarantees-are-universal-and-permanent
-
-### resource-efficient-self-maintenance-is-indefinitely-auditable-for-supported-operations [IN] DERIVED
-The system's fully auditable self-maintenance for supported operations—where self-corrections, maintenance actions, and belief revisions are traceable through the fully characterized maintenance loop—operates within resource-efficient bounds across the supported pipeline, showing that indefinite auditability for supported operations does not require unbounded resource consumption.
-- Source: supersedes:resource-efficient-self-maintenance-is-indefinitely-auditable
-- Depends on: self-correction-operates-within-efficient-pipeline-for-supported-operations
-- Unless: resource-efficient-self-maintenance-is-indefinitely-auditable
-
 ### resource-management-supports-belief-currency [IN] DERIVED
 Active belief currency management — sustainable derivation of new beliefs and staleness detection for existing ones — operates with accurate bidirectional token budget control, ensuring derivation rounds allocate resources correctly per agent and output fits context-limited consumer constraints.
 - Depends on: token-budgets-are-accurate-bidirectionally, belief-currency-is-actively-managed, belief-currency-is-actively-managed-for-tracked-in-nodes
@@ -49828,12 +51116,6 @@ Active belief currency management — sustainable derivation of new beliefs and 
 ### resource-ref-undefined-in-scanned-scope [IN] OBSERVATION
 A zero-count search over a limited scanned surface cannot establish that `ResourceRef` is undefined codebase-wide.
 - Source: summaries/2026/12/03/topic-mcp-content-block-handling.md
-
-### resource-sustainable-lifecycle-for-supported-operations [IN] DERIVED
-Lifecycle management for supported operations is resource-sustainable: accurate bidirectional token budgets support new belief derivation and staleness detection for IN nodes with both source fields, reducing lifecycle gaps from resource exhaustion without claiming exhaustive coverage.
-- Source: supersedes:resource-sustainable-lifecycle-has-no-gaps
-- Depends on: lifecycle-management-is-consistent-for-supported-operations
-- Unless: resource-sustainable-lifecycle-has-no-gaps
 
 ### responses-api-content-part-handling-is-not-visible [IN] OBSERVATION
 The observations show no explicit `part.type` or `content[...]` handling in `reasons/llm.py`, so content-part behavior cannot be confirmed from the provided snippet.
@@ -50071,9 +51353,17 @@ The `_propagate` call cascades truth-value changes; dependents of the retracted 
 On a real IN-to-OUT retraction, `node_id` appears in both the `changed` and `went_out` lists, while cascaded changes are split between `went_out` and `went_in`.
 - Source: summaries/2026/11/30/reasons-pg-retract_node.md
 
+### retract-node-reports-all-premises-as-justification-antecedents [IN] OBSERVATION
+In `reasons/api.py:504`, `all_premises` is assigned directly from `j.antecedents`.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### retract-node-reports-retraction-and-restoration [IN] OBSERVATION
 `retract_node` returns `changed`, `went_out`, `went_in`, and `restoration_hints`.
 - Source: summaries/2026/11/25/topic-defeasible-logic-model.md
+
+### retract-node-reports-surviving-premises-as-still-in [IN] OBSERVATION
+In `reasons/api.py:505`, `surviving_premises` is assigned directly from the local variable `still_in`.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
 
 ### retract-node-restoration-hint-uses-first-multi-premise-sl [IN] OBSERVATION
 For each `went_out` node except the retracted node, `retract_node` examines the first SL justification with at least two antecedents, breaks unconditionally after that candidate, and emits a hint only if at least one antecedent remains IN.
@@ -50082,6 +51372,10 @@ For each `went_out` node except the retracted node, `retract_node` examines the 
 ### retract-node-result-contract-and-idempotence [IN] OBSERVATION
 `PgApi.retract_node` returns `{changed, went_out}`, returns an empty `changed` list when the node is already `OUT`, and raises `KeyError` for a missing id.
 - Source: summaries/2026/11/19/tests-test_pg.md
+
+### retract-node-result-must-contain-changed [IN] OBSERVATION
+`cmd_retract` assumes `result["changed"]` exists, and that access occurs outside the `try` block, so a malformed api result would raise an uncaught `KeyError`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
 
 ### retract-node-returns-four-keys [IN] OBSERVATION
 The local-backend return dict has exactly four keys: `changed`, `went_out`, `went_in`, `restoration_hints`.
@@ -50142,6 +51436,10 @@ The cascade through dependents only runs when the target transitions from `IN` t
 ### retract-propagates-via-dependents-index [IN] OBSERVATION
 `Network.retract` sets the node OUT, seeds `changed = [node_id]`, and extends it with `self._propagate(node_id)`, which walks the forward `node.dependents` sets populated by `add_node` and `_rebuild_dependents`.
 - Source: summaries/2026/11/30/topic-tms-retract-semantics.md
+
+### retract-reason-defaults-to-empty-string [IN] OBSERVATION
+`args.reason or ""` normalizes an omitted `--reason` to the empty string before it reaches `api.retract_node`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_retract.md
 
 ### retract-reason-has-zero-observed-local-references [IN] OBSERVATION
 Observed local searches for `retract_reason`, related deprecation language, issue/PR references, and docs returned zero matches.
@@ -50211,6 +51509,10 @@ Existing `net.retract(...)` tests assert truth-value behavior only, not `access_
 `retracted_at` is a node field/column (`reasons/__init__.py:49`, `reasons/storage.py:33`) and is not used in the observed propagation branches.
 - Source: summaries/2026/11/30/topic-retracted-vs-retracted_at.md
 
+### retracted-at-is-audit-only [IN] OBSERVATION
+`retracted_at` is only written by the retract/assert mutators and read by persistence and export layers; it never participates in truth-value computation.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
+
 ### retracted-at-is-distinct-from-retracted-flag [IN] OBSERVATION
 `retracted_at` is a separate node field/column and is not the same as the `metadata["_retracted"]` flag.
 - Source: summaries/2026/11/25/topic-retracted-flag-writers.md
@@ -50222,6 +51524,10 @@ Existing `net.retract(...)` tests assert truth-value behavior only, not `access_
 ### retracted-at-is-exported-and-imported-by-api [IN] OBSERVATION
 `retracted_at` is already part of the API export/import surface, so migration can rely on it without adding new storage.
 - Source: summaries/2026/11/30/topic-metadata-retracted-flag-migration.md
+
+### retracted-at-is-not-consulted-by-truth-logic [IN] OBSERVATION
+Truth propagation, dependent gating, and idempotence checks read `metadata["_retracted"]`; `retracted_at` is used only for persistence, export, import, and audit.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
 
 ### retracted-at-is-persisted-by-both-backends [IN] OBSERVATION
 Both SQLite and PostgreSQL storage already persist a `retracted_at` column alongside `metadata["_retracted"]`.
@@ -50243,6 +51549,10 @@ Postgres uses nullable `TIMESTAMPTZ` with `NULL` for “not retracted,” while 
 `metadata["_retracted"]` is an internal propagation flag while `retracted_at` is an audit timestamp, and they are not aliases.
 - Source: summaries/2026/11/30/topic-retracted-vs-retracted_at.md
 
+### retracted-flag-and-timestamp-have-no-schema-enforced-invariant [IN] OBSERVATION
+No CHECK constraint, trigger, or load-time reconciliation enforces lockstep between `metadata["_retracted"]` and `retracted_at`, so the fields can drift.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
+
 ### retracted-flag-cleared-on-in [IN] OBSERVATION
 Remote IN clears `_retracted` (`import_agent.py:425–426, 485`), enabling the node to propagate as IN again.
 - Source: summaries/2026/11/27/topic-retracted-vs-dangling-dependents.md
@@ -50250,6 +51560,10 @@ Remote IN clears `_retracted` (`import_agent.py:425–426, 485`), enabling the n
 ### retracted-flag-does-not-remove-reverse-index-edges [IN] OBSERVATION
 Nodes marked `_retracted` remain in the `dependents` reverse index; the flag only short-circuits propagation.
 - Source: summaries/2026/11/22/topic-retracted-node-semantics.md
+
+### retracted-flag-drives-propagation [IN] OBSERVATION
+Propagation and dependent-gating logic (`network.py:915`, `network.py:946`, `pg.py:1618`, `import_agent.py:411/425/477`) reads `metadata["_retracted"]` and never `retracted_at`.
+- Source: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
 
 ### retracted-flag-gates-propagation [IN] OBSERVATION
 `network.py:915` and `:946` (and the PG equivalents at `pg.py:1618`) short-circuit propagation for justifications/antecedents where `metadata["_retracted"]` is truthy.
@@ -50355,6 +51669,10 @@ Redundant with `retracted-nodes-skipped-in-propagation` which captures the same 
 A node explicitly retracted via `retract()` gets a `_retracted` metadata flag that pins it OUT — surviving both `assert_node` on its antecedents and `recompute_all()`, clearable only by `assert_node` on the pinned node itself
 - Source: entries/2026/04/24/tests-test_network.md
 
+### retracted-premise-appears-in-all-premises-not-surviving-premises [IN] OBSERVATION
+`tests/test_any_mode.py:160-163` asserts `a` is in `all_premises` but absent from `surviving_premises`, while `b` and `c` appear in `surviving_premises`.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### retracted-premise-records-are-hard-indexed [IN] OBSERVATION
 `reasons/report_gated.py:63-67,127-131` require each retracted premise record to contain `id`, `text`, `retract_reason`, and `dependent_count`.
 - Source: summaries/2026/12/01/topic-gated-belief-data-shapes.md
@@ -50407,6 +51725,10 @@ Retracting `test-agent:active` sets both `test-agent:alpha-fact` and its depende
 Moving an outlist blocker from `IN` to `OUT` can restore an outlist-gated belief to `IN` during propagation.
 - Source: summaries/2026/11/19/topic-outlist-gating-semantics.md
 
+### retracting-defeater-restores-target [IN] OBSERVATION
+Retracting a defeater clears its outlist violation and can restore the target belief when the remaining antecedents still hold.
+- Source: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
+
 ### retracting-defense-restores-challenge [IN] OBSERVATION
 Retracting a defense node reinstates the challenge, which causes the target to go OUT again (`test_retract_defense_reinstates_challenge`).
 - Source: summaries/2026/11/30/topic-doyle-1979-paper.md
@@ -50455,6 +51777,18 @@ Retraction cascades are both transitive in reach (propagating OUT to all transit
 `Network.retract()` and `Network.assert_node()` use `dependents` to cascade OUT/IN state changes to downstream nodes.
 - Source: summaries/2026/11/29/topic-dependents-field-usage.md
 
+### retraction-hint-all-premises-comes-from-justification-antecedents [IN] OBSERVATION
+`retract_node` sets a hint's `all_premises` directly from the justification's `antecedents` set.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
+### retraction-hint-includes-retracted-premise-in-all-premises-only [IN] OBSERVATION
+A test asserts a retracted premise appears in `all_premises` but not `surviving_premises`, while premises still IN appear in `surviving_premises`.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
+### retraction-hint-surviving-premises-is-still-in-subset [IN] OBSERVATION
+`retract_node` sets `surviving_premises` from a `still_in` value, and the tests define it as the subset of premises still IN after retraction.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### retraction-hints-scan-only-first-multi-antecedent-sl [IN] OBSERVATION
 The hint loop `break`s after the first `SL` justification with `len(antecedents) >= 2`, so a node with multiple conjunctive justifications produces at most one hint.
 - Source: summaries/2026/11/20/reasons-api-retract_node.md
@@ -50497,6 +51831,10 @@ The system's retraction behavior operates through three coexisting, independent 
 Retracted beliefs maintain their OUT state invariantly across both storage backends and all maintenance operations: PostgreSQL pins explicitly-retracted nodes OUT against cascade-restore from antecedent re-assertion, and the import pipeline ensures retracted imported beliefs survive subsequent recompute_all() cycles without resurrection — making retraction a permanent, backend-agnostic commitment
 - Source type: derived
 - Depends on: pg-retracted-pin-prevents-cascade-restore, import-agent-retraction-survives-recompute
+
+### retraction-state-is-metadata-key [IN] OBSERVATION
+`_retracted` is stored as `node.metadata["_retracted"] = True` (set at `network.py:163,169`, cleared via `.pop` at `network.py:194`), not as a separate node attribute.
+- Source: summaries/2026/12/07/topic-json-export-roundtrip.md
 
 ### retraction-targets-premises-not-derived [IN] OBSERVATION
 Duplicates existing contradiction-resolution and minimal-disruption beliefs.
@@ -50622,6 +51960,10 @@ REVIEW_BATCH_SIZE is set to 20, controlling how many derived beliefs are sent pe
 `REVIEW_BATCH_SIZE` is a module-level constant of 20 in `reasons/review.py`; `review_beliefs` batches LLM calls by this size and invokes `on_batch` after each successful batch.
 - Source: summaries/2026/12/02/topic-audit-implementation-location.md
 
+### review-batch-size-is-module-local [IN] OBSERVATION
+The review, justification-review, and premise-review modules each define their own `REVIEW_BATCH_SIZE` constant, decoupled from any scoring or ranking constant.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
+
 ### review-batch-size-not-validated [IN] OBSERVATION
 `batch_size` is not validated: `0` can raise `ZeroDivisionError`, and negative values can yield `[]` despite eligible beliefs.
 - Source: summaries/2026/11/21/reasons-review-review_beliefs.md
@@ -50633,6 +51975,10 @@ REVIEW_BATCH_SIZE is set to 20, controlling how many derived beliefs are sent pe
 ### review-batches-beliefs-by-review-batch-size [IN] OBSERVATION
 review_beliefs batches derived beliefs into groups of REVIEW_BATCH_SIZE before sending them to the LLM.
 - Source: /home/forge/workspace/entries/2026/05/05/tests-test_review.md
+
+### review-batching-is-controlled-by-module-constants [IN] OBSERVATION
+Each review module sets its own `REVIEW_BATCH_SIZE` (`20`, `15`, `5` for review, review_justifications, review_premises respectively), decoupled from any scoring/ranking constant.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
 
 ### review-beliefs-batches-20-beliefs-with-600s-timeout [IN] OBSERVATION
 review-beliefs evaluates batches of 20 beliefs and required a 600s timeout after two 300s batch failures.
@@ -50916,6 +52262,14 @@ format_belief_for_review numbers justification headers only when a belief has mu
 The first review pass found about 20 beliefs with unnecessary antecedents.
 - Source: /home/forge/workspace/entries/2026/05/06/full-review-beliefs-results.md
 
+### review-functions-emit-categorical-verdicts-not-numeric-scores [IN] OBSERVATION
+`review_beliefs`, `review_justifications`, and `review_premises` return records containing booleans, enums, or verdicts rather than numeric scores, weights, or confidence values.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
+
+### review-functions-return-booleans-not-scores [IN] OBSERVATION
+`review_beliefs`, `review_justifications`, and `review_premises` emit dicts of booleans/enums and never a numeric score, weight, or confidence.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
+
 ### review-has-no-storage-dependency [IN] OBSERVATION
 The review module operates entirely on an in-memory `nodes` dict (from `export_network()`) and never reads from or writes to the database directly.
 - Source: entries/2026/05/05/reasons_lib-review.md
@@ -50956,6 +52310,10 @@ Neither `reasons/review_justifications.py` (all 192 lines observed) nor the obse
 ### review-justifications-belief-ids-restrict-review-set [IN] OBSERVATION
 `api.review_justifications(belief_ids=[...])` restricts the review set to the named nodes.
 - Source: summaries/2026/11/19/tests-test_review_justifications.md
+
+### review-justifications-classification-is-all-any-mixed [IN] OBSERVATION
+`review_justifications` returns a `classification` field limited to `"ALL"`, `"ANY"`, or `"MIXED"` along with antecedent lists and a comment.
+- Source: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
 
 ### review-justifications-classification-is-trivocal [IN] OBSERVATION
 The justification mode classification vocabulary is exactly three values — `"ALL"`, `"ANY"`, `"MIXED"` — and the parser uppercases whatever the LLM returns, tolerating lowercase input while enforcing this closed set for downstream consumption.
@@ -51574,12 +52932,6 @@ The revision system simultaneously achieves three independent trustworthiness pr
 - Depends on: revision-coverage-is-verifiably-sound, revision-system-is-reliable-and-auditable, revision-coverage-is-verifiably-sound-for-supported-infrastructure
 - Unless: propagate-assumes-dependents-exist
 
-### revision-and-lifecycle-form-supported-closed-loop [IN] DERIVED
-The system forms a maintenance loop for supported operations: revision safety covers internal and external belief origins, while lifecycle management consistently tracks beliefs through staleness checking and propagation for supported operations, ensuring revisability and monitoring for those cases without claiming a gapless no-escape path for every possible belief.
-- Source: supersedes:revision-and-lifecycle-form-closed-loop
-- Depends on: lifecycle-management-is-consistent-for-supported-operations
-- Unless: revision-and-lifecycle-form-closed-loop
-
 ### revision-coverage-for-supported-maintenance-requires-sound-propagation [IN] DERIVED
 Revision safety spans both provenance boundaries—internal comprehensive edge-case handling and external defensive containment—and covers creation-time edge cases plus supported maintenance-time contradiction resolution and staleness detection for IN nodes with both source fields, contingent on propagation correctly discovering all dependent nodes to complete revision cascades; it does not claim exhaustive lifecycle-point coverage.
 - Source: supersedes:revision-coverage-requires-sound-propagation
@@ -51609,12 +52961,6 @@ The revision system's trust profile spans evaluation invariance, reliability acr
 - Source: supersedes:revision-trust-profile-spans-evaluation-invariance-reliability-and-origin-auditability
 - Depends on: revision-system-is-reliable-for-supported-infra-and-auditable
 - Unless: revision-trust-profile-spans-evaluation-invariance-reliability-and-origin-auditability
-
-### revision-trustworthiness-inherits-supported-permanent-verifiability [IN] DERIVED
-The revision system's complete trustworthiness inherits the system's permanent and verifiable guarantee status for supported lifecycle operations, extending to external beliefs as first-class participants within those supported operations, without claiming exhaustive coverage for every possible belief.
-- Source: supersedes:revision-trustworthiness-inherits-universal-permanent-verifiability
-- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations, revision-achieves-complete-trustworthiness
-- Unless: revision-trustworthiness-inherits-universal-permanent-verifiability
 
 ### rewrite-before-retract-prevents-derived-cascade [IN] OBSERVATION
 Dedup plans rewrite a dependent's justifications to point at a surviving duplicate before calling `retract` on the old duplicate, so `_compute_truth` returns IN for the dependent and `_propagate` halts at that node instead of cascading OUT to it and its dependents.
@@ -51674,12 +53020,6 @@ Rich governance assurance - supporting topology-complete reach, metadata-enriche
 - Depends on: dialectical-assurance-with-supported-governance-completeness
 - Unless: governance-is-dialectically-assured-and-dually-grounded
 
-### rich-governance-is-exception-safe-for-supported-source-lifecycle [IN] DERIVED
-The system's rich lifecycle governance — deterministic, lifecycle-complete, extending beyond binary truth to metadata-enabled state with monitoring — operates within an exception-safe framework spanning the TMS core and supported source-lifecycle operations: contradictions are resolved through deterministic backtracking, challenges reach correct truth states through crash-safe propagation, and source failures degrade gracefully through fail-safe path resolution for supported IN nodes with both source fields — ensuring supported state transitions do not produce corrupted or inconsistent lifecycle metadata, without claiming exhaustive source detection or gapless coverage.
-- Source: supersedes:rich-governance-is-exception-safe
-- Depends on: exception-safety-spans-tms-and-supported-source-lifecycle
-- Unless: rich-governance-is-exception-safe
-
 ### rich-governance-spans-all-backends-v2 [IN] OBSERVATION
 The system's rich lifecycle governance — deterministic, lifecycle-complete, and spanning TMS core through source lifecycle — operates within an exception-safe framework for metadata-enabled state management, supporting predictable state trajectories, crash-safe propagation of challenges, and graceful degradation on source failures, with the architectural design intended to prevent corrupted or inconsistent lifecycle metadata from rich state transitions.
 
@@ -51732,6 +53072,22 @@ No `RLock` usage was found in the observed codebase; the `find_rlock_usages` sea
 ### rms-core-is-network-py [IN] OBSERVATION
 `reasons/network.py:18` describes itself as “The dependency network — core data structure of the RMS.”
 - Source: summaries/2026/11/23/topic-truth-value-evaluation.md
+
+### rms-cycle-depth-is-traversal-dependent-not-well-founded [IN] OBSERVATION
+The `_get_depth` cycle guard returns a finite depth for back-edges, making cyclic depth values depend on traversal order rather than a semantic cyclic-depth definition.
+- Source: summaries/2026/12/07/topic-cycle-semantics.md
+
+### rms-depth-computation-has-cycle-guard [IN] OBSERVATION
+`reasons/derive.py:_get_depth` memoizes an in-progress node as `0` to prevent infinite recursion on cycles.
+- Source: summaries/2026/12/07/topic-cycle-semantics.md
+
+### rms-depth-cycle-guard-produces-finite-but-traversal-dependent-depth [IN] OBSERVATION
+The `_get_depth` cycle guard returns a finite value for a back-edge instead of raising an error or marking the node cyclic.
+- Source: summaries/2026/12/07/topic-cycle-semantics.md
+
+### rms-derive-prompt-defines-depth-0-premises [IN] OBSERVATION
+The `reasons/derive.py` prompt defines base premises as depth-0 and derived conclusions as depth-1+.
+- Source: summaries/2026/12/07/topic-cycle-semantics.md
 
 ### rms-is-replaced-by-reasons [IN] OBSERVATION
 Per `CHANGELOG.md:109` (0.3.0), the CLI, library, and package names were all renamed from `rms` to `reasons`.
@@ -52613,6 +53969,14 @@ The `cost` variable in `reasons/api.py` search-budget accounting is derived from
 The CLI search entry point is named `cmd_search_sources`, not `search_sources`; an exact-symbol search for `search_sources` misses it.
 - Source: summaries/2026/11/28/topic-search-index-coverage.md
 
+### search-cli-format-supports-four-output-modes [IN] OBSERVATION
+The `search` CLI accepts `--format markdown|json|minimal|names-only` and reads it back as `output_format` defaulting to `markdown`.
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
+
+### search-cli-maps-format-to-output_format [IN] OBSERVATION
+`search` accepts `--format markdown|json|minimal|names-only` (cli.py:3776) and reads it back as `output_format = getattr(args, "format", "markdown")` at cli.py:2986 before branching at cli.py:3031.
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
+
 ### search-code-endpoint-not-found [IN] OBSERVATION
 No `/search/code` literal or `search_code` symbol appears in the gathered matches.
 - Source: summaries/2026/12/05/topic-github-code-search-integration.md
@@ -52765,13 +54129,25 @@ SQL `LIMIT 20` is applied before OUT/visibility filtering, so post-filter `match
 All three model-facing retrieval functions (`api.search`, `api.lookup`, `api.compact`) exclude OUT-status beliefs from their output by default; callers must explicitly pass `include_out=True` to include retracted beliefs.
 - Source: summaries/2026/11/01/tests-test_hide_out.md
 
+### search-lookup-hint-hidden-out-on-stderr [IN] OBSERVATION
+search and lookup exclude OUT nodes by default but print a stderr hint (e.g. '2 matching nodes are OUT; add --show-out') when OUT matches were hidden; list_nodes, get_status, export_network, export_markdown, and compact still filter silently.
+- Source: summaries/2026/11/19/tests-test_access_tags.md
+
 ### search-multi-tag-filtering-is-not-directly-tested [IN] OBSERVATION
 The observations contain no multi-tag search test and no captured `search` implementation, so the search path needs verification.
 - Source: summaries/2026/11/29/topic-partial-access-leakage.md
 
+### search-names-only-passes-empty-neighbors [IN] OBSERVATION
+`search()` calls `_format_names_only(matched_ids, set())`, so current names-only search output contains no neighbors.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
+
 ### search-names-only-skips-neighbor-expansion [IN] OBSERVATION
 The `names-only` format in `search` returns IDs only and skips neighbor expansion entirely.
 - Source: summaries/2026/11/19/reasons-api-search.md
+
+### search-names-only-suppresses-neighbor-expansion [IN] OBSERVATION
+`search()` calls `_format_names_only(matched_ids, set())` for names-only output, so current names-only search never includes neighbor IDs.
+- Source: summaries/2026/12/07/reasons-api-_format_names_only.md
 
 ### search-namespace-and-tag-filter-matches-only [IN] OBSERVATION
 `search` applies `namespace` and `tag` filters only to matched nodes, not to neighbor nodes added during expansion.
@@ -52885,6 +54261,10 @@ This is an audit-methodology gap about missing directory inventories and extensi
 The SQL assumes `chunks_fts.rowid` maps to `chunks.id` and that `chunks_fts` supports FTS5 `MATCH` and `rank`.
 - Source: summaries/2026/11/21/reasons-ask-search_source_chunks.md
 
+### search-source-chunks-distinguishes-missing-db-from-no-results [IN] OBSERVATION
+The source-chunk search path raises `sqlite3.OperationalError` for a nonexistent database but returns a clean no-results message for a valid empty database.
+- Source: summaries/2026/12/07/topic-grep-tooling-configuration.md
+
 ### search-source-chunks-does-not-deduplicate-query-terms [IN] OBSERVATION
 The FTS5 query builder in `search_source_chunks` does not deduplicate repeated terms, so a query like `"cat cat"` produces `"cat" OR "cat"`.
 - Source: summaries/2026/11/21/reasons-ask-search_source_chunks.md
@@ -52924,6 +54304,10 @@ The `chunks` table searched by `search_source_chunks` exposes `filename`, `secti
 ### search-source-chunks-is-fts5 [IN] OBSERVATION
 `search_source_chunks` queries a SQLite FTS5 `chunks_fts` table rather than scanning repository files.
 - Source: summaries/2026/12/05/topic-import-search-scope.md
+
+### search-source-chunks-is-fts5-not-embedding [IN] OBSERVATION
+`reasons/ask.py:search_source_chunks` retrieves chunks via SQLite FTS5 (`chunks_fts MATCH`), not via vector similarity or KMeans.
+- Source: summaries/2026/12/07/topic-chunk-cluster-assignment.md
 
 ### search-source-chunks-is-imported-from-reasons-ask [IN] OBSERVATION
 `tests/test_search_sources.py:7` imports `search_source_chunks` from `reasons.ask`.
@@ -53041,6 +54425,10 @@ Catches `sqlite3.OperationalError` and `sqlite3.DatabaseError` and returns `""` 
 It tokenizes with `\w+`, filters stop words and single-character words, then builds a quoted `OR` FTS5 query rather than an `AND` query.
 - Source: summaries/2026/11/21/reasons-ask-search_source_chunks.md
 
+### search-source-chunks-uses-or [IN] OBSERVATION
+`reasons/ask.py:search_source_chunks` joins tokenized query words with `" OR "` before running the FTS5 `MATCH`.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
+
 ### search-source-chunks-uses-sqlite-fts [IN] OBSERVATION
 `tests/test_search_sources.py` builds a SQLite FTS5 `chunks` table and tests `search_source_chunks`/`cmd_search_sources`, so that search path is database-backed.
 - Source: summaries/2026/12/02/topic-search-scope-hygiene.md
@@ -53157,6 +54545,10 @@ Any future search tool must key results by `(canonical_symbol, file, scope, symb
 `api.search()` tries FTS5 first (`_fts_search`), falls back to substring matching (`_substring_search`), then expands results with 1-hop neighbors from the dependency graph.
 - Source: entries/2026/04/29/reasons_lib-api.md
 
+### search-uses-plainto-tsquery [IN] OBSERVATION
+`reasons/pg.py:746` builds the full-text predicate with `plainto_tsquery('english', %s)`, and `reasons/pg.py:749` reuses it for ordering.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+
 ### search-uses-plainto-tsquery-for-safety [IN] OBSERVATION
 Non-empty queries use `plainto_tsquery('english', %s)` (not `to_tsquery`), which ignores user-supplied operators and avoids syntax errors from arbitrary input.
 - Source: summaries/2026/12/06/reasons-pg-search.md
@@ -53180,18 +54572,6 @@ The `section` column accepts NULL (`tests/test_ask.py:362`), and display code gu
 ### section-level-belief-extraction [IN] OBSERVATION
 This is a speculative integration design, not a testable claim about current code.
 - Source: entries/2026/05/06/pageindex-and-tms-integration.md
-
-### self-correction-is-deterministic-and-resource-sustainable-for-supported-operations [IN] DERIVED
-Self-correction operates deterministically for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, and lifecycle management is resource-sustainable for supported operations through accurate bidirectional token budgets, reducing lifecycle gaps without claiming gapless or exhaustive coverage.
-- Source: supersedes:self-correction-is-temporally-complete-and-resource-sustainable
-- Depends on: resource-sustainable-lifecycle-for-supported-operations
-- Unless: self-correction-is-temporally-complete-and-resource-sustainable
-
-### self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations [IN] DERIVED
-The system's self-correction, sustainable for supported operations through unfragile architecture and accurate bounded budgets, is additionally evolution-tolerant: parser fallbacks, forward-compatible import parsing, and schema migration tolerance at every boundary help keep supported self-correction mechanisms effective as external data formats change.
-- Source: supersedes:self-correction-is-evolution-tolerant-and-sustainable
-- Depends on: self-correction-is-structurally-and-resource-sustainable-for-supported-operations
-- Unless: self-correction-is-evolution-tolerant-and-sustainable
 
 ### self-correction-is-exhaustive-at-creation-and-supported-maintenance [IN] DERIVED
 Self-correction is exhaustive at creation time: the derive pipeline exhaustively discovers all derivable conclusions with guaranteed termination; at maintenance time, contradiction resolution and staleness detection for supported IN beliefs with both source fields help keep existing beliefs consistent and current without claiming exhaustive lifetime coverage.
@@ -53232,27 +54612,9 @@ The system's self-correction capability — contradiction resolution at derivati
 - Depends on: resource-management-supports-belief-currency, complete-system-is-self-correcting, complete-system-is-self-correcting-for-supported-cases
 - Unless: propagate-assumes-dependents-exist, derive-agent-count-bug, missing-source-file-is-silent, hash-truncation-is-16-hex
 
-### self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle [IN] DERIVED
-The system's self-correction is grounded in concrete source-level integrity (fail-safe path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields) and is fully self-documenting (every correction produces consistently-identifiable referenceable artifacts), connecting correctness guarantees for creation-time derivation and supported lifecycle maintenance to verifiable filesystem-level truth and auditable history, without claiming gapless or exhaustive lifecycle coverage.
-- Source: supersedes:self-correction-is-source-grounded-and-self-documenting
-- Depends on: source-integrity-grounds-creation-and-supported-lifecycle-self-correction
-- Unless: self-correction-is-source-grounded-and-self-documenting
-
-### self-correction-is-structurally-and-resource-sustainable-for-supported-operations [IN] DERIVED
-The system's self-correction is doubly sustainable for supported operations: resource-sustainable through accurate bounded token budgets that prevent exhaustion, and structurally sustainable through operation on an architecture free of hidden fragility for supported lifecycle operations; neither resource scarcity nor architectural decay can undermine the supported self-correction loop without claiming exhaustive coverage.
-- Source: supersedes:self-correction-is-structurally-and-resource-sustainable
-- Depends on: lifecycle-operates-on-unfragile-architecture-for-supported-operations
-- Unless: self-correction-is-structurally-and-resource-sustainable
-
 ### self-correction-is-topology-accurate-and-convergent [IN] DERIVED
 The system's exhaustive self-correction operates on an accurate convergent topology: every correction propagates through complete dependency tracking (including outlist entries) to a deterministic stable state, ensuring no transitively affected node is missed and no oscillation occurs during correction.
 - Depends on: self-correction-is-exhaustive-and-sustainable, topology-soundness-is-accurate-and-convergent, topology-soundness-is-specified-accurate-and-convergent
-
-### self-correction-operates-within-efficient-pipeline-for-supported-operations [IN] DERIVED
-The system's structurally and resource sustainable self-correction for supported operations operates within a pipeline that is itself resource-efficient at every phase — from zero-dependency packaging through lazy-loading startup to budget-constrained derivation — ensuring supported self-correction does not outgrow its resource envelope without claiming exhaustive coverage.
-- Source: supersedes:self-correction-operates-within-efficient-pipeline
-- Depends on: self-correction-is-structurally-and-resource-sustainable-for-supported-operations
-- Unless: self-correction-operates-within-efficient-pipeline
 
 ### self-correction-requires-no-external-dependencies [IN] DERIVED
 The system's self-correction capabilities — contradiction resolution through dependency-directed backtracking and staleness detection through source hash comparison — operate entirely within a self-contained, safely-layered architecture with zero external dependencies, ensuring maintenance is never blocked by unavailable services, network failures, or broken supply chains
@@ -53264,27 +54626,9 @@ The system self-corrects along creation and supported maintenance axes: it detec
 - Depends on: belief-currency-is-actively-managed-for-tracked-in-nodes, contradiction-resolution-is-lifecycle-safe
 - Unless: self-correction-spans-creation-and-maintenance
 
-### self-correction-sustains-lifecycle-indefinitely-for-supported-operations [IN] DERIVED
-Resource-sustainable self-correction operating within a deterministic, architecturally-grounded, structurally-sound lifecycle for supported operations means the system can maintain belief quality indefinitely for supported lifecycle operations — resource efficiency prevents degradation while structural soundness prevents architectural drift for those supported operations, without claiming exhaustive coverage.
-- Source: supersedes:self-correction-sustains-lifecycle-indefinitely
-- Depends on: lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations, self-correction-is-resource-sustainable
-- Unless: self-correction-sustains-lifecycle-indefinitely
-
 ### self-deduplication-validation-prevents-mutation [IN] OBSERVATION
 Self-reference calls raise `ValueError` and leave the node’s truth value unchanged.
 - Source: summaries/2026/11/19/tests-test_deduplication.md
-
-### self-maintenance-is-fully-auditable-for-supported-corrections [IN] DERIVED
-The fully characterized self-maintaining loop provides operational auditability for supported corrections: every self-correction, maintenance action, and belief revision within supported correction types and origins leaves traceable history, conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.
-- Source: supersedes:self-maintenance-is-fully-auditable
-- Depends on: system-is-fully-characterized-supported-self-maintaining-loop
-- Unless: self-maintenance-is-fully-auditable
-
-### self-maintenance-is-fully-auditable-for-supported-loop [IN] DERIVED
-The supported fully characterized self-maintaining loop provides operational auditability for supported operations: every supported self-correction, maintenance action, and belief revision leaves traceable history across supported belief origins and correction types—conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.
-- Source: supersedes:self-maintenance-is-fully-auditable
-- Depends on: system-is-fully-characterized-supported-self-maintaining-loop
-- Unless: self-maintenance-is-fully-auditable
 
 ### self-reference-antecedent-is-valid [IN] OBSERVATION
 A node listing itself as its own antecedent in a justification is allowed (degenerate but valid) and passes `verify_dependents` without error — the dependents index handles self-loops without crashing.
@@ -53305,12 +54649,6 @@ Self-reinforcing universal governance yields knowledge equilibria that are self-
 - Source: supersedes:self-reinforcing-governance-yields-resource-bounded-reference-validated-equilibria
 - Depends on: self-reinforcing-governance-enables-characterized-equilibria-for-supported-corrections
 - Unless: self-reinforcing-governance-yields-resource-bounded-reference-validated-equilibria
-
-### self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases [IN] DERIVED
-Supported self-sustaining invariant preservation encompasses supported external beliefs: the correction and equivalence guarantees for supported external beliefs are dynamically sustained by supported minimality's fixed-point property, not merely statically established—supported external integration quality is actively maintained as part of the system's supported self-maintenance loop.
-- Source: supersedes:self-sustaining-preservation-encompasses-external-beliefs
-- Depends on: supported-invariant-preservation-is-self-sustaining-via-supported-minimality
-- Unless: self-sustaining-preservation-encompasses-external-beliefs
 
 ### semantic-contradiction-55-belief-cluster-exceeded-300s-timeout [IN] OBSERVATION
 In the first `--semantic` contradiction run, cluster 1 with 55 beliefs exceeded the 300-second LLM timeout.
@@ -54010,6 +55348,14 @@ The returned dict shares its `metadata` dict and each justification's `anteceden
 `belief_ids` is shuffled at line 154 before `total_batches` is computed, so batch membership is random while the batch count is deterministic.
 - Source: summaries/2026/12/05/reasons-contradictions-L158.md
 
+### simple-and-final-prompts-are-tool-free [IN] OBSERVATION
+`build_simple_prompt` and `build_final_prompt` use prompt templates that contain no tool definitions.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### simple-and-final-prompts-disable-tools [IN] OBSERVATION
+`build_simple_prompt` and `build_final_prompt` use prompt templates without tool definitions.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
 ### simple-false-is-default-bounded-tool-loop [IN] OBSERVATION
 `ask()` defaults `simple=False`, which uses an agentic tool loop capped at up to five LLM calls: up to three TMS rounds, one FTS call, and one merge.
 - Source: summaries/2026/11/24/topic-dual-mode-cost-profile.md
@@ -54037,6 +55383,10 @@ The entry explicitly says whether TMS/FTS are programmatic prefetches or separat
 ### simple-mode-prompt-has-no-tool-definitions [IN] OBSERVATION
 `build_simple_prompt` is documented and tested to produce a prompt with no tool definitions.
 - Source: summaries/2026/11/24/topic-dual-mode-cost-profile.md
+
+### simple-mode-uses-single-pass-prompt [IN] OBSERVATION
+Simple mode is built from `SIMPLE_ASK_PROMPT`, which contains no tool-call section and represents one synthesis pass.
+- Source: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
 
 ### simultaneous-api-removal-can-pass-superset-test [IN] OBSERVATION
 If a name is removed from both `reasons.X` and `reasons_lib.X`, the superset assertion can still pass while old callers fail.
@@ -54295,6 +55645,10 @@ Duplicates existing beliefs `outlist-semantics-are-fully-specified` and `outlist
 An SL justification is valid only when all `antecedents` are IN and all `outlist` nodes are OUT.
 - Source: summaries/2026/11/30/topic-outlist-reversibility.md
 
+### sl-justification-with-empty-antecedents-is-default [IN] OBSERVATION
+An SL justification with no antecedents and a non-empty outlist encodes a defeasible default: the node is believed unless any outlist node is IN.
+- Source: summaries/2026/12/07/topic-sld-resolution-semantics.md
+
 ### sl-justifications-use-same-batch-dependencies [IN] OBSERVATION
 SL justifications are built only from `depends_on`/`unless` IDs present in the parsed `beliefs_text`, not from arbitrary pre-existing network nodes.
 - Source: summaries/2026/11/21/reasons-import_beliefs-import_into_network.md
@@ -54503,6 +55857,10 @@ The project build system requires `setuptools` for source/editable builds.
 Source chunk enrichment from `sources_db` runs only when the parameter is truthy; otherwise `source_chunks` is an empty dict passed to the report helper.
 - Source: summaries/2026/11/21/reasons-api-report_belief.md
 
+### source-chunk-search-joins-tokens-with-or [IN] OBSERVATION
+`search_source_chunks` tokenizes the query and joins the words with `" OR "` to build the FTS5 `MATCH` query.
+- Source: summaries/2026/12/07/topic-grep-query-semantics.md
+
 ### source-chunk-search-uses-qualified-chunks-fts-rank [IN] OBSERVATION
 `search_source_chunks` orders joined FTS results by `chunks_fts.rank`, the table-qualified FTS5 hidden rank column.
 - Source: summaries/2026/11/29/topic-fts5-bm25-ranking.md
@@ -54555,6 +55913,14 @@ If multiple IN nodes reference the same deleted source file, `check_stale` retur
 `propose_update.py` can label a proposal `source-divergence` without performing any hash, fingerprint, or URL-diff verification that the source actually changed.
 - Source: summaries/2026/11/26/topic-auto-accept-policy-design.md
 
+### source-docs-append-after-natural-stripping [IN] OBSERVATION
+In both simple and non-simple ask paths, source chunks are appended after `_strip_belief_metadata` runs, so `[i] filename > section` headers persist under `natural=True`.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
+
+### source-documents-bypass-natural-stripping [IN] OBSERVATION
+In both `simple` and non-simple paths, `_search_source_chunks` output is appended after `_strip_belief_metadata` runs on `beliefs_context`, so `[i] filename > section` headers persist even when `natural=True`.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
+
 ### source-field-roundtrips-through-api-load [IN] OBSERVATION
 API load paths set `node.source = ndata.get("source", "")`, preserving stored source strings.
 - Source: summaries/2026/11/23/topic-source-path-conventions.md
@@ -54570,16 +55936,6 @@ The robust source-integrity-governance loop is independently grounded through di
 - Source: supersedes:source-governance-loop-is-dually-grounded-and-deterministic
 - Depends on: source-integrity-governance-loop-is-independently-grounded
 - Unless: source-governance-loop-is-dually-grounded-and-deterministic
-
-### source-grounded-correction-has-tripartite-assurance-for-supported-cases [IN] DERIVED
-The system's lifecycle self-correction — grounded in fail-safe source integrity verification with governed output — operates within a tripartite assurance framework for supported cases: external control via bounded interfaces with defensive ingestion, internal self-correction via contradiction resolution and conservative staleness detection for tracked IN nodes with both source fields, and query resilience via graceful degradation across all access paths, without claiming exhaustive drift coverage.
-- Source: supersedes:source-grounded-correction-has-tripartite-assurance
-- Depends on: system-achieves-tripartite-operational-assurance-for-supported-cases, source-grounded-correction-produces-governed-output
-- Unless: source-grounded-correction-has-tripartite-assurance
-
-### source-grounded-correction-produces-governed-output [IN] DERIVED
-The system's lifecycle self-correction — concretely grounded in fail-safe source integrity verification — feeds into a governed output pipeline that is authorized (access-tag gated), bounded (token-budget constrained), and CI-ready (deterministic with nonzero exit codes), ensuring that source-level drift detection translates into actionable, permission-respecting output
-- Depends on: source-integrity-grounds-lifecycle-self-correction, output-governance-is-complete-authorized-and-ci-ready, source-integrity-grounds-creation-and-supported-lifecycle-self-correction
 
 ### source-hash-is-full-file-sha256 [IN] OBSERVATION
 `hash_file` (`check_stale.py:15-17`) hashes the entire file's bytes with SHA-256; there is no range-hash primitive and `pinned_lines` stores only the "start-end" string.
@@ -54630,18 +55986,6 @@ The closed source-integrity/governance loop preserves governance determinism fro
 - Source type: derived
 - Depends on: source-integrity-and-governance-form-closed-loop, governance-determinism-is-generated-and-preserved, source-integrity-and-governance-form-robust-closed-loop
 
-### source-integrity-grounds-creation-and-supported-lifecycle-self-correction [IN] DERIVED
-Creation-time exhaustive derivation and supported maintenance-time self-correction are grounded in fail-safe source integrity: convention-based path resolution, collision-resistant SHA-256 hashing, conservative staleness detection for supported IN nodes with both source fields, and CI-ready drift detection provide the verification mechanism for tracked evidential evolution without claiming gapless or exhaustive lifecycle coverage.
-- Source: supersedes:source-integrity-grounds-lifecycle-self-correction
-- Depends on: source-lifecycle-is-fail-safe-and-supported
-- Unless: source-integrity-grounds-lifecycle-self-correction
-
-### source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations [IN] DERIVED
-The fail-safe source integrity pipeline—convention-based path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields—operates within a deterministic, architecturally grounded lifecycle framework for supported operations, ensuring predictable and structurally safe source verification without claiming comprehensive or gapless coverage.
-- Source: supersedes:source-integrity-is-deterministic-and-architecturally-grounded
-- Depends on: source-lifecycle-is-fail-safe-and-supported
-- Unless: source-integrity-is-deterministic-and-architecturally-grounded
-
 ### source-integrity-is-fail-safe-deterministic-and-grounded-for-tracked-detection [IN] DERIVED
 The source integrity pipeline provides fail-safe tracked detection combined with architectural determinism: convention-based resolution returns None on missing files, collision-resistant SHA-256 hashing backfills additively without overwriting, and conservative staleness detection identifies drift in supported IN nodes with both source fields using CI-ready nonzero exit codes, within clean layer boundaries ensuring predictable state trajectories.
 - Source: supersedes:source-integrity-is-fail-safe-deterministic-and-grounded
@@ -54653,18 +55997,6 @@ Source integrity forms an end-to-end pipeline for tracked source material: colli
 - Source: supersedes:source-integrity-spans-hashing-through-detection
 - Depends on: staleness-gate-catches-all-drift-v2, source-tracking-is-collision-resistant-and-safe
 - Unless: source-integrity-spans-hashing-through-detection
-
-### source-integrity-unifies-determinism-and-exception-safety-for-supported-operations-and-lifecycle [IN] DERIVED
-The source integrity pipeline provides supported-operational assurance from two chains: the source-to-TMS path is deterministic and exception-safe across TMS exceptions and supported source-lifecycle operations, while lifecycle governance uses deterministic source integrity to drive staleness decisions and belief currency management for supported cases — source integrity serves pipeline correctness, supported failure recovery, and lifecycle governance without claiming comprehensive or gapless source coverage.
-- Source: supersedes:source-integrity-unifies-determinism-exception-safety-and-lifecycle
-- Depends on: source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations, lifecycle-governance-has-deterministic-source-integrity
-- Unless: source-integrity-unifies-determinism-exception-safety-and-lifecycle
-
-### source-lifecycle-is-fail-safe-and-supported [IN] DERIVED
-The end-to-end fail-safe source integrity pipeline—convention-based path resolution, collision-resistant SHA-256 hashing, and CI-ready drift detection—feeds into lifecycle management that is consistent for supported operations: source changes are detected, surfaced, and managed for supported IN nodes with both source fields, without claiming exhaustive detection or gapless coverage of every lifecycle gap.
-- Source: supersedes:source-lifecycle-is-fail-safe-and-gapless
-- Depends on: lifecycle-management-is-consistent-for-supported-operations
-- Unless: source-lifecycle-is-fail-safe-and-gapless
 
 ### source-lookup-is-by-path [IN] OBSERVATION
 Source text is fetched via `nodes[node_id].get("source", "")` into `source_contents` with the literal fallback `"(source not available)"`; the full document is embedded per premise.
@@ -54755,12 +56087,6 @@ Every result from `check_stale` carries `reason` ∈ {`content_changed`, `trunca
 ### source-staleness-requires-source-hash [IN] OBSERVATION
 `check_stale` skips any node whose `truth_value != "IN"` or whose `source`/`source_hash` is empty (`reasons/check_stale.py:62`).
 - Source: summaries/2026/11/24/topic-check-stale-vs-dependents-staleness.md
-
-### source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations [IN] DERIVED
-The integrity pipeline from source files through TMS truth maintenance is deterministic for supported source-integrity operations (convention-based path resolution, collision-resistant SHA-256 hashing, uniform pure evaluation) and exception-safe across TMS exceptions and supported source-lifecycle operations (fail-safe source resolution, contradiction-triggered backtracking, challenge-to-justified recovery) — no supported failure in either source verification or truth maintenance is claimed to corrupt system state or produce unpredictable outcomes, without claiming comprehensive or gapless source coverage.
-- Source: supersedes:source-to-tms-integrity-is-deterministic-and-exception-safe
-- Depends on: source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations
-- Unless: source-to-tms-integrity-is-deterministic-and-exception-safe
 
 ### source-topology-traceability-completeness-has-convergent-governance-support-and-guided-recovery-evidence [IN] DERIVED
 Source-topology-traceability completeness has convergent evidence from governance support for topology-complete reach, metadata-enriched traceability, and robust source-verified integrity, together with minimal guided recovery's multi-dimensional traceability.
@@ -55098,6 +56424,10 @@ In `propose_update.py`, `"stale"` is an LLM proposal failure mode and `stale_rea
 A retracted node whose metadata contains `stale_reason` is labeled `[STALE]` (not `[OUT]`) in the export header, and the stale metadata fields (`stale_reason`, `superseded_by`) are rendered as additional bullet lines.
 - Source: summaries/2026/11/01/tests-test_export_markdown.md
 
+### stale-line-check-uses-hunk-mapping [IN] OBSERVATION
+In check_stale.py, map_lines_through_hunks treats a pinned range as modified when a hunk changes or deletes one of its lines or inserts between them, and shifts the range for hunks entirely above it; it replaces the previous inclusive old-side intersection test.
+- Source: summaries/2026/12/03/topic-git-diff-U0-generation.md
+
 ### stale-maps-to-out-on-import [IN] OBSERVATION
 Nodes marked `[STALE]` in beliefs.md are stored with truth value OUT during both initial import and subsequent syncs
 - Source: entries/2026/04/24/tests-test_sync_agent.md
@@ -55125,10 +56455,6 @@ For every staled row, `_stale_older_pending` sets `resolved_at` to the supplied 
 ### stale-out-claims-retracted-after-add [IN] OBSERVATION
 `STALE`/`OUT` claims are added via `network.add_node` and then immediately `network.retract`'d, incrementing `claims_retracted` and allowing cascades to propagate.
 - Source: summaries/2026/12/02/topic-beliefs-vs-reasons-migration.md
-
-### stale-overlap-check-is-inclusive [IN] OBSERVATION
-`reasons/check_stale.py:285` treats a stale annotation as affected when its line range inclusively intersects the hunk’s old-side range.
-- Source: summaries/2026/12/03/topic-git-diff-U0-generation.md
 
 ### stale-premise-can-support-dozens-of-derived-conclusions [IN] OBSERVATION
 A single stale premise can support dozens of derived conclusions in the belief network.
@@ -55187,18 +56513,6 @@ The staleness CI gate provides a conservative, non-mutating check for source mat
 ### staleness-information-survives-binary-truth-model [IN] DERIVED
 Despite the TMS using binary IN/OUT truth values with no distinct STALE state, staleness information is preserved end-to-end: stale beliefs are mapped to OUT on import with stale_reason metadata, and the compact output surfaces this metadata for OUT nodes — so downstream consumers can distinguish intentional retractions from staleness-driven ones.
 - Depends on: stale-maps-to-out-on-import, compact-surfaces-stale-reason-metadata
-
-### staleness-is-conservative-ci-gate [IN] DERIVED
-Staleness checking is designed as a safe CI gate: it never mutates state, only checks IN nodes, requires both source fields, and exits nonzero to fail the pipeline
-- Depends on: check-stale-is-read-only, check-stale-exits-nonzero, check-stale-skips-out-nodes, check-stale-requires-both-source-fields
-
-### staleness-is-surfaced-despite-binary-truth-model [IN] DERIVED
-Staleness information not only survives the binary IN/OUT truth model (via metadata-based preservation through import and compact surfacing) but also emerges as deterministic, uniformly-structured, machine-parseable CI output with conservative non-mutating semantics — no information is lost between the TMS representation and the external consumer.
-- Depends on: staleness-information-survives-binary-truth-model, staleness-output-is-ci-pipeline-ready
-
-### staleness-output-is-ci-pipeline-ready [IN] DERIVED
-Staleness checking produces deterministic, uniformly-structured, machine-parseable output with conservative non-mutating semantics and nonzero exit codes, making it directly consumable by automated CI pipelines without wrapper scripts
-- Depends on: check-stale-output-is-deterministic-and-structured, staleness-is-conservative-ci-gate
 
 ### staleness-results-are-dicts-not-exceptions [IN] OBSERVATION
 Both `check_stale` and `hash_sources` report problems (missing files, changed content, deleted sources) as list-of-dict return values, never raising exceptions — designed for batch audit operations that report all problems rather than aborting on the first.
@@ -55324,6 +56638,10 @@ The `stats` subcommand provides a `--json` flag that emits the raw `get_stats` r
 The `stats` command is backed by `api.get_stats`, which counts IN/OUT, premises, derived, nogoods, blocked, and blockers via direct SQL queries instead of loading the full network, making it fast even on large databases.
 - Source: summaries/2026/11/29/diff-2a9e9a34-reasons-cli.md
 
+### stats-json-flag-produces-parseable-json [IN] OBSERVATION
+`reasons stats --json` emits JSON that `json.loads` parses successfully, as asserted by `tests/test_cli.py::TestStats::test_stats_json` (keys `total`, `in_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, `blocker_count`).
+- Source: summaries/2026/12/07/topic-structured-output-contract.md
+
 ### stats-json-has-fixed-keys [IN] OBSERVATION
 `stats --json` returns a dict containing at least `total`, `in_count`, `premise_count`, `derived_count`, `nogood_count`, `blocked_count`, and `blocker_count`.
 - Source: summaries/2026/11/29/tests-test_cli.md
@@ -55352,9 +56670,29 @@ Passing `status=""` (or `None`) is equivalent to "include IN and OUT nodes" beca
 `reasons/repair.py` returns `"linked"` at line 357 even when `dry_run` is true, because the mutation work is guarded at line 344.
 - Source: summaries/2026/12/04/topic-dry-run-contract.md
 
+### status-names-only-returns-ids-before-summary [IN] OBSERVATION
+With `--format names-only`, `cmd_status` prints IDs from `result["nodes"]` and returns before printing any summary header or namespace breakdown.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### status-offset-alone-does-not-enable-node-listing [IN] OBSERVATION
+`cmd_status` enables node listing only when `--all`, namespace, status filter, premises-only, or limit is set; `--offset` alone does not trigger listing.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### status-propagates-api-exceptions [IN] OBSERVATION
+`cmd_status` has no local `try/except`; exceptions raised by `api.get_status` propagate to `main()` instead of being converted into friendly CLI errors.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
 ### status-rank-prefers-found-over-elsewhere-over-missing [IN] OBSERVATION
 `_RANK` orders statuses `FOUND < FOUND_ELSEWHERE < MISSING`, and multi-source selection keeps the strictly best-ranked candidate (first wins on ties).
 - Source: summaries/2026/12/06/reasons-check_quotes.md
+
+### status-summary-totals-are-network-wide-not-filter-scoped [IN] OBSERVATION
+`cmd_status` prints a network-wide summary header; filters such as `--status OUT` only affect the node listing, not the summary totals.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
+
+### status-tolerates-partial-namespace [IN] OBSERVATION
+`cmd_status` reads its CLI options with `getattr(..., default)`, so it tolerates `argparse.Namespace` objects that omit fields such as `all`, `namespace`, `status`, `premises`, `limit`, `offset`, or `format`.
+- Source: summaries/2026/12/07/reasons-cli-cmd_status.md
 
 ### status-total-recomputed-after-visibility-filter [IN] OBSERVATION
 `get_status(..., visible_to=...)` recomputes `total` over the filtered node set rather than reporting the unfiltered count.
@@ -55621,6 +56959,10 @@ When `node_tags` / `node_sources` are absent from `pre_tables`, `_init_schema` r
 ### storage-init-schema-does-not-use-schema-version [IN] OBSERVATION
 Duplicates existing `storage-migrations-use-alter-table-not-framework` and `no-schema-version-migration-or-rejection-exists`.
 - Source: summaries/2026/12/01/topic-schema-version-migration-strategy.md
+
+### storage-init-schema-executes-schema [IN] OBSERVATION
+`_init_schema` calls `executescript(SCHEMA)` at `reasons/storage.py:146`, creating the `nodes` primary-key constraint on new databases.
+- Source: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
 
 ### storage-init-schema-is-idempotent [IN] OBSERVATION
 Storage._init_schema uses CREATE TABLE IF NOT EXISTS and CREATE VIRTUAL TABLE IF NOT EXISTS, making schema initialization safe to run against an existing database.
@@ -55914,6 +57256,10 @@ SQLite `Storage` does not write `_retracted` directly; it persists the flag thro
 Retracted `OUT` truth values persist across `Storage` save/load.
 - Source: summaries/2026/11/19/tests-test_storage.md
 
+### storage-persists-summarized_by-via-metadata-json [IN] OBSERVATION
+`Storage.save()` serializes the entire `node.metadata` dict, including `summarized_by`.
+- Source: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
+
 ### storage-persists-supporting-justification [IN] OBSERVATION
 `reasons/storage.py:22` defines the column, `reasons/storage.py:235-243` saves it, and `reasons/storage.py:357-417` reads it back into the node.
 - Source: summaries/2026/11/27/topic-justification-graph-model.md
@@ -55925,6 +57271,10 @@ Storage persists `supporting_justification` as a nullable integer and loads SQL 
 ### storage-persists-supporting-justification-index [IN] OBSERVATION
 The SQLite storage schema stores `supporting_justification` and save/load round-trips it into `Node.supporting_justification`.
 - Source: summaries/2026/11/27/topic-justification-graph-model.md
+
+### storage-persists-supporting-justification-verbatim [IN] OBSERVATION
+Storage inserts and reads `supporting_justification` without observed recomputation or validation (`reasons/storage.py:252-260`, `reasons/storage.py:374-434`).
+- Source: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
 
 ### storage-pg-are-parallel-persistence-backends [IN] OBSERVATION
 Duplicates existing belief `dual-storage-backends-are-interchangeable`.
@@ -56363,6 +57713,14 @@ This test file imports from `reasons`, not `reasons_lib`, so it does not directl
 `nodes.created_at` and related timestamps are `TEXT` columns with empty-string defaults and no database-level timezone validation.
 - Source: summaries/2026/11/22/topic-timestamp-preservation.md
 
+### storage-tokenizer-hits-are-fts5-not-llm-tokenizer [IN] OBSERVATION
+In `storage.py`, the term “tokenizer” refers to SQLite FTS5 hyphen-splitting, not an LLM tokenizer such as `count_tokens` or `tiktoken`.
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
+### storage-tokenizer-is-fts5-not-llm [IN] OBSERVATION
+`storage.py:17,157` refer to SQLite FTS5 hyphen-splitting, unrelated to `count_tokens`/`tiktoken`
+- Source: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+
 ### storage-tokenizer-migration-notice-is-comment-only [IN] OBSERVATION
 The pre-0.59.0 tokenizer/index compatibility notice appears only as source comments, not as a runtime warning or changelog entry.
 - Source: summaries/2026/12/06/topic-python-deprecation-warning-conventions.md
@@ -56406,6 +57764,66 @@ SQLite connections enable WAL mode on initialization, allowing concurrent reader
 ### store-close-is-not-finally-guarded [IN] OBSERVATION
 `self.store.close()` is not in a `finally`; a raise from `save`, `compute_changes`, or `publish` leaks the store handle.
 - Source: summaries/2026/12/06/reasons-api-__exit__.md
+
+### store-llm-proposals-auto-stales-older-pending [IN] OBSERVATION
+When storing a pending proposal, `store_llm_proposals`' helpers mark older pending proposals for the same target and action as `stale`.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-auto-stales-via-helpers [IN] OBSERVATION
+Auto-staling of older pending proposals for the same `(target, action)` is a side effect of `propose_retraction`/`propose_supersession`, not of this function itself.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-catches-keyerror-and-valueerror-only [IN] OBSERVATION
+`store_llm_proposals` converts only `KeyError` and `ValueError` from per-item proposal helpers into `skipped` entries; other exceptions abort the loop.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-count-is-stored-length [IN] OBSERVATION
+`result["count"]` equals `len(result["stored"])` only; it excludes `skipped` entries.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-does-not-change-truth-values [IN] OBSERVATION
+`store_llm_proposals` inserts pending proposals and simulates impact read-only; it does not mutate any node truth values or the network itself.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-does-not-mutate-truth-values [IN] OBSERVATION
+The function only inserts pending proposal rows; no node's truth value changes.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-has-no-batch-atomicity [IN] OBSERVATION
+A failure mid-loop leaves earlier proposals stored; no rollback occurs.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-is-non-atomic-across-proposals [IN] OBSERVATION
+`store_llm_proposals` has no transaction or rollback across the batch; proposals stored before a later uncaught exception remain stored.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-maps-retract-to-propose-retraction [IN] OBSERVATION
+Items with `action == "retract"` dispatch to `propose_retraction`.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-maps-update-to-supersede [IN] OBSERVATION
+`store_llm_proposals` stores LLM `"update"` proposals as `"supersede"` proposals in the result, while `"retract"` stays `"retract"`.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-maps-update-with-text-to-propose-supersession [IN] OBSERVATION
+Items with `action == "update"` and a truthy `proposed_text` dispatch to `propose_supersession`.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-skips-update-without-text [IN] OBSERVATION
+Any item reaching the `else` branch is skipped with reason string `"update action with no proposed_text"`, regardless of the actual action.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-skips-updates-without-proposed-text [IN] OBSERVATION
+`store_llm_proposals` skips an `"update"` proposal if it has no truthy `proposed_text`, recording an entry in `skipped`.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-swallows-keyerror-and-valueerror [IN] OBSERVATION
+Only `KeyError` and `ValueError` are converted to `skipped`; other exceptions abort the batch.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+
+### store-llm-proposals-tolerates-missing-proposals-key [IN] OBSERVATION
+A missing `"proposals"` key yields an empty `stored`/`skipped` result rather than an error.
+- Source: summaries/2026/12/07/reasons-api-store_llm_proposals.md
 
 ### store-migrations-are-column-level-only [IN] OBSERVATION
 `Storage._init_schema` (`storage.py:135–192`) performs `ALTER TABLE`-style additions for missing columns but registers no document-level migration for `schema_version`.
@@ -56463,9 +57881,33 @@ This is a design recommendation from the entry, not a factual claim about the cu
 `reasons/review.py:classify_defeat_reason` falls back to substring matching and returns `""` on failure, which is the exact failure mode the three approaches are meant to eliminate.
 - Source: summaries/2026/11/28/topic-structured-refusal-signal.md
 
+### strip-belief-metadata-collapses-blank-runs [IN] OBSERVATION
+`_strip_belief_metadata` collapses any run of three or more newlines in its output to exactly two newlines.
+- Source: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
+
+### strip-belief-metadata-ignores-source-chunk-format [IN] OBSERVATION
+`_strip_belief_metadata` recognizes belief markdown shapes but does not recognize the `### [i] filename > section` format produced by `_search_source_chunks`.
+- Source: summaries/2026/12/07/topic-natural-mode-semantics.md
+
+### strip-belief-metadata-is-gated-by-natural-flag [IN] OBSERVATION
+All call sites of `_strip_belief_metadata` inside `ask()` require `natural is True` and a truthy `beliefs_context`.
+- Source: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
+
 ### strip-belief-metadata-is-idempotent-on-plain-text [IN] OBSERVATION
 `_strip_belief_metadata` leaves plain belief text unchanged and only removes markdown structural elements such as headers, status lines, and separators.
 - Source: /home/forge/workspace/entries/2026/05/05/tests-test_ask.md
+
+### strip-belief-metadata-is-pure [IN] OBSERVATION
+`_strip_belief_metadata` performs no I/O and no mutation of external state; it filters and recombines local string lines only.
+- Source: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
+
+### strip-belief-metadata-passes-falsy-input-verbatim [IN] OBSERVATION
+`_strip_belief_metadata` returns falsy input (`None` or `""`) unchanged rather than coercing it to an empty string.
+- Source: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
+
+### strip-belief-metadata-requires-column-zero-prefixes [IN] OBSERVATION
+`_strip_belief_metadata` removes metadata only when recognized fields start at column 0; indented `**Status:**`-style lines are not stripped.
+- Source: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
 
 ### strip-frontmatter-avoids-yaml-library [IN] OBSERVATION
 `strip_frontmatter` in `import_beliefs.py` deliberately avoids a YAML dependency, handling only flat `key: value` scalar pairs; nested structures produce silently corrupted values rather than raising an error.
@@ -56613,6 +58055,10 @@ All observed command execution routes through `subprocess.run` in `reasons/llm.p
 Roughly 30+ review/classify/derive tests assert on `mock_run.call_count` or `mock_run.call_args`, making `subprocess.run` an undocumented contract of `invoke_model`.
 - Source: summaries/2026/11/21/topic-llm-mocking-contract.md
 
+### subprocess-split-enables-scoped-git [IN] OBSERVATION
+Running git with `cwd=filepath.parent` and `-- filepath.name` scopes log/diff calls to a single file
+- Source: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+
 ### subscribe-allows-duplicate-registrations [IN] OBSERVATION
 Registering the same callback more than once for the same `db_path` appends duplicate entries and causes multiple invocations.
 - Source: summaries/2026/11/26/reasons-pubsub-subscribe.md
@@ -56725,6 +58171,10 @@ An empty query matches every node in `_substring_search` because `"" in s` is al
 `_substring_search` is invoked only after `_fts_search` returns an empty list, both in `search()` for the whole query and in `_or_search()` per split term.
 - Source: summaries/2026/11/29/reasons-api-_substring_search.md
 
+### successful-write-updates-cache [IN] OBSERVATION
+Successful mutation paths such as `add_node` leave the updated network in `_network_cache[db]`.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
+
 ### sum-and-gf-are-planned-only [IN] OBSERVATION
 This overlaps with the existing belief `justification-types-are-sl-and-cp`.
 - Source: summaries/2026/12/04/topic-Doyle-1979-SL-justifications.md
@@ -56737,6 +58187,10 @@ No observed implementation defines or branches on `SUM` or `GF`; the only observ
 The only repo match for `SUM|GF` is the module docstring of `tests/test_summarize.py`; the docs search returns zero matches.
 - Source: summaries/2026/11/21/topic-doyle-sum-gf-justifications.md
 
+### summarize-contract-enforced-by-metadata [IN] OBSERVATION
+The visible summary contract is implemented via node metadata keys `summarizes` and `summarized_by`, consumed in `reasons/compact.py:120–149` to hide covered nodes and emit `" (covers N nodes)"`.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
 ### summarize-creates-sl-justification [IN] OBSERVATION
 `Network.summarize` creates a `Justification(type="SL")` over the covered nodes rather than a `SUM` justification.
 - Source: summaries/2026/12/04/topic-Doyle-1979-SL-justifications.md
@@ -56745,9 +58199,25 @@ The only repo match for `SUM|GF` is the module docstring of `tests/test_summariz
 `Network.summarize` creates an SL node whose antecedents are the summarized nodes and whose metadata records the `summarizes` back-reference.
 - Source: summaries/2026/11/19/reasons-network.md
 
+### summarize-delegates-creation-to-add-node [IN] OBSERVATION
+`Network.summarize` creates the summary node through `self.add_node` with one `SL` justification labeled `"summarizes"` and antecedents equal to `list(over)`.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
+### summarize-delegates-to-add-node [IN] OBSERVATION
+The summary node is created exclusively via `self.add_node` with a single `SL` justification labeled `"summarizes"`.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
 ### summarize-delegates-to-network-summarize [IN] OBSERVATION
 On the SQLite path, all semantic and validation logic resides in `Network.summarize`; the API function is a pure wrapper.
 - Source: summaries/2026/11/21/reasons-api-summarize.md
+
+### summarize-dispatch-to-backend [IN] OBSERVATION
+`api.summarize` routes to `_pg_dispatch(..., "summarize", ...)` when `pg_conninfo` is provided and otherwise calls `Network.summarize` (`reasons/api.py:1226` and `1230`).
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
+### summarize-dispatches-to-pg-or-network [IN] OBSERVATION
+`api.summarize` routes to `_pg_dispatch(..., "summarize", ...)` when PG configuration is supplied and otherwise calls `Network.summarize`.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
 
 ### summarize-dispatches-to-pg-when-pg-conninfo-set [IN] OBSERVATION
 A truthy `pg_conninfo` routes the call through `_pg_dispatch` and never touches the SQLite path.
@@ -56769,13 +58239,33 @@ Duplicate of existing belief `summarize-validates-existence-and-uniqueness`.
 The function does not validate `over` node IDs, `summary_id` uniqueness, or emptiness of `text`.
 - Source: summaries/2026/11/21/reasons-api-summarize.md
 
+### summarize-maintains-bidirectional-summary-metadata [IN] OBSERVATION
+A summary node stores covered node IDs in `metadata["summarizes"]`, and covered nodes receive a back-reference in `metadata["summarized_by"]`.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
+### summarize-maintains-both-coverage-directions [IN] OBSERVATION
+`Network.summarize(...)` maintains both the summary node's forward `summarizes` list and each covered node's reverse `summarized_by` list.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+
 ### summarize-metadata-is-bidirectional-and-persisted [IN] OBSERVATION
 Summary nodes carry `metadata["summarizes"]` and covered nodes carry `metadata["summarized_by"]`; both survive `Storage.save`/`load`.
 - Source: summaries/2026/11/19/tests-test_summarize.md
 
+### summarize-metadata-survives-storage-roundtrip [IN] OBSERVATION
+Tests assert that `metadata["summarizes"]` and `metadata["summarized_by"]` persist across `Storage.save`/`Storage.load` and continue to cascade after reload.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
 ### summarize-node-is-in-when-all-summarized-nodes-are-in [IN] OBSERVATION
 The summarize method creates a derived node that is IN when all summarized nodes are IN.
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-network.md
+
+### summarize-persists-across-reload [IN] OBSERVATION
+`tests/test_summarize.py::TestSummarizePersistence::test_round_trip` asserts that `metadata["summarizes"]` and back-references survive `Storage.save`/`Storage.load` and continue to cascade.
+- Source: summaries/2026/12/07/topic-review-justifications-api.md
+
+### summarize-persists-both-coverage-directions [IN] OBSERVATION
+The persistence round-trip test asserts both `summarizes` and `summarized_by` survive save/load.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
 
 ### summarize-pg-conninfo-truthiness-selects-backend [IN] OBSERVATION
 Any truthy `pg_conninfo` routes `summarize` through `_pg_dispatch` to `PgApi.summarize` and ignores `db_path`; falsy values including `""` use the SQLite path.
@@ -56796,6 +58286,14 @@ The write context compares before/after truth values and calls `pubsub.publish` 
 ### summarize-registers-summary-as-dependent-of-covered-nodes [IN] OBSERVATION
 `summarize(..., over=[...])` registers the summary node as a dependent of every covered node.
 - Source: summaries/2026/11/19/tests-test_dependents_integrity.md
+
+### summarize-rejects-duplicate-summary-ids [IN] OBSERVATION
+`summarize` raises `ValueError` if `summary_id` is already present in `self.nodes`.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
+### summarize-requires-preexisting-over-nodes [IN] OBSERVATION
+`summarize` raises `KeyError` on any `over` ID not already present in `self.nodes`, and does so before mutating any metadata.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
 
 ### summarize-return-shape-is-backend-defined [IN] OBSERVATION
 `summarize` returns whatever `Network.summarize` or `PgApi.summarize` returns and does not enforce the documented three-key return schema.
@@ -56825,6 +58323,18 @@ Uses `_with_network(db_path, write=True)`, so a successful call persists the net
 `Network.summarize` raises `KeyError` on unknown covered ids and `ValueError` on duplicate summary ids.
 - Source: summaries/2026/11/19/tests-test_summarize.md
 
+### summarized-by-round-trips-through-storage [IN] OBSERVATION
+Tests assert that `metadata["summarized_by"]` survives a save/load round trip.
+- Source: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
+
+### summarized-by-written-by-both-network-and-pg-backends [IN] OBSERVATION
+Both `reasons/network.py` and `reasons/pg.py` assign to the node metadata key `summarized_by` in their summarization paths.
+- Source: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
+
+### summarized_by-is-written-in-both-network-and-pg-paths [IN] OBSERVATION
+`reasons/network.py:809` and `reasons/pg.py:1791` both assign to `metadata["summarized_by"]`.
+- Source: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
+
 ### summarizes-justification-is-suppressed-in-compact [IN] OBSERVATION
 Compact skips justification rendering for justifications labeled `"summarizes"` to avoid exposing covered node IDs through antecedents.
 - Source: summaries/2026/11/29/topic-summary-node-coverage.md
@@ -56849,6 +58359,14 @@ The claim is based on zero-match grep results, and the summary itself notes that
 compact identifies nodes covered by a summary through the metadata key "summarizes".
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-compact.md
 
+### summary-forward-coverage-is-stored-in-summarizes [IN] OBSERVATION
+A summary node stores covered node IDs under `metadata["summarizes"]`.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+
+### summary-has-no-outlist [IN] OBSERVATION
+The auto-created SL justification has an empty `outlist`, so the summary can only become `OUT` when an antecedent does; it cannot be independently suppressed.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
 ### summary-has-single-sl-justification-over-covered-nodes [IN] OBSERVATION
 A summary node's first justification is `type == "SL"` with antecedents exactly the `over` node set.
 - Source: summaries/2026/11/19/tests-test_summarize.md
@@ -56856,6 +58374,14 @@ A summary node's first justification is `type == "SL"` with antecedents exactly 
 ### summary-hiding-uses-metadata [IN] OBSERVATION
 Compact hiding is driven by `summarizes`/`summarized_by` metadata, not by a distinct summary justification kind.
 - Source: summaries/2026/12/04/topic-Doyle-1979-SL-justifications.md
+
+### summary-is-in-only-when-all-antecedents-in [IN] OBSERVATION
+The summary's `truth_value` is `"IN"` iff every node in `over` is `"IN"` (and vacuously `"IN"` when `over` is empty).
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
+### summary-justification-has-empty-outlist [IN] OBSERVATION
+The summary node’s auto-created `SL` justification has an empty `outlist`, so the summary can become `OUT` only through an antecedent and cannot be independently suppressed by an outlist entry.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
 
 ### summary-metadata-is-bidirectional [IN] OBSERVATION
 A summary node has `metadata["summarizes"]` listing covered IDs, and each covered node has `metadata["summarized_by"]` containing the summary ID.
@@ -56881,13 +58407,29 @@ When a node has `metadata["summarizes"]`, its covered IDs are removed from `visi
 When a node's metadata `summarizes` other IDs, compact hides those covered IDs from the visible node set and reports the count as nodes hidden by summaries.
 - Source: summaries/2026/11/24/topic-token-budgeted-context-injection.md
 
+### summary-produces-summarized-by-backrefs [IN] OBSERVATION
+`summarize` appends `summary_id` to each covered node's `metadata["summarized_by"]` list.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
 ### summary-serialization-location-not-observed [IN] OBSERVATION
 No observed evidence identifies where the three review commands serialize their return summaries.
 - Source: summaries/2026/12/01/topic-cli-review-dispatch.md
 
+### summary-truth-follows-sl-justification-not-coverage-metadata [IN] OBSERVATION
+A summary node's IN/OUT truth state is maintained by its `SL` justification over covered nodes, not by the `summarizes` or `summarized_by` metadata lists.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+
+### summary-truth-is-conjunction-of-covered-nodes [IN] OBSERVATION
+A summary node’s `truth_value` is `"IN"` iff every node in `over` is `"IN"`; an empty `over` yields a trivially `"IN"` summary.
+- Source: summaries/2026/12/07/reasons-network-summarize.md
+
 ### summary-truth-is-conjunctive-over-covered-nodes [IN] OBSERVATION
 A summary node's truth value is "IN" if and only if every node in its `over` list is "IN"; retracting any single covered node immediately flips the summary to "OUT", and re-asserting restores it to "IN".
 - Source: summaries/2026/11/01/tests-test_summarize.md
+
+### summary-truth-is-driven-by-sl-justification-not-coverage-metadata [IN] OBSERVATION
+Summary IN/OUT state follows the `SL` justification over covered nodes, not the `summarizes` or `summarized_by` lists.
+- Source: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
 
 ### summary-truth-value-derived-from-covered-nodes [IN] OBSERVATION
 `tests/test_summarize.py` (`TestSummarizeBasic.test_summary_depends_on_covered_nodes`) asserts the summary's truth value comes from an SL justification over the `over=[...]` node list.
@@ -56924,6 +58466,10 @@ Because `supersede` uses outlist entries rather than direct truth-value mutation
 ### supersede-produces-correct-text-hash [IN] OBSERVATION
 `api.supersede_with_text` creates a successor node whose `text_hash` is the SHA-256 of the new text and leaves the network integrity-clean.
 - Source: summaries/2026/11/19/tests-test_merkle.md
+
+### supersede-records-provenance-metadata [IN] OBSERVATION
+`Network.supersede` records `superseded_by` on the old node and `supersedes` on the new node while using outlist gating for the replacement relationship.
+- Source: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
 
 ### supersede-records-superseded-by-metadata-on-both-nodes [IN] OBSERVATION
 `Network.supersede` records supersession metadata, including `superseded_by`, on both the old and new nodes.
@@ -56972,6 +58518,10 @@ On the SQLite path, `supersede(..., transitive=True)` defeats every ancestor in 
 ### supersede-updates-dependents-directly [IN] OBSERVATION
 `Network.supersede` explicitly calls `self.nodes[new_id].dependents.add(target_id)` when wiring the new node's `outlist`, which is what makes `"old" in net.nodes["new"].dependents` hold in the supersede test.
 - Source: summaries/2026/11/24/topic-reverse-index-consistency.md
+
+### supersede-uses-outlist-and-metadata [IN] OBSERVATION
+`Network.supersede` is documented to mark an old node as superseded by a new node using the outlist mechanism and records `superseded_by`/`supersedes` metadata, but its full reversal semantics are not visible in the provided observations.
+- Source: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
 
 ### supersede-uses-outlist-for-reversible-retraction [IN] OBSERVATION
 Duplicates existing beliefs `supersession-is-reversible-and-view-consistent` and `belief-replacement-is-topology-safe-and-view-consistent`.
@@ -57057,60 +58607,6 @@ Marking an already-`OUT` node as superseded overwrites its previous retract reas
 The terminology comparison between support-list and support-graph is exploratory and no support-graph implementation is observed.
 - Source: summaries/2026/12/04/topic-truth-maintenance-explanation.md
 
-### supported-closed-loop-preserves-all-invariants [IN] DERIVED
-The supported revision-and-lifecycle maintenance loop sustains belief consistency and monitors supported beliefs through staleness checking and propagation, while the complete architecture preserves all system invariants through architecturally grounded enforcement (three-layer containment and atomic mutations); the loop is supported-maintaining and the architecture is invariant-preserving, without claiming a gapless no-escape path for every possible belief.
-- Source: supersedes:closed-loop-preserves-all-invariants
-- Depends on: revision-and-lifecycle-form-supported-closed-loop
-- Unless: closed-loop-preserves-all-invariants
-
-### supported-external-lifecycle-achieves-topology-accurate-quality [IN] DERIVED
-Supported external beliefs receive quality-complete self-correction on accurate convergent topology—supported corrections to externally originated beliefs propagate through verified dependency structure with fidelity, so supported external belief quality is maintained with the same topological accuracy as internal beliefs for those supported cases, without claiming exhaustive lifecycle coverage for every external belief.
-- Source: supersedes:external-lifecycle-achieves-topology-accurate-quality
-- Depends on: supported-external-lifecycle-receives-quality-complete-self-correction
-- Unless: external-lifecycle-achieves-topology-accurate-quality
-
-### supported-external-lifecycle-is-source-integrity-grounded [IN] DERIVED
-External beliefs' rich governance lifecycle for supported operations is grounded in source integrity (determinism + exception safety): the same source pipeline that supports internal lifecycle assurance also underpins supported external belief management with deterministic, recoverable state transitions, without claiming comprehensive or gapless source coverage.
-- Source: supersedes:external-lifecycle-is-source-integrity-grounded
-- Depends on: source-integrity-unifies-determinism-and-exception-safety-for-supported-operations-and-lifecycle
-- Unless: external-lifecycle-is-source-integrity-grounded
-
-### supported-external-lifecycle-receives-quality-complete-self-correction [IN] DERIVED
-External beliefs under supported operations follow deterministic, trust-bounded lifecycles and receive self-correction complete across all quality dimensions for those supported cases — grounded in source integrity, documented with referenceable artifacts, convergent on accurate topology, and evolution-tolerant — so supported external beliefs are actively maintained at the same quality standard as internal beliefs, without claiming exhaustive lifecycle coverage for every external belief.
-- Source: supersedes:external-lifecycle-receives-quality-complete-self-correction
-- Depends on: external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations
-- Unless: external-lifecycle-receives-quality-complete-self-correction
-
-### supported-invariant-preservation-encompasses-supported-external-beliefs [IN] DERIVED
-Supported invariant preservation - comprehensive for supported beliefs and architecturally grounded - encompasses externally integrated beliefs that achieve integration parity along all quality axes within supported cases, establishing no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.
-- Source: supersedes:total-invariant-preservation-encompasses-all-beliefs
-- Depends on: supported-invariant-preservation-is-total-for-supported-beliefs
-- Unless: total-invariant-preservation-encompasses-all-beliefs
-
-### supported-invariant-preservation-is-comprehensive [IN] DERIVED
-System invariants are preserved through two complementary mechanisms: the supported revision/lifecycle loop provides temporal coverage for supported beliefs across forward computation and backward revision, while dual structural/dynamic enforcement provides orthogonal protection through architectural grounding and minimality-enforced self-correction; comprehensive no-escape coverage is not claimed for every possible belief.
-- Source: supersedes:invariant-preservation-is-comprehensive
-- Depends on: supported-closed-loop-preserves-all-invariants
-- Unless: invariant-preservation-is-comprehensive
-
-### supported-invariant-preservation-is-self-sustaining [IN] DERIVED
-Supported invariant preservation — spanning the supported revision/lifecycle loop, supported lifecycle management, and architectural grounding — is sustained by minimality's fixed-point property: the minimal primitives that preserve supported invariants are themselves invariants of the system, closing a meta-level consistency loop for supported cases, without claiming comprehensive no-escape coverage for every possible belief.
-- Source: supersedes:invariant-preservation-is-self-sustaining
-- Depends on: supported-invariant-preservation-is-comprehensive
-- Unless: invariant-preservation-is-self-sustaining
-
-### supported-invariant-preservation-is-self-sustaining-via-supported-minimality [IN] DERIVED
-Invariant preservation for supported operations is self-sustaining: supported comprehensive invariant preservation — spanning supported revision loops, supported lifecycle management, and architectural grounding — is sustained by minimality's supported fixed-point property, where minimal primitives preserving supported invariants are themselves system invariants, closing a meta-level consistency loop for supported cases.
-- Source: supersedes:invariant-preservation-is-self-sustaining
-- Depends on: supported-invariant-preservation-is-comprehensive
-- Unless: invariant-preservation-is-self-sustaining
-
-### supported-invariant-preservation-is-total-for-supported-beliefs [IN] DERIVED
-Supported invariant preservation is comprehensive for supported beliefs across the supported revision/lifecycle loop and dual structural/dynamic enforcement, and is grounded across origin, time, and structure for those supported cases, without claiming total no-escape coverage for every possible belief.
-- Source: supersedes:invariant-preservation-is-total
-- Depends on: supported-invariant-preservation-is-comprehensive
-- Unless: invariant-preservation-is-total
-
 ### supported-knowledge-equilibria-are-universally-guaranteed-permanent-and-verifiable [IN] DERIVED
 Knowledge equilibria characterized for supported corrections are backed by universal, permanent, and verifiable system guarantees, without claiming complete dispute-resolution fidelity for every possible correction.
 - Source: supersedes:knowledge-equilibria-are-universally-guaranteed-permanent-and-verifiable
@@ -57134,18 +58630,6 @@ Knowledge equilibria characterized for supported corrections are maintained with
 - Source: supersedes:knowledge-equilibria-operate-within-resource-efficient-permanent-bounds
 - Depends on: knowledge-equilibria-are-characterized-for-supported-corrections
 - Unless: knowledge-equilibria-operate-within-resource-efficient-permanent-bounds
-
-### supported-operational-profile-spans-backends-and-traceable-equilibria [IN] DERIVED
-The supported operational profile spans all backends while remaining traceable through documented equilibria.
-- Source type: derived
-- Depends on: operational-profile-spans-all-backends-with-supported-assurance, operational-profile-is-traceable-through-equilibria-for-supported-operations
-- Unless: pgapi-partial-api-coverage
-
-### supported-preservation-is-indefinitely-auditable [IN] DERIVED
-Supported invariant preservation — comprehensive for supported cases and self-sustaining through supported minimality — is accompanied by indefinite auditability for supported operations: every supported invariant-preserving action leaves traceable history without temporal degradation, meaning the system can prove its correctness at any point for supported cases.
-- Source: supersedes:total-preservation-is-indefinitely-auditable
-- Depends on: indefinite-self-correction-is-fully-auditable-for-supported-operations
-- Unless: total-preservation-is-indefinitely-auditable
 
 ### supported-quality-lifecycle-reduces-undetected-issues [IN] DERIVED
 For supported cases, the LLM-driven belief quality lifecycle—from automated derivation through explicit review to governed self-correction—uses two independent quality-enforcement mechanisms that reduce the likelihood of undetected quality issues even when one mechanism is insufficient.
@@ -57174,64 +58658,11 @@ Every self-correction that occurs under supported operations produces consistent
 - Depends on: self-correction-is-exhaustive-at-creation-supported-maintenance-and-artifact-producing
 - Unless: self-correction-audit-trail-is-permanent-and-comprehensive
 
-### supported-self-correction-completeness-has-efficient-pipeline [IN] DERIVED
-For supported operations, quality-complete self-correction—grounded in source integrity, documented with referenceable artifacts, deterministically convergent, and evolution-tolerant—operates through a fault-tolerant, resource-efficient quality lifecycle pipeline in which individual LLM failures are isolated at module and batch levels without compromising supported correction completeness or exhausting bounded resource budgets.
-- Source: supersedes:self-correction-completeness-has-efficient-pipeline
-- Depends on: supported-self-correction-is-complete-across-quality-dimensions
-- Unless: self-correction-completeness-has-efficient-pipeline
-
-### supported-self-correction-is-auditable-efficient-and-quality-complete [IN] DERIVED
-Supported self-correction simultaneously produces durable audit artifacts, runs through an efficient pipeline, and achieves quality completeness on accurate topology.
-- Source type: derived
-- Depends on: supported-self-correction-audit-trail-is-referenceable-and-durable, supported-self-correction-completeness-has-efficient-pipeline, supported-topology-accurate-self-correction-is-quality-complete
-
-### supported-self-correction-is-complete-across-quality-dimensions [IN] DERIVED
-For supported operations, self-correction simultaneously achieves the quality dimensions: grounded in source integrity verification, fully documented with referenceable artifacts, convergent on accurate topology, evolution-tolerant, and structurally and resource sustainable; no quality dimension is sacrificed for supported self-correction, without claiming exhaustive coverage for unsupported operations.
-- Source: supersedes:self-correction-is-complete-across-all-quality-dimensions
-- Depends on: self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations
-- Unless: self-correction-is-complete-across-all-quality-dimensions
-
-### supported-self-correction-is-grounded-documented-and-convergent [IN] DERIVED
-For supported lifecycle maintenance, self-correction is grounded in concrete source-level integrity (fail-safe path resolution, SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields), is fully self-documenting through traceable artifacts, and converges through accurate topology with complete dependency tracking to deterministic stable states; no gapless or exhaustive lifecycle coverage is claimed.
-- Source: supersedes:self-correction-is-grounded-documented-and-convergent
-- Depends on: self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle, self-correction-is-topology-accurate-and-convergent
-- Unless: self-correction-is-grounded-documented-and-convergent
-
 ### supported-self-correction-verifiability-converges-with-reference-auditability [IN] DERIVED
 Documented verified correctness for supported self-corrections and resource-bounded reference-validated governance converge on an auditable, permanently verified correctness posture for supported operations, without claiming exhaustive lifetime coverage or gap-free operation.
 - Source: supersedes:permanent-verifiability-converges-with-reference-auditability
 - Depends on: universal-permanent-guarantees-are-documented-for-supported-self-corrections
 - Unless: permanent-verifiability-converges-with-reference-auditability
-
-### supported-self-maintenance-auditability-and-verified-correctness-converge-on-observable-history [IN] DERIVED
-Self-maintenance auditability for supported corrections and verified-correctness documentation converge on a traceable correction history across the system lifecycle for supported correction types and origins.
-- Source: supersedes:self-maintenance-auditability-and-verified-correctness-converge-on-permanent-observability
-- Depends on: self-maintenance-is-fully-auditable-for-supported-corrections
-- Unless: self-maintenance-auditability-and-verified-correctness-converge-on-permanent-observability
-
-### supported-self-sustainability-is-reinforced-by-resource-efficiency [IN] DERIVED
-Supported self-sustaining minimality — where minimality generates the supported closed maintenance loop and self-correction mechanisms that actively maintain minimality itself — is reinforced by pervasive resource efficiency: zero external dependencies eliminate supply-chain risk to supported loop operation, lazy loading reduces maintenance overhead, and O(1) budget tracking keeps supported loop operation within bounded computational cost, without claiming a no-escape path for every possible belief.
-- Source: supersedes:self-sustainability-is-reinforced-by-resource-efficiency
-- Depends on: minimality-is-supported-self-sustaining
-- Unless: self-sustainability-is-reinforced-by-resource-efficiency
-
-### supported-self-sustaining-invariant-auditability-requires-robust-dependent-propagation [IN] DERIVED
-For supported operations, self-sustaining invariants are independently verifiable through maintenance-loop observability only while dependent propagation is not assumed and the dependents index is robust for supported cases.
-- Source: supersedes:self-sustaining-invariant-auditability-requires-robust-dependent-propagation
-- Depends on: supported-self-sustaining-invariants-are-independently-verifiable, maintenance-loop-is-fully-observable
-- Unless: self-sustaining-invariant-auditability-requires-robust-dependent-propagation
-
-### supported-self-sustaining-invariants-are-independently-verifiable [IN] DERIVED
-For supported operations, self-sustaining invariant preservation does not require blind trust: the maintenance-loop observability that enables trustworthiness verification independently confirms that minimality's supported fixed-point continues to sustain supported invariant preservation, so supported self-sustainability is verifiable rather than merely claimed.
-- Source: supersedes:self-sustaining-invariants-are-independently-verifiable
-- Depends on: supported-invariant-preservation-is-self-sustaining-via-supported-minimality, trustworthiness-is-verifiable-through-observability
-- Unless: self-sustaining-invariants-are-independently-verifiable
-
-### supported-source-correction-achieves-resource-efficient-assurance [IN] DERIVED
-Source-grounded lifecycle correction with tripartite operational assurance—external control, internal self-correction, and query resilience—achieves those guarantees within resource-efficient bounds for supported operations, using accurate token budgets and minimal footprint across supported lifecycle phases, without claiming gapless or exhaustive coverage or absolute non-exhaustion of the computational budget.
-- Source: supersedes:source-correction-achieves-resource-efficient-assurance
-- Depends on: operational-assurance-is-resource-efficient-for-supported-operations
-- Unless: source-correction-achieves-resource-efficient-assurance
 
 ### supported-source-lifecycle-governance-self-reinforcement-is-code-enforced [IN] DERIVED
 The self-reinforcing nature of triple-complete governance for supported source-lifecycle operations is code-enforced from derivation through application for supported stages, without claiming exhaustive source detection or gapless lifecycle coverage.
@@ -57239,15 +58670,13 @@ The self-reinforcing nature of triple-complete governance for supported source-l
 - Depends on: governance-triple-complete-for-supported-source-lifecycle-and-self-reinforcing
 - Unless: governance-self-reinforcement-is-end-to-end-code-enforced
 
-### supported-topology-accurate-self-correction-is-quality-complete [IN] DERIVED
-For supported operations, self-correction achieves quality completeness on accurate convergent topology—supported corrections are grounded, documented, convergent, evolution-tolerant, and structurally/resource sustainable, and they propagate through the specified topology's dependency tracking to deterministic stable states—without claiming exhaustive quality completeness or complete dependency tracking for unsupported corrections.
-- Source: supersedes:topology-accurate-self-correction-is-quality-complete
-- Depends on: supported-self-correction-is-complete-across-quality-dimensions
-- Unless: topology-accurate-self-correction-is-quality-complete
-
 ### supporting-justification-contains-list-index [IN] OBSERVATION
 `Node.supporting_justification` is an integer index into `Node.justifications`, not an ID or object reference, so the ordering of the `justifications` list is semantically meaningful.
 - Source: summaries/2026/11/19/reasons-__init__.md
+
+### supporting-justification-defaults-to-null [IN] OBSERVATION
+Both the Python model and SQL schema default the field to `None`/`NULL` (`reasons/__init__.py:37`, `reasons/storage.py:29`).
+- Source: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
 
 ### supporting-justification-has-zero-observed-usages [IN] OBSERVATION
 The search for `supporting_justification` returned no matches in code or tests.
@@ -57296,6 +58725,10 @@ In the SQLite `nodes` table, `supporting_justification INTEGER DEFAULT NULL` is 
 ### supporting-justification-is-index-duplicate [IN] OBSERVATION
 The claim that `supporting_justification` is an integer index into `node.justifications` is already covered by existing support-index and export beliefs.
 - Source: summaries/2026/12/04/topic-truth-maintenance-explanation.md
+
+### supporting-justification-is-index-into-justifications [IN] OBSERVATION
+`supporting_justification` is typed `int | None` and used as an index into `Node.justifications`, not as a justification object.
+- Source: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
 
 ### supporting-justification-is-index-into-justifications-list [IN] OBSERVATION
 `Node.supporting_justification` is documented as an integer index into `Node.justifications`, not a foreign key to the `justifications` table (`reasons/__init__.py:37`).
@@ -57385,15 +58818,13 @@ The README and `derive.py` document SL (support-list), CP (conditional-proof), a
 SQLite is the default; Postgres is enabled by the `pg` extra and implemented in `reasons/pg.py`.
 - Source: summaries/2026/12/03/repo-overview-3.md
 
+### surviving-premises-contain-only-still-in-nodes [IN] OBSERVATION
+`tests/test_any_mode.py:208` states that only premises still IN appear in `surviving_premises`.
+- Source: summaries/2026/12/07/topic-restoration-hints-api.md
+
 ### surviving-premises-preserve-original-sl-order [IN] OBSERVATION
 The `surviving_premises` list in a restoration hint preserves the original SL (antecedent) order minus the OUT premises, making list order semantically significant.
 - Source: summaries/2026/11/01/tests-test_any_mode.md
-
-### sustainable-growth-is-indefinitely-self-correcting-for-supported-operations [IN] DERIVED
-The system's knowledge growth — combining exhaustive deterministic reasoning with LLM-driven derivation — is sustainable and self-correcting indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministically grounded lifecycle maintains belief quality for those supported operations, without claiming exhaustive coverage outside supported operations.
-- Source: supersedes:sustainable-growth-is-indefinitely-self-correcting
-- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
-- Unless: sustainable-growth-is-indefinitely-self-correcting
 
 ### symlink-blob-claim-is-unverified [IN] OBSERVATION
 The observations do not contain the Git code path needed to confirm that symlink targets are stored as blobs via `S_ISLNK`.
@@ -57837,92 +59268,26 @@ The system achieves an operational profile across three assurance dimensions: ex
 Both automatically-generated dialectical structures (challenge nodes with deterministic auto-ID generation) and contradiction records (nogoods with unconditional recording) maintain consistent, referenceable identification schemes — system-generated artifacts are as addressable as user-created beliefs.
 - Depends on: challenge-id-auto-generation, nogood-resolution-maintains-consistent-ids
 
-### system-assurance-is-supported-multidimensional-and-universally-operationally-safe [IN] DERIVED
-The system's operational assurance spans supported correction, resource-sustainability, and external-control dimensions — deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — while operational safety holds universally across architectural layers, storage backends, and adverse graph conditions; assurance gaps are reduced for supported operations without claiming gapless or exhaustive correction coverage.
-- Source: supersedes:system-assurance-is-universal-and-multidimensional
-- Depends on: system-assurance-spans-correction-reliability-and-control-for-supported-operations
-- Unless: system-assurance-is-universal-and-multidimensional
-
-### system-assurance-spans-correction-reliability-and-control-for-supported-operations [IN] DERIVED
-The system's operational assurance spans three dimensions: deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — reducing assurance gaps without claiming gapless or exhaustive coverage.
-- Source: supersedes:system-assurance-spans-correction-reliability-and-control
-- Depends on: self-correction-is-deterministic-and-resource-sustainable-for-supported-operations, system-is-reliable-self-correcting-and-externally-controlled
-- Unless: system-assurance-spans-correction-reliability-and-control
-
 ### system-autonomously-converges-and-self-corrects-for-supported-cases [IN] DERIVED
 The system autonomously reaches stable states through passive convergence on every modification path and maintains consistency for supported cases through active self-correction: deterministic contradiction resolution plus staleness detection for tracked IN nodes with both source fields, reducing undetected inconsistencies without claiming exhaustive drift coverage.
 - Source: supersedes:system-autonomously-converges-and-self-corrects
 - Depends on: complete-system-is-self-correcting-for-supported-cases
 - Unless: system-autonomously-converges-and-self-corrects
 
-### system-guarantees-are-universal-and-permanent-for-supported-operations [IN] DERIVED
-The system's ultimate properties—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations and extend to external beliefs as first-class participants within those supported operations; exhaustive coverage for every possible belief is not claimed.
-- Source: supersedes:system-guarantees-are-universal-and-permanent
-- Depends on: system-properties-are-indefinitely-maintained-for-supported-operations
-- Unless: system-guarantees-are-universal-and-permanent
-
-### system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations [IN] DERIVED
-The system's ultimate guarantees—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations, extend to external beliefs as first-class participants within those supported operations, and are independently verifiable through origin-agnostic observability for supported operations; exhaustive coverage for every possible belief is not claimed.
-- Source: supersedes:system-guarantees-are-universal-permanent-and-verifiable
-- Depends on: system-guarantees-are-universal-and-permanent-for-supported-operations
-- Unless: system-guarantees-are-universal-permanent-and-verifiable
-
 ### system-is-externally-controlled-and-internally-self-correcting [IN] DERIVED
 The system achieves dual-layer assurance: external interfaces are fully controlled through bidirectional token bounds and defensive belief ingestion, while internal consistency is actively maintained through contradiction resolution at derivation time and staleness detection at maintenance time.
 - Depends on: external-surface-is-fully-controlled, complete-system-is-self-correcting, complete-system-is-self-correcting-for-supported-cases
 - Superseded by: system-is-externally-controlled-for-tracked-sources-and-internally-self-correcting-for-supported-cases
 
-### system-is-fully-characterized-supported-self-maintaining-loop [IN] DERIVED
-The closed maintenance loop is fully characterized for supported operations along three dimensions: it operates identically regardless of belief origin within supported integration, every self-correction leaves traceable history, and minimality generates the mechanisms that sustain the supported loop itself; no no-escape path is claimed for every possible belief.
-- Source: supersedes:system-is-fully-characterized-self-maintaining-loop
-- Depends on: minimality-is-supported-self-sustaining, closed-loop-is-origin-agnostic, maintenance-loop-is-fully-observable
-- Unless: system-is-fully-characterized-self-maintaining-loop
-
 ### system-is-reliable-self-correcting-and-externally-controlled [IN] DERIVED
 The system achieves triple-layered assurance: reliability spanning internal and external boundaries (both read and write paths reliable, external interface bidirectionally bounded), active self-correction for consistency maintenance (contradiction resolution and staleness detection), and full external surface control through defensive ingestion and token bounds — combining reactive integrity maintenance with proactive boundary enforcement.
 - Depends on: system-reliability-spans-internal-and-external, system-is-externally-controlled-and-internally-self-correcting, system-reliability-spans-internal-and-external-tracked
-
-### system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability [IN] DERIVED
-The system achieves a self-reinforcing triad for supported auditability: resource efficiency reinforces self-sustainability (preventing exhaustion of the minimality-generated maintenance loop), self-sustainability maintains indefinite auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and supported auditability remains resource-efficient (the overhead of traceability for supported operations does not threaten sustainability)—forming a closed positive-feedback cycle for supported cases.
-- Source: supersedes:system-is-resource-efficient-self-sustaining-and-auditable
-- Depends on: supported-self-sustainability-is-reinforced-by-resource-efficiency
-- Unless: system-is-resource-efficient-self-sustaining-and-auditable
-
-### system-is-resource-efficient-self-sustaining-and-auditable-for-supported-self-sustainability [IN] DERIVED
-The system achieves a self-reinforcing triad for supported self-sustainability: resource efficiency reinforces supported self-sustainability (preventing exhaustion of the supported minimality-generated maintenance loop), supported self-sustainability maintains auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and auditability remains resource-efficient for supported operations (the overhead of traceability does not threaten supported sustainability)—forming a closed positive-feedback cycle for supported cases.
-- Source: supersedes:system-is-resource-efficient-self-sustaining-and-auditable
-- Depends on: supported-self-sustainability-is-reinforced-by-resource-efficiency
-- Unless: system-is-resource-efficient-self-sustaining-and-auditable
 
 ### system-is-self-correcting-for-supported-cases-and-exception-proof [IN] DERIVED
 The system is actively self-correcting for supported cases—maintaining consistency through the derive pipeline for new beliefs and staleness detection for tracked IN nodes with both source fields—and passively exception-proof through deterministic backtracking for contradictions and reliable dialectical transformation for challenges, providing fault tolerance without claiming exhaustive drift coverage.
 - Source: supersedes:system-is-self-correcting-and-exception-proof
 - Depends on: complete-system-is-self-correcting-for-supported-cases
 - Unless: system-is-self-correcting-and-exception-proof
-
-### system-is-self-sustaining-and-supported-invariant-preserving [IN] DERIVED
-The fully characterized self-maintaining loop sustains its own operation through minimality's fixed-point property for supported operations and preserves system invariants for supported beliefs through temporal coverage of the supported revision/lifecycle loop and orthogonal structural/dynamic enforcement; comprehensive no-escape coverage is not claimed for every possible belief.
-- Source: supersedes:system-is-self-sustaining-and-invariant-preserving
-- Depends on: supported-invariant-preservation-is-comprehensive
-- Unless: system-is-self-sustaining-and-invariant-preserving
-
-### system-is-self-sustaining-auditable-and-supported-invariant-complete [IN] DERIVED
-The system simultaneously realizes supported self-sustainability through minimality's fixed-point for supported operations, supported invariant preservation for supported beliefs across the supported revision/lifecycle loop and structural/dynamic enforcement, and complete operational auditability for maintenance actions (conditional on propagation soundness), within a single closed architecture for supported cases; no exhaustive no-escape invariant coverage is claimed.
-- Source: supersedes:system-is-self-sustaining-auditable-and-invariant-complete
-- Depends on: system-is-self-sustaining-and-supported-invariant-preserving
-- Unless: system-is-self-sustaining-auditable-and-invariant-complete
-
-### system-properties-are-indefinitely-maintained-for-supported-operations [IN] DERIVED
-The system's ultimate properties—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministic, structurally sound lifecycle preserves these properties for supported operations over time, provided propagation correctness is maintained; exhaustive coverage for every possible belief is not claimed.
-- Source: supersedes:system-properties-are-indefinitely-maintained
-- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
-- Unless: system-properties-are-indefinitely-maintained
-
-### system-properties-extend-to-supported-external-beliefs-via-supported-preservation [IN] DERIVED
-The system's three ultimate properties extend to supported externally-sourced beliefs through supported self-sustaining invariant preservation that dynamically encompasses supported external beliefs as first-class participants.
-- Source: supersedes:system-properties-extend-fully-to-external-beliefs
-- Depends on: system-is-self-sustaining-auditable-and-supported-invariant-complete
-- Unless: system-properties-extend-fully-to-external-beliefs
 
 ### system-reliability-spans-internal-and-external-tracked [IN] DERIVED
 The system is reliable along both internal and external dimensions: internally, both read paths (comprehensive staleness detection) and write paths (crash-free propagation) are reliable; externally, interfaces are bidirectionally bounded for tracked sources with budget-constrained output and staleness-gated input for nodes with both source and source_hash, while untracked or missing-field nodes are outside that check.
@@ -58090,6 +59455,10 @@ Test cleanup deletes from both tables using `domain_id`, not sequence-generated 
 `tests/test_cli.py` is 1617 lines and contains dozens of `def test_*` methods, meaning the suite clearly has multiple test files contributing to the 211 total.
 - Source: summaries/2026/11/26/topic-tests-directory-inventory.md
 
+### test-cli-uses-run-cli-helper-to-capture-exit-code-and-stderr [IN] OBSERVATION
+`run_cli` returns stdout, stderr, and exit code and is used throughout CLI tests to assert `err` and `code`.
+- Source: summaries/2026/12/07/topic-permission-error-cli-coverage.md
+
 ### test-conftest-has-pg-fixture-only [IN] OBSERVATION
 `tests/conftest.py` defines a `pg_api` fixture and PG marker but no visible CLI invocation helper.
 - Source: summaries/2026/12/03/topic-backfill-hashes-call-graph.md
@@ -58246,6 +59615,10 @@ Every test in `tests/test_nogood_id.py` (classes `TestContentBasedIds`, `TestPer
 `TestExportMarkdown.test_nogoods_section` asserts generated markdown contains `## Nogoods` and `nogood-a-b`.
 - Source: summaries/2026/11/25/topic-regex-escaping-in-grep.md
 
+### test-only-pins-length [IN] OBSERVATION
+`tests/test_classify_defeaters.py:160` asserts the list has exactly 7 entries but does not verify that every entry appears in the prompt text
+- Source: summaries/2026/12/07/topic-prompt-generation-vs-prompt-assertion.md
+
 ### test-parallel-subparser-pattern [IN] OBSERVATION
 `tests/test_hf_default_org.py:230` mirrors the production `add_subparsers(dest="command")` pattern, indicating tests build parsers with the same name→parser mapping convention.
 - Source: summaries/2026/11/26/topic-argparse-subparser-choices.md
@@ -58389,6 +59762,10 @@ Tests use `warnings` names for lists of `net.log` entries with `action == "warn"
 ### testpaths-is-tests [IN] OBSERVATION
 `pyproject.toml` sets `[tool.pytest.ini_options].testpaths = ["tests"]`, so bare `pytest` collection is limited to `tests/`.
 - Source: summaries/2026/11/30/topic-test-count-recompute.md
+
+### testpaths-limits-default-collection-to-tests [IN] OBSERVATION
+`pyproject.toml` sets `[tool.pytest.ini_options] testpaths = ["tests"]`, constraining default collection to the `tests` directory.
+- Source: summaries/2026/12/07/topic-pytest-hook-order.md
 
 ### tests-assert-json-schema-shape [IN] OBSERVATION
 `tests/test_ask_mcp.py` fixtures assert `input_schema` is a JSON Schema-shaped dict with `properties` and typed fields, matching pydantic v2's `model_json_schema()` output.
@@ -59085,6 +60462,10 @@ The TMS uses only `IN` and `OUT` as node truth values; there is no `STALE` or `U
 Every "TMS" citation in the codebase points to Doyle 1979 (`README.md:3,198`; `reasons/__init__.py:1`; `reasons/network.py:3`); "de Kleer" has zero grep matches.
 - Source: summaries/2026/11/20/topic-truth-maintenance-system.md
 
+### to-tsquery-rejected-for-user-input [IN] OBSERVATION
+The comment at `reasons/pg.py:740` documents the deliberate choice of `plainto_tsquery` over `to_tsquery` because the former tolerates arbitrary user input without syntax errors.
+- Source: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+
 ### token-budget-governs-all-prompt-construction [IN] DERIVED
 All prompt-construction and output-generation paths (derive beliefs section, compact network summary) are governed by explicit numeric budgets with graceful exhaustion handling (omission notices rather than silent truncation), ensuring the system's output size is predictable and bounded regardless of total network complexity.
 - Source type: derived
@@ -59093,6 +60474,14 @@ All prompt-construction and output-generation paths (derive beliefs section, com
 ### token-estimate-is-provider-agnostic [IN] OBSERVATION
 The docstring at `reasons/compact.py:14` calls chars/4 a "standard BPE approximation," and no tokenizer library (`tiktoken`, `transformers`, provider SDKs) is imported for estimation anywhere in the observations.
 - Source: summaries/2026/11/29/topic-tokenizer-choice.md
+
+### token-estimation-tests-are-tautological [IN] OBSERVATION
+`tests/test_compact.py:12` asserts `estimate_tokens(text) == len(text) // 4`, testing the implementation rather than provider agreement.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
+
+### token-estimation-uses-chars-4-heuristic [IN] OBSERVATION
+`estimate_tokens` (compact.py:13) and `_estimate_tokens` (pg.py:1928) both return `max(1, len(text) // 4)`.
+- Source: summaries/2026/12/07/topic-compaction-telemetry.md
 
 ### token-estimation-uses-chars-per-four [IN] OBSERVATION
 `estimate_tokens` returns `max(1, len(text) // 4)` and is used to approximate token cost in `reasons/compact.py`.
@@ -59190,6 +60579,14 @@ Each entry in `self._tools` contains exactly the keys `name`, `description`, and
 Any exception raised on line 82 (or the preceding tool-listing lines) is captured in `self._error` and re-raised by `connect()` rather than swallowed.
 - Source: summaries/2026/12/03/reasons-mcp_client-L82.md
 
+### tool-loop-prompt-enables-search-tool [IN] OBSERVATION
+`build_ask_prompt` uses `ASK_PROMPT` with `tools_section` and `mcp_instructions`, allowing search-tool calls during synthesis.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
+### tool-loop-prompt-includes-search-tool-definition [IN] OBSERVATION
+`build_ask_prompt` uses `ASK_PROMPT` with `tools_section` and `mcp_instructions`, allowing the model to request `search_beliefs`.
+- Source: summaries/2026/12/07/topic-citation-mode-contract.md
+
 ### tool-params-are-scalar [IN] OBSERVATION
 Every observed tool signature (e.g. `search` at `reasons/mcp_server.py:57-61`, `nogood` near line 222) uses only `str`/`int`/`bool`/`list[str]`, so the emitted dialect should contain no `$defs`/`$ref` branches regardless of the installed pair.
 - Source: summaries/2026/12/03/topic-mcp-version-resolution.md
@@ -59238,6 +60635,10 @@ A root-level `.py` module would not be included by `packages = [...]`; it would 
 `_assign_topics` splits node IDs on `[-._:]` delimiters and assigns a node to the first topic whose label appears as a whole token; partial or substring matches (e.g., topic `"ml"` vs. node `"machine-learning-models"`) never trigger assignment.
 - Source: summaries/2026/11/01/reasons-build_wiki.md
 
+### topic-assignment-uses-exact-topic-string-match [IN] OBSERVATION
+`_assign_topics` tests `word in topic_set` against ID segments without Unicode normalization.
+- Source: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+
 ### topic-filter-runs-before-depth-and-dependency-calculations [IN] OBSERVATION
 Topic filtering is applied before depth, dependency, and agent calculations.
 - Source: summaries/2026/11/20/reasons-derive-build_prompt.md
@@ -59253,6 +60654,10 @@ For non-`tag` filter keys, `_filter_by_tags` maps value `v` to `"{key}:{v}"` and
 ### topic-stop-words-filter-topic-words [IN] OBSERVATION
 Topic-word filtering uses `len(word) > 2 and word not in _TOPIC_STOP_WORDS` in `reasons/api.py:3625`, `reasons/api.py:3686`, and `reasons/pg.py:1334`.
 - Source: summaries/2026/11/29/topic-_TOPIC_STOP_WORDS-vs-_STOP_WORDS.md
+
+### topic-stop-words-has-two-definitions [IN] OBSERVATION
+`_TOPIC_STOP_WORDS` is assigned in both `reasons/build_wiki.py:13` and `reasons/api.py:3697`.
+- Source: summaries/2026/12/07/topic-stop-word-set-contents.md
 
 ### topic-tests-exercise-id-tokenization-not-label-tokenization [IN] OBSERVATION
 Observed topic tests in `tests/test_topics.py` validate topic extraction from node IDs and delimiters; they do not cover label-based topic extraction.
@@ -59321,6 +60726,10 @@ Tokens are compared and bucketed as-is; no lowercasing is applied.
 ### topics-keeps-only-tokens-length-3-or-more [IN] OBSERVATION
 Tokens with fewer than 3 characters are excluded before counting.
 - Source: summaries/2026/11/21/reasons-api-topics.md
+
+### topics-limit-follows-python-sort [IN] OBSERVATION
+`reasons/pg.py:topics` sorts `word_counts` and then slices `[:limit]`, so its limit is applied after ranking.
+- Source: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
 
 ### topics-module-is-unrelated-to-pubsub [IN] OBSERVATION
 `api.topics` and `tests/test_topics.py` perform word-frequency topic extraction over node IDs and involve no pub/sub channels or subscriptions.
@@ -59445,6 +60854,10 @@ For positive `batch_size`, `total_batches` equals the number of iterations of `f
 `total_derived` counts all IN derived beliefs regardless of `belief_ids`, `namespace`, `visible_to`, or other filters.
 - Source: summaries/2026/11/21/reasons-api-review_beliefs.md
 
+### trace-access-tags-checks-root-visibility-only [IN] OBSERVATION
+`visible_to` is enforced only against the requested root node, not against recursively visited antecedents.
+- Source: summaries/2026/12/07/reasons-pg-trace_access_tags.md
+
 ### trace-access-tags-collects-tags-from-all-visited-nodes [IN] OBSERVATION
 The access-tag traversal unions `metadata["access_tags"]` from every reachable existing node, including non-premise nodes and nodes reached through alternative justifications.
 - Source: summaries/2026/12/06/reasons-network-_walk.md
@@ -59461,6 +60874,10 @@ Tags are stored in a `set` and returned with `sorted()`, so output has no duplic
 When `pg_conninfo` is truthy, the entire SQLite code path is bypassed and `_pg_dispatch` routes to `PgApi.trace_access_tags`.
 - Source: summaries/2026/11/24/reasons-api-trace_access_tags.md
 
+### trace-access-tags-documents-all-visited-node-union [IN] OBSERVATION
+`trace_access_tags` is documented to return the union of `access_tags` from every visited dependency node, not just premises.
+- Source: summaries/2026/12/07/topic-access-tag-semantics.md
+
 ### trace-access-tags-empty-visible-to-requires-untagged-start [IN] OBSERVATION
 Passing visible_to=[] to trace_access_tags requires the starting node to have no access_tags to pass the visibility check.
 - Source: summaries/2026/11/24/reasons-api-trace_access_tags.md
@@ -59472,6 +60889,10 @@ The traversal recurses over `Justification.antecedents` and never over `Justific
 ### trace-access-tags-has-pg-parity [IN] OBSERVATION
 `reasons/api.py:1160` dispatches `trace_access_tags` to PG, so at least the inspection side of tags is not SQLite-only
 - Source: summaries/2026/12/05/topic-postgres-backend-parity.md
+
+### trace-access-tags-ignores-outlist [IN] OBSERVATION
+The traversal follows only `antecedents` from `rms_justifications`; `outlist` references are never traversed.
+- Source: summaries/2026/12/07/reasons-pg-trace_access_tags.md
 
 ### trace-access-tags-ignores-truth-values [IN] OBSERVATION
 The result includes tags from reachable nodes regardless of their current truth value or justification validity.
@@ -59505,6 +60926,10 @@ When pg_conninfo is truthy, trace_access_tags bypasses the SQLite path and dispa
 If the requested `node_id` is absent from `self.nodes`, it raises `KeyError` with `Node '<id>' not found`.
 - Source: summaries/2026/11/29/reasons-network-trace_access_tags.md
 
+### trace-access-tags-returns-sorted-unique-tags [IN] OBSERVATION
+The returned `access_tags` is a lexicographically sorted list of unique tags from the root and all reachable antecedents.
+- Source: summaries/2026/12/07/reasons-pg-trace_access_tags.md
+
 ### trace-access-tags-returns-unfiltered-ancestor-union [IN] OBSERVATION
 trace_access_tags returns the union of metadata.access_tags along the backward dependency chain, intentionally including tags not present in visible_to.
 - Source: summaries/2026/11/24/reasons-api-trace_access_tags.md
@@ -59528,6 +60953,14 @@ Antecedent IDs not present in `self.nodes` are ignored by `_walk` rather than ra
 ### trace-access-tags-silently-skips-missing-nodes [IN] OBSERVATION
 Dangling or missing node IDs encountered during `trace_access_tags` cause an immediate return with no exception or warning.
 - Source: summaries/2026/12/06/reasons-network-_walk.md
+
+### trace-access-tags-skips-missing-antecedents [IN] OBSERVATION
+If a recursively referenced antecedent row is missing, `_trace_access_tags_recursive` returns silently instead of raising.
+- Source: summaries/2026/12/07/reasons-pg-trace_access_tags.md
+
+### trace-access-tags-traverses-antecedents-only [IN] OBSERVATION
+`trace_access_tags` traverses only `antecedents` from `rms_justifications`; `outlist` references are never followed.
+- Source: summaries/2026/12/07/reasons-pg-trace_access_tags.md
 
 ### trace-access-tags-uses-visited-set-for-cycle-safety [IN] OBSERVATION
 The traversal uses a `visited` set to prevent infinite recursion on cyclic justification graphs and to avoid repeated processing.
@@ -59577,9 +61010,17 @@ The traversal walks every justification for a node without checking truth values
 Nodes listed in `Justification.outlist` are never traversed or returned as assumptions.
 - Source: summaries/2026/11/22/reasons-network-trace_assumptions.md
 
+### trace-assumptions-ignores-visible-to [IN] OBSERVATION
+`visible_to` is accepted but never forwarded to `_trace_assumptions_recursive`, so hidden nodes' premise chains are included in the result.
+- Source: summaries/2026/12/07/reasons-pg-trace_assumptions.md
+
 ### trace-assumptions-is-cache-mutating-read [IN] OBSERVATION
 Although read-only with respect to the DB, the function populates `_network_cache[db_path]` as a side effect of `_with_network`'s `__exit__`.
 - Source: summaries/2026/11/25/reasons-api-trace_assumptions.md
+
+### trace-assumptions-is-read-only [IN] OBSERVATION
+The function performs no `INSERT`/`UPDATE`/`DELETE` and never calls `self.conn.commit()`, so it cannot mutate network state.
+- Source: summaries/2026/12/07/reasons-pg-trace_assumptions.md
 
 ### trace-assumptions-mutates-caller-containers [IN] OBSERVATION
 The function returns `None` and communicates results by mutating the caller-provided `premises` list and `visited` set.
@@ -59604,6 +61045,10 @@ It returns a unique list in depth-first discovery order, not a sorted set, despi
 ### trace-assumptions-returns-dfs-list-not-set [IN] OBSERVATION
 `trace_assumptions` returns a unique `list[str]` in depth-first discovery order rather than a sorted set, despite the docstring saying “set”.
 - Source: summaries/2026/11/22/reasons-network-trace_assumptions.md
+
+### trace-assumptions-returns-dfs-order-deduplicated-premises [IN] OBSERVATION
+The `premises` list is deduplicated and emitted in DFS first-encounter order, not sorted or otherwise normalized.
+- Source: summaries/2026/12/07/reasons-pg-trace_assumptions.md
 
 ### trace-assumptions-returns-flat-premise-list [IN] OBSERVATION
 `Network.trace_assumptions` returns a `list[str]` of premises, not ATMS environments or multiple labels.
@@ -59633,6 +61078,10 @@ It follows every `Justification.antecedents` entry regardless of justification t
 `Network.trace_assumptions` collects premises by DFS over antecedents and does not traverse outlist edges.
 - Source: summaries/2026/11/19/reasons-network.md
 
+### trace-assumptions-treats-missing-nodes-as-premises [IN] OBSERVATION
+A `node_id` absent from `rms_nodes` returns `{"node_id": node_id, "premises": [node_id]}`, indistinguishable from a real premise node.
+- Source: summaries/2026/12/07/reasons-pg-trace_assumptions.md
+
 ### trace-assumptions-uses-dfs [IN] OBSERVATION
 trace_assumptions performs depth-first search (DFS) backward through justification chains to find all premise ancestors, in contrast to the BFS used for forward propagation
 - Source: /home/forge/workspace/entries/2026/04/23/reasons_lib-network.md
@@ -59640,6 +61089,10 @@ trace_assumptions performs depth-first search (DFS) backward through justificati
 ### trace-assumptions-uses-dfs-to-find-premises [IN] OBSERVATION
 `Network.trace_assumptions()` performs a DFS backward through justification chains to collect all premise nodes a conclusion depends on.
 - Source: /home/forge/workspace/entries/2026/04/24/reasons_lib-network.md
+
+### trace-assumptions-uses-shared-visited-set-for-cycle-safety [IN] OBSERVATION
+The `visited` set is allocated once per public call and shared across all recursive branches, preventing re-expansion of nodes reached by multiple paths.
+- Source: summaries/2026/12/07/reasons-pg-trace_assumptions.md
 
 ### trace-assumptions-validates-only-start-node [IN] OBSERVATION
 `trace_assumptions` raises `KeyError` when the requested start `node_id` is missing from `self.nodes`, but silently skips any missing antecedent IDs encountered during traversal.
@@ -59796,10 +61249,6 @@ The system enforces trust boundaries architecturally and information boundaries 
 - Source: supersedes:trust-and-information-boundaries-are-comprehensively-enforced
 - Depends on: information-boundaries-are-controlled-at-internal-levels-and-for-tracked-external-sources
 - Unless: trust-and-information-boundaries-are-comprehensively-enforced
-
-### trustworthiness-is-verifiable-through-observability [IN] DERIVED
-The revision system's complete trustworthiness (verifiable soundness, end-to-end reliability, full auditability) is independently verifiable because the minimality-sustained maintenance loop provides complete observability — every self-correction and maintenance action leaves traceable evidence that can be inspected.
-- Depends on: revision-achieves-complete-trustworthiness, maintenance-loop-is-fully-observable
 
 ### truth-cache-has-no-pending-cycle-sentinel [IN] OBSERVATION
 The observed `truth_cache` evaluation in `reasons/pg.py` has no `IN_PROGRESS` or `PENDING` sentinel, so unresolved cyclic antecedents are treated as `OUT` unless already cached as `IN`.
@@ -60006,6 +61455,10 @@ No current code references `reasons_lib.dataclass` or `reasons_lib.field`; the e
 `tests/test_mind_service.py` sets and deletes `MIND_API_KEY` via `monkeypatch` rather than requiring a real secret.
 - Source: summaries/2026/11/22/topic-mind-service-secret-management.md
 
+### unit-tests-mock-subprocess [IN] OBSERVATION
+All execution tests in `tests/test_llm.py` mock `reasons.llm.subprocess.run`, so no unit test exercises the real Gemini binary.
+- Source: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+
 ### unittest-usage-limited-to-mock [IN] OBSERVATION
 The only `unittest` import in the observations is `from unittest.mock import patch` at `tests/test_ask.py:7`; no `unittest.TestCase` structure is used.
 - Source: summaries/2026/12/06/topic-test-suite-layout.md
@@ -60020,12 +61473,6 @@ Universal, permanent, verifiable system guarantees are backed by a referenceable
 - Source: supersedes:universal-permanent-guarantees-are-permanently-correctness-documented
 - Depends on: verified-correctness-is-documented-for-supported-self-corrections
 - Unless: universal-permanent-guarantees-are-permanently-correctness-documented
-
-### universal-verified-guarantees-are-backend-and-reference-complete-for-supported-operations [IN] DERIVED
-Supported system guarantees and supported verified correctness across both SQLite and PostgreSQL backends hold only when backend coverage and reference-validation gaps are absent for supported operations, without claiming exhaustive coverage for every possible belief.
-- Source: supersedes:universal-verified-guarantees-are-unconditionally-backend-and-reference-complete
-- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations
-- Unless: universal-verified-guarantees-are-unconditionally-backend-and-reference-complete
 
 ### unknown-appears-only-as-transient-payload-marker [IN] OBSERVATION
 The literal `"UNKNOWN"` in `reasons/api.py:3764` and `:3836` is a stub in a `premises_data` request payload with empty `text`/`source`, not a persisted `truth_value`.
@@ -60215,6 +61662,10 @@ The SQLite-only handlers that bypass `_backend_kwargs` each re-implement the sam
 Missing, `None`, or empty `access_tags` returns `True`, even when `visible_to=[]`.
 - Source: summaries/2026/11/23/reasons-api-_is_visible.md
 
+### untagged-nodes-bypass-visibility-filter [IN] OBSERVATION
+In `reasons/api.py:_is_visible`, nodes without `access_tags` hit `if not tags: return True` and are visible under any `visible_to` value, including an unrelated tag.
+- Source: summaries/2026/12/07/topic-visible-to-semantics.md
+
 ### untagged-nodes-omitted-from-result [IN] OBSERVATION
 The returned dict does not include entries for node IDs that have no rows in `node_tags`; callers must use `.get(nid, [])`.
 - Source: summaries/2026/12/05/reasons-api-L54.md
@@ -60291,8 +61742,8 @@ A differing `updated_at` alone does not create a merge conflict; conflicts are d
 `check_stale(upgrade_hashes=True)` promotes a 16-char stored hash to the current 64-char hash only when the stored value is a prefix of it, otherwise the node is still reported as `truncated_hash`.
 - Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
 
-### upgrade-hashes-is-not-schema-upgrade [IN] OBSERVATION
-`reasons/check_stale.py:66` `upgrade_hashes` expands truncated git commit SHAs to full length and is unrelated to package or schema upgrades.
+### upgrade-hashes-expands-shas-and-stores-lines-hashes [IN] OBSERVATION
+check_stale.py upgrade_hashes expands truncated git commit SHAs to full length and also stores a pinned_lines_hash for nodes pinned to lines whose file is unchanged; it is unrelated to package or schema upgrades.
 - Source: summaries/2026/11/22/topic-schema-version-compatibility.md
 
 ### upgrade-hashes-mutates-network-in-place [IN] OBSERVATION
@@ -60590,6 +62041,30 @@ Every antecedent and every unless-node in a proposal must already exist in `node
 `validate_proposals` returns skip reasons as user-facing strings in `(proposal, reason)` tuples, not stable machine-readable codes.
 - Source: summaries/2026/12/01/reasons-derive-validate_proposals.md
 
+### validate-refs-does-not-check-self-reference [IN] OBSERVATION
+Because `_validate_refs` runs before the new node is inserted, a justification that references the node being created will fail validation in `add_node`.
+- Source: summaries/2026/12/07/reasons-pg-_validate_refs.md
+
+### validate-refs-ignores-truth-value [IN] OBSERVATION
+The existence query filters only on `id` and `domain_id`; `OUT`/retracted nodes are considered valid reference targets.
+- Source: summaries/2026/12/07/reasons-pg-_validate_refs.md
+
+### validate-refs-raises-keyerror-not-domain-error [IN] OBSERVATION
+On failure it raises Python's built-in `KeyError` with a comma-joined, sorted list of missing IDs; no custom exception type is defined.
+- Source: summaries/2026/12/07/reasons-pg-_validate_refs.md
+
+### validate-refs-requires-domain-scoped-lookup [IN] OBSERVATION
+The existence check is scoped to `self.domain_id`, so a reference to a node that exists only in another domain is treated as missing.
+- Source: summaries/2026/12/07/reasons-pg-_validate_refs.md
+
+### validation-keyerrors-are-python-level [IN] OBSERVATION
+`retract_node`, `assert_node`, and `add_justification` raise `KeyError` after a successful `SELECT` returns no row, not from a SQL error.
+- Source: summaries/2026/12/07/topic-connection-reuse-after-failure.md
+
+### validation-omitted-from-import-paths [IN] OBSERVATION
+`_validate_refs` is called only by `add_node` and `add_justification`; all `_add_node_raw`-based import paths (`import_json`, `import_beliefs`, `import_agent`, `sync_agent`) skip reference validation entirely.
+- Source: summaries/2026/12/07/reasons-pg-_validate_refs.md
+
 ### verification-exposes-structural-findings [IN] OBSERVATION
 The Merkle verification path builds a `findings` list and `reasons/api.py:2739-2740` filters it by `text_mutation` and `chain_mutation`.
 - Source: summaries/2026/11/22/topic-cycle-detection-contract.md
@@ -60652,47 +62127,11 @@ Verified correctness is durably documented across all backends for supported sel
 - Depends on: verified-correctness-is-documented-for-supported-self-corrections
 - Unless: verified-correctness-across-backends-is-permanently-documented-when-coverage-gaps-out
 
-### verified-correctness-across-backends-is-reference-auditable-for-supported-operations [IN] DERIVED
-Verified production correctness across both SQLite and PostgreSQL backends is reference-auditable under supported system guarantees for supported operations, with deterministic state trajectories and maintenance-loop observability independently verifiable indefinitely for those supported operations.
-- Source: supersedes:verified-correctness-across-backends-is-reference-auditable
-- Depends on: verified-correctness-extends-to-all-backends-for-supported-operations
-- Unless: verified-correctness-across-backends-is-reference-auditable
-
-### verified-correctness-extends-to-all-backends-for-supported-operations [IN] DERIVED
-Verified production correctness for supported belief origins with deterministic state trajectories and maintenance-loop observability is independently verifiable indefinitely for supported operations, and it extends identically across both SQLite and PostgreSQL storage backends with no backend-specific safety gaps.
-- Source: supersedes:verified-correctness-extends-to-all-backends
-- Depends on: verified-correctness-is-indefinitely-observable-for-supported-operations
-- Unless: verified-correctness-extends-to-all-backends
-
-### verified-correctness-has-indefinitely-auditable-equilibria-for-supported-cases [IN] DERIVED
-Verified production correctness for supported belief origins — observable through the maintenance loop and durably documented for supported operations — converges to equilibria that are trajectory-documented and indefinitely auditable for supported invariants/cases, creating a self-reinforcing documentation loop where supported correctness verification and equilibrium auditability share the same durable evidence base.
-- Source: supersedes:verified-correctness-has-indefinitely-auditable-equilibria
-- Depends on: verified-correctness-is-observable-and-documented-for-supported-cases
-- Unless: verified-correctness-has-indefinitely-auditable-equilibria
-
 ### verified-correctness-is-documented-for-supported-self-corrections [IN] DERIVED
 Verified production correctness spanning all belief origins is backed by a referenceable and durable audit trail for supported self-corrections — the system achieves correct state trajectories across all provenance boundaries, and every self-correction under supported operations is durably documented, without claiming exhaustive lifetime coverage or gap-free operation.
 - Source: supersedes:verified-correctness-is-permanently-documented
 - Depends on: verified-production-correctness-spans-supported-origins
 - Unless: verified-correctness-is-permanently-documented
-
-### verified-correctness-is-indefinitely-observable-for-supported-operations [IN] DERIVED
-Verified production correctness for supported belief origins with deterministic state trajectories is independently observable through the fully characterized maintenance loop and indefinitely sustainable through supported minimality's fixed-point self-maintenance for supported operations, ensuring correctness can be verified at any future point for supported cases without temporal degradation of either the correctness or the ability to observe it.
-- Source: supersedes:verified-correctness-is-indefinitely-observable
-- Depends on: fully-characterized-loop-sustains-indefinitely-for-supported-operations
-- Unless: verified-correctness-is-indefinitely-observable
-
-### verified-correctness-is-independently-observable-for-supported-origins [IN] DERIVED
-Production correctness verified across supported belief origins is independently observable through the fully characterized maintenance loop — every supported correctness claim can be audited by inspecting the same deterministic traceable history that the maintenance loop produces, without trusting the system's self-assessment.
-- Source: supersedes:verified-correctness-is-independently-observable
-- Depends on: verified-production-correctness-spans-supported-origins, maintenance-loop-is-fully-observable
-- Unless: verified-correctness-is-independently-observable
-
-### verified-correctness-is-observable-and-documented-for-supported-cases [IN] DERIVED
-Verified production correctness is independently observable for supported belief origins through the fully characterized maintenance loop, and self-corrections under supported operations are durably documented in a referenceable and durable audit trail; supported correctness is externally auditable with durable evidence, without claiming exhaustive lifetime coverage, gap-free documentation, or observability for unsupported origins.
-- Source: supersedes:verified-correctness-is-observable-and-permanently-documented
-- Depends on: verified-correctness-is-independently-observable-for-supported-origins
-- Unless: verified-correctness-is-observable-and-permanently-documented
 
 ### verified-correctness-is-permanently-documented-for-supported-origins [IN] DERIVED
 Verified production correctness spanning supported belief origins is backed by a permanent, comprehensive audit trail — the system achieves correct state trajectories for supported provenance boundaries and permanently documents every self-correction that maintained that correctness, with no temporal degradation of either the guarantees or their documentation.
@@ -60711,12 +62150,6 @@ Verified production correctness extends across supported belief origins: the com
 - Source: supersedes:verified-production-correctness-spans-all-origins
 - Depends on: deterministic-history-extends-to-supported-origins
 - Unless: verified-production-correctness-spans-all-origins
-
-### verified-universal-guarantees-ground-in-auditable-equilibria-for-supported-operations [IN] DERIVED
-Supported universal, permanent, and verifiable system guarantees are grounded in indefinitely auditable correctness equilibria for supported lifecycle operations.
-- Source: supersedes:verified-universal-guarantees-ground-in-auditable-equilibria
-- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations
-- Unless: verified-universal-guarantees-ground-in-auditable-equilibria
 
 ### verify-all-counts-falsy-stored-hashes [IN] OBSERVATION
 `missing_hashes` counts every falsy node `text_hash` and every falsy justification `content_hash` encountered.
@@ -60765,6 +62198,10 @@ The call to `sorted(net.nodes.items())` requires node IDs to be mutually orderab
 ### verify-all-uses-shared-local-cache [IN] OBSERVATION
 A single local `cache` is passed through all justification checks to reuse recomputed Merkle hashes.
 - Source: summaries/2026/11/19/reasons-merkle-verify_all.md
+
+### verify-and-repair-wrap-source-documents-in-code-fences [IN] OBSERVATION
+`format_belief_for_verify` and `format_premise_for_repair` wrap source documents in literal code fences before sending them to the LLM.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
 
 ### verify-belief-missing-target-propagates-but-missing-premise-is-placeholder [IN] OBSERVATION
 A missing target node in `verify_belief` raises `KeyError` from `show_node`, while missing premise nodes during trace are caught and recorded as `UNKNOWN` placeholders.
@@ -60910,6 +62347,10 @@ The implementation requires `Node.dependents` to support set subtraction with an
 `verify_dependents()` reports both `extra` dependents entries with no matching justification and `missing` entries where a justification names an antecedent/outlist member dropped from `dependents`.
 - Source: summaries/2026/12/03/topic-dependents-integrity.md
 
+### verify-dependents-detects-extra-and-missing-entries-without-mutation [IN] OBSERVATION
+`Network.verify_dependents()` is a read-only audit that returns no errors when the reverse index matches justifications and detects both extra and missing dependent entries.
+- Source: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+
 ### verify-dependents-detects-index-drift [IN] OBSERVATION
 verify_dependents() recomputes the dependents reverse index from all justifications and diffs against the live in-memory index to detect structural drift, while _rebuild_dependents() serves as the repair mechanism
 - Source: /home/forge/workspace/entries/2026/05/05/reasons_lib-network.md
@@ -60986,6 +62427,10 @@ With `dry_run=True`, `api.verify_belief` returns `results == {}` without mocking
 `reasons/verify.py` extracts a `{...}` span from `response` using `re.search(r"\{.*\}", response, re.DOTALL)`, so the match may include newlines.
 - Source: summaries/2026/11/26/topic-pytest.md
 
+### verify-format-wraps-source-content-in-literal-fences [IN] OBSERVATION
+`format_belief_for_verify` and `format_premise_for_repair` wrap source documents in literal ``` fences before sending them to the LLM.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
+
 ### verify-justification-mutates-only-supplied-cache [IN] OBSERVATION
 `verify_justification` may populate a supplied cache but does not mutate the node, justification, or network.
 - Source: summaries/2026/11/22/reasons-merkle-verify_justification.md
@@ -61049,6 +62494,10 @@ The "no-raise" guarantee in `reasons/verify.py` applies to file-reading and resp
 ### verify-parser-greedy-brace-regex [IN] OBSERVATION
 `parse_verify_response` extracts JSON using a greedy `r"\{.*\}"` `DOTALL` regex, so extra braces after the JSON object can make parsing fail and return `{}`.
 - Source: summaries/2026/11/19/reasons-verify.md
+
+### verify-parser-locates-json-with-greedy-brace-regex [IN] OBSERVATION
+`parse_verify_response` in `reasons/verify.py` locates the JSON object with `re.search(r"\{.*\}", response, re.DOTALL)` rather than scanning for arrays with `raw_decode`.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
 
 ### verify-parsing-has-no-import-or-ast-symbols [IN] OBSERVATION
 `find_parse_imports_symbol`, `find_extract_imports_symbol`, and `find_get_imports_symbol` all returned 0 definitions, confirming no named import-parsing helper exists.
@@ -61121,6 +62570,10 @@ With `trace=True`, a derived node's `beliefs_checked` contains its premises (e.g
 ### verify-trace-redirects-derived-beliefs-to-premises [IN] OBSERVATION
 When `trace=True` and the target node is derived (has an `sl` field), `api.verify_belief` verifies the premise nodes listed in `sl` rather than the derived node itself, and sets `is_derived=True` in the result
 - Source: summaries/2026/11/01/tests-test_verify.md
+
+### verify-uses-greedy-brace-regex-instead-of-raw-decode [IN] OBSERVATION
+`parse_verify_response` in `reasons/verify.py` locates the JSON object with `re.search(r"\{.*\}", response, re.DOTALL)`.
+- Source: summaries/2026/12/07/topic-code-block-stripping.md
 
 ### verify-uses-regex-for-json-extraction [IN] OBSERVATION
 `reasons/verify.py:parse_verify_response` extracts JSON from LLM responses via `re.search(r"\{.*\}", response, re.DOTALL)` before calling `json.loads`.
@@ -61321,6 +62774,10 @@ In `reasons/pg.py`, gating is conditional on `visible_to is not None` (lines 666
 ### visible-to-flag-exists-on-status-show-explain-trace [IN] OBSERVATION
 Tests in `tests/test_cli.py` (`test_status_visible_to`, `test_show_access_denied`, `test_explain_access_denied`, `test_trace_access_denied`) invoke `--visible-to` and assert filtering/access-denied behavior on `status`, `show`, `explain`, and `trace`.
 - Source: summaries/2026/11/29/topic-visible-to-cli-exposure.md
+
+### visible-to-is-command-scoped-flag [IN] OBSERVATION
+`--visible-to` is registered on selected command parsers rather than as a single global CLI flag, so its availability varies by subcommand.
+- Source: summaries/2026/12/07/topic-cli-visible-to-access-control.md
 
 ### visible-to-is-optional-filter [IN] OBSERVATION
 `_parse_visible_to` returns `None` when `--visible-to` is absent, which the API interprets as "no access restriction"; it never defaults to an empty list.
@@ -61881,6 +63338,18 @@ An installed built wheel exposes `Name: ftl-reasons` and `Version: 0.59.0` from 
 The authentication question for eem-wiki is independent of the build process because the output is static HTML.
 - Source: /home/forge/workspace/entries/2026/07/09/private-wiki-deployment.md
 
+### wiki-fallback-affects-only-page-body [IN] OBSERVATION
+The `build_wiki` fallback changes only page body content; index, page header, back link, and file writes occur regardless of LLM success.
+- Source: summaries/2026/12/07/topic-generated-page-fallback.md
+
+### wiki-filename-collision-suffixes-are-order-dependent [IN] OBSERVATION
+`build_wiki` resolves duplicate slugs with sequential `-2` suffixes based on `groups` iteration order, so reordering groups can change which topic gets which filename.
+- Source: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+
+### wiki-filename-collisions-are-order-dependent [IN] OBSERVATION
+`build_wiki` appends `-2` suffixes to duplicate slugs based on `groups` iteration order rather than hashing the original label.
+- Source: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+
 ### wiki-llm-failure-silent-fallback-to-deterministic [IN] OBSERVATION
 If LLM page generation fails in `build_wiki` (timeout, model error, bad response), the affected topic group silently falls back to the deterministic per-node markdown rendering; no exception propagates to the caller and the page is still produced.
 - Source: summaries/2026/11/01/reasons-build_wiki.md
@@ -61888,6 +63357,10 @@ If LLM page generation fails in `build_wiki` (timeout, model error, bad response
 ### wiki-page-name-fallback-maps-falsy-sanitized-name-to-other [IN] OBSERVATION
 In `reasons/build_wiki.py`, page-name sanitation returns `safe or "other"`, so an empty/falsy sanitized page name becomes `"other"`.
 - Source: summaries/2026/11/29/topic-unicode-label-policy.md
+
+### wiki-result-requires-three-keys [IN] OBSERVATION
+`api.build_wiki`'s return value must contain `output_dir`, `total_nodes`, and `pages`; any omission raises `KeyError` from this handler.
+- Source: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
 
 ### wildcard-export-includes-incidental-public-imports [IN] OBSERVATION
 Because `reasons/__init__.py` imports `dataclass` and `field` publicly, `from reasons import *` exposes them through `reasons_lib` as well.
@@ -62197,6 +63670,14 @@ The worst case for budget starvation is described in `tests/test_derive_budget.p
 A premise appearing in `would_resolve` for a nogood node only means the premise is transitively in that node's assumption set; it does not guarantee retraction will flip the node to `OUT`.
 - Source: summaries/2026/11/22/reasons-network-find_culprits.md
 
+### writable-loads-bypass-cache [IN] OBSERVATION
+`_with_network(db, write=True)` loads a fresh network distinct from the cached read-only object.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
+
+### writable-network-loads-bypass-cached-read-object [IN] OBSERVATION
+A writable `_with_network(db, write=True)` load returns a fresh `Network` object distinct from the cached read-only object.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
+
 ### write-api-exception-prevents-save-and-publish [IN] OBSERVATION
 If the underlying API call raises, neither the DB save nor the change-event publish occurs.
 - Source: summaries/2026/12/01/topic-cross-process-event-transport.md
@@ -62320,6 +63801,10 @@ The writer's output is contractually parseable by the parser, enforced by `test_
 ### write-dedup-plan-returns-output-path-string [IN] OBSERVATION
 On success, `write_dedup_plan` returns `str(Path(output_path))`, not a status dict or file contents.
 - Source: summaries/2026/12/03/reasons-api-write_dedup_plan.md
+
+### write-exception-preserves-cache [IN] OBSERVATION
+If a writable `_with_network` context raises, the previously cached network remains unchanged.
+- Source: summaries/2026/12/07/topic-storage-cache-invalidation.md
 
 ### write-exception-rolls-back-save [IN] OBSERVATION
 If the `with` block raises, `Storage.save` is never called, so the on-disk database is left untouched.
@@ -63479,6 +64964,12 @@ The system's architectural safety is robust end-to-end: structural containment v
 - Unless: dependents-index-is-fragile-denormalization
 - Defeated by: migrated-retraction-architecture-has-no-hidden-fragility-j0 (migrated-retraction)
 
+### architecture-sustains-consistent-lifecycle-for-supported-operations [OUT] DERIVED
+Architectural safety (clean layer boundaries with atomic isolated mutations) sustains consistent lifecycle management across supported operations (conservative staleness detection for IN nodes with both source fields plus propagation lifecycle awareness); supported beliefs are managed consistently for those operations, backed by structural guarantees that lifecycle operations execute atomically and without cross-layer leakage, without claiming exhaustive coverage.
+- Source: supersedes:architecture-sustains-gapless-lifecycle
+- Depends on: lifecycle-management-is-consistent-for-supported-operations, architecture-enforces-structural-and-operational-safety
+- Unless: architecture-sustains-gapless-lifecycle
+
 ### architecture-sustains-gapless-lifecycle [OUT] DERIVED
 Architectural safety (clean layer boundaries with atomic isolated mutations) sustains gapless lifecycle management (staleness detection plus propagation lifecycle awareness) — beliefs are correctly managed at every point in their lifecycle, backed by structural guarantees that lifecycle operations execute atomically and without cross-layer leakage.
 - Depends on: architecture-enforces-structural-and-operational-safety, lifecycle-management-is-gapless
@@ -64389,9 +65880,21 @@ Unlike the `*_changed_since` helpers, `get_file_commit_sha` has no `TimeoutExpir
 `reasons/check_stale.py` matches GitHub blob URLs with an explicit prefix/path-segment regex, not `\b` boundaries.
 - Source: summaries/2026/11/29/topic-markdown-linkify-boundaries.md
 
+### check-stale-implements-mechanical-source-change-detection [OUT] DERIVED
+`check_stale.check_stale` compares stored `source_hash` against `hash_file`’s SHA-256 of the current source.
+- Source: summaries/2026/12/02/topic-source-divergence-verification.md
+- Unless: check-stale-uses-file-and-line-level-hashing
+- Superseded by: check-stale-uses-file-and-line-level-hashing
+
 ### check-stale-imports-network-relatively [OUT] OBSERVATION
 `reasons/check_stale.py:14` imports `Network` using `from .network import Network`.
 - Source: summaries/2026/11/28/topic-module-resolution-from-dumped-ast.md
+
+### check-stale-is-read-only [OUT] DERIVED
+`check_stale` never mutates the network; it returns a list of stale-node dicts and leaves all nodes unchanged — staleness detection is separated from staleness resolution.
+- Source: entries/2026/04/23/reasons_lib-check_stale-check_stale.md
+- Unless: check-stale-mutates-metadata-for-lines-hash
+- Superseded by: check-stale-mutates-metadata-for-lines-hash
 
 ### check-stale-mutates-in-memory-without-saving [OUT] OBSERVATION
 `check_stale` mutates nodes in memory but does not persist those mutations; the caller must save.
@@ -64404,6 +65907,12 @@ Unlike the `*_changed_since` helpers, `get_file_commit_sha` has no `TimeoutExpir
 ### check-stale-parses-porcelain-diff-hunks [OUT] OBSERVATION
 `reasons/check_stale.py:parse_diff_hunks` parses `@@ -... +... @@` headers from `git diff` output.
 - Source: summaries/2026/12/04/topic-gitportable-vs-porcelain.md
+
+### check-stale-produces-tuple [OUT] DERIVED
+`reasons/check_stale.py:check_stale` returns `(stale_results, upgraded_count, sha_bumped_count)` and only examines nodes with `truth_value == "IN"`, `source`, and `source_hash` set.
+- Source: summaries/2026/12/02/topic-audit-implementation-location.md
+- Unless: check-stale-produces-tuple-with-moved-entries
+- Superseded by: check-stale-produces-tuple-with-moved-entries
 
 ### check-stale-report-only [STALE] OBSERVATION
 Duplicate of existing belief `check-stale-is-read-only`.
@@ -64911,6 +66420,12 @@ CLI success messages are written to stdout, while `"Error"`, `"Access denied"`, 
 All CLI tests invoke `main()` through the full argv-parsing pipeline via the `run_cli` harness rather than calling internal APIs, with one exception (`TestPropagateWithChanges` directly mutates storage to create inconsistent state).
 - Source: entries/2026/04/29/tests-test_cli.md
 
+### cli-tests-cover-commands-readme-omits [OUT] DERIVED
+`tests/test_cli.py` exercises `what-if`, `supersede`, `check-integrity`, `backfill-hashes`, `convert-to-premise`, `add-repo`/`repos`, `import-json`, `summarize`, `import-agent`/`sync-agent`/`namespaces`, `deduplicate`, `derive`, `accept`, `lookup`, `trace-access-tags`, the full `propose-*`/`accept-proposal`/`reject-proposal`/`withdraw-proposal`/`propose-nogood`/`propose-update` family, and `--format names-only`, none of which appear in `README.md`.
+- Source: summaries/2026/11/21/topic-readme-code-drift-audit.md
+- Unless: cli-tests-cover-commands-readme-omits-post-343
+- Superseded by: cli-tests-cover-commands-readme-omits-post-343
+
 ### cli-tests-import-command-functions-directly [OUT] OBSERVATION
 Tests import `main` and individual `cmd_*` functions such as `cmd_show`, `cmd_search_sources`, and `cmd_pull` directly from `reasons.cli`, making those function-level symbols part of the tested surface.
 - Source: summaries/2026/12/01/topic-boundary-refactor-design.md
@@ -64969,6 +66484,10 @@ cmd_what_if is read-only and never modifies the database; its output explicitly 
 The guided-recovery closure achieved by recoverable bidirectional revision and defeat reversal operates over truth effects that are topology-complete, robust, and traceable across all transitive dependents.
 - Source type: derived
 - Depends on: recoverable-bidirectional-revision-and-defeat-reversal-close-guided-recovery, truth-change-effects-are-topology-complete-robust-and-traceable
+
+### closed-loop-is-origin-agnostic [OUT] DERIVED
+The minimality-sustained closed maintenance loop operates identically across all belief origins — external beliefs achieve full integration parity within the same forward-computation and backward-revision cycle as internally-derived beliefs, making the maintenance loop source-agnostic.
+- Depends on: minimality-sustains-closed-loop-maintenance, external-beliefs-achieve-integration-parity, minimality-sustains-supported-closed-loop-maintenance
 
 ### closed-loop-preserves-all-invariants [OUT] DERIVED
 The closed revision-and-lifecycle maintenance loop not only sustains belief consistency but preserves all system invariants through architecturally grounded enforcement — the loop is both self-maintaining and invariant-preserving.
@@ -65095,6 +66614,12 @@ The `hash-sources` CLI handler `cmd_hash_sources` delegates to `api.hash_sources
 ### cmd-propose-update-is-the-cli-handler [OUT] OBSERVATION
 `cmd_propose_update` at `reasons/cli.py:2775` is the sole CLI handler for the `propose-update` subcommand, registered in the dispatch dict at `reasons/cli.py:4007`.
 - Source: summaries/2026/11/22/topic-propose-update-cli-entrypoint.md
+
+### cmd-search-delegates-to-api-search [OUT] DERIVED
+`cmd_search` in the CLI is a thin wrapper that forwards `args.query` and `args.show_out` to `api.search`.
+- Source: summaries/2026/11/26/topic-audit-tooling-search-scope.md
+- Unless: cmd-search-adds-out-hidden-tracking
+- Superseded by: cmd-search-adds-out-hidden-tracking
 
 ### cmd-verify-dry-run-returns-before-results [OUT] OBSERVATION
 In dry-run mode, `cmd_verify` prints one line per considered belief and returns before reading `result["results"]` or `result["is_derived"]`.
@@ -65587,6 +67112,12 @@ Every convergence trajectory toward an evaluation-invariant equilibrium — dete
 The system's convergent equilibria are simultaneously trajectory-documented (every path to equilibrium generates deterministic identifiable artifacts with negation-transparent final states) and indefinitely auditable (every invariant in the equilibrium state is independently verifiable without temporal degradation), providing complete operational transparency across both the convergence journey and the resulting stable state.
 - Depends on: equilibria-are-transparent-and-trajectory-documented, total-preservation-is-indefinitely-auditable
 
+### convergent-equilibria-are-documented-and-indefinitely-auditable-for-supported-cases [OUT] DERIVED
+The system's convergent equilibria are simultaneously trajectory-documented (every path to equilibrium generates deterministic identifiable artifacts with negation-transparent final states) and indefinitely auditable for supported invariants (every invariant within supported cases is independently verifiable without temporal degradation), providing operational transparency across both the convergence journey and the resulting stable state for supported cases.
+- Source: supersedes:convergent-equilibria-are-documented-and-indefinitely-auditable
+- Depends on: supported-preservation-is-indefinitely-auditable
+- Unless: convergent-equilibria-are-documented-and-indefinitely-auditable
+
 ### convergent-equilibria-have-complete-propagation-fidelity [OUT] DERIVED
 System convergence to evaluation-invariant equilibria achieves complete propagation fidelity — every truth change cascades to every transitively dependent node including outlist dependents — and topology preservation covers all reference types, provided the dependency tracking assumption holds.
 - Depends on: convergence-produces-evaluation-invariant-equilibria, all-operations-converge-with-topology-and-recovery
@@ -65608,6 +67139,12 @@ The `Justification`, `Node`, and `Nogood` dataclasses are defined in `reasons/__
 Core system guarantees have convergent independent observability paths: verified correctness is independently observable, and self-sustaining invariants are independently verifiable.
 - Source type: derived
 - Depends on: verified-correctness-is-independently-observable, self-sustaining-invariants-are-independently-verifiable
+
+### core-system-guarantees-have-supported-convergent-independent-observability [OUT] DERIVED
+Core system guarantees have convergent independent observability paths for supported operations: verified correctness is independently observable, and supported self-sustaining invariants are independently verifiable.
+- Source: supersedes:core-system-guarantees-have-convergent-independent-observability
+- Depends on: supported-self-sustaining-invariants-are-independently-verifiable
+- Unless: core-system-guarantees-have-convergent-independent-observability
 
 ### corrections-span-all-origins-with-full-auditability [OUT] DERIVED
 Every correction mechanism — intentional dialectical challenge/defend and automated contradiction resolution — is both reliable and fully auditable with traceable history, and this complete correction coverage spans all belief origins (human, LLM, agent) — no belief from any provenance can undergo an untraced or unreliable correction.
@@ -67077,6 +68614,10 @@ Belief quality is enforced by two independent mechanisms that cannot interfere: 
 - Depends on: complete-system-is-self-correcting, review-is-read-only-and-fault-tolerant
 - Superseded by: dual-quality-enforcement-spans-automated-and-explicit-for-supported-cases
 
+### dual-quality-gates-are-complementary-and-non-mutating [OUT] DERIVED
+The system enforces belief quality through dual non-mutating gates targeting complementary validity dimensions: review validates logical soundness of derived beliefs (scoped to justified nodes, dry-run gated auto-retraction), while staleness checking validates source currency of all IN beliefs (conservative CI gate with nonzero exit on drift) — neither gate can corrupt network state.
+- Depends on: review-pipeline-is-scoped-and-mutation-safe, staleness-is-conservative-ci-gate
+
 ### dual-simple-makes-three-llm-calls [OUT] OBSERVATION
 With `simple=True`, `dual=True` performs exactly 3 `invoke_model` calls (TMS synthesis, FTS RAG synthesis, merge), per the docstring at `reasons/ask.py:394–398` and `tests/test_ask.py:792`.
 - Source: summaries/2026/11/24/topic-dual-answer-merge.md
@@ -67356,6 +68897,12 @@ The system handles failures safely across both domains: the TMS core resolves ex
 - Depends on: all-exceptions-are-safely-handled, source-lifecycle-is-fail-safe-and-gapless
 - Superseded by: exception-safety-spans-tms-and-supported-source-lifecycle
 
+### exception-safety-spans-tms-and-supported-source-lifecycle [OUT] DERIVED
+The system handles failures safely across TMS exceptions and supported source-lifecycle operations: the TMS core resolves exceptional conditions (contradictions via backtracking, challenges via deterministic propagation), while the source integrity pipeline handles its failure modes (missing files, changed content, deleted sources) for supported IN nodes with both source fields — no supported exception in either domain is claimed to produce inconsistent or undefined state, without claiming exhaustive source detection or gapless coverage.
+- Source: supersedes:exception-safety-spans-tms-and-source-lifecycle
+- Depends on: source-lifecycle-is-fail-safe-and-supported
+- Unless: exception-safety-spans-tms-and-source-lifecycle
+
 ### exhaustive-knowledge-expansion-within-controlled-boundaries [OUT] DERIVED
 The system achieves exhaustive knowledge expansion — deterministic reversible reasoning combined with complete LLM-driven derivation with guaranteed termination — within multi-level information boundaries that gate authorization, constrain output size, and defensively validate all ingested beliefs, ensuring unbounded knowledge growth never escapes system controls.
 - Depends on: reasoning-and-knowledge-expansion-are-both-exhaustive, information-boundaries-are-controlled-at-all-levels
@@ -67490,6 +69037,11 @@ External beliefs enter the system through defensively-layered pipelines regardle
 - Depends on: derive-pipeline-is-defensive, import-sync-has-dual-reconciliation-modes
 - Defeated by: migrated-retraction-external-belief-ingestion-is-defensively-layered-j0 (migrated-retraction)
 
+### external-belief-lifecycle-is-complete [OUT] DERIVED
+The system manages external beliefs across their full lifecycle: import/sync provides dual reconciliation modes with heterogeneous truth state handling and namespace auto-wiring, while staleness checking detects source drift for CI gating — beliefs are tracked from initial ingestion through ongoing validity monitoring.
+- Depends on: import-provides-complete-reconciliation, staleness-is-conservative-ci-gate
+- Unless: missing-source-file-is-silent
+
 ### external-belief-management-is-complete [OUT] DERIVED
 External beliefs are managed across their entire lifecycle with no gap between any management phase: safely integrated through defensive validation pipelines, lifecycle-managed across dual import/sync reconciliation modes, and actively kept current through staleness detection and derive pipeline refresh — providing complete external belief management from ingestion through retirement.
 - Depends on: external-beliefs-are-safe-and-current, all-external-inputs-safely-integrated
@@ -67613,6 +69165,12 @@ The dually-grounded integrity framework that embeds external beliefs' lifecycle 
 - Depends on: external-lifecycle-embedded-in-dually-grounded-integrity
 - Unless: import-agent-no-exception-handling
 
+### external-lifecycle-is-bounded-and-automatically-maintained [OUT] DERIVED
+External beliefs achieve lifecycle management across dual reconciliation modes with heterogeneous truth handling and automated repeated sync with idempotent cascade preservation; source staleness coverage is bounded to supported IN nodes with both source fields, enabling automated maintenance without claiming exhaustive or gapless coverage.
+- Source: supersedes:external-lifecycle-is-complete-and-automatically-maintained
+- Depends on: automated-sync-provides-bounded-lifecycle-coverage, external-belief-lifecycle-is-complete
+- Unless: external-lifecycle-is-complete-and-automatically-maintained
+
 ### external-lifecycle-is-complete-and-automatically-maintained [OUT] DERIVED
 External beliefs achieve both complete lifecycle management (dual reconciliation modes with heterogeneous truth state handling and staleness detection) and automated ongoing maintenance (idempotent sync with cascade preservation and full source staleness coverage), enabling zero-touch external belief management
 - Depends on: external-belief-lifecycle-is-complete, automated-sync-achieves-full-lifecycle-coverage
@@ -67624,6 +69182,12 @@ External beliefs follow a fully deterministic lifecycle from ingestion through o
 - Depends on: external-surface-is-verified-trust-bounded-and-bidirectionally-controlled, lifecycle-is-deterministic-grounded-and-structurally-sound
 - Superseded by: external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations
 
+### external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations [OUT] DERIVED
+External beliefs follow a deterministic lifecycle for supported operations from ingestion through ongoing maintenance, enclosed within verified trust boundaries at every external phase: structural verification with trust-bounded bidirectional flow control at the perimeter, and architecturally-grounded lifecycle management governing internal state trajectories for supported operations without claiming exhaustive lifecycle coverage.
+- Source: supersedes:external-lifecycle-is-deterministic-and-trust-bounded
+- Depends on: lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations
+- Unless: external-lifecycle-is-deterministic-and-trust-bounded
+
 ### external-lifecycle-is-source-integrity-grounded [OUT] DERIVED
 External beliefs' rich governance lifecycle is fully grounded in source integrity (determinism + exception safety) — the same fail-safe source pipeline that ensures internal lifecycle completeness also underpins external belief management with deterministic, recoverable state transitions
 - Source type: derived
@@ -67634,6 +69198,12 @@ External beliefs' rich governance lifecycle is fully grounded in source integrit
 External beliefs achieve complete automated lifecycle management within a metadata-enabled source-grounded governance framework — creation, reconciliation, staleness detection, and ongoing maintenance all operate under rich governance extending beyond binary truth values to structured lifecycle state.
 - Depends on: external-lifecycle-is-complete-and-automatically-maintained, lifecycle-governance-is-metadata-enabled-and-source-grounded
 - Superseded by: external-lifecycle-operates-within-rich-governance-for-supported-operations
+
+### external-lifecycle-operates-within-rich-governance-for-supported-operations [OUT] DERIVED
+External beliefs achieve bounded automated lifecycle management within a metadata-enabled, source-grounded governance framework: dual reconciliation modes, heterogeneous truth handling, repeated idempotent sync with cascade preservation, and staleness detection for supported IN nodes with both source fields, without claiming complete, exhaustive, or gapless lifecycle coverage.
+- Source: supersedes:external-lifecycle-operates-within-rich-governance
+- Depends on: external-lifecycle-is-bounded-and-automatically-maintained
+- Unless: external-lifecycle-operates-within-rich-governance
 
 ### external-lifecycle-receives-quality-complete-self-correction [OUT] DERIVED
 External beliefs follow deterministic trust-bounded lifecycles AND receive self-correction that is complete across all quality dimensions — grounded in source integrity, documented with referenceable artifacts, convergent on accurate topology, and evolution-tolerant — ensuring external beliefs are not merely contained but actively maintained at the same quality standard as internal beliefs.
@@ -67718,6 +69288,12 @@ On success, `fetch_export` returns the full response body decoded as UTF-8 and p
 ### file-changed-since-is-a-fast-path [OUT] OBSERVATION
 The function is only a shortcut; callers must fall back to content hashing whenever it returns `True`.
 - Source: summaries/2026/11/26/reasons-check_stale-file_changed_since.md
+
+### file-lines-changed-since-diffs-sha-against-worktree [OUT] DERIVED
+`file_lines_changed_since` runs `git diff -U0 <since_sha> -- <file>` against the working tree, so it captures both committed changes after `since_sha` and uncommitted edits.
+- Source: summaries/2026/11/22/reasons-check_stale-file_lines_changed_since.md
+- Unless: file-lines-changed-since-delegates-to-git-locate
+- Superseded by: file-lines-changed-since-delegates-to-git-locate
 
 ### filter-by-topic-or-semantics [OUT] OBSERVATION
 _filter_by_topic applies OR semantics across space-separated keywords, matched case-insensitively against both node ID and text — any single keyword match includes the node
@@ -67961,6 +69537,12 @@ Fully characterized correction-convergent knowledge equilibria require both reso
 The fully characterized self-maintaining loop — origin-agnostic, fully observable, and minimality-sustained — can operate without temporal bound because its self-correction is resource-sustainable within a deterministic, structurally sound lifecycle; characterization completeness combined with resource sustainability yields indefinite operability.
 - Depends on: system-is-fully-characterized-self-maintaining-loop, self-correction-sustains-lifecycle-indefinitely
 - Superseded by: fully-characterized-loop-sustains-indefinitely-for-supported-operations
+
+### fully-characterized-loop-sustains-indefinitely-for-supported-operations [OUT] DERIVED
+The fully characterized, origin-agnostic, observable, and minimality-sustained self-maintaining loop can operate without temporal bound for supported operations because self-correction is resource-sustainable within a deterministic, structurally sound supported lifecycle; exhaustive coverage for every possible belief is not claimed.
+- Source: supersedes:fully-characterized-loop-sustains-indefinitely
+- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
+- Unless: fully-characterized-loop-sustains-indefinitely
 
 ### gate-proposals-subject-to-min-antecedent-rule [OUT] OBSERVATION
 Because the check does not branch on `p["kind"]`, GATE proposals with a single antecedent are also rejected when routed through `validate_proposals`, even though the prompt only describes the rule for "conclusions."
@@ -68220,6 +69802,18 @@ Both definition and usage searches for `grep_nogood_export_strings` report zero 
 ### growth-converges-with-topology-and-assurance [OUT] DERIVED
 Knowledge growth simultaneously preserves universal multidimensional assurance and converges deterministically with topology preservation and guided recovery — the expanding knowledge base reaches stable states where all structural relationships are maintained and all safety guarantees hold, regardless of the modification path taken.
 - Depends on: growth-preserves-universal-assurance, all-operations-converge-with-topology-and-recovery
+
+### growth-converges-with-topology-and-supported-assurance [OUT] DERIVED
+Knowledge growth preserves supported multidimensional assurance and universal operational safety, and converges deterministically with topology preservation and guided recovery — the expanding knowledge base reaches stable states where structural relationships are maintained and safety guarantees hold universally, while assurance is guaranteed within supported operations without claiming exhaustive coverage.
+- Source: supersedes:growth-converges-with-topology-and-assurance
+- Depends on: growth-preserves-supported-assurance-and-universal-operational-safety
+- Unless: growth-converges-with-topology-and-assurance
+
+### growth-preserves-supported-assurance-and-universal-operational-safety [OUT] DERIVED
+The system grows its knowledge base exhaustively within hardened boundaries — through deterministic reasoning and LLM-driven derivation with guaranteed termination — while maintaining supported multidimensional assurance spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion; operational safety remains universal across layers, backends, and adverse conditions, and growth does not compromise assurance within supported operations, without claiming gapless or exhaustive assurance coverage.
+- Source: supersedes:growth-preserves-universal-assurance
+- Depends on: system-assurance-is-supported-multidimensional-and-universally-operationally-safe
+- Unless: growth-preserves-universal-assurance
 
 ### growth-preserves-universal-assurance [OUT] DERIVED
 The system grows its knowledge base exhaustively — through deterministic reasoning and LLM-driven derivation with guaranteed termination — while simultaneously maintaining universal multidimensional operational assurance spanning temporal self-correction, end-to-end reliability, and information flow control; growth never compromises any assurance dimension.
@@ -68986,6 +70580,12 @@ The system's indefinitely sustainable self-correction produces a fully auditable
 - Depends on: self-correction-sustains-lifecycle-indefinitely, self-maintenance-is-fully-auditable
 - Superseded by: indefinite-self-correction-is-fully-auditable-for-supported-operations
 
+### indefinite-self-correction-is-fully-auditable-for-supported-operations [OUT] DERIVED
+The system's indefinitely sustainable self-correction for supported lifecycle operations produces a fully auditable history without temporal degradation: every self-correction, maintenance action, and belief revision within supported operations is traceable through nogoods, retraction records, and staleness metadata, conditional on propagation soundness; exhaustive coverage beyond supported operations is not claimed.
+- Source: supersedes:indefinite-self-correction-is-fully-auditable
+- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
+- Unless: indefinite-self-correction-is-fully-auditable
+
 ### information-boundaries-are-controlled-at-all-levels [OUT] DERIVED
 The system controls information flow at every boundary: internally through access-tag authorization gating and token-budget constraints on output, and externally through bidirectional bounds on LLM input/output quality and defensive belief ingestion pipelines
 - Depends on: information-flow-is-authorization-and-budget-controlled, external-surface-is-fully-controlled
@@ -69087,6 +70687,11 @@ Line 82 renames MCP's camelCase `inputSchema` to the snake_case `input_schema` k
 Input validation is enforced at every system boundary through complementary mechanisms: typed exceptions (ValueError for duplicates, PermissionError for access violations) enforce API-level preconditions at the call boundary, while defense-in-depth reference validation (import normalization dropping unknown refs, nogood filtering skipping invalid nodes, hallucinated ID rejection) catches invalid node references at every data-acceptance boundary.
 - Depends on: api-enforces-typed-preconditions, reference-validation-is-defense-in-depth
 
+### inspection-to-repair-enforces-read-mutate-separation [OUT] DERIVED
+The self-correction pipeline enforces strict phase separation: all diagnostic phases (review, check-stale) are purely read-only with zero mutation, and the sole mutation phase (repair) preserves existing outlist governance, ensuring no pipeline stage can silently corrupt network state or bypass established controls.
+- Source type: derived
+- Depends on: review-justifications-is-read-only-diagnosis, check-stale-is-read-only, repair-preserves-outlist-on-added-justification
+
 ### integrity-and-scalability-are-complementary [OUT] DERIVED
 The system achieves comprehensive integrity (unified across all internal mutations and external belief ingestion) and sound multi-agent scalability (isolated namespaces, minimal primitives, deterministic propagation) simultaneously — these properties reinforce rather than trade off against each other because both derive from the same uniform evaluation rules.
 - Depends on: internal-and-external-integrity-are-unified, system-is-minimal-sound-and-scalable
@@ -69140,6 +70745,12 @@ System invariants are comprehensively preserved through two complementary mechan
 Comprehensive invariant preservation — spanning revision loops, lifecycle management, and architectural grounding — is itself sustained by minimality's fixed-point property: the minimal primitives that preserve invariants are themselves invariants of the system, closing a meta-level consistency loop.
 - Depends on: invariant-preservation-is-comprehensive, minimality-is-self-sustaining
 - Superseded by: supported-invariant-preservation-is-self-sustaining-via-supported-minimality
+
+### invariant-preservation-is-supported-and-self-sustaining [OUT] DERIVED
+Invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.
+- Source: supersedes:invariant-preservation-is-total-and-self-sustaining
+- Depends on: supported-invariant-preservation-encompasses-supported-external-beliefs
+- Unless: invariant-preservation-is-total-and-self-sustaining
 
 ### invariant-preservation-is-total [OUT] DERIVED
 Invariant preservation is both comprehensive in scope (spanning revision loops, lifecycle management, and structural/dynamic enforcement) and grounded across all independent dimensions (origin, time, and structure), achieving total invariant coverage with no gaps in either what is preserved or where preservation holds.
@@ -69367,6 +70978,12 @@ Knowledge revision converges to equilibria that are simultaneously self-sustaini
 Knowledge growth converges to negation-transparent equilibria with complete propagation fidelity where all system invariants are simultaneously total in scope and self-sustaining through minimality — the system can grow its knowledge base indefinitely while every invariant remains actively maintained.
 - Depends on: knowledge-growth-reaches-transparent-equilibria, invariant-preservation-is-total-and-self-sustaining
 
+### knowledge-equilibria-are-invariant-preserving-and-self-sustaining-for-supported-beliefs [OUT] DERIVED
+Knowledge growth converges to negation-transparent equilibria with complete propagation fidelity where invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; the system can grow its knowledge base indefinitely while supported invariants remain actively maintained, without claiming total no-escape coverage for every possible belief.
+- Source: supersedes:knowledge-equilibria-are-invariant-preserving-and-self-sustaining
+- Depends on: invariant-preservation-is-supported-and-self-sustaining
+- Unless: knowledge-equilibria-are-invariant-preserving-and-self-sustaining
+
 ### knowledge-equilibria-are-universally-guaranteed-permanent-and-verifiable [OUT] DERIVED
 Fully characterized knowledge equilibria are backed by universal, permanent, and verifiable system guarantees.
 - Source type: derived
@@ -69387,6 +71004,12 @@ Fully characterized knowledge equilibria are maintained within universal, perman
 The system's knowledge base growth achieves three simultaneous guarantees: deterministic convergence with topology preservation (every modification reaches a stable state), universal multidimensional assurance (temporal, reliability, and control dimensions all covered), and indefinite self-correction (resource-sustainable correction sustains the growth lifecycle without temporal bound) — enabling autonomous long-running operation.
 - Depends on: growth-converges-with-topology-and-assurance, sustainable-growth-is-indefinitely-self-correcting
 
+### knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting-for-supported-operations [OUT] DERIVED
+The system's knowledge base growth achieves deterministic convergence with topology preservation, universal multidimensional assurance, and sustainable self-correction for supported lifecycle operations, enabling autonomous long-running operation within supported operations without claiming exhaustive indefinite correction outside them.
+- Source: supersedes:knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting
+- Depends on: sustainable-growth-is-indefinitely-self-correcting-for-supported-operations
+- Unless: knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting
+
 ### knowledge-growth-is-exhaustive-and-information-governed [OUT] DERIVED
 Exhaustive knowledge expansion — deterministic reversible reasoning combined with complete LLM-driven derivation with guaranteed termination within hardened integration boundaries — operates under comprehensive bidirectional information governance: inbound data passes through production-hardened LLM integration with process isolation and fail-soft semantics, while outbound information is constrained by access-tag authorization and token-budget limits.
 - Depends on: knowledge-expansion-is-exhaustive-within-hardened-boundaries, information-flow-is-controlled-in-both-directions
@@ -69396,9 +71019,21 @@ Exhaustive knowledge expansion — deterministic reversible reasoning combined w
 The system's knowledge growth converges to equilibria that are simultaneously negation-transparent (the final stable state is uniquely determined by evaluation order-invariant rules over negative semantics) and propagation-complete (every truth change cascades to every transitively dependent node), with indefinite self-correction ensuring these equilibrium properties are maintained across unbounded operational time
 - Depends on: knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting, equilibria-are-negation-transparent-with-complete-fidelity
 
+### knowledge-growth-reaches-transparent-equilibria-for-supported-operations [OUT] DERIVED
+The system's knowledge growth converges to equilibria that are simultaneously negation-transparent and propagation-complete, with sustainable self-correction for supported lifecycle operations ensuring these equilibrium properties are maintained across unbounded operational time within supported operations, without claiming exhaustive indefinite correction outside them.
+- Source: supersedes:knowledge-growth-reaches-transparent-equilibria
+- Depends on: knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting-for-supported-operations
+- Unless: knowledge-growth-reaches-transparent-equilibria
+
 ### knowledge-revision-converges-to-self-sustaining-equilibria [OUT] DERIVED
 Knowledge revision — evaluation-invariant, auditable across all origins, and indefinitely self-correcting — converges to equilibria that are simultaneously invariant-preserving and self-sustaining through minimality's fixed-point property, forming a closed loop where revision quality and equilibrium stability mutually reinforce.
 - Depends on: knowledge-revision-is-invariant-and-indefinitely-self-correcting, knowledge-equilibria-are-invariant-preserving-and-self-sustaining
+
+### knowledge-revision-converges-to-self-sustaining-equilibria-for-supported-beliefs [OUT] DERIVED
+Knowledge revision — evaluation-invariant and indefinitely self-correcting — converges for supported beliefs to equilibria that are invariant-preserving, with supported external beliefs self-sustaining through minimality's fixed-point property, forming a closed loop where revision quality and supported equilibrium stability mutually reinforce.
+- Source: supersedes:knowledge-revision-converges-to-self-sustaining-equilibria
+- Depends on: knowledge-equilibria-are-invariant-preserving-and-self-sustaining-for-supported-beliefs
+- Unless: knowledge-revision-converges-to-self-sustaining-equilibria
 
 ### knowledge-revision-is-invariant-and-indefinitely-self-correcting [OUT] DERIVED
 The system's knowledge revision achieves two independent perpetuity guarantees: evaluation invariance (revision governs richer state than truth values while preserving identical evaluation semantics regardless of revision path) across all belief origins, and indefinite self-correction through sustainable growth mechanisms that never exhaust system resources
@@ -69456,21 +71091,41 @@ The Langfuse optional dependency is specified as `langfuse>=2.0` with no upper b
 Imported `nogood-005`/`nogood-010` do not prevent a later `add_nogood(["a", "b"])` from returning `nogood-a-b` (`tests/test_nogood_id.py:81-98`, `103-124`).
 - Source: summaries/2026/12/01/topic-next-nogood-id-derivation.md
 
+### lifecycle-awareness-spans-checking-and-propagation [OUT] DERIVED
+Both read-only inspection and mutation-driven propagation respect node lifecycle consistently: staleness checking skips OUT nodes and never mutates state, while propagation skips retracted nodes and preserves trigger identity — lifecycle state is honored across the system regardless of whether the operation is read or write.
+- Depends on: staleness-is-conservative-ci-gate, propagation-respects-node-lifecycle
+
 ### lifecycle-governance-achieves-gap-free-source-coverage [OUT] DERIVED
 Metadata-enabled lifecycle governance with deterministic source integrity and exception-safe recoverability achieves truly gap-free source coverage — every source file is verified, every lifecycle decision is grounded in verifiable source state, and no silent source gap undermines governance decisions about staleness or retraction.
 - Depends on: lifecycle-governance-has-deterministic-source-integrity, lifecycle-governance-is-exception-safe-and-source-grounded
 - Unless: missing-source-file-is-silent, lifecycle-governance-achieves-gap-free-source-coverage-v2
 - Superseded by: lifecycle-governance-achieves-gap-free-source-coverage-v2
 
+### lifecycle-governance-has-deterministic-source-integrity [OUT] DERIVED
+Metadata-enabled lifecycle governance is backed by deterministic, architecturally-grounded source integrity — lifecycle decisions about staleness and belief currency rest on collision-resistant SHA-256 hashing within clean three-layer boundaries, ensuring that the source-grounding of lifecycle governance is itself structurally sound and deterministic.
+- Depends on: lifecycle-governance-is-metadata-enabled-and-source-grounded, source-integrity-is-deterministic-and-architecturally-grounded, lifecycle-governance-is-metadata-enabled-and-supported-source-grounded
+
 ### lifecycle-governance-is-exception-safe-and-source-grounded [OUT] DERIVED
 Metadata-enabled source-grounded lifecycle governance is backed by exception-safe recoverable revision mechanics — lifecycle decisions about staleness and source integrity are protected by the same exception handling that safeguards contradiction resolution and dialectical transformation.
 - Depends on: lifecycle-governance-is-metadata-enabled-and-source-grounded, revision-is-exception-safe-and-recoverable
 - Superseded by: lifecycle-governance-is-exception-safe-and-supported-source-grounded
 
+### lifecycle-governance-is-exception-safe-and-supported-source-grounded [OUT] DERIVED
+Metadata-enabled supported-source-grounded lifecycle governance is backed by exception-safe recoverable revision mechanics — lifecycle decisions about staleness and source integrity for supported IN nodes with both source fields are protected by the same exception handling that safeguards contradiction resolution and dialectical transformation.
+- Source: supersedes:lifecycle-governance-is-exception-safe-and-source-grounded
+- Depends on: lifecycle-governance-is-metadata-enabled-and-supported-source-grounded
+- Unless: lifecycle-governance-is-exception-safe-and-source-grounded
+
 ### lifecycle-governance-is-metadata-enabled-and-source-grounded [OUT] DERIVED
 Rich lifecycle governance — extending beyond binary IN/OUT truth through extensible metadata carrying retraction flags, stale reasons, access tags, and challenges — is concretely grounded in fail-safe source integrity: the source pipeline (convention-based resolution, collision-resistant SHA-256 hashing, comprehensive staleness detection) populates and verifies the metadata state that enables lifecycle governance, closing the loop between abstract lifecycle management and concrete source verification.
 - Depends on: metadata-enables-lifecycle-governance-beyond-binary-truth, source-lifecycle-is-fail-safe-and-gapless
 - Superseded by: lifecycle-governance-is-metadata-enabled-and-supported-source-grounded
+
+### lifecycle-governance-is-metadata-enabled-and-supported-source-grounded [OUT] DERIVED
+Rich lifecycle governance — extending beyond binary IN/OUT truth through extensible metadata carrying retraction flags, stale reasons, access tags, and challenges — is concretely grounded in fail-safe source integrity for supported cases: the source pipeline (convention-based resolution, collision-resistant SHA-256 hashing, CI-ready drift detection) populates and verifies metadata state for supported IN nodes with both source fields, grounding lifecycle governance in source verification without claiming exhaustive detection or gapless coverage.
+- Source: supersedes:lifecycle-governance-is-metadata-enabled-and-source-grounded
+- Depends on: source-lifecycle-is-fail-safe-and-supported, metadata-enables-lifecycle-governance-beyond-binary-truth
+- Unless: lifecycle-governance-is-metadata-enabled-and-source-grounded
 
 ### lifecycle-governed-defeat-reversals-operate-within-closed-guided-recovery [OUT] DERIVED
 Lifecycle-governed defeat reversals operate within the closed guided-recovery result over topology-complete truth effects.
@@ -69503,6 +71158,18 @@ Gapless lifecycle management is triply reinforced: deterministic reasoning ensur
 - Depends on: lifecycle-is-deterministic-and-architecturally-grounded, lifecycle-operates-on-unfragile-architecture
 - Superseded by: lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations
 
+### lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations [OUT] DERIVED
+Lifecycle management consistent across supported operations is triply reinforced: deterministic reasoning ensures predictable state trajectories for premise sets, architectural grounding provides structural enforcement via clean layer boundaries, and the underlying architecture is verified free of hidden fragilities for supported operations, reducing behavioral unpredictability and structural failure modes for supported lifecycle operations without claiming exhaustive coverage.
+- Source: supersedes:lifecycle-is-deterministic-grounded-and-structurally-sound
+- Depends on: lifecycle-operates-on-unfragile-architecture-for-supported-operations
+- Unless: lifecycle-is-deterministic-grounded-and-structurally-sound
+
+### lifecycle-management-is-consistent-for-supported-operations [OUT] DERIVED
+The system manages belief lifecycle consistently across supported operations: staleness checking conservatively checks IN nodes with both source fields, propagation respects node lifecycle states, and read and write paths enforce lifecycle semantics for those operations—without claiming exhaustive detection or coverage of every possible lifecycle gap.
+- Source: supersedes:lifecycle-management-is-gapless
+- Depends on: staleness-gate-catches-all-drift-v2, lifecycle-awareness-spans-checking-and-propagation
+- Unless: lifecycle-management-is-gapless
+
 ### lifecycle-management-is-gapless [OUT] DERIVED
 The system manages belief lifecycle without gaps across all operation types: staleness checking detects all forms of source drift, propagation respects node lifecycle states, and both read and write paths enforce consistent lifecycle semantics — no operation ignores or corrupts lifecycle state.
 - Depends on: staleness-gate-catches-all-drift, lifecycle-awareness-spans-checking-and-propagation
@@ -69513,6 +71180,12 @@ The system manages belief lifecycle without gaps across all operation types: sta
 Gapless lifecycle management — spanning staleness detection, propagation lifecycle awareness, and import reconciliation — operates on an architecture verified to have no hidden fragility points, ensuring lifecycle operations cannot be undermined by latent structural weaknesses in the central dependency or layer boundaries.
 - Depends on: architecture-has-no-hidden-fragility, lifecycle-management-is-gapless
 - Superseded by: lifecycle-operates-on-unfragile-architecture-for-supported-operations
+
+### lifecycle-operates-on-unfragile-architecture-for-supported-operations [OUT] DERIVED
+Lifecycle management consistent across supported operations — including conservative staleness detection for IN nodes with both source fields, propagation lifecycle awareness, and consistent read/write lifecycle semantics for those operations — operates on an architecture verified to have no hidden fragility points, ensuring supported lifecycle operations cannot be undermined by latent structural weaknesses in the central dependency or layer boundaries.
+- Source: supersedes:lifecycle-operates-on-unfragile-architecture
+- Depends on: lifecycle-management-is-consistent-for-supported-operations
+- Unless: lifecycle-operates-on-unfragile-architecture
 
 ### linked-apply-requires-not-dry-run [OUT] OBSERVATION
 The linked side effect is gated by `if not dry_run and status == "linked":` at `reasons/repair.py:437`.
@@ -69577,6 +71250,12 @@ Unlike `get_stats`, `list_nogoods` uses `_with_network` (full load, cached) and 
 ### list-tools-returns-name-description-input-schema-dicts [OUT] OBSERVATION
 The entries returned by `list_tools()` are consumed as dicts with keys `name`, `description`, and `input_schema` (`reasons/mcp_client.py:78-85`, `tests/test_ask_mcp.py:56-73`).
 - Source: summaries/2026/11/24/topic-mcp-bridge-interface.md
+
+### listing-search-export-compact-filter-silently [OUT] DERIVED
+`list_nodes`, `lookup`, `search`, `get_status`, `export_network`, `export_markdown`, and `compact` exclude invisible data without raising.
+- Source: summaries/2026/11/19/tests-test_access_tags.md
+- Unless: search-lookup-hint-hidden-out-on-stderr
+- Superseded by: search-lookup-hint-hidden-out-on-stderr
 
 ### literal-braces-in-prompt-template-require-doubling [OUT] OBSERVATION
 Because prompts are rendered with `str.format`, literal braces in custom templates must be doubled as `{{` and `}}`.
@@ -69775,6 +71454,12 @@ Local non-agent beliefs receive `max(5, max_beliefs - count)` slots when a local
 `TestBudgetFloor` asserts the local belief budget never drops below 5 when agents exceed the budget.
 - Source: summaries/2026/11/19/tests-test_derive_budget.md
 
+### lookup-match-preserves-blocks-order [OUT] DERIVED
+Results appear in the pre-built `blocks` order (lexicographic by node ID), since the comprehension preserves iteration order.
+- Source: summaries/2026/12/03/reasons-api-_match.md
+- Unless: lookup-id-matches-ranked-first
+- Superseded by: lookup-id-matches-ranked-first
+
 ### main-prewarms-db-cache [OUT] OBSERVATION
 `main` assigns `_db = _find_db()` before starting the MCP server, bypassing lazy initialization during normal server startup.
 - Source: summaries/2026/11/21/reasons-mcp_server-_get_db.md
@@ -69786,6 +71471,12 @@ Local non-agent beliefs receive `max(5, max_beliefs - count)` slots when a local
 ### main-resolves-db-before-run [OUT] OBSERVATION
 `main` assigns `_db = _find_db()` before calling `mcp.run()`, so all tool calls use the same resolved path without re-running discovery.
 - Source: summaries/2026/11/19/reasons-mcp_server-main.md
+
+### maintenance-loop-is-fully-observable [OUT] DERIVED
+The minimality-sustained closed maintenance loop has complete observability: every self-correction leaves traceable history (nogoods, retraction records, staleness reports), enabling full audit of how the system maintains itself over time.
+- Depends on: minimality-sustains-closed-loop-maintenance, self-correction-has-complete-traceable-history, minimality-sustains-supported-closed-loop-maintenance
+- Unless: propagate-assumes-dependents-exist
+- Superseded by: maintenance-loop-is-supported-observable
 
 ### maintenance-loop-is-supported-observable [OUT] DERIVED
 The supported minimality-sustained closed maintenance loop has supported observability: self-corrections for supported beliefs leave traceable history (nogoods, retraction records, staleness reports), enabling audit of how the system maintains supported operations over time, without claiming exhaustive lifetime coverage.
@@ -70081,6 +71772,10 @@ Internal references to merkle functionality use `reasons.merkle` or relative `.m
 `reasons/merkle.py` exports text/content hash computation, node and justification verification, full-network verification, and hash backfill functions.
 - Source: summaries/2026/11/22/topic-reasons-lib-drift-audit.md
 
+### metadata-enables-lifecycle-governance-beyond-binary-truth [OUT] DERIVED
+Node metadata enables lifecycle governance capabilities that transcend the binary IN/OUT truth model: extensible metadata provides structured lifecycle state (retraction flags, stale reasons, access tags, supersession markers) that actively governs both read and write paths, while staleness information is preserved and surfaced in compact output despite having no dedicated truth state in the TMS data model.
+- Depends on: metadata-provides-extensible-lifecycle-governance, staleness-is-surfaced-despite-binary-truth-model
+
 ### metadata-generator-degrades-to-unknown [OUT] OBSERVATION
 `_get_generator()` wraps `importlib.metadata.version("ftl-reasons")` in a `try/except Exception`; any failure (including `PackageNotFoundError`) results in `"ftl-reasons/unknown"` rather than raising, ensuring metadata stamping never blocks an export.
 - Source: summaries/2026/11/01/reasons-metadata.md
@@ -70104,6 +71799,10 @@ Bidirectional belief modifications—contradiction resolution and defeat reversa
 - Depends on: bidirectional-modification-within-supported-deterministic-lifecycle, metadata-governance-has-topology-complete-propagation
 - Unless: metadata-governed-modifications-are-bidirectional-and-topology-complete
 
+### metadata-governs-lifecycle-across-read-and-write-paths [OUT] DERIVED
+Node lifecycle state carried in metadata actively governs both mutation behavior (retracted nodes skipped during truth propagation, sticky retraction surviving recompute) and inspection behavior (staleness checking skips OUT nodes, compact surfaces stale reasons) — a single metadata mechanism controls the system's complete operational surface.
+- Depends on: metadata-actively-governs-truth-propagation, lifecycle-awareness-spans-checking-and-propagation
+
 ### metadata-module-has-no-editable-branch [OUT] OBSERVATION
 The codebase has no editable/dist-info/egg-info/`__version__` branch; only `importlib.metadata.version` calls exist in `reasons/metadata.py` and `reasons/cli.py`.
 - Source: summaries/2026/12/04/topic-importlib-metadata-editable-installs.md
@@ -70111,6 +71810,10 @@ The codebase has no editable/dist-info/egg-info/`__version__` branch; only `impo
 ### metadata-none-causes-attributeerror-in-pin-sources [OUT] OBSERVATION
 If `node.metadata` is `None`, the unguarded `.get` in `pin_sources` raises `AttributeError` before pinning completes.
 - Source: summaries/2026/12/01/topic-network-metadata-nullability.md
+
+### metadata-provides-extensible-lifecycle-governance [OUT] DERIVED
+Node metadata is simultaneously the universal extension mechanism for network state (carrying all structured lifecycle properties with consistent audit tracking) and the active governor of truth propagation behavior across both read and write paths — retracted and stale nodes are skipped in propagation and staleness checking respectively, driven by the same metadata fields.
+- Depends on: network-state-is-extensible-and-consistently-tracked, metadata-governs-lifecycle-across-read-and-write-paths
 
 ### metadata-retracted-flag-is-written-in-import-agent [OUT] OBSERVATION
 Most direct writes to `node.metadata["_retracted"]` are in `reasons/import_agent.py` at lines 311, 412, 467, 478, and 498.
@@ -70428,6 +72131,18 @@ Minimality’s self-sustaining maintenance loop, fully auditable self-maintenanc
 - Depends on: minimality-is-self-sustaining, self-maintenance-is-fully-auditable, guided-recovery-closure-is-bidirectionally-traceable
 - Superseded by: minimality-generates-supported-correction-auditable-bidirectionally-traceable-recovery
 
+### minimality-generates-supported-auditable-bidirectionally-traceable-recovery [OUT] DERIVED
+Minimality’s supported self-sustaining maintenance loop, fully auditable self-maintenance, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior in supported cases.
+- Source: supersedes:minimality-generates-auditable-bidirectionally-traceable-recovery
+- Depends on: minimality-is-supported-self-sustaining
+- Unless: minimality-generates-auditable-bidirectionally-traceable-recovery
+
+### minimality-generates-supported-correction-auditable-bidirectionally-traceable-recovery [OUT] DERIVED
+Minimality’s self-sustaining maintenance loop, fully auditable self-maintenance for supported corrections, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior for supported corrections.
+- Source: supersedes:minimality-generates-auditable-bidirectionally-traceable-recovery
+- Depends on: minimality-is-supported-self-sustaining
+- Unless: minimality-generates-auditable-bidirectionally-traceable-recovery
+
 ### minimality-generates-universal-revision-safety [STALE] DERIVED
 Universal revision safety is a consequence of minimality: the system has no revision blind spots because both uniform edge-case handling and comprehensive lifecycle coverage emerge from the same minimal primitives that power truth maintenance — minimality does not merely simplify the design but actively prevents the coverage gaps that would arise from feature-specific revision paths.
 - Depends on: revision-is-universally-safe, edge-case-uniformity-follows-from-minimality
@@ -70441,6 +72156,12 @@ Minimality is simultaneously the generative source of each individual system pro
 Minimality is a fixed point: it generates the closed forward/backward maintenance loop and the self-correction mechanisms that actively maintain that loop, so the generative principle sustains itself through its own consequences.
 - Depends on: minimality-sustains-closed-loop-maintenance, self-correction-is-minimality-enforced
 - Superseded by: minimality-is-supported-self-sustaining
+
+### minimality-is-supported-self-sustaining [OUT] DERIVED
+Minimality is a fixed point for supported operations: it generates the supported closed forward/backward maintenance loop and the self-correction mechanisms that actively maintain that loop, so the generative principle sustains itself through its own consequences in supported cases, without claiming a no-escape path for every possible belief.
+- Source: supersedes:minimality-is-self-sustaining
+- Depends on: minimality-sustains-supported-closed-loop-maintenance
+- Unless: minimality-is-self-sustaining
 
 ### minimality-is-the-universal-generative-principle [OUT] DERIVED
 Minimality is the single generative architectural principle underlying all emergent system properties — extensibility and robustness arise from transparent extension composition on the minimal core, while revision completeness arises from uniform edge-case handling within the same core — revealing that these typically independent qualities share a common origin rather than requiring separate design effort.
@@ -70459,6 +72180,12 @@ Minimality is the shared generative root of both forward and backward system pro
 Minimality generates both forward computation properties (uniformity, determinism) and backward revision properties (universal safety), while lifecycle management ensures every generated belief remains under active maintenance with no escape path — together forming a self-sustaining architecture where the generative principle and the maintenance loop are co-dependent.
 - Depends on: minimality-spans-computation-and-revision, revision-and-lifecycle-form-closed-loop
 - Superseded by: minimality-sustains-supported-closed-loop-maintenance
+
+### minimality-sustains-supported-closed-loop-maintenance [OUT] DERIVED
+Minimality generates forward computation properties (uniformity, determinism) and backward revision properties (universal safety), while supported lifecycle management keeps generated beliefs under active maintenance for supported operations; together they form a self-sustaining architecture for those supported cases, without claiming a no-escape path for every possible belief.
+- Source: supersedes:minimality-sustains-closed-loop-maintenance
+- Depends on: revision-and-lifecycle-form-supported-closed-loop
+- Unless: minimality-sustains-closed-loop-maintenance
 
 ### minimality-yields-extensibility-and-robustness [OUT] DERIVED
 The minimal core simultaneously enables two independent emergent properties — transparent extension composition (dialectics, multi-agent federation) and uniform edge-case handling (vacuous premises, asymmetric absence) — demonstrating that minimality is operationally productive, not merely aesthetically elegant.
@@ -71333,6 +73060,12 @@ The system's comprehensive operational assurance — spanning temporal self-corr
 - Depends on: system-assurance-spans-correction-reliability-and-control, resource-efficiency-spans-full-pipeline
 - Superseded by: operational-assurance-is-resource-efficient-for-supported-operations
 
+### operational-assurance-is-resource-efficient-for-supported-operations [OUT] DERIVED
+The system's operational assurance for supported operations — spanning deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — is achieved within a resource-efficient pipeline that minimizes footprint at every lifecycle phase, without claiming gapless or exhaustive coverage.
+- Source: supersedes:operational-assurance-is-resource-efficient
+- Depends on: system-assurance-spans-correction-reliability-and-control-for-supported-operations
+- Unless: operational-assurance-is-resource-efficient
+
 ### operational-guarantees-span-safety-and-trust [OUT] DERIVED
 The system's operational guarantees span two independent enforcement dimensions: safety that is universal and condition-independent (holding across all layers, backends, and adverse conditions) and trust boundaries that are comprehensively enforced (architectural self-containment and information flow control at every boundary) — together ensuring no operational path can compromise system integrity regardless of layer, backend, or external interaction.
 - Depends on: operational-safety-is-universal-and-condition-independent, trust-and-information-boundaries-are-comprehensively-enforced
@@ -71352,14 +73085,38 @@ The system's complete operational profile achieves both safety (defense-in-depth
 - Depends on: operational-safety-is-resource-efficient-defense-in-depth, operational-assurance-is-resource-efficient
 - Superseded by: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
 
+### operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations [OUT] DERIVED
+The system's operational profile achieves universal operational safety (defense-in-depth reinforced across LLM and system boundaries with resource-efficient layered defenses) and supported operational assurance (spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds within efficient pipeline bounds) — for supported operations, neither safety nor assurance requires resource trade-offs against the other, without claiming gapless or exhaustive assurance coverage.
+- Source: supersedes:operational-profile-is-safe-assured-and-resource-bounded
+- Depends on: operational-assurance-is-resource-efficient-for-supported-operations
+- Unless: operational-profile-is-safe-assured-and-resource-bounded
+
 ### operational-profile-is-traceable-through-equilibria [OUT] DERIVED
 The system's safe, assured, resource-bounded operational profile produces evaluations that are traceable from individual computation through system-wide convergence to documented equilibria — operational guarantees hold not just at a point in time but longitudinally across the system's entire trajectory toward stable states.
 - Depends on: operational-profile-is-safe-assured-and-resource-bounded, evaluation-traceability-persists-through-equilibria
+
+### operational-profile-is-traceable-through-equilibria-for-supported-evaluations [OUT] DERIVED
+The system's safe, assured, resource-bounded operational profile produces supported evaluations that are traceable from individual computation through system-wide convergence to documented equilibria, with reproducibility for supported cases; traceability for unsupported evaluations is not claimed.
+- Source: supersedes:operational-profile-is-traceable-through-equilibria
+- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
+- Unless: operational-profile-is-traceable-through-equilibria
+
+### operational-profile-is-traceable-through-equilibria-for-supported-operations [OUT] DERIVED
+The system's operational profile is universally safe and support-assured within resource bounds for supported operations, and its evaluations are traceable from individual computation through system-wide convergence to documented equilibria; supported operational guarantees persist longitudinally along those trajectories, without claiming gapless or exhaustive assurance coverage.
+- Source: supersedes:operational-profile-is-traceable-through-equilibria
+- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
+- Unless: operational-profile-is-traceable-through-equilibria
 
 ### operational-profile-spans-all-backends [OUT] DERIVED
 The safe, assured, resource-bounded operational profile holds identically across all storage backends — the same safety, assurance, and resource-efficiency guarantees apply uniformly to both SQLite and PostgreSQL deployments.
 - Depends on: operational-profile-is-safe-assured-and-resource-bounded, safety-is-enforced-across-all-layers-and-backends
 - Unless: pgapi-partial-api-coverage
+
+### operational-profile-spans-all-backends-with-supported-assurance [OUT] DERIVED
+The safe operational profile holds across all storage backends — SQLite and PostgreSQL — with universal operational safety, and supported assurance and resource-efficiency guarantees apply to supported operations across both backends, without claiming gapless or exhaustive assurance coverage.
+- Source: supersedes:operational-profile-spans-all-backends
+- Depends on: operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations
+- Unless: operational-profile-spans-all-backends
 
 ### operational-safety-is-resource-efficient-defense-in-depth [OUT] DERIVED
 The system's operational safety guarantees — universal across all architectural layers and condition-independent — are concretely reinforced by defense-in-depth spanning LLM and system boundaries, and this defense-in-depth is achieved within a resource-efficient pipeline from packaging through runtime, meaning comprehensive safety does not trade off against operational cost.
@@ -71376,6 +73133,12 @@ Operational safety extends across both internal mutation pipelines (atomic load/
 ### operational-traceability-enables-efficient-self-correction [OUT] DERIVED
 The system's operational profile — traceable from individual truth evaluation through system-wide equilibria — combines with quality-complete self-correction operating within an efficient pipeline, so that every correction and its full cascade is simultaneously traceable and resource-bounded from individual computation through stable-state convergence.
 - Depends on: operational-profile-is-traceable-through-equilibria, self-correction-completeness-has-efficient-pipeline
+
+### operational-traceability-enables-supported-efficient-self-correction [OUT] DERIVED
+For supported operations, the system's traceable operational profile and quality-complete self-correction operating within an efficient pipeline ensure that supported corrections and their cascades are simultaneously traceable and resource-bounded from individual computation through stable-state convergence; unsupported corrections are not claimed.
+- Source: supersedes:operational-traceability-enables-efficient-self-correction
+- Depends on: supported-self-correction-completeness-has-efficient-pipeline
+- Unless: operational-traceability-enables-efficient-self-correction
 
 ### optional-extras-use-lower-bound-constraints [OUT] OBSERVATION
 Optional dependency groups constrain third-party packages only with lower bounds (`>=`), so resolved versions can move over time.
@@ -71397,9 +73160,21 @@ Origin-agnostic, self-sustaining guarantees are fully source-auditable across al
 - Depends on: origin-agnostic-guarantees-are-verifiable-and-self-sustaining, maintenance-loop-is-fully-observable
 - Unless: missing-source-file-is-silent, derive-agent-count-bug
 
+### origin-agnostic-guarantees-are-source-auditable-for-supported-operations [OUT] DERIVED
+For supported operations, origin-agnostic, self-sustaining guarantees are source-auditable through the fully observable maintenance loop; auditability for unsupported cases is not claimed.
+- Source: supersedes:origin-agnostic-guarantees-are-source-auditable
+- Depends on: origin-agnostic-guarantees-are-verifiable-and-self-sustaining-for-supported-operations, maintenance-loop-is-fully-observable
+- Unless: origin-agnostic-guarantees-are-source-auditable
+
 ### origin-agnostic-guarantees-are-verifiable-and-self-sustaining [OUT] DERIVED
 The origin-agnostic closed loop delivers both trustworthiness and invariant grounding from a single architectural source, and these guarantees are independently verifiable through the same self-sustaining maintenance loop's observability — verification and origin-agnosticism are inherently coupled rather than independently achieved.
 - Depends on: origin-agnosticism-unifies-trustworthiness-and-grounding, self-sustaining-invariants-are-independently-verifiable
+
+### origin-agnostic-guarantees-are-verifiable-and-self-sustaining-for-supported-operations [OUT] DERIVED
+For supported operations, the origin-agnostic closed loop delivers trustworthiness and invariant grounding from a single architectural source, and those supported guarantees are independently verifiable through the same self-sustaining maintenance loop's observability; verification of unsupported cases is not claimed.
+- Source: supersedes:origin-agnostic-guarantees-are-verifiable-and-self-sustaining
+- Depends on: supported-self-sustaining-invariants-are-independently-verifiable
+- Unless: origin-agnostic-guarantees-are-verifiable-and-self-sustaining
 
 ### origin-agnostic-loop-grounds-external-invariants [OUT] DERIVED
 External beliefs achieve complete invariant grounding along all three dimensions (origin, time, structure) precisely because the closed maintenance loop operates origin-agnostically — the loop's indifference to belief provenance is the mechanism that delivers invariant parity to external beliefs.
@@ -71409,6 +73184,17 @@ External beliefs achieve complete invariant grounding along all three dimensions
 Origin-agnostic, verifiable, self-sustaining guarantees encompass external beliefs because self-sustaining preservation already includes externally integrated beliefs.
 - Source type: derived
 - Depends on: origin-agnostic-guarantees-are-verifiable-and-self-sustaining, self-sustaining-preservation-encompasses-external-beliefs
+
+### origin-agnostic-self-sustaining-guarantees-encompass-supported-external-beliefs [OUT] DERIVED
+Origin-agnostic, verifiable, self-sustaining guarantees encompass supported external beliefs because supported self-sustaining preservation already includes supported externally integrated beliefs.
+- Source: supersedes:origin-agnostic-self-sustaining-guarantees-encompass-external-beliefs
+- Depends on: self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases
+- Unless: origin-agnostic-self-sustaining-guarantees-encompass-external-beliefs
+
+### origin-agnostic-trustworthiness-is-fully-verifiable [OUT] DERIVED
+The system's complete revision trustworthiness holds identically across all belief origins and is independently verifiable through full maintenance loop observability — trustworthiness is not merely claimed but provable through origin-agnostic audit trails — provided propagation's dependents invariant holds.
+- Depends on: revision-achieves-complete-trustworthiness, closed-loop-is-origin-agnostic, maintenance-loop-is-fully-observable
+- Unless: propagate-assumes-dependents-exist
 
 ### origin-agnosticism-unifies-trustworthiness-and-grounding [OUT] DERIVED
 The system's origin-agnostic closed loop simultaneously delivers two independent guarantees from a single architectural source: verifiable trustworthiness across all belief origins and complete invariant grounding for external beliefs — origin indifference is not merely a property but the shared mechanism producing both guarantees.
@@ -71581,9 +73367,25 @@ If JSON parsing fails or the parsed value is not a dict, `_parse_cli_json` retur
 `parse_contradiction_response` passes `response` directly to `_NOGOOD_PATTERN.finditer`, so non-string input raises instead of being coerced.
 - Source: summaries/2026/11/29/reasons-contradictions-parse_contradiction_response.md
 
+### parse-diff-hunks-consumer-checks-overlap [STALE] OBSERVATION
+The sole known consumer tests range overlap via `hunk_end >= line_start and hunk_start <= line_end`, so a skipped insertion hunk never marks any pinned range stale (`reasons/check_stale.py:284-285`).
+- Source: summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md
+- Stale reason: PR #344 replaces the overlap check with map_lines_through_hunks via git_locate_pinned_lines
+
 ### parse-diff-hunks-defaults-missing-count-to-one [OUT] OBSERVATION
 When the `,<count>` part of the old side is absent, the code substitutes `1`, matching the unified diff spec.
 - Source: summaries/2026/11/22/reasons-check_stale-parse_diff_hunks.md
+
+### parse-diff-hunks-is-only-unified-diff-parser [STALE] OBSERVATION
+The codebase’s only unified-diff parser is `parse_diff_hunks` in `reasons/check_stale.py`; `_compute_sync_diff` in `reasons/api.py` is unrelated.
+- Source: summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md
+- Stale reason: PR #344 adds parse_diff_hunks_full as a second unified-diff parser
+
+### parse-diff-hunks-skips-old-count-zero [OUT] DERIVED
+`parse_diff_hunks` in `reasons/check_stale.py:251` discards hunks whose old-side count is 0 (pure insertions) before returning ranges.
+- Source: summaries/2026/12/03/topic-git-diff-zero-count-semantics.md
+- Unless: parse-diff-hunks-full-keeps-pure-insertions
+- Superseded by: parse-diff-hunks-full-keeps-pure-insertions
 
 ### parse-diff-hunks-tolerates-context-headings [OUT] OBSERVATION
 The regex is not end-anchored after `@@`, so `@@ -89,5 +89,7 @@ def some_function():` matches and is tested at `tests/test_pin_sources.py:291`.
@@ -72119,6 +73921,12 @@ The class docstring at `reasons/pg.py:98` states each method executes as a SQL t
 `pin_lines` sets `pinned_sha` and `source_hash` automatically when the node was not previously pinned.
 - Source: summaries/2026/11/19/reasons-check_stale.md
 
+### pin-lines-sets-pinned-lines-before-git-work [OUT] DERIVED
+`node.metadata["pinned_lines"]` is written before any git or hashing work, so it survives subsequent exceptions but leaves partial state on failure.
+- Source: summaries/2026/11/26/reasons-check_stale-pin_lines.md
+- Unless: pin-lines-validates-eof-before-setting-metadata
+- Superseded by: pin-lines-validates-eof-before-setting-metadata
+
 ### pin-source-url-does-not-validate-sha-or-repo-consistency [OUT] OBSERVATION
 `pin_source_url` performs no validation of the SHA format, repository ownership, or whether the SHA belongs to the URL's repo; it is a pure string transformation.
 - Source: summaries/2026/11/21/reasons-check_stale-pin_source_url.md
@@ -72163,6 +73971,12 @@ URLs whose host is not `github.com` are returned unchanged by `pin_source_url`, 
 `pin_sources` calls `node.metadata.get(...)` at `reasons/check_stale.py:336` and `:348` and writes into `node.metadata` at `:349-350` without checking for `None`.
 - Source: summaries/2026/12/01/topic-network-metadata-nullability.md
 
+### pin-sources-backfills-source-hash [OUT] DERIVED
+`pin_sources` writes `source_hash = hash_file(path)` whenever an `IN` node being pinned has no existing source hash, coupling git pinning to content-hash backfill.
+- Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
+- Unless: pin-sources-uses-store-source-hashes
+- Superseded by: pin-sources-uses-store-source-hashes
+
 ### pin-sources-count-equals-len-results [OUT] OBSERVATION
 The returned `count` is `len(result["pinned"])`, not a count of successful pins; error entries returned by the underlying `_pin` are still included.
 - Source: summaries/2026/11/25/reasons-api-pin_sources.md
@@ -72174,6 +73988,18 @@ Nodes with a truthy existing `pinned_sha` are skipped unless `force=True`; conse
 ### pin-sources-uses-db-parent-as-db-dir [OUT] OBSERVATION
 Relative `source` paths are resolved against `Path(db_path).resolve().parent`, not against the caller's working directory or the repo root.
 - Source: summaries/2026/11/25/reasons-api-pin_sources.md
+
+### pinned-lines-fast-path-skips-hashing-on-no-overlap [OUT] DERIVED
+When `pinned_lines` is present and no diff hunk overlaps the pinned range, `check_stale` continues without calling `hash_file`.
+- Source: summaries/2026/11/19/topic-git-aware-staleness.md
+- Unless: pinned-lines-use-locate-for-fresh-moved-changed
+- Superseded by: pinned-lines-use-locate-for-fresh-moved-changed
+
+### pinned-lines-requires-git-aware-and-pinned-sha [OUT] DERIVED
+The range-check fast path only runs inside `if git_aware and pinned_sha:` (`reasons/check_stale.py:106`); without a `pinned_sha`, `pinned_lines` is inert.
+- Source: summaries/2026/11/24/topic-git-aware-pinning.md
+- Unless: pinned-lines-work-without-git-aware
+- Superseded by: pinned-lines-work-without-git-aware
 
 ### pinned-lines-sha-bump-refreshes-source-hash [OUT] OBSERVATION
 When the pinned-lines fast path confirms the pinned range unchanged but HEAD has advanced, it bumps `pinned_sha` and recomputes `source_hash` once.
@@ -74207,6 +76033,12 @@ Resource-efficient knowledge equilibria are jointly characterized by permanent o
 - Depends on: resource-efficient-equilibria-are-reference-validated, knowledge-equilibria-operate-within-resource-efficient-permanent-bounds
 - Unless: issue-126-reference-validation-audit
 
+### resource-efficient-guarantees-are-supported-and-self-sustaining [OUT] DERIVED
+Resource efficiency, self-sustainability, and auditability form a self-reinforcing triad for supported auditability, maintaining supported traceability indefinitely without resource exhaustion; universal resource-efficient auditability across all belief types is not claimed.
+- Source: supersedes:resource-efficient-guarantees-are-universal-and-permanent
+- Depends on: system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability
+- Unless: resource-efficient-guarantees-are-universal-and-permanent
+
 ### resource-efficient-guarantees-are-universal-and-permanent [OUT] DERIVED
 The system's universal and permanent guarantees are achieved within resource-efficient bounds — self-sustainability, comprehensive auditability, and resource efficiency form a self-reinforcing triad that extends to all belief types without temporal degradation and without resource exhaustion.
 - Depends on: system-is-resource-efficient-self-sustaining-and-auditable, system-guarantees-are-universal-and-permanent
@@ -74215,6 +76047,18 @@ The system's universal and permanent guarantees are achieved within resource-eff
 The system's fully auditable self-maintenance — where every self-correction, maintenance action, and belief revision is permanently traceable through the fully characterized maintenance loop — operates within resource-efficient bounds across the complete pipeline, demonstrating that indefinite auditability does not require unbounded resource consumption.
 - Depends on: self-maintenance-is-fully-auditable, self-correction-operates-within-efficient-pipeline
 - Superseded by: resource-efficient-self-maintenance-is-indefinitely-auditable-for-supported-operations
+
+### resource-efficient-self-maintenance-is-indefinitely-auditable-for-supported-operations [OUT] DERIVED
+The system's fully auditable self-maintenance for supported operations—where self-corrections, maintenance actions, and belief revisions are traceable through the fully characterized maintenance loop—operates within resource-efficient bounds across the supported pipeline, showing that indefinite auditability for supported operations does not require unbounded resource consumption.
+- Source: supersedes:resource-efficient-self-maintenance-is-indefinitely-auditable
+- Depends on: self-correction-operates-within-efficient-pipeline-for-supported-operations
+- Unless: resource-efficient-self-maintenance-is-indefinitely-auditable
+
+### resource-sustainable-lifecycle-for-supported-operations [OUT] DERIVED
+Lifecycle management for supported operations is resource-sustainable: accurate bidirectional token budgets support new belief derivation and staleness detection for IN nodes with both source fields, reducing lifecycle gaps from resource exhaustion without claiming exhaustive coverage.
+- Source: supersedes:resource-sustainable-lifecycle-has-no-gaps
+- Depends on: lifecycle-management-is-consistent-for-supported-operations
+- Unless: resource-sustainable-lifecycle-has-no-gaps
 
 ### resource-sustainable-lifecycle-has-no-gaps [OUT] DERIVED
 Gapless lifecycle management is resource-sustainable: accurate bidirectional token budgets support both new belief derivation and existing belief staleness detection, ensuring no lifecycle gap arises from resource exhaustion.
@@ -74516,6 +76360,12 @@ The system forms a closed maintenance loop with no escape path for unmanaged bel
 - Depends on: revision-safety-spans-internal-and-external, lifecycle-management-is-gapless
 - Superseded by: revision-and-lifecycle-form-supported-closed-loop
 
+### revision-and-lifecycle-form-supported-closed-loop [OUT] DERIVED
+The system forms a maintenance loop for supported operations: revision safety covers internal and external belief origins, while lifecycle management consistently tracks beliefs through staleness checking and propagation for supported operations, ensuring revisability and monitoring for those cases without claiming a gapless no-escape path for every possible belief.
+- Source: supersedes:revision-and-lifecycle-form-closed-loop
+- Depends on: lifecycle-management-is-consistent-for-supported-operations
+- Unless: revision-and-lifecycle-form-closed-loop
+
 ### revision-completeness-follows-from-minimality [OUT] DERIVED
 The complete revision system — covering both proactive dialectical defeat and reactive contradiction resolution — handles all semantic edge cases uniformly because both revision mechanisms and edge-case handling derive from the same minimal outlist primitive, making completeness an emergent consequence of minimality rather than an engineering feat.
 - Depends on: dialectics-complete-the-revision-system, edge-case-uniformity-follows-from-minimality
@@ -74642,6 +76492,12 @@ The revision system's complete trustworthiness inherits the top-level convergenc
 - Source type: derived
 - Depends on: revision-trustworthiness-inherits-universal-permanent-verifiability, resource-bounded-reference-validated-governance-converges-with-universal-auditability
 
+### revision-trustworthiness-inherits-supported-permanent-verifiability [OUT] DERIVED
+The revision system's complete trustworthiness inherits the system's permanent and verifiable guarantee status for supported lifecycle operations, extending to external beliefs as first-class participants within those supported operations, without claiming exhaustive coverage for every possible belief.
+- Source: supersedes:revision-trustworthiness-inherits-universal-permanent-verifiability
+- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations, revision-achieves-complete-trustworthiness
+- Unless: revision-trustworthiness-inherits-universal-permanent-verifiability
+
 ### revision-trustworthiness-inherits-universal-permanent-verifiability [OUT] DERIVED
 The revision system's complete trustworthiness inherits the system's universal, permanent, and verifiable guarantee status.
 - Source type: derived
@@ -74708,6 +76564,12 @@ Rich lifecycle governance simultaneously achieves end-to-end determinism from re
 The system's rich lifecycle governance — deterministic, lifecycle-complete, extending beyond binary truth to metadata-enabled state with full monitoring — operates within an exception-safe framework spanning both TMS core and source lifecycle: contradictions are resolved through deterministic backtracking, challenges reach correct truth states through crash-safe propagation, and source failures degrade gracefully through fail-safe path resolution — ensuring that rich state transitions never produce corrupted or inconsistent lifecycle metadata.
 - Depends on: rich-governance-is-deterministic-and-lifecycle-complete, exception-safety-spans-tms-and-source-lifecycle
 - Superseded by: rich-governance-is-exception-safe-for-supported-source-lifecycle
+
+### rich-governance-is-exception-safe-for-supported-source-lifecycle [OUT] DERIVED
+The system's rich lifecycle governance — deterministic, lifecycle-complete, extending beyond binary truth to metadata-enabled state with monitoring — operates within an exception-safe framework spanning the TMS core and supported source-lifecycle operations: contradictions are resolved through deterministic backtracking, challenges reach correct truth states through crash-safe propagation, and source failures degrade gracefully through fail-safe path resolution for supported IN nodes with both source fields — ensuring supported state transitions do not produce corrupted or inconsistent lifecycle metadata, without claiming exhaustive source detection or gapless coverage.
+- Source: supersedes:rich-governance-is-exception-safe
+- Depends on: exception-safety-spans-tms-and-supported-source-lifecycle
+- Unless: rich-governance-is-exception-safe
 
 ### rich-governance-spans-all-backends [OUT] DERIVED
 The system's exception-safe rich lifecycle governance — deterministic, lifecycle-complete, and spanning revision through source integrity — operates identically across all storage backends, achieving full behavioral parity between SQLite and PostgreSQL for metadata-enabled lifecycle management.
@@ -74945,10 +76807,22 @@ Self-correction simultaneously achieves all quality dimensions: concretely groun
 - Depends on: self-correction-is-grounded-documented-and-convergent, self-correction-is-evolution-tolerant-and-sustainable
 - Superseded by: supported-self-correction-is-complete-across-quality-dimensions
 
+### self-correction-is-deterministic-and-resource-sustainable-for-supported-operations [OUT] DERIVED
+Self-correction operates deterministically for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, and lifecycle management is resource-sustainable for supported operations through accurate bidirectional token budgets, reducing lifecycle gaps without claiming gapless or exhaustive coverage.
+- Source: supersedes:self-correction-is-temporally-complete-and-resource-sustainable
+- Depends on: resource-sustainable-lifecycle-for-supported-operations
+- Unless: self-correction-is-temporally-complete-and-resource-sustainable
+
 ### self-correction-is-evolution-tolerant-and-sustainable [OUT] DERIVED
 The system's structurally and resource sustainable self-correction — operating on unfragile architecture with accurate bounded budgets — is additionally evolution-tolerant: parser fallbacks, forward-compatible import parsing, and schema migration tolerance at every boundary ensure self-correction mechanisms remain effective as external data formats change.
 - Depends on: self-correction-is-structurally-and-resource-sustainable, system-tolerates-evolution-at-all-boundaries
 - Superseded by: self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations
+
+### self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations [OUT] DERIVED
+The system's self-correction, sustainable for supported operations through unfragile architecture and accurate bounded budgets, is additionally evolution-tolerant: parser fallbacks, forward-compatible import parsing, and schema migration tolerance at every boundary help keep supported self-correction mechanisms effective as external data formats change.
+- Source: supersedes:self-correction-is-evolution-tolerant-and-sustainable
+- Depends on: self-correction-is-structurally-and-resource-sustainable-for-supported-operations
+- Unless: self-correction-is-evolution-tolerant-and-sustainable
 
 ### self-correction-is-exhaustive-across-lifecycle [OUT] DERIVED
 Self-correction is exhaustive across the complete belief lifecycle: at creation time, the derive pipeline exhaustively discovers all derivable conclusions with guaranteed termination; at maintenance time, contradiction resolution and staleness detection ensure existing beliefs remain consistent and current.
@@ -75002,10 +76876,22 @@ The system's self-correction is simultaneously grounded in concrete source-level
 - Depends on: source-integrity-grounds-lifecycle-self-correction, self-correction-is-fully-self-documenting
 - Superseded by: self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle
 
+### self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle [OUT] DERIVED
+The system's self-correction is grounded in concrete source-level integrity (fail-safe path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields) and is fully self-documenting (every correction produces consistently-identifiable referenceable artifacts), connecting correctness guarantees for creation-time derivation and supported lifecycle maintenance to verifiable filesystem-level truth and auditable history, without claiming gapless or exhaustive lifecycle coverage.
+- Source: supersedes:self-correction-is-source-grounded-and-self-documenting
+- Depends on: source-integrity-grounds-creation-and-supported-lifecycle-self-correction
+- Unless: self-correction-is-source-grounded-and-self-documenting
+
 ### self-correction-is-structurally-and-resource-sustainable [OUT] DERIVED
 The system's self-correction is doubly sustainable: resource-sustainable through accurate bounded token budgets that prevent exhaustion, and structurally sustainable through operation on architecture free of hidden fragility — neither resource scarcity nor architectural decay can undermine the self-correction loop.
 - Depends on: self-correction-is-resource-sustainable, lifecycle-operates-on-unfragile-architecture
 - Superseded by: self-correction-is-structurally-and-resource-sustainable-for-supported-operations
+
+### self-correction-is-structurally-and-resource-sustainable-for-supported-operations [OUT] DERIVED
+The system's self-correction is doubly sustainable for supported operations: resource-sustainable through accurate bounded token budgets that prevent exhaustion, and structurally sustainable through operation on an architecture free of hidden fragility for supported lifecycle operations; neither resource scarcity nor architectural decay can undermine the supported self-correction loop without claiming exhaustive coverage.
+- Source: supersedes:self-correction-is-structurally-and-resource-sustainable
+- Depends on: lifecycle-operates-on-unfragile-architecture-for-supported-operations
+- Unless: self-correction-is-structurally-and-resource-sustainable
 
 ### self-correction-is-temporally-complete-and-resource-sustainable [OUT] DERIVED
 Self-correction operates deterministically across all temporal dimensions — creation-time contradiction resolution and maintenance-time staleness detection alike — AND is resource-sustainable with gapless lifecycle coverage, enabling the system to maintain consistency indefinitely without resource exhaustion or temporal blind spots.
@@ -75016,6 +76902,12 @@ Self-correction operates deterministically across all temporal dimensions — cr
 The system's structurally and resource sustainable self-correction operates within a pipeline that is itself resource-efficient at every phase — from zero-dependency packaging through lazy-loading startup to budget-constrained derivation — ensuring self-correction never outgrows its resource envelope.
 - Depends on: self-correction-is-structurally-and-resource-sustainable, resource-efficiency-spans-full-pipeline
 - Superseded by: self-correction-operates-within-efficient-pipeline-for-supported-operations
+
+### self-correction-operates-within-efficient-pipeline-for-supported-operations [OUT] DERIVED
+The system's structurally and resource sustainable self-correction for supported operations operates within a pipeline that is itself resource-efficient at every phase — from zero-dependency packaging through lazy-loading startup to budget-constrained derivation — ensuring supported self-correction does not outgrow its resource envelope without claiming exhaustive coverage.
+- Source: supersedes:self-correction-operates-within-efficient-pipeline
+- Depends on: self-correction-is-structurally-and-resource-sustainable-for-supported-operations
+- Unless: self-correction-operates-within-efficient-pipeline
 
 ### self-correction-produces-referenceable-artifacts [OUT] DERIVED
 Every self-correction — creation-time contradiction resolution and maintenance-time staleness detection alike — produces consistently identifiable artifacts (deterministic challenge IDs, monotonic collision-free nogood IDs), enabling a complete referenceable correction history that survives across save/load cycles.
@@ -75038,6 +76930,12 @@ Resource-sustainable self-correction operating within a deterministic, architect
 - Depends on: self-correction-is-resource-sustainable, lifecycle-is-deterministic-grounded-and-structurally-sound
 - Superseded by: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
 
+### self-correction-sustains-lifecycle-indefinitely-for-supported-operations [OUT] DERIVED
+Resource-sustainable self-correction operating within a deterministic, architecturally-grounded, structurally-sound lifecycle for supported operations means the system can maintain belief quality indefinitely for supported lifecycle operations — resource efficiency prevents degradation while structural soundness prevents architectural drift for those supported operations, without claiming exhaustive coverage.
+- Source: supersedes:self-correction-sustains-lifecycle-indefinitely
+- Depends on: lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations, self-correction-is-resource-sustainable
+- Unless: self-correction-sustains-lifecycle-indefinitely
+
 ### self-maintenance-auditability-and-verified-correctness-converge-on-permanent-observability [OUT] DERIVED
 Self-maintenance auditability and verified-correctness documentation converge on a permanently observable correction history across the system lifecycle.
 - Source type: derived
@@ -75048,6 +76946,18 @@ The fully characterized self-maintaining loop provides complete operational audi
 - Depends on: system-is-fully-characterized-self-maintaining-loop, corrections-span-all-origins-with-full-auditability
 - Unless: propagate-assumes-dependents-exist
 - Superseded by: self-maintenance-is-fully-auditable-for-supported-corrections
+
+### self-maintenance-is-fully-auditable-for-supported-corrections [OUT] DERIVED
+The fully characterized self-maintaining loop provides operational auditability for supported corrections: every self-correction, maintenance action, and belief revision within supported correction types and origins leaves traceable history, conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.
+- Source: supersedes:self-maintenance-is-fully-auditable
+- Depends on: system-is-fully-characterized-supported-self-maintaining-loop
+- Unless: self-maintenance-is-fully-auditable
+
+### self-maintenance-is-fully-auditable-for-supported-loop [OUT] DERIVED
+The supported fully characterized self-maintaining loop provides operational auditability for supported operations: every supported self-correction, maintenance action, and belief revision leaves traceable history across supported belief origins and correction types—conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.
+- Source: supersedes:self-maintenance-is-fully-auditable
+- Depends on: system-is-fully-characterized-supported-self-maintaining-loop
+- Unless: self-maintenance-is-fully-auditable
 
 ### self-reinforcing-governance-enables-fully-characterized-equilibria [OUT] DERIVED
 Self-reinforcing universal governance assurance enables the system's fully characterized, correction-convergent knowledge equilibria.
@@ -75098,6 +77008,12 @@ The system's self-sustaining invariant preservation does not require blind trust
 Self-sustaining invariant preservation fully encompasses external beliefs: the correction and equivalence guarantees for external beliefs are dynamically sustained by minimality's fixed-point property, not merely statically established — external integration quality is actively maintained as part of the system's self-maintenance loop.
 - Depends on: invariant-preservation-is-self-sustaining, external-beliefs-are-correctable-and-invariant-equivalent
 - Superseded by: self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases
+
+### self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases [OUT] DERIVED
+Supported self-sustaining invariant preservation encompasses supported external beliefs: the correction and equivalence guarantees for supported external beliefs are dynamically sustained by supported minimality's fixed-point property, not merely statically established—supported external integration quality is actively maintained as part of the system's supported self-maintenance loop.
+- Source: supersedes:self-sustaining-preservation-encompasses-external-beliefs
+- Depends on: supported-invariant-preservation-is-self-sustaining-via-supported-minimality
+- Unless: self-sustaining-preservation-encompasses-external-beliefs
 
 ### semantic-contradiction-detection-skips-single-belief [OUT] OBSERVATION
 `detect_contradictions_semantic` returns `[]` without invoking `subprocess.run` when the network is empty or has only a single belief.
@@ -75273,6 +77189,16 @@ The system's lifecycle self-correction — concretely grounded in fail-safe sour
 - Depends on: source-grounded-correction-produces-governed-output, system-achieves-tripartite-operational-assurance
 - Superseded by: source-grounded-correction-has-tripartite-assurance-for-supported-cases
 
+### source-grounded-correction-has-tripartite-assurance-for-supported-cases [OUT] DERIVED
+The system's lifecycle self-correction — grounded in fail-safe source integrity verification with governed output — operates within a tripartite assurance framework for supported cases: external control via bounded interfaces with defensive ingestion, internal self-correction via contradiction resolution and conservative staleness detection for tracked IN nodes with both source fields, and query resilience via graceful degradation across all access paths, without claiming exhaustive drift coverage.
+- Source: supersedes:source-grounded-correction-has-tripartite-assurance
+- Depends on: system-achieves-tripartite-operational-assurance-for-supported-cases, source-grounded-correction-produces-governed-output
+- Unless: source-grounded-correction-has-tripartite-assurance
+
+### source-grounded-correction-produces-governed-output [OUT] DERIVED
+The system's lifecycle self-correction — concretely grounded in fail-safe source integrity verification — feeds into a governed output pipeline that is authorized (access-tag gated), bounded (token-budget constrained), and CI-ready (deterministic with nonzero exit codes), ensuring that source-level drift detection translates into actionable, permission-respecting output
+- Depends on: source-integrity-grounds-lifecycle-self-correction, output-governance-is-complete-authorized-and-ci-ready, source-integrity-grounds-creation-and-supported-lifecycle-self-correction
+
 ### source-hash-is-independent-of-merkle-hashes [OUT] OBSERVATION
 `source_hash` is external-content provenance and is not read or written by Merkle verification, which only uses `text_hash` and `content_hash`.
 - Source: summaries/2026/12/03/topic-source-hash-lifecycle.md
@@ -75295,6 +77221,12 @@ The robust closed source-integrity/governance loop supports source coverage thro
 - Depends on: source-integrity-and-governance-form-robust-closed-loop
 - Unless: source-integrity-governance-closure-is-gap-free-unless-source-and-derivation-defects
 
+### source-integrity-grounds-creation-and-supported-lifecycle-self-correction [OUT] DERIVED
+Creation-time exhaustive derivation and supported maintenance-time self-correction are grounded in fail-safe source integrity: convention-based path resolution, collision-resistant SHA-256 hashing, conservative staleness detection for supported IN nodes with both source fields, and CI-ready drift detection provide the verification mechanism for tracked evidential evolution without claiming gapless or exhaustive lifecycle coverage.
+- Source: supersedes:source-integrity-grounds-lifecycle-self-correction
+- Depends on: source-lifecycle-is-fail-safe-and-supported
+- Unless: source-integrity-grounds-lifecycle-self-correction
+
 ### source-integrity-grounds-lifecycle-self-correction [OUT] DERIVED
 The system's lifecycle-spanning self-correction is concretely grounded in fail-safe source integrity: the end-to-end source pipeline (convention-based path resolution, collision-resistant SHA-256 hashing, comprehensive staleness detection, CI gating) provides the verification mechanism that makes maintenance-time self-correction practically achievable alongside creation-time exhaustive derivation.
 - Depends on: source-lifecycle-is-fail-safe-and-gapless, self-correction-is-exhaustive-across-lifecycle
@@ -75304,6 +77236,12 @@ The system's lifecycle-spanning self-correction is concretely grounded in fail-s
 The fail-safe source integrity pipeline — from convention-based path resolution through collision-resistant SHA-256 hashing to comprehensive staleness detection — operates within the same deterministic, architecturally-grounded lifecycle framework as all other system operations, ensuring source verification is both predictable and structurally safe.
 - Depends on: source-lifecycle-is-fail-safe-and-gapless, lifecycle-is-deterministic-and-architecturally-grounded
 - Superseded by: source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations
+
+### source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations [OUT] DERIVED
+The fail-safe source integrity pipeline—convention-based path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields—operates within a deterministic, architecturally grounded lifecycle framework for supported operations, ensuring predictable and structurally safe source verification without claiming comprehensive or gapless coverage.
+- Source: supersedes:source-integrity-is-deterministic-and-architecturally-grounded
+- Depends on: source-lifecycle-is-fail-safe-and-supported
+- Unless: source-integrity-is-deterministic-and-architecturally-grounded
 
 ### source-integrity-is-fail-safe-deterministic-and-grounded [OUT] DERIVED
 The source integrity pipeline achieves triple assurance from two independent chains: fail-safe operation (convention-based path resolution returning None on missing files, collision-resistant SHA-256 hashing with additive backfill, comprehensive staleness detection) combined with architectural determinism (grounded within clean layer boundaries ensuring predictable state trajectories).
@@ -75320,6 +77258,12 @@ Source integrity forms a complete end-to-end pipeline with no gap between measur
 - Depends on: source-tracking-is-collision-resistant-and-safe, staleness-gate-catches-all-drift
 - Superseded by: source-integrity-spans-hashing-through-tracked-detection
 
+### source-integrity-unifies-determinism-and-exception-safety-for-supported-operations-and-lifecycle [OUT] DERIVED
+The source integrity pipeline provides supported-operational assurance from two chains: the source-to-TMS path is deterministic and exception-safe across TMS exceptions and supported source-lifecycle operations, while lifecycle governance uses deterministic source integrity to drive staleness decisions and belief currency management for supported cases — source integrity serves pipeline correctness, supported failure recovery, and lifecycle governance without claiming comprehensive or gapless source coverage.
+- Source: supersedes:source-integrity-unifies-determinism-exception-safety-and-lifecycle
+- Depends on: source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations, lifecycle-governance-has-deterministic-source-integrity
+- Unless: source-integrity-unifies-determinism-exception-safety-and-lifecycle
+
 ### source-integrity-unifies-determinism-exception-safety-and-lifecycle [OUT] DERIVED
 The source integrity pipeline achieves triple assurance from two independent chains: the source-to-TMS path is deterministic (convention-based resolution, collision-resistant SHA-256) and exception-safe (fail-safe across both TMS and source lifecycle domains), while lifecycle governance uses that same deterministic source integrity to drive staleness decisions and belief currency management — source integrity simultaneously serves pipeline correctness, failure recovery, and lifecycle governance.
 - Depends on: source-to-tms-integrity-is-deterministic-and-exception-safe, lifecycle-governance-has-deterministic-source-integrity
@@ -75329,6 +77273,12 @@ The source integrity pipeline achieves triple assurance from two independent cha
 The end-to-end fail-safe source integrity pipeline — from convention-based path resolution through collision-resistant SHA-256 hashing to comprehensive drift detection — feeds directly into gapless lifecycle management, ensuring every source material change on disk is detected, surfaced, and managed through the full belief lifecycle without gaps.
 - Depends on: source-pipeline-is-end-to-end-fail-safe, lifecycle-management-is-gapless
 - Superseded by: source-lifecycle-is-fail-safe-and-supported
+
+### source-lifecycle-is-fail-safe-and-supported [OUT] DERIVED
+The end-to-end fail-safe source integrity pipeline—convention-based path resolution, collision-resistant SHA-256 hashing, and CI-ready drift detection—feeds into lifecycle management that is consistent for supported operations: source changes are detected, surfaced, and managed for supported IN nodes with both source fields, without claiming exhaustive detection or gapless coverage of every lifecycle gap.
+- Source: supersedes:source-lifecycle-is-fail-safe-and-gapless
+- Depends on: lifecycle-management-is-consistent-for-supported-operations
+- Unless: source-lifecycle-is-fail-safe-and-gapless
 
 ### source-pipeline-is-end-to-end-fail-safe [OUT] DERIVED
 The complete source integrity pipeline from path resolution through hash computation to staleness detection is end-to-end fail-safe: convention-based resolution returns None on missing files rather than raising exceptions, collision-resistant SHA-256 hashing backfills additively without overwriting, and staleness detection catches all drift with CI-ready exit codes — no stage in the pipeline raises exceptions on adverse conditions, and each stage's output gracefully feeds the next.
@@ -75345,6 +77295,12 @@ Source-, revision-, DAG-, and topology-traceable guided recovery is actionable o
 The complete integrity pipeline from source files through TMS truth maintenance is both deterministic (convention-based path resolution, collision-resistant SHA-256 hashing, uniform pure evaluation) and exception-safe (fail-safe source resolution, contradiction-triggered backtracking, challenge-to-justified recovery) — no failure in either source verification or truth maintenance can corrupt system state or produce unpredictable outcomes.
 - Depends on: source-integrity-is-deterministic-and-architecturally-grounded, exception-safety-spans-tms-and-source-lifecycle
 - Superseded by: source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations
+
+### source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations [OUT] DERIVED
+The integrity pipeline from source files through TMS truth maintenance is deterministic for supported source-integrity operations (convention-based path resolution, collision-resistant SHA-256 hashing, uniform pure evaluation) and exception-safe across TMS exceptions and supported source-lifecycle operations (fail-safe source resolution, contradiction-triggered backtracking, challenge-to-justified recovery) — no supported failure in either source verification or truth maintenance is claimed to corrupt system state or produce unpredictable outcomes, without claiming comprehensive or gapless source coverage.
+- Source: supersedes:source-to-tms-integrity-is-deterministic-and-exception-safe
+- Depends on: source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations
+- Unless: source-to-tms-integrity-is-deterministic-and-exception-safe
 
 ### source-topology-traceability-completeness-has-convergent-governance-and-guided-recovery-evidence [OUT] DERIVED
 Source-topology-traceability completeness has convergent evidence from governance completeness and minimal guided recovery's multi-dimensional traceability.
@@ -75441,6 +77397,12 @@ In `reasons/propose_update.py`, `"stale"` is a member of `FAILURE_MODES` classif
 STALE status in `beliefs.md` is mapped to OUT (retracted) in the network; there is no distinct STALE state in the TMS data model.
 - Source: entries/2026/04/24/reasons_lib-import_beliefs.md
 
+### stale-overlap-check-is-inclusive [OUT] DERIVED
+`reasons/check_stale.py:285` treats a stale annotation as affected when its line range inclusively intersects the hunk’s old-side range.
+- Source: summaries/2026/12/03/topic-git-diff-U0-generation.md
+- Unless: stale-line-check-uses-hunk-mapping
+- Superseded by: stale-line-check-uses-hunk-mapping
+
 ### stale-status-export-requires-out-and-reason [OUT] OBSERVATION
 Export maps a node to `[STALE]` only when its truth value is `OUT` and it has `stale_reason` or `retract_reason`.
 - Source: summaries/2026/11/22/topic-beliefs-md-import-normalization.md
@@ -75456,6 +77418,18 @@ The staleness CI gate detects all forms of source material drift without false n
 - Depends on: staleness-is-conservative-ci-gate
 - Unless: missing-source-file-is-silent, hash-truncation-is-16-hex, staleness-gate-catches-all-drift-v2
 - Superseded by: staleness-gate-catches-all-drift-v2
+
+### staleness-is-conservative-ci-gate [OUT] DERIVED
+Staleness checking is designed as a safe CI gate: it never mutates state, only checks IN nodes, requires both source fields, and exits nonzero to fail the pipeline
+- Depends on: check-stale-is-read-only, check-stale-exits-nonzero, check-stale-skips-out-nodes, check-stale-requires-both-source-fields
+
+### staleness-is-surfaced-despite-binary-truth-model [OUT] DERIVED
+Staleness information not only survives the binary IN/OUT truth model (via metadata-based preservation through import and compact surfacing) but also emerges as deterministic, uniformly-structured, machine-parseable CI output with conservative non-mutating semantics — no information is lost between the TMS representation and the external consumer.
+- Depends on: staleness-information-survives-binary-truth-model, staleness-output-is-ci-pipeline-ready
+
+### staleness-output-is-ci-pipeline-ready [OUT] DERIVED
+Staleness checking produces deterministic, uniformly-structured, machine-parseable output with conservative non-mutating semantics and nonzero exit codes, making it directly consumable by automated CI pipelines without wrapper scripts
+- Depends on: check-stale-output-is-deterministic-and-structured, staleness-is-conservative-ci-gate
 
 ### star-import-copies-bindings [OUT] OBSERVATION
 `from reasons.api import *` binds names in `reasons_lib.api` at import time; later rebinding `reasons.api.name` does not update `reasons_lib.api.name`.
@@ -75741,6 +77715,12 @@ Supported bidirectional revision's combined governance-assured traceability and 
 - Depends on: supported-bidirectional-revision-is-governance-assured-and-traceability-preserving, recoverable-bidirectional-revision-preserves-structural-semantic-traceability-and-guided-recovery
 - Unless: propagate-assumes-dependents-exist, dependents-index-is-fragile-denormalization, derive-apply-proposals-trusts-input
 
+### supported-closed-loop-preserves-all-invariants [OUT] DERIVED
+The supported revision-and-lifecycle maintenance loop sustains belief consistency and monitors supported beliefs through staleness checking and propagation, while the complete architecture preserves all system invariants through architecturally grounded enforcement (three-layer containment and atomic mutations); the loop is supported-maintaining and the architecture is invariant-preserving, without claiming a gapless no-escape path for every possible belief.
+- Source: supersedes:closed-loop-preserves-all-invariants
+- Depends on: revision-and-lifecycle-form-supported-closed-loop
+- Unless: closed-loop-preserves-all-invariants
+
 ### supported-convergence-trajectories-are-permanently-documented [OUT] DERIVED
 Every supported convergence trajectory toward an evaluation-invariant equilibrium — deterministic in path and consistently identifiable in its artifacts for supported cases — is backed by a permanent, comprehensive audit trail covering all self-corrections along that trajectory, enabling complete retrospective analysis for supported trajectories.
 - Source: supersedes:convergence-trajectories-are-permanently-documented
@@ -75753,6 +77733,54 @@ Knowledge equilibria that are self-sustaining through minimality's fixed point, 
 - Depends on: fully-characterized-knowledge-equilibria-operate-within-supported-resource-efficient-bounds
 - Unless: fully-characterized-equilibria-require-resource-efficient-governance-bounds
 
+### supported-external-lifecycle-achieves-topology-accurate-quality [OUT] DERIVED
+Supported external beliefs receive quality-complete self-correction on accurate convergent topology—supported corrections to externally originated beliefs propagate through verified dependency structure with fidelity, so supported external belief quality is maintained with the same topological accuracy as internal beliefs for those supported cases, without claiming exhaustive lifecycle coverage for every external belief.
+- Source: supersedes:external-lifecycle-achieves-topology-accurate-quality
+- Depends on: supported-external-lifecycle-receives-quality-complete-self-correction
+- Unless: external-lifecycle-achieves-topology-accurate-quality
+
+### supported-external-lifecycle-is-source-integrity-grounded [OUT] DERIVED
+External beliefs' rich governance lifecycle for supported operations is grounded in source integrity (determinism + exception safety): the same source pipeline that supports internal lifecycle assurance also underpins supported external belief management with deterministic, recoverable state transitions, without claiming comprehensive or gapless source coverage.
+- Source: supersedes:external-lifecycle-is-source-integrity-grounded
+- Depends on: source-integrity-unifies-determinism-and-exception-safety-for-supported-operations-and-lifecycle
+- Unless: external-lifecycle-is-source-integrity-grounded
+
+### supported-external-lifecycle-receives-quality-complete-self-correction [OUT] DERIVED
+External beliefs under supported operations follow deterministic, trust-bounded lifecycles and receive self-correction complete across all quality dimensions for those supported cases — grounded in source integrity, documented with referenceable artifacts, convergent on accurate topology, and evolution-tolerant — so supported external beliefs are actively maintained at the same quality standard as internal beliefs, without claiming exhaustive lifecycle coverage for every external belief.
+- Source: supersedes:external-lifecycle-receives-quality-complete-self-correction
+- Depends on: external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations
+- Unless: external-lifecycle-receives-quality-complete-self-correction
+
+### supported-invariant-preservation-encompasses-supported-external-beliefs [OUT] DERIVED
+Supported invariant preservation - comprehensive for supported beliefs and architecturally grounded - encompasses externally integrated beliefs that achieve integration parity along all quality axes within supported cases, establishing no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.
+- Source: supersedes:total-invariant-preservation-encompasses-all-beliefs
+- Depends on: supported-invariant-preservation-is-total-for-supported-beliefs
+- Unless: total-invariant-preservation-encompasses-all-beliefs
+
+### supported-invariant-preservation-is-comprehensive [OUT] DERIVED
+System invariants are preserved through two complementary mechanisms: the supported revision/lifecycle loop provides temporal coverage for supported beliefs across forward computation and backward revision, while dual structural/dynamic enforcement provides orthogonal protection through architectural grounding and minimality-enforced self-correction; comprehensive no-escape coverage is not claimed for every possible belief.
+- Source: supersedes:invariant-preservation-is-comprehensive
+- Depends on: supported-closed-loop-preserves-all-invariants
+- Unless: invariant-preservation-is-comprehensive
+
+### supported-invariant-preservation-is-self-sustaining [OUT] DERIVED
+Supported invariant preservation — spanning the supported revision/lifecycle loop, supported lifecycle management, and architectural grounding — is sustained by minimality's fixed-point property: the minimal primitives that preserve supported invariants are themselves invariants of the system, closing a meta-level consistency loop for supported cases, without claiming comprehensive no-escape coverage for every possible belief.
+- Source: supersedes:invariant-preservation-is-self-sustaining
+- Depends on: supported-invariant-preservation-is-comprehensive
+- Unless: invariant-preservation-is-self-sustaining
+
+### supported-invariant-preservation-is-self-sustaining-via-supported-minimality [OUT] DERIVED
+Invariant preservation for supported operations is self-sustaining: supported comprehensive invariant preservation — spanning supported revision loops, supported lifecycle management, and architectural grounding — is sustained by minimality's supported fixed-point property, where minimal primitives preserving supported invariants are themselves system invariants, closing a meta-level consistency loop for supported cases.
+- Source: supersedes:invariant-preservation-is-self-sustaining
+- Depends on: supported-invariant-preservation-is-comprehensive
+- Unless: invariant-preservation-is-self-sustaining
+
+### supported-invariant-preservation-is-total-for-supported-beliefs [OUT] DERIVED
+Supported invariant preservation is comprehensive for supported beliefs across the supported revision/lifecycle loop and dual structural/dynamic enforcement, and is grounded across origin, time, and structure for those supported cases, without claiming total no-escape coverage for every possible belief.
+- Source: supersedes:invariant-preservation-is-total
+- Depends on: supported-invariant-preservation-is-comprehensive
+- Unless: invariant-preservation-is-total
+
 ### supported-knowledge-revision-converges-on-documented-invariant-equilibria [OUT] DERIVED
 Supported knowledge revision converges to characterized, invariant-preserving equilibria whose trajectories are permanently documented.
 - Source type: derived
@@ -75763,6 +77791,18 @@ Every supported belief modification — forward topology-complete transitions an
 - Source: supersedes:all-modifications-achieve-governance-assured-topology-completeness
 - Depends on: supported-bidirectional-modifications-achieve-governance-triad
 - Unless: all-modifications-achieve-governance-assured-topology-completeness
+
+### supported-operational-profile-spans-backends-and-traceable-equilibria [OUT] DERIVED
+The supported operational profile spans all backends while remaining traceable through documented equilibria.
+- Source type: derived
+- Depends on: operational-profile-spans-all-backends-with-supported-assurance, operational-profile-is-traceable-through-equilibria-for-supported-operations
+- Unless: pgapi-partial-api-coverage
+
+### supported-preservation-is-indefinitely-auditable [OUT] DERIVED
+Supported invariant preservation — comprehensive for supported cases and self-sustaining through supported minimality — is accompanied by indefinite auditability for supported operations: every supported invariant-preserving action leaves traceable history without temporal degradation, meaning the system can prove its correctness at any point for supported cases.
+- Source: supersedes:total-preservation-is-indefinitely-auditable
+- Depends on: indefinite-self-correction-is-fully-auditable-for-supported-operations
+- Unless: total-preservation-is-indefinitely-auditable
 
 ### supported-resource-efficient-self-sustaining-auditability-is-reference-and-backend-closed [OUT] DERIVED
 Supported resource-efficient self-sustaining auditability closes over reference validity and backend completeness.
@@ -75789,6 +77829,65 @@ Supported revision is independently assured by operational backend-spanning trac
 - Unless: supported-revision-has-convergent-operational-and-revision-assurance-v2
 - Superseded by: supported-revision-has-convergent-operational-and-revision-assurance-v2
 
+### supported-self-correction-completeness-has-efficient-pipeline [OUT] DERIVED
+For supported operations, quality-complete self-correction—grounded in source integrity, documented with referenceable artifacts, deterministically convergent, and evolution-tolerant—operates through a fault-tolerant, resource-efficient quality lifecycle pipeline in which individual LLM failures are isolated at module and batch levels without compromising supported correction completeness or exhausting bounded resource budgets.
+- Source: supersedes:self-correction-completeness-has-efficient-pipeline
+- Depends on: supported-self-correction-is-complete-across-quality-dimensions
+- Unless: self-correction-completeness-has-efficient-pipeline
+
+### supported-self-correction-is-auditable-efficient-and-quality-complete [OUT] DERIVED
+Supported self-correction simultaneously produces durable audit artifacts, runs through an efficient pipeline, and achieves quality completeness on accurate topology.
+- Source type: derived
+- Depends on: supported-self-correction-audit-trail-is-referenceable-and-durable, supported-self-correction-completeness-has-efficient-pipeline, supported-topology-accurate-self-correction-is-quality-complete
+
+### supported-self-correction-is-complete-across-quality-dimensions [OUT] DERIVED
+For supported operations, self-correction simultaneously achieves the quality dimensions: grounded in source integrity verification, fully documented with referenceable artifacts, convergent on accurate topology, evolution-tolerant, and structurally and resource sustainable; no quality dimension is sacrificed for supported self-correction, without claiming exhaustive coverage for unsupported operations.
+- Source: supersedes:self-correction-is-complete-across-all-quality-dimensions
+- Depends on: self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations
+- Unless: self-correction-is-complete-across-all-quality-dimensions
+
+### supported-self-correction-is-grounded-documented-and-convergent [OUT] DERIVED
+For supported lifecycle maintenance, self-correction is grounded in concrete source-level integrity (fail-safe path resolution, SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields), is fully self-documenting through traceable artifacts, and converges through accurate topology with complete dependency tracking to deterministic stable states; no gapless or exhaustive lifecycle coverage is claimed.
+- Source: supersedes:self-correction-is-grounded-documented-and-convergent
+- Depends on: self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle, self-correction-is-topology-accurate-and-convergent
+- Unless: self-correction-is-grounded-documented-and-convergent
+
+### supported-self-maintenance-auditability-and-verified-correctness-converge-on-observable-history [OUT] DERIVED
+Self-maintenance auditability for supported corrections and verified-correctness documentation converge on a traceable correction history across the system lifecycle for supported correction types and origins.
+- Source: supersedes:self-maintenance-auditability-and-verified-correctness-converge-on-permanent-observability
+- Depends on: self-maintenance-is-fully-auditable-for-supported-corrections
+- Unless: self-maintenance-auditability-and-verified-correctness-converge-on-permanent-observability
+
+### supported-self-sustainability-is-reinforced-by-resource-efficiency [OUT] DERIVED
+Supported self-sustaining minimality — where minimality generates the supported closed maintenance loop and self-correction mechanisms that actively maintain minimality itself — is reinforced by pervasive resource efficiency: zero external dependencies eliminate supply-chain risk to supported loop operation, lazy loading reduces maintenance overhead, and O(1) budget tracking keeps supported loop operation within bounded computational cost, without claiming a no-escape path for every possible belief.
+- Source: supersedes:self-sustainability-is-reinforced-by-resource-efficiency
+- Depends on: minimality-is-supported-self-sustaining
+- Unless: self-sustainability-is-reinforced-by-resource-efficiency
+
+### supported-self-sustaining-invariant-auditability-requires-robust-dependent-propagation [OUT] DERIVED
+For supported operations, self-sustaining invariants are independently verifiable through maintenance-loop observability only while dependent propagation is not assumed and the dependents index is robust for supported cases.
+- Source: supersedes:self-sustaining-invariant-auditability-requires-robust-dependent-propagation
+- Depends on: supported-self-sustaining-invariants-are-independently-verifiable, maintenance-loop-is-fully-observable
+- Unless: self-sustaining-invariant-auditability-requires-robust-dependent-propagation
+
+### supported-self-sustaining-invariants-are-independently-verifiable [OUT] DERIVED
+For supported operations, self-sustaining invariant preservation does not require blind trust: the maintenance-loop observability that enables trustworthiness verification independently confirms that minimality's supported fixed-point continues to sustain supported invariant preservation, so supported self-sustainability is verifiable rather than merely claimed.
+- Source: supersedes:self-sustaining-invariants-are-independently-verifiable
+- Depends on: supported-invariant-preservation-is-self-sustaining-via-supported-minimality, trustworthiness-is-verifiable-through-observability
+- Unless: self-sustaining-invariants-are-independently-verifiable
+
+### supported-source-correction-achieves-resource-efficient-assurance [OUT] DERIVED
+Source-grounded lifecycle correction with tripartite operational assurance—external control, internal self-correction, and query resilience—achieves those guarantees within resource-efficient bounds for supported operations, using accurate token budgets and minimal footprint across supported lifecycle phases, without claiming gapless or exhaustive coverage or absolute non-exhaustion of the computational budget.
+- Source: supersedes:source-correction-achieves-resource-efficient-assurance
+- Depends on: operational-assurance-is-resource-efficient-for-supported-operations
+- Unless: source-correction-achieves-resource-efficient-assurance
+
+### supported-topology-accurate-self-correction-is-quality-complete [OUT] DERIVED
+For supported operations, self-correction achieves quality completeness on accurate convergent topology—supported corrections are grounded, documented, convergent, evolution-tolerant, and structurally/resource sustainable, and they propagate through the specified topology's dependency tracking to deterministic stable states—without claiming exhaustive quality completeness or complete dependency tracking for unsupported corrections.
+- Source: supersedes:topology-accurate-self-correction-is-quality-complete
+- Depends on: supported-self-correction-is-complete-across-quality-dimensions
+- Unless: topology-accurate-self-correction-is-quality-complete
+
 ### supported-transformations-converge-to-documented-equilibria [OUT] DERIVED
 All structural transformations are evaluation-transparent, and for supported cases the system autonomously converges to evaluation-invariant equilibria that generate deterministic traceable artifacts at each supported step, meaning any supported sequence of transformations reaches the same documented stable state.
 - Source: supersedes:transformations-converge-to-documented-equilibria
@@ -75807,6 +77906,12 @@ When `supporting_justification` is a valid index, `_get_depth` walks only that o
 The system's knowledge growth — combining exhaustive deterministic reasoning with LLM-driven derivation — is not merely sustainable but indefinitely so: resource-sustainable self-correction within a deterministically grounded lifecycle means the expanding knowledge base never outstrips the system's ability to maintain its own consistency, regardless of accumulated network size or elapsed time.
 - Depends on: system-sustainably-grows-and-self-corrects, self-correction-sustains-lifecycle-indefinitely
 - Superseded by: sustainable-growth-is-indefinitely-self-correcting-for-supported-operations
+
+### sustainable-growth-is-indefinitely-self-correcting-for-supported-operations [OUT] DERIVED
+The system's knowledge growth — combining exhaustive deterministic reasoning with LLM-driven derivation — is sustainable and self-correcting indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministically grounded lifecycle maintains belief quality for those supported operations, without claiming exhaustive coverage outside supported operations.
+- Source: supersedes:sustainable-growth-is-indefinitely-self-correcting
+- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
+- Unless: sustainable-growth-is-indefinitely-self-correcting
 
 ### sync-agent-empty-beliefs-retracts-all-prefixed-nodes [OUT] OBSERVATION
 An empty or whitespace `beliefs_text` is treated as an empty remote and drives every existing node under the agent prefix into removal/retraction.
@@ -75946,6 +78051,12 @@ The system achieves a complete operational profile across three independent assu
 - Depends on: system-is-externally-controlled-and-internally-self-correcting, query-resilience-serves-self-correcting-knowledge
 - Superseded by: system-achieves-tripartite-operational-assurance-for-supported-cases
 
+### system-assurance-is-supported-multidimensional-and-universally-operationally-safe [OUT] DERIVED
+The system's operational assurance spans supported correction, resource-sustainability, and external-control dimensions — deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — while operational safety holds universally across architectural layers, storage backends, and adverse graph conditions; assurance gaps are reduced for supported operations without claiming gapless or exhaustive correction coverage.
+- Source: supersedes:system-assurance-is-universal-and-multidimensional
+- Depends on: system-assurance-spans-correction-reliability-and-control-for-supported-operations
+- Unless: system-assurance-is-universal-and-multidimensional
+
 ### system-assurance-is-universal-and-multidimensional [OUT] DERIVED
 The system's operational assurance spans all dimensions — temporal completeness of self-correction, end-to-end reliability of read and write paths, and external control through bidirectional bounds and defensive ingestion — and holds universally across all architectural layers, storage backends, and adverse graph conditions including vacuous premises, asymmetric absence, and empty antecedents.
 - Depends on: system-assurance-spans-correction-reliability-and-control, operational-safety-is-universal-and-condition-independent
@@ -75955,6 +78066,12 @@ The system's operational assurance spans all dimensions — temporal completenes
 The system's operational assurance spans three independent dimensions: temporal completeness of self-correction (creation-time contradiction resolution and maintenance-time staleness detection), resource sustainability (bounded token budgets preventing exhaustion), and external controllability (bidirectional interface bounds with defensive ingestion) — no assurance gap exists along any axis.
 - Depends on: self-correction-is-temporally-complete-and-resource-sustainable, system-is-reliable-self-correcting-and-externally-controlled
 - Superseded by: system-assurance-spans-correction-reliability-and-control-for-supported-operations
+
+### system-assurance-spans-correction-reliability-and-control-for-supported-operations [OUT] DERIVED
+The system's operational assurance spans three dimensions: deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion — reducing assurance gaps without claiming gapless or exhaustive coverage.
+- Source: supersedes:system-assurance-spans-correction-reliability-and-control
+- Depends on: self-correction-is-deterministic-and-resource-sustainable-for-supported-operations, system-is-reliable-self-correcting-and-externally-controlled
+- Unless: system-assurance-spans-correction-reliability-and-control
 
 ### system-autonomously-converges-and-self-corrects [OUT] DERIVED
 The system autonomously reaches and maintains consistent states through two complementary mechanisms: passive convergence ensures every modification path (import, retraction, dedup) reaches a deterministic stable state, while active self-correction (contradiction resolution and staleness detection) ensures consistency is preserved over time — combining equilibrium-seeking with consistency-maintaining.
@@ -75986,9 +78103,21 @@ Resource efficiency is enforced at every system phase: zero external dependencie
 The system's ultimate properties are both permanent (maintained indefinitely without temporal degradation) and universal (extending fully to all beliefs regardless of origin) — no belief can escape the system's guarantees along either the time or scope dimension.
 - Depends on: system-properties-are-indefinitely-maintained, system-properties-extend-fully-to-external-beliefs
 
+### system-guarantees-are-universal-and-permanent-for-supported-operations [OUT] DERIVED
+The system's ultimate properties—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations and extend to external beliefs as first-class participants within those supported operations; exhaustive coverage for every possible belief is not claimed.
+- Source: supersedes:system-guarantees-are-universal-and-permanent
+- Depends on: system-properties-are-indefinitely-maintained-for-supported-operations
+- Unless: system-guarantees-are-universal-and-permanent
+
 ### system-guarantees-are-universal-permanent-and-verifiable [OUT] DERIVED
 The system's ultimate guarantees are simultaneously universal (extending fully to all belief types including externally-integrated ones), permanent (maintained indefinitely without temporal degradation), and independently verifiable (origin-agnostic observability enables external audit without requiring trust in the system's internal state).
 - Depends on: system-guarantees-are-universal-and-permanent, origin-agnostic-guarantees-are-verifiable-and-self-sustaining
+
+### system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations [OUT] DERIVED
+The system's ultimate guarantees—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations, extend to external beliefs as first-class participants within those supported operations, and are independently verifiable through origin-agnostic observability for supported operations; exhaustive coverage for every possible belief is not claimed.
+- Source: supersedes:system-guarantees-are-universal-permanent-and-verifiable
+- Depends on: system-guarantees-are-universal-and-permanent-for-supported-operations
+- Unless: system-guarantees-are-universal-permanent-and-verifiable
 
 ### system-history-is-consistently-referenceable [OUT] DERIVED
 Every event in the system's operational history follows a deterministic path with complete traceability AND produces consistently-identifiable artifacts (auto-generated challenge IDs, unconditionally-recorded nogoods), making the complete history both causally traceable and individually referenceable by stable identifiers.
@@ -76012,6 +78141,12 @@ The closed maintenance loop is fully characterized along three independent dimen
 - Depends on: closed-loop-is-origin-agnostic, maintenance-loop-is-fully-observable, minimality-is-self-sustaining
 - Superseded by: system-is-fully-characterized-supported-self-maintaining-loop
 
+### system-is-fully-characterized-supported-self-maintaining-loop [OUT] DERIVED
+The closed maintenance loop is fully characterized for supported operations along three dimensions: it operates identically regardless of belief origin within supported integration, every self-correction leaves traceable history, and minimality generates the mechanisms that sustain the supported loop itself; no no-escape path is claimed for every possible belief.
+- Source: supersedes:system-is-fully-characterized-self-maintaining-loop
+- Depends on: minimality-is-supported-self-sustaining, closed-loop-is-origin-agnostic, maintenance-loop-is-fully-observable
+- Unless: system-is-fully-characterized-self-maintaining-loop
+
 ### system-is-minimal-sound-and-scalable [OUT] DERIVED
 The entire system — from single-node truth semantics through multi-agent operation — achieves semantic minimality (all features derive from uniform primitives), operational soundness (deterministic reversible truth maintenance), and safe scalability (isolated multi-agent operation) simultaneously.
 - Depends on: multi-agent-reasoning-is-sound-and-scalable, system-semantics-are-minimal-and-complete
@@ -76020,6 +78155,18 @@ The entire system — from single-node truth semantics through multi-agent opera
 The system achieves a self-reinforcing triad: resource efficiency reinforces self-sustainability (preventing exhaustion of the minimality-generated maintenance loop), self-sustainability maintains indefinite auditability (the audit trail never degrades because the maintenance loop that produces it is self-maintaining), and auditability remains resource-efficient (the overhead of permanent traceability does not threaten sustainability) — forming a closed positive-feedback cycle.
 - Depends on: self-sustainability-is-reinforced-by-resource-efficiency, resource-efficient-self-maintenance-is-indefinitely-auditable
 - Superseded by: system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability
+
+### system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability [OUT] DERIVED
+The system achieves a self-reinforcing triad for supported auditability: resource efficiency reinforces self-sustainability (preventing exhaustion of the minimality-generated maintenance loop), self-sustainability maintains indefinite auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and supported auditability remains resource-efficient (the overhead of traceability for supported operations does not threaten sustainability)—forming a closed positive-feedback cycle for supported cases.
+- Source: supersedes:system-is-resource-efficient-self-sustaining-and-auditable
+- Depends on: supported-self-sustainability-is-reinforced-by-resource-efficiency
+- Unless: system-is-resource-efficient-self-sustaining-and-auditable
+
+### system-is-resource-efficient-self-sustaining-and-auditable-for-supported-self-sustainability [OUT] DERIVED
+The system achieves a self-reinforcing triad for supported self-sustainability: resource efficiency reinforces supported self-sustainability (preventing exhaustion of the supported minimality-generated maintenance loop), supported self-sustainability maintains auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and auditability remains resource-efficient for supported operations (the overhead of traceability does not threaten supported sustainability)—forming a closed positive-feedback cycle for supported cases.
+- Source: supersedes:system-is-resource-efficient-self-sustaining-and-auditable
+- Depends on: supported-self-sustainability-is-reinforced-by-resource-efficiency
+- Unless: system-is-resource-efficient-self-sustaining-and-auditable
 
 ### system-is-self-correcting-and-exception-proof [OUT] DERIVED
 The system is both actively self-correcting (maintaining consistency through the derive pipeline for new beliefs and staleness detection for existing ones) and passively exception-proof (handling contradictions through deterministic backtracking and challenges through reliable dialectical transformation) — providing comprehensive fault tolerance that covers both anticipated maintenance and unanticipated disruptions.
@@ -76031,10 +78178,22 @@ The fully characterized self-maintaining loop not only sustains its own operatio
 - Depends on: system-is-fully-characterized-self-maintaining-loop, invariant-preservation-is-comprehensive
 - Superseded by: system-is-self-sustaining-and-supported-invariant-preserving
 
+### system-is-self-sustaining-and-supported-invariant-preserving [OUT] DERIVED
+The fully characterized self-maintaining loop sustains its own operation through minimality's fixed-point property for supported operations and preserves system invariants for supported beliefs through temporal coverage of the supported revision/lifecycle loop and orthogonal structural/dynamic enforcement; comprehensive no-escape coverage is not claimed for every possible belief.
+- Source: supersedes:system-is-self-sustaining-and-invariant-preserving
+- Depends on: supported-invariant-preservation-is-comprehensive
+- Unless: system-is-self-sustaining-and-invariant-preserving
+
 ### system-is-self-sustaining-auditable-and-invariant-complete [OUT] DERIVED
 The system simultaneously achieves three ultimate properties: self-sustainability through minimality's fixed-point, comprehensive invariant preservation, and complete operational auditability for every maintenance action — a single closed architecture that maintains itself, preserves all guarantees, and traces every action.
 - Depends on: self-maintenance-is-fully-auditable, system-is-self-sustaining-and-invariant-preserving
 - Superseded by: system-is-self-sustaining-auditable-and-supported-invariant-complete
+
+### system-is-self-sustaining-auditable-and-supported-invariant-complete [OUT] DERIVED
+The system simultaneously realizes supported self-sustainability through minimality's fixed-point for supported operations, supported invariant preservation for supported beliefs across the supported revision/lifecycle loop and structural/dynamic enforcement, and complete operational auditability for maintenance actions (conditional on propagation soundness), within a single closed architecture for supported cases; no exhaustive no-escape invariant coverage is claimed.
+- Source: supersedes:system-is-self-sustaining-auditable-and-invariant-complete
+- Depends on: system-is-self-sustaining-and-supported-invariant-preserving
+- Unless: system-is-self-sustaining-auditable-and-invariant-complete
 
 ### system-is-unified-minimal-dialectical-and-scalable [OUT] DERIVED
 The entire system — minimal primitives, sound multi-agent scaling, and complete dialectical revision — forms a unified design where every feature derives from the same core outlist/disjunction semantics with deterministic, reversible behavior.
@@ -76060,6 +78219,12 @@ The system's three ultimate properties — self-sustainability, comprehensive au
 - Unless: propagate-assumes-dependents-exist
 - Superseded by: system-properties-are-indefinitely-maintained-for-supported-operations
 
+### system-properties-are-indefinitely-maintained-for-supported-operations [OUT] DERIVED
+The system's ultimate properties—self-sustainability, auditability, and invariant preservation—are maintained indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministic, structurally sound lifecycle preserves these properties for supported operations over time, provided propagation correctness is maintained; exhaustive coverage for every possible belief is not claimed.
+- Source: supersedes:system-properties-are-indefinitely-maintained
+- Depends on: self-correction-sustains-lifecycle-indefinitely-for-supported-operations
+- Unless: system-properties-are-indefinitely-maintained
+
 ### system-properties-emerge-from-unified-design [OUT] DERIVED
 All four primary system properties — integrity, scalability, extensibility, and robustness — emerge from a single unified architectural design rather than requiring independent engineering effort; integrity and scalability are complementary consequences of unified internal/external integrity with sound multi-agent scaling, while extensibility and robustness are jointly yielded by minimality, and the design that produces both pairs is the same.
 - Depends on: integrity-and-scalability-are-complementary, minimality-yields-extensibility-and-robustness
@@ -76070,6 +78235,12 @@ The system's three ultimate properties — self-sustainability through minimalit
 
 ### system-properties-extend-to-supported-external-beliefs-via-architecture [OUT] DERIVED
 The system's supported properties — supported self-sustainability through minimality's fixed-point for supported operations, complete operational auditability for supported maintenance actions conditional on propagation soundness, and supported invariant preservation — extend to supported externally-sourced beliefs through supported self-sustaining invariant preservation that dynamically encompasses supported external beliefs as first-class participants.
+- Source: supersedes:system-properties-extend-fully-to-external-beliefs
+- Depends on: system-is-self-sustaining-auditable-and-supported-invariant-complete
+- Unless: system-properties-extend-fully-to-external-beliefs
+
+### system-properties-extend-to-supported-external-beliefs-via-supported-preservation [OUT] DERIVED
+The system's three ultimate properties extend to supported externally-sourced beliefs through supported self-sustaining invariant preservation that dynamically encompasses supported external beliefs as first-class participants.
 - Source: supersedes:system-properties-extend-fully-to-external-beliefs
 - Depends on: system-is-self-sustaining-auditable-and-supported-invariant-complete
 - Unless: system-properties-extend-fully-to-external-beliefs
@@ -76326,6 +78497,10 @@ The system's trust boundary is architecturally enforced through complementary in
 System trust boundaries are enforced through two complementary mechanisms: structural containment (zero external dependencies, defensive ingestion pipelines, safe three-layer architecture) provides static trust guarantees, while format resilience at all external interfaces (parser fallbacks, schema evolution tolerance, hallucination filtering) provides dynamic trust that adapts to changing external formats without relaxing validation.
 - Depends on: trust-boundary-is-architecturally-enforced, format-resilient-boundaries-enforce-validated-trust
 
+### trustworthiness-is-verifiable-through-observability [OUT] DERIVED
+The revision system's complete trustworthiness (verifiable soundness, end-to-end reliability, full auditability) is independently verifiable because the minimality-sustained maintenance loop provides complete observability — every self-correction and maintenance action leaves traceable evidence that can be inspected.
+- Depends on: revision-achieves-complete-trustworthiness, maintenance-loop-is-fully-observable
+
 ### truth-cache-is-local-pg-truth-map [OUT] OBSERVATION
 In `reasons/pg.py`, `truth_cache` is a local truth-value map populated from DB rows and updated with computed `new_tv` values, not a persistent status or lock table.
 - Source: summaries/2026/11/27/topic-truth-cache-sentinels.md
@@ -76414,6 +78589,12 @@ Universal reference auditability requires both resource-efficient equilibrium va
 - Depends on: reference-auditability-is-jointly-equilibrium-and-backend-complete, reference-validated-equilibria-are-auditable-under-universal-guarantees
 - Unless: issue-126-reference-validation-audit, pgapi-partial-api-coverage
 
+### universal-verified-guarantees-are-backend-and-reference-complete-for-supported-operations [OUT] DERIVED
+Supported system guarantees and supported verified correctness across both SQLite and PostgreSQL backends hold only when backend coverage and reference-validation gaps are absent for supported operations, without claiming exhaustive coverage for every possible belief.
+- Source: supersedes:universal-verified-guarantees-are-unconditionally-backend-and-reference-complete
+- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations
+- Unless: universal-verified-guarantees-are-unconditionally-backend-and-reference-complete
+
 ### universal-verified-guarantees-are-unconditionally-backend-and-reference-complete [OUT] DERIVED
 The system's universal, permanent, verifiable guarantees and its verified correctness across all backends hold only when backend coverage and reference-validation gaps are both absent.
 - Source type: derived
@@ -76479,6 +78660,12 @@ A `update\.json` search returns 0 matches, so the filename-generation code is no
 ### update-operation-records-belief-deltas [OUT] OBSERVATION
 Cost logs for `operation: "update"` include `beliefs_added`, `beliefs_retracted`, and `beliefs_unchanged` counters.
 - Source: summaries/2026/11/20/diff-88ce8062-costs-2026-11-19T180331-update.md
+
+### upgrade-hashes-is-not-schema-upgrade [OUT] DERIVED
+`reasons/check_stale.py:66` `upgrade_hashes` expands truncated git commit SHAs to full length and is unrelated to package or schema upgrades.
+- Source: summaries/2026/11/22/topic-schema-version-compatibility.md
+- Unless: upgrade-hashes-expands-shas-and-stores-lines-hashes
+- Superseded by: upgrade-hashes-expands-shas-and-stores-lines-hashes
 
 ### upload-file-wraps-only-http-errors [OUT] OBSERVATION
 Only `HTTPError` is converted to `RuntimeError`; `ValueError` and non-HTTP transport errors propagate.
@@ -76552,22 +78739,58 @@ Verified production correctness across all backends is reference-auditable under
 - Depends on: verified-correctness-extends-to-all-backends, verified-universal-guarantees-ground-in-auditable-equilibria
 - Unless: pgapi-partial-api-coverage, issue-126-reference-validation-audit
 
+### verified-correctness-across-backends-is-reference-auditable-for-supported-operations [OUT] DERIVED
+Verified production correctness across both SQLite and PostgreSQL backends is reference-auditable under supported system guarantees for supported operations, with deterministic state trajectories and maintenance-loop observability independently verifiable indefinitely for those supported operations.
+- Source: supersedes:verified-correctness-across-backends-is-reference-auditable
+- Depends on: verified-correctness-extends-to-all-backends-for-supported-operations
+- Unless: verified-correctness-across-backends-is-reference-auditable
+
 ### verified-correctness-extends-to-all-backends [OUT] DERIVED
 Verified production correctness — spanning all belief origins with deterministic state trajectories and full maintenance loop observability for indefinite independent verification — extends identically across both SQLite and PostgreSQL storage backends with no backend-specific safety gaps.
 - Depends on: verified-correctness-is-indefinitely-observable, safety-is-enforced-across-all-layers-and-backends
 - Unless: pgapi-partial-api-coverage
 
+### verified-correctness-extends-to-all-backends-for-supported-operations [OUT] DERIVED
+Verified production correctness for supported belief origins with deterministic state trajectories and maintenance-loop observability is independently verifiable indefinitely for supported operations, and it extends identically across both SQLite and PostgreSQL storage backends with no backend-specific safety gaps.
+- Source: supersedes:verified-correctness-extends-to-all-backends
+- Depends on: verified-correctness-is-indefinitely-observable-for-supported-operations
+- Unless: verified-correctness-extends-to-all-backends
+
 ### verified-correctness-has-indefinitely-auditable-equilibria [OUT] DERIVED
 Verified production correctness — observable and permanently documented across all belief origins with deterministic state trajectories — converges to equilibria that are themselves trajectory-documented and indefinitely auditable, creating a self-reinforcing documentation loop where correctness verification and equilibrium auditability share the same permanent evidence base.
 - Depends on: verified-correctness-is-observable-and-permanently-documented, convergent-equilibria-are-documented-and-indefinitely-auditable
+
+### verified-correctness-has-indefinitely-auditable-equilibria-for-supported-cases [OUT] DERIVED
+Verified production correctness for supported belief origins — observable through the maintenance loop and durably documented for supported operations — converges to equilibria that are trajectory-documented and indefinitely auditable for supported invariants/cases, creating a self-reinforcing documentation loop where supported correctness verification and equilibrium auditability share the same durable evidence base.
+- Source: supersedes:verified-correctness-has-indefinitely-auditable-equilibria
+- Depends on: verified-correctness-is-observable-and-documented-for-supported-cases
+- Unless: verified-correctness-has-indefinitely-auditable-equilibria
 
 ### verified-correctness-is-indefinitely-observable [OUT] DERIVED
 Verified production correctness — spanning all belief origins with deterministic state trajectories — is both independently observable through the fully characterized maintenance loop and indefinitely sustainable through minimality's fixed-point self-maintenance, ensuring correctness can be verified at any future point without temporal degradation of either the correctness or the ability to observe it.
 - Depends on: verified-correctness-is-independently-observable, fully-characterized-loop-sustains-indefinitely
 
+### verified-correctness-is-indefinitely-observable-for-supported-operations [OUT] DERIVED
+Verified production correctness for supported belief origins with deterministic state trajectories is independently observable through the fully characterized maintenance loop and indefinitely sustainable through supported minimality's fixed-point self-maintenance for supported operations, ensuring correctness can be verified at any future point for supported cases without temporal degradation of either the correctness or the ability to observe it.
+- Source: supersedes:verified-correctness-is-indefinitely-observable
+- Depends on: fully-characterized-loop-sustains-indefinitely-for-supported-operations
+- Unless: verified-correctness-is-indefinitely-observable
+
 ### verified-correctness-is-independently-observable [OUT] DERIVED
 Production correctness verified across all belief origins is independently observable through the fully characterized maintenance loop — every correctness claim can be audited by inspecting the same deterministic traceable history that the maintenance loop produces, without trusting the system's self-assessment.
 - Depends on: verified-production-correctness-spans-all-origins, maintenance-loop-is-fully-observable
+
+### verified-correctness-is-independently-observable-for-supported-origins [OUT] DERIVED
+Production correctness verified across supported belief origins is independently observable through the fully characterized maintenance loop — every supported correctness claim can be audited by inspecting the same deterministic traceable history that the maintenance loop produces, without trusting the system's self-assessment.
+- Source: supersedes:verified-correctness-is-independently-observable
+- Depends on: verified-production-correctness-spans-supported-origins, maintenance-loop-is-fully-observable
+- Unless: verified-correctness-is-independently-observable
+
+### verified-correctness-is-observable-and-documented-for-supported-cases [OUT] DERIVED
+Verified production correctness is independently observable for supported belief origins through the fully characterized maintenance loop, and self-corrections under supported operations are durably documented in a referenceable and durable audit trail; supported correctness is externally auditable with durable evidence, without claiming exhaustive lifetime coverage, gap-free documentation, or observability for unsupported origins.
+- Source: supersedes:verified-correctness-is-observable-and-permanently-documented
+- Depends on: verified-correctness-is-independently-observable-for-supported-origins
+- Unless: verified-correctness-is-observable-and-permanently-documented
 
 ### verified-correctness-is-observable-and-permanently-documented [OUT] DERIVED
 Verified production correctness spanning all belief origins is both independently observable (every correction is visible through the fully characterized maintenance loop without requiring trust in the system's self-reports) and permanently documented (every state change produces comprehensive artifacts that survive persistence boundaries and format evolution) — correctness is not merely achieved but externally auditable with durable evidence.
@@ -76601,6 +78824,12 @@ The deterministic lifecycle-complete architecture achieves verified uniform revi
 Universal, permanent, and verifiable system guarantees are grounded in indefinitely auditable correctness equilibria.
 - Source type: derived
 - Depends on: system-guarantees-are-universal-permanent-and-verifiable, verified-correctness-has-indefinitely-auditable-equilibria
+
+### verified-universal-guarantees-ground-in-auditable-equilibria-for-supported-operations [OUT] DERIVED
+Supported universal, permanent, and verifiable system guarantees are grounded in indefinitely auditable correctness equilibria for supported lifecycle operations.
+- Source: supersedes:verified-universal-guarantees-ground-in-auditable-equilibria
+- Depends on: system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations
+- Unless: verified-universal-guarantees-ground-in-auditable-equilibria
 
 ### verify-all-shares-cache [OUT] OBSERVATION
 `verify_all` creates one cache and reuses it across node and justification verification, so cycle-truncated hashes can propagate across checks.

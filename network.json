@@ -3,8 +3,8 @@
     "schema_version": "1.0",
     "project_name": "reasons",
     "created_at": "2026-07-08T10:24:03+00:00",
-    "updated_at": "2026-12-07T18:54:13+00:00",
-    "node_count": 19242,
+    "updated_at": "2026-12-07T21:27:15+00:00",
+    "node_count": 19260,
     "generator": "reasonsforge/0.74.0"
   },
   "nodes": {
@@ -17737,6 +17737,23 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "api-search-lookup-out-hidden-param": {
+      "text": "`api.search` and `api.lookup` accept an optional `out_hidden` list parameter; when `include_out` is false they append the IDs of matching OUT nodes to it \u2014 after visibility/tag filtering and before output truncation \u2014 so callers can report how many OUT nodes were hidden without changing normal results.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "cb2fbeb6304b3b178ca038826724e04a1981f7195c8a2dc6dca5950a0c7fe467",
+      "date": "",
+      "metadata": {},
+      "created_at": "2026-12-07T20:06:42+00:00",
+      "updated_at": "2026-12-07T20:06:42+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "api-search-regex-bad-pattern-raises-valueerror": {
       "text": "`api.search(..., regex=True)` compiles the query with Python `re` and raises `ValueError` for invalid regular expressions.",
       "truth_value": "IN",
@@ -19957,8 +19974,8 @@
     },
     "architecture-sustains-consistent-lifecycle-for-supported-operations": {
       "text": "Architectural safety (clean layer boundaries with atomic isolated mutations) sustains consistent lifecycle management across supported operations (conservative staleness detection for IN nodes with both source fields plus propagation lifecycle awareness); supported beliefs are managed consistently for those operations, backed by structural guarantees that lifecycle operations execute atomically and without cross-layer leakage, without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -40279,6 +40296,23 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "check-stale-cli-reports-moved-and-lines-hash-state": {
+      "text": "reasons check-stale prints MOVED entries separately from STALE, reports lines_backfilled and lines_unhashed counts, and exits 0 when only moved nodes exist (exit 1 only for genuinely stale nodes). api.check_stale returns additional moved, lines_unhashed, and lines_backfilled keys alongside the existing stale, checked, stale_count, upgraded, and sha_bumped keys.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "0ff38f0607ea08bef4f486365cf1048328696be504d99f900e66ed6e0ee3af8b",
+      "date": "",
+      "metadata": {},
+      "created_at": "2026-12-07T21:25:52+00:00",
+      "updated_at": "2026-12-07T21:25:52+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "check-stale-collapses-diff-and-error-exit-status": {
       "text": "`reasons/check_stale.py` branches on `result.returncode != 0`, so it does not distinguish a real difference (`1`) from a Git error (`>1`) at that check.",
       "truth_value": "IN",
@@ -40970,16 +41004,27 @@
     },
     "check-stale-implements-mechanical-source-change-detection": {
       "text": "`check_stale.check_stale` compares stored `source_hash` against `hash_file`\u2019s SHA-256 of the current source.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "check-stale-uses-file-and-line-level-hashing"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/02/topic-source-divergence-verification.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "c6e1028441c4783331471cf2237d595be7606dd25b1f28e0a18bda46e470cb6b",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-02T16:38:58"
+        "accepted_at": "2026-12-02T16:38:58",
+        "superseded_by": "check-stale-uses-file-and-line-level-hashing"
       },
       "created_at": "2026-12-02T16:38:58+00:00",
       "updated_at": "2026-12-02T16:38:58+00:00",
@@ -41061,15 +41106,27 @@
     },
     "check-stale-is-read-only": {
       "text": "`check_stale` never mutates the network; it returns a list of stale-node dicts and leaves all nodes unchanged \u2014 staleness detection is separated from staleness resolution.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "check-stale-mutates-metadata-for-lines-hash"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "entries/2026/04/23/reasons_lib-check_stale-check_stale.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "f1ffe535e135652726325348f1ced5a119457d7d8efbf016fda8d3cb21525eb2",
       "date": "",
-      "metadata": {},
+      "metadata": {
+        "superseded_by": "check-stale-mutates-metadata-for-lines-hash"
+      },
       "created_at": "2026-11-01T19:10:21+00:00",
       "updated_at": "",
       "reviewed_at": "",
@@ -41167,6 +41224,27 @@
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-stale-mutates-metadata-for-lines-hash": {
+      "text": "check_stale may mutate node metadata during staleness detection: it stores pinned_lines_hash, bumps pinned_sha, and updates source_hash via store_source_hashes. It does not persist changes to disk itself \u2014 the caller saves the network.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "entries/2026/04/23/reasons_lib-check_stale-check_stale.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fbd1083701b1cb9f3330866c222f55e541bdf02e8df94d363fcf73837657a2c2",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "check-stale-is-read-only"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:32+00:00",
+      "updated_at": "2026-12-07T21:24:32+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -41441,19 +41519,51 @@
     },
     "check-stale-produces-tuple": {
       "text": "`reasons/check_stale.py:check_stale` returns `(stale_results, upgraded_count, sha_bumped_count)` and only examines nodes with `truth_value == \"IN\"`, `source`, and `source_hash` set.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "check-stale-produces-tuple-with-moved-entries"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/02/topic-audit-implementation-location.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "5ea9d151b75d20e2c003d5ab5341edc309e24b472cbe130cbf0768db63fab1e7",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-02T16:38:58"
+        "accepted_at": "2026-12-02T16:38:58",
+        "superseded_by": "check-stale-produces-tuple-with-moved-entries"
       },
       "created_at": "2026-12-02T16:38:58+00:00",
       "updated_at": "2026-12-02T16:38:58+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-stale-produces-tuple-with-moved-entries": {
+      "text": "check_stale.py:check_stale returns (results, upgraded_count, sha_bumped_count) and only examines nodes with truth_value == 'IN', source, and source_hash set; results may include lines_moved entries (reason 'lines_moved') which are not stale.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/topic-audit-implementation-location.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "fa2f1a8f1f7a87b5cf7a23f847bcf026dd353a3ca8c0bb79fd28a86ca2828eec",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "check-stale-produces-tuple"
+        ]
+      },
+      "created_at": "2026-12-07T21:25:38+00:00",
+      "updated_at": "2026-12-07T21:25:38+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -42585,6 +42695,27 @@
       "metadata": {},
       "created_at": "2026-12-04T01:00:11+00:00",
       "updated_at": "2026-12-04T01:00:11+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "check-stale-uses-file-and-line-level-hashing": {
+      "text": "check_stale compares stored source_hash against the current file's SHA-256 for whole-file staleness, and for nodes pinned to lines compares pinned_lines_hash against the hash of those specific lines via locate_pinned_lines.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/02/topic-source-divergence-verification.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "ddd97030faeca1dc49f618a99cff8a794678bc9cc83e6e808bcd0bae2f3723b8",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "check-stale-implements-mechanical-source-change-detection"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:34+00:00",
+      "updated_at": "2026-12-07T21:24:34+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -53222,17 +53353,50 @@
     },
     "cli-tests-cover-commands-readme-omits": {
       "text": "`tests/test_cli.py` exercises `what-if`, `supersede`, `check-integrity`, `backfill-hashes`, `convert-to-premise`, `add-repo`/`repos`, `import-json`, `summarize`, `import-agent`/`sync-agent`/`namespaces`, `deduplicate`, `derive`, `accept`, `lookup`, `trace-access-tags`, the full `propose-*`/`accept-proposal`/`reject-proposal`/`withdraw-proposal`/`propose-nogood`/`propose-update` family, and `--format names-only`, none of which appear in `README.md`.",
+      "truth_value": "OUT",
+      "supporting_justification": null,
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "cli-tests-cover-commands-readme-omits-post-343"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
+      "source": "summaries/2026/11/21/topic-readme-code-drift-audit.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "4c8201baddb6bfce16a9910a5323e421f04fc119b45622bbd15d3ef532d312ff",
+      "date": "",
+      "metadata": {
+        "superseded_by": "cli-tests-cover-commands-readme-omits-post-343"
+      },
+      "created_at": "2026-11-22T01:00:04+00:00",
+      "updated_at": "2026-11-22T01:00:04+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cli-tests-cover-commands-readme-omits-post-343": {
+      "text": "`tests/test_cli.py` exercises `what-if`, `supersede`, `check-integrity`, `backfill-hashes`, `convert-to-premise`, `add-repo`/`repos`, `import-json`, `summarize`, `import-agent`/`sync-agent`/`namespaces`, `deduplicate`, `derive`, `accept`, `trace-access-tags`, the full `propose-*`/`accept-proposal`/`reject-proposal`/`withdraw-proposal`/`propose-nogood`/`propose-update` family, and `--format names-only`, none of which appear in `README.md`. After PR #343, `lookup` is now documented in README and is no longer omitted.",
       "truth_value": "IN",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/11/21/topic-readme-code-drift-audit.md",
       "source_url": "",
       "source_hash": "",
-      "text_hash": "4c8201baddb6bfce16a9910a5323e421f04fc119b45622bbd15d3ef532d312ff",
+      "text_hash": "d3906deea8345e83619dbd776c3a26b3ee2c91791c4985c1eb6a2d07a514b2d5",
       "date": "",
-      "metadata": {},
-      "created_at": "2026-11-22T01:00:04+00:00",
-      "updated_at": "2026-11-22T01:00:04+00:00",
+      "metadata": {
+        "supersedes": [
+          "cli-tests-cover-commands-readme-omits"
+        ]
+      },
+      "created_at": "2026-12-07T20:06:40+00:00",
+      "updated_at": "2026-12-07T20:06:40+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -54763,8 +54927,8 @@
     },
     "closed-loop-is-origin-agnostic": {
       "text": "The minimality-sustained closed maintenance loop operates identically across all belief origins \u2014 external beliefs achieve full integration parity within the same forward-computation and backward-revision cycle as internally-derived beliefs, making the maintenance loop source-agnostic.",
-      "truth_value": "IN",
-      "supporting_justification": 1,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -59039,18 +59203,50 @@
       "verified_at": "",
       "retracted_at": ""
     },
-    "cmd-search-delegates-to-api-search": {
-      "text": "`cmd_search` in the CLI is a thin wrapper that forwards `args.query` and `args.show_out` to `api.search`.",
+    "cmd-search-adds-out-hidden-tracking": {
+      "text": "cmd_search forwards args to api.search and also passes an out_hidden list, then calls _print_out_hidden() to emit a stderr hint about how many matching OUT nodes were left out.",
       "truth_value": "IN",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/11/26/topic-audit-tooling-search-scope.md",
       "source_url": "",
       "source_hash": "",
+      "text_hash": "d81ab1e3b13d41edbfa89a534c896988064000ee288b30a227af2d175a943357",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "cmd-search-delegates-to-api-search"
+        ]
+      },
+      "created_at": "2026-12-07T20:04:59+00:00",
+      "updated_at": "2026-12-07T20:04:59+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "cmd-search-delegates-to-api-search": {
+      "text": "`cmd_search` in the CLI is a thin wrapper that forwards `args.query` and `args.show_out` to `api.search`.",
+      "truth_value": "OUT",
+      "supporting_justification": null,
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "cmd-search-adds-out-hidden-tracking"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
+      "source": "summaries/2026/11/26/topic-audit-tooling-search-scope.md",
+      "source_url": "",
+      "source_hash": "",
       "text_hash": "36b89e3c0c86bcf0f746e1a982ec9d2906ccaee7e3b6dae5c6a624ca576f63a8",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-26T16:39:37"
+        "accepted_at": "2026-11-26T16:39:37",
+        "superseded_by": "cmd-search-adds-out-hidden-tracking"
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
@@ -69913,8 +70109,8 @@
     },
     "convergent-equilibria-are-documented-and-indefinitely-auditable-for-supported-cases": {
       "text": "The system's convergent equilibria are simultaneously trajectory-documented (every path to equilibrium generates deterministic identifiable artifacts with negation-transparent final states) and indefinitely auditable for supported invariants (every invariant within supported cases is independently verifiable without temporal degradation), providing operational transparency across both the convergence journey and the resulting stable state for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -70661,8 +70857,8 @@
     },
     "core-system-guarantees-have-supported-convergent-independent-observability": {
       "text": "Core system guarantees have convergent independent observability paths for supported operations: verified correctness is independently observable, and supported self-sustaining invariants are independently verifiable.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -98743,8 +98939,8 @@
     },
     "dual-quality-gates-are-complementary-and-non-mutating": {
       "text": "The system enforces belief quality through dual non-mutating gates targeting complementary validity dimensions: review validates logical soundness of derived beliefs (scoped to justified nodes, dry-run gated auto-retraction), while staleness checking validates source currency of all IN beliefs (conservative CI gate with nonzero exit on drift) \u2014 neither gate can corrupt network state.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -104556,8 +104752,8 @@
     },
     "exception-safety-spans-tms-and-supported-source-lifecycle": {
       "text": "The system handles failures safely across TMS exceptions and supported source-lifecycle operations: the TMS core resolves exceptional conditions (contradictions via backtracking, challenges via deterministic propagation), while the source integrity pipeline handles its failure modes (missing files, changed content, deleted sources) for supported IN nodes with both source fields \u2014 no supported exception in either domain is claimed to produce inconsistent or undefined state, without claiming exhaustive source detection or gapless coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -109953,8 +110149,8 @@
     },
     "external-belief-lifecycle-is-complete": {
       "text": "The system manages external beliefs across their full lifecycle: import/sync provides dual reconciliation modes with heterogeneous truth state handling and namespace auto-wiring, while staleness checking detects source drift for CI gating \u2014 beliefs are tracked from initial ingestion through ongoing validity monitoring.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -111124,8 +111320,8 @@
     },
     "external-lifecycle-is-bounded-and-automatically-maintained": {
       "text": "External beliefs achieve lifecycle management across dual reconciliation modes with heterogeneous truth handling and automated repeated sync with idempotent cascade preservation; source staleness coverage is bounded to supported IN nodes with both source fields, enabling automated maintenance without claiming exhaustive or gapless coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -111157,7 +111353,7 @@
     "external-lifecycle-is-complete-and-automatically-maintained": {
       "text": "External beliefs achieve both complete lifecycle management (dual reconciliation modes with heterogeneous truth state handling and staleness detection) and automated ongoing maintenance (idempotent sync with cascade preservation and full source staleness coverage), enabling zero-touch external belief management",
       "truth_value": "OUT",
-      "supporting_justification": 0,
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -111219,8 +111415,8 @@
     },
     "external-lifecycle-is-deterministic-and-trust-bounded-for-supported-operations": {
       "text": "External beliefs follow a deterministic lifecycle for supported operations from ingestion through ongoing maintenance, enclosed within verified trust boundaries at every external phase: structural verification with trust-bounded bidirectional flow control at the perimeter, and architecturally-grounded lifecycle management governing internal state trajectories for supported operations without claiming exhaustive lifecycle coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -111315,8 +111511,8 @@
     },
     "external-lifecycle-operates-within-rich-governance-for-supported-operations": {
       "text": "External beliefs achieve bounded automated lifecycle management within a metadata-enabled, source-grounded governance framework: dual reconciliation modes, heterogeneous truth handling, repeated idempotent sync with cascade preservation, and staleness detection for supported IN nodes with both source fields, without claiming complete, exhaustive, or gapless lifecycle coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -113664,18 +113860,50 @@
       "verified_at": "",
       "retracted_at": ""
     },
-    "file-lines-changed-since-diffs-sha-against-worktree": {
-      "text": "`file_lines_changed_since` runs `git diff -U0 <since_sha> -- <file>` against the working tree, so it captures both committed changes after `since_sha` and uncommitted edits.",
+    "file-lines-changed-since-delegates-to-git-locate": {
+      "text": "file_lines_changed_since delegates to git_locate_pinned_lines, which runs git diff -U0 and uses parse_diff_hunks_full + map_lines_through_hunks to track line movement through hunks. A pure insertion between pinned lines now counts as a change instead of being skipped.",
       "truth_value": "IN",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/11/22/reasons-check_stale-file_lines_changed_since.md",
       "source_url": "",
       "source_hash": "",
+      "text_hash": "f895f9928c837288c249f2bc85c4df121e7fd0b57280238bbf4cad08770e2040",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "file-lines-changed-since-diffs-sha-against-worktree"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:58+00:00",
+      "updated_at": "2026-12-07T21:24:58+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "file-lines-changed-since-diffs-sha-against-worktree": {
+      "text": "`file_lines_changed_since` runs `git diff -U0 <since_sha> -- <file>` against the working tree, so it captures both committed changes after `since_sha` and uncommitted edits.",
+      "truth_value": "OUT",
+      "supporting_justification": null,
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "file-lines-changed-since-delegates-to-git-locate"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
+      "source": "summaries/2026/11/22/reasons-check_stale-file_lines_changed_since.md",
+      "source_url": "",
+      "source_hash": "",
       "text_hash": "1dde78e8dc4d1cdf372929b2bcf207ae8146a3281b1525197401f5543dd814be",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-22T16:42:23"
+        "accepted_at": "2026-11-22T16:42:23",
+        "superseded_by": "file-lines-changed-since-delegates-to-git-locate"
       },
       "created_at": "2026-11-22T16:42:23+00:00",
       "updated_at": "2026-11-22T16:42:23+00:00",
@@ -123096,8 +123324,8 @@
     },
     "fully-characterized-loop-sustains-indefinitely-for-supported-operations": {
       "text": "The fully characterized, origin-agnostic, observable, and minimality-sustained self-maintaining loop can operate without temporal bound for supported operations because self-correction is resource-sustainable within a deterministic, structurally sound supported lifecycle; exhaustive coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -130020,8 +130248,8 @@
     },
     "growth-converges-with-topology-and-supported-assurance": {
       "text": "Knowledge growth preserves supported multidimensional assurance and universal operational safety, and converges deterministically with topology preservation and guided recovery \u2014 the expanding knowledge base reaches stable states where structural relationships are maintained and safety guarantees hold universally, while assurance is guaranteed within supported operations without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -130051,8 +130279,8 @@
     },
     "growth-preserves-supported-assurance-and-universal-operational-safety": {
       "text": "The system grows its knowledge base exhaustively within hardened boundaries \u2014 through deterministic reasoning and LLM-driven derivation with guaranteed termination \u2014 while maintaining supported multidimensional assurance spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion; operational safety remains universal across layers, backends, and adverse conditions, and growth does not compromise assurance within supported operations, without claiming gapless or exhaustive assurance coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -146521,8 +146749,8 @@
     },
     "indefinite-self-correction-is-fully-auditable-for-supported-operations": {
       "text": "The system's indefinitely sustainable self-correction for supported lifecycle operations produces a fully auditable history without temporal degradation: every self-correction, maintenance action, and belief revision within supported operations is traceable through nogoods, retraction records, and staleness metadata, conditional on propagation soundness; exhaustive coverage beyond supported operations is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -148204,8 +148432,8 @@
     },
     "inspection-to-repair-enforces-read-mutate-separation": {
       "text": "The self-correction pipeline enforces strict phase separation: all diagnostic phases (review, check-stale) are purely read-only with zero mutation, and the sole mutation phase (repair) preserves existing outlist governance, ensuring no pipeline stage can silently corrupt network state or bypass established controls.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -149146,8 +149374,8 @@
     },
     "invariant-preservation-is-supported-and-self-sustaining": {
       "text": "Invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -154597,8 +154825,8 @@
     },
     "knowledge-equilibria-are-invariant-preserving-and-self-sustaining-for-supported-beliefs": {
       "text": "Knowledge growth converges to negation-transparent equilibria with complete propagation fidelity where invariant preservation is comprehensive for supported beliefs and self-sustaining for supported external beliefs through minimality's fixed point, with no internal/external distinction at the supported levels; the system can grow its knowledge base indefinitely while supported invariants remain actively maintained, without claiming total no-escape coverage for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -154789,8 +155017,8 @@
     },
     "knowledge-growth-is-convergent-assured-and-indefinitely-self-correcting-for-supported-operations": {
       "text": "The system's knowledge base growth achieves deterministic convergence with topology preservation, universal multidimensional assurance, and sustainable self-correction for supported lifecycle operations, enabling autonomous long-running operation within supported operations without claiming exhaustive indefinite correction outside them.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -154910,8 +155138,8 @@
     },
     "knowledge-growth-reaches-transparent-equilibria-for-supported-operations": {
       "text": "The system's knowledge growth converges to equilibria that are simultaneously negation-transparent and propagation-complete, with sustainable self-correction for supported lifecycle operations ensuring these equilibrium properties are maintained across unbounded operational time within supported operations, without claiming exhaustive indefinite correction outside them.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -154969,8 +155197,8 @@
     },
     "knowledge-revision-converges-to-self-sustaining-equilibria-for-supported-beliefs": {
       "text": "Knowledge revision \u2014 evaluation-invariant and indefinitely self-correcting \u2014 converges for supported beliefs to equilibria that are invariant-preserving, with supported external beliefs self-sustaining through minimality's fixed-point property, forming a closed loop where revision quality and supported equilibrium stability mutually reinforce.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157000,8 +157228,8 @@
     },
     "lifecycle-awareness-spans-checking-and-propagation": {
       "text": "Both read-only inspection and mutation-driven propagation respect node lifecycle consistently: staleness checking skips OUT nodes and never mutates state, while propagation skips retracted nodes and preserves trigger identity \u2014 lifecycle state is honored across the system regardless of whether the operation is read or write.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157125,8 +157353,8 @@
     },
     "lifecycle-governance-has-deterministic-source-integrity": {
       "text": "Metadata-enabled lifecycle governance is backed by deterministic, architecturally-grounded source integrity \u2014 lifecycle decisions about staleness and belief currency rest on collision-resistant SHA-256 hashing within clean three-layer boundaries, ensuring that the source-grounding of lifecycle governance is itself structurally sound and deterministic.",
-      "truth_value": "IN",
-      "supporting_justification": 2,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157204,8 +157432,8 @@
     },
     "lifecycle-governance-is-exception-safe-and-supported-source-grounded": {
       "text": "Metadata-enabled supported-source-grounded lifecycle governance is backed by exception-safe recoverable revision mechanics \u2014 lifecycle decisions about staleness and source integrity for supported IN nodes with both source fields are protected by the same exception handling that safeguards contradiction resolution and dialectical transformation.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157266,8 +157494,8 @@
     },
     "lifecycle-governance-is-metadata-enabled-and-supported-source-grounded": {
       "text": "Rich lifecycle governance \u2014 extending beyond binary IN/OUT truth through extensible metadata carrying retraction flags, stale reasons, access tags, and challenges \u2014 is concretely grounded in fail-safe source integrity for supported cases: the source pipeline (convention-based resolution, collision-resistant SHA-256 hashing, CI-ready drift detection) populates and verifies metadata state for supported IN nodes with both source fields, grounding lifecycle governance in source verification without claiming exhaustive detection or gapless coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157487,8 +157715,8 @@
     },
     "lifecycle-is-deterministic-grounded-and-structurally-sound-for-supported-operations": {
       "text": "Lifecycle management consistent across supported operations is triply reinforced: deterministic reasoning ensures predictable state trajectories for premise sets, architectural grounding provides structural enforcement via clean layer boundaries, and the underlying architecture is verified free of hidden fragilities for supported operations, reducing behavioral unpredictability and structural failure modes for supported lifecycle operations without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157518,8 +157746,8 @@
     },
     "lifecycle-management-is-consistent-for-supported-operations": {
       "text": "The system manages belief lifecycle consistently across supported operations: staleness checking conservatively checks IN nodes with both source fields, propagation respects node lifecycle states, and read and write paths enforce lifecycle semantics for those operations\u2014without claiming exhaustive detection or coverage of every possible lifecycle gap.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -157615,8 +157843,8 @@
     },
     "lifecycle-operates-on-unfragile-architecture-for-supported-operations": {
       "text": "Lifecycle management consistent across supported operations \u2014 including conservative staleness detection for IN nodes with both source fields, propagation lifecycle awareness, and consistent read/write lifecycle semantics for those operations \u2014 operates on an architecture verified to have no hidden fragility points, ensuring supported lifecycle operations cannot be undermined by latent structural weaknesses in the central dependency or layer boundaries.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -160179,16 +160407,27 @@
     },
     "listing-search-export-compact-filter-silently": {
       "text": "`list_nodes`, `lookup`, `search`, `get_status`, `export_network`, `export_markdown`, and `compact` exclude invisible data without raising.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "search-lookup-hint-hidden-out-on-stderr"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/11/19/tests-test_access_tags.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "f0a2c90df02f7dc9a3a3bc192d1f46c6861d166d89f20bf8ca3ef114b03440f0",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-19T12:52:49"
+        "accepted_at": "2026-11-19T12:52:49",
+        "superseded_by": "search-lookup-hint-hidden-out-on-stderr"
       },
       "created_at": "2026-11-19T12:52:49+00:00",
       "updated_at": "2026-11-19T12:52:49+00:00",
@@ -165383,6 +165622,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "lookup-id-matches-ranked-first": {
+      "text": "Nodes whose ID the query names come first (exact > case-insensitive > segment match), then text-only matches follow in lexicographic ID order.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/03/reasons-api-_match.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "457458a9abe54ffbeecbdc4c0f5df19673be658d2106c3b80ca73ea0a3ec5e69",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "lookup-match-preserves-blocks-order"
+        ]
+      },
+      "created_at": "2026-12-07T20:04:55+00:00",
+      "updated_at": "2026-12-07T20:04:55+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "lookup-match-empty-terms-matches-all": {
       "text": "Because `all([]) == True`, calling `_match` with an empty `terms` list returns every node in `blocks`.",
       "truth_value": "IN",
@@ -165423,16 +165683,27 @@
     },
     "lookup-match-preserves-blocks-order": {
       "text": "Results appear in the pre-built `blocks` order (lexicographic by node ID), since the comprehension preserves iteration order.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "lookup-id-matches-ranked-first"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/03/reasons-api-_match.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "8088859c08de563c6783c1f4c74f080577f94a563bdc0535d5070c5a14410e53",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "superseded_by": "lookup-id-matches-ranked-first"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
@@ -165905,8 +166176,8 @@
     },
     "maintenance-loop-is-fully-observable": {
       "text": "The minimality-sustained closed maintenance loop has complete observability: every self-correction leaves traceable history (nogoods, retraction records, staleness reports), enabling full audit of how the system maintains itself over time.",
-      "truth_value": "IN",
-      "supporting_justification": 1,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -165947,7 +166218,7 @@
     "maintenance-loop-is-supported-observable": {
       "text": "The supported minimality-sustained closed maintenance loop has supported observability: self-corrections for supported beliefs leave traceable history (nogoods, retraction records, staleness reports), enabling audit of how the system maintains supported operations over time, without claiming exhaustive lifetime coverage.",
       "truth_value": "OUT",
-      "supporting_justification": 0,
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -176322,8 +176593,8 @@
     },
     "metadata-enables-lifecycle-governance-beyond-binary-truth": {
       "text": "Node metadata enables lifecycle governance capabilities that transcend the binary IN/OUT truth model: extensible metadata provides structured lifecycle state (retraction flags, stale reasons, access tags, supersession markers) that actively governs both read and write paths, while staleness information is preserved and surfaced in compact output despite having no dedicated truth state in the TMS data model.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -176638,8 +176909,8 @@
     },
     "metadata-governs-lifecycle-across-read-and-write-paths": {
       "text": "Node lifecycle state carried in metadata actively governs both mutation behavior (retracted nodes skipped during truth propagation, sticky retraction surviving recompute) and inspection behavior (staleness checking skips OUT nodes, compact surfaces stale reasons) \u2014 a single metadata mechanism controls the system's complete operational surface.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -176960,8 +177231,8 @@
     },
     "metadata-provides-extensible-lifecycle-governance": {
       "text": "Node metadata is simultaneously the universal extension mechanism for network state (carrying all structured lifecycle properties with consistent audit tracking) and the active governor of truth propagation behavior across both read and write paths \u2014 retracted and stale nodes are skipped in propagation and staleness checking respectively, driven by the same metadata fields.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -181961,8 +182232,8 @@
     },
     "minimality-generates-supported-auditable-bidirectionally-traceable-recovery": {
       "text": "Minimality\u2019s supported self-sustaining maintenance loop, fully auditable self-maintenance, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior in supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -181992,8 +182263,8 @@
     },
     "minimality-generates-supported-correction-auditable-bidirectionally-traceable-recovery": {
       "text": "Minimality\u2019s self-sustaining maintenance loop, fully auditable self-maintenance for supported corrections, and bidirectionally traceable guided-recovery closure jointly yield auditable, recoverable correction behavior for supported corrections.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -182111,8 +182382,8 @@
     },
     "minimality-is-supported-self-sustaining": {
       "text": "Minimality is a fixed point for supported operations: it generates the supported closed forward/backward maintenance loop and the self-correction mechanisms that actively maintain that loop, so the generative principle sustains itself through its own consequences in supported cases, without claiming a no-escape path for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -182260,8 +182531,8 @@
     },
     "minimality-sustains-supported-closed-loop-maintenance": {
       "text": "Minimality generates forward computation properties (uniformity, determinism) and backward revision properties (universal safety), while supported lifecycle management keeps generated beliefs under active maintenance for supported operations; together they form a self-sustaining architecture for those supported cases, without claiming a no-escape path for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207153,8 +207424,8 @@
     },
     "operational-assurance-is-resource-efficient-for-supported-operations": {
       "text": "The system's operational assurance for supported operations \u2014 spanning deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion \u2014 is achieved within a resource-efficient pipeline that minimizes footprint at every lifecycle phase, without claiming gapless or exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207334,8 +207605,8 @@
     },
     "operational-profile-is-safe-assured-and-resource-bounded-for-supported-operations": {
       "text": "The system's operational profile achieves universal operational safety (defense-in-depth reinforced across LLM and system boundaries with resource-efficient layered defenses) and supported operational assurance (spanning deterministic creation-time self-correction, supported maintenance-time staleness detection for tracked IN nodes with both source fields, resource sustainability via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds within efficient pipeline bounds) \u2014 for supported operations, neither safety nor assurance requires resource trade-offs against the other, without claiming gapless or exhaustive assurance coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207393,8 +207664,8 @@
     },
     "operational-profile-is-traceable-through-equilibria-for-supported-evaluations": {
       "text": "The system's safe, assured, resource-bounded operational profile produces supported evaluations that are traceable from individual computation through system-wide convergence to documented equilibria, with reproducibility for supported cases; traceability for unsupported evaluations is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207424,8 +207695,8 @@
     },
     "operational-profile-is-traceable-through-equilibria-for-supported-operations": {
       "text": "The system's operational profile is universally safe and support-assured within resource bounds for supported operations, and its evaluations are traceable from individual computation through system-wide convergence to documented equilibria; supported operational guarantees persist longitudinally along those trajectories, without claiming gapless or exhaustive assurance coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207485,8 +207756,8 @@
     },
     "operational-profile-spans-all-backends-with-supported-assurance": {
       "text": "The safe operational profile holds across all storage backends \u2014 SQLite and PostgreSQL \u2014 with universal operational safety, and supported assurance and resource-efficiency guarantees apply to supported operations across both backends, without claiming gapless or exhaustive assurance coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -207665,8 +207936,8 @@
     },
     "operational-traceability-enables-supported-efficient-self-correction": {
       "text": "For supported operations, the system's traceable operational profile and quality-complete self-correction operating within an efficient pipeline ensure that supported corrections and their cascades are simultaneously traceable and resource-bounded from individual computation through stable-state convergence; unsupported corrections are not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -208500,8 +208771,8 @@
     },
     "origin-agnostic-guarantees-are-source-auditable-for-supported-operations": {
       "text": "For supported operations, origin-agnostic, self-sustaining guarantees are source-auditable through the fully observable maintenance loop; auditability for unsupported cases is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -208560,8 +208831,8 @@
     },
     "origin-agnostic-guarantees-are-verifiable-and-self-sustaining-for-supported-operations": {
       "text": "For supported operations, the origin-agnostic closed loop delivers trustworthiness and invariant grounding from a single architectural source, and those supported guarantees are independently verifiable through the same self-sustaining maintenance loop's observability; verification of unsupported cases is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -208650,8 +208921,8 @@
     },
     "origin-agnostic-self-sustaining-guarantees-encompass-supported-external-beliefs": {
       "text": "Origin-agnostic, verifiable, self-sustaining guarantees encompass supported external beliefs because supported self-sustaining preservation already includes supported externally integrated beliefs.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -208681,8 +208952,8 @@
     },
     "origin-agnostic-trustworthiness-is-fully-verifiable": {
       "text": "The system's complete revision trustworthiness holds identically across all belief origins and is independently verifiable through full maintenance loop observability \u2014 trustworthiness is not merely claimed but provable through origin-agnostic audit trails \u2014 provided propagation's dependents invariant holds.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -213382,7 +213653,7 @@
     },
     "parse-diff-hunks-consumer-checks-overlap": {
       "text": "The sole known consumer tests range overlap via `hunk_end >= line_start and hunk_start <= line_end`, so a skipped insertion hunk never marks any pinned range stale (`reasons/check_stale.py:284-285`).",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md",
@@ -213391,13 +213662,14 @@
       "text_hash": "f2e14305503092e7617ec53872bcdb9017b6119e02f629998428bf96afc7da45",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "retract_reason": "PR #344 replaces the overlap check with map_lines_through_hunks via git_locate_pinned_lines"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
-      "updated_at": "2026-12-03T16:39:13+00:00",
+      "updated_at": "2026-12-07T21:25:17+00:00",
       "reviewed_at": "",
       "verified_at": "",
-      "retracted_at": ""
+      "retracted_at": "2026-12-07T21:25:17+00:00"
     },
     "parse-diff-hunks-defaults-missing-count-to-one": {
       "text": "When the `,<count>` part of the old side is absent, the code substitutes `1`, matching the unified diff spec.",
@@ -213494,6 +213766,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "parse-diff-hunks-full-keeps-pure-insertions": {
+      "text": "parse_diff_hunks in check_stale.py still discards hunks with old_count=0 (pure insertions). parse_diff_hunks_full extracts (old_start, old_count, new_start, new_count) for all hunks including pure insertions, and is used by map_lines_through_hunks and git_locate_pinned_lines.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/03/topic-git-diff-zero-count-semantics.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "36c41379d501914c086ae2ad823bcec874a7a2eafb4adc255e3b93195b1ff3da",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "parse-diff-hunks-skips-old-count-zero"
+        ]
+      },
+      "created_at": "2026-12-07T21:25:02+00:00",
+      "updated_at": "2026-12-07T21:25:02+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "parse-diff-hunks-has-explicit-zero-count-branch": {
       "text": "`parse_diff_hunks` contains an explicit `if count == 0:` branch, so zero-length hunks/ranges have special handling.",
       "truth_value": "IN",
@@ -213568,7 +213861,7 @@
     },
     "parse-diff-hunks-is-only-unified-diff-parser": {
       "text": "The codebase\u2019s only unified-diff parser is `parse_diff_hunks` in `reasons/check_stale.py`; `_compute_sync_diff` in `reasons/api.py` is unrelated.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/12/03/topic-unified-diff-zero-count-semantics.md",
@@ -213577,13 +213870,14 @@
       "text_hash": "9aec7bd97306cb756a0fbf85f607f661213a63a7f359124ee1134b6bcbe63c96",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "retract_reason": "PR #344 adds parse_diff_hunks_full as a second unified-diff parser"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
-      "updated_at": "2026-12-03T16:39:13+00:00",
+      "updated_at": "2026-12-07T21:25:15+00:00",
       "reviewed_at": "",
       "verified_at": "",
-      "retracted_at": ""
+      "retracted_at": "2026-12-07T21:25:15+00:00"
     },
     "parse-diff-hunks-is-pure": {
       "text": "The function performs no I/O, spawns no subprocesses, and mutates no external state.",
@@ -213796,16 +214090,27 @@
     },
     "parse-diff-hunks-skips-old-count-zero": {
       "text": "`parse_diff_hunks` in `reasons/check_stale.py:251` discards hunks whose old-side count is 0 (pure insertions) before returning ranges.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "parse-diff-hunks-full-keeps-pure-insertions"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/03/topic-git-diff-zero-count-semantics.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "d091d9d45a801516c653eaba2dbc119ef0093e2f6cccb43d7d585416b1a17201",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "superseded_by": "parse-diff-hunks-full-keeps-pure-insertions"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
@@ -229958,16 +230263,27 @@
     },
     "pin-lines-sets-pinned-lines-before-git-work": {
       "text": "`node.metadata[\"pinned_lines\"]` is written before any git or hashing work, so it survives subsequent exceptions but leaves partial state on failure.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "pin-lines-validates-eof-before-setting-metadata"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/11/26/reasons-check_stale-pin_lines.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "6056ca466d61d45929575cb3c37e67d0ff9362721b89635c424e581393bee721",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-26T16:39:37"
+        "accepted_at": "2026-11-26T16:39:37",
+        "superseded_by": "pin-lines-validates-eof-before-setting-metadata"
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
@@ -230009,6 +230325,27 @@
       },
       "created_at": "2026-11-01T21:35:28+00:00",
       "updated_at": "2026-11-01T21:35:29+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pin-lines-validates-eof-before-setting-metadata": {
+      "text": "pin_lines validates that line_end does not exceed the file's total line count before setting metadata, raising ValueError if the range is past EOF. It then sets pinned_lines, auto-pins SHA if missing, and stores both source_hash and pinned_lines_hash via store_source_hashes.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/26/reasons-check_stale-pin_lines.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "3390de565ff97d96d4f3467d45b0757ac10a6e3539f3ce186036c4ad3a96df7c",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "pin-lines-sets-pinned-lines-before-git-work"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:57+00:00",
+      "updated_at": "2026-12-07T21:24:57+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -230712,16 +231049,27 @@
     },
     "pin-sources-backfills-source-hash": {
       "text": "`pin_sources` writes `source_hash = hash_file(path)` whenever an `IN` node being pinned has no existing source hash, coupling git pinning to content-hash backfill.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "pin-sources-uses-store-source-hashes"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/03/topic-source-hash-lifecycle.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "cb1f2fcdfc5b6257ace7890bb7aa3541455a24d8e473de1fb7634538d0c53ed2",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "superseded_by": "pin-sources-uses-store-source-hashes"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
@@ -231234,6 +231582,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pin-sources-uses-store-source-hashes": {
+      "text": "pin_sources calls store_source_hashes(node, path) to set both source_hash (whole-file SHA-256) and pinned_lines_hash (line-range SHA-256 for nodes with pinned_lines) whenever an IN node being pinned has no existing source hash.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/03/topic-source-hash-lifecycle.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "19d780a3987b15338637097bb7241ff63a0d8fa5f6a6858b6b40ff511a9c3d86",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "pin-sources-backfills-source-hash"
+        ]
+      },
+      "created_at": "2026-12-07T21:25:00+00:00",
+      "updated_at": "2026-12-07T21:25:00+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pin-sources-writes-pinned-sha-and-verified-at": {
       "text": "For each successfully pinned node, `pin_sources` sets `metadata[\"pinned_sha\"]` and `metadata[\"verified_at\"]`.",
       "truth_value": "IN",
@@ -231614,19 +231983,47 @@
     },
     "pinned-lines-fast-path-skips-hashing-on-no-overlap": {
       "text": "When `pinned_lines` is present and no diff hunk overlaps the pinned range, `check_stale` continues without calling `hash_file`.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "pinned-lines-use-locate-for-fresh-moved-changed"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/11/19/topic-git-aware-staleness.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "37683881706758c5f49ded5b2d4e698b5e49cfde512185ff2de784793bedee9b",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-19T16:44:40"
+        "accepted_at": "2026-11-19T16:44:40",
+        "superseded_by": "pinned-lines-use-locate-for-fresh-moved-changed"
       },
       "created_at": "2026-11-19T16:44:41+00:00",
       "updated_at": "2026-11-19T16:44:41+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-lines-hash-staleness": {
+      "text": "pin-lines stores pinned_lines_hash (SHA-256 of the pinned lines' text) in node metadata and refuses a range past the end of the source file. check-stale judges a pinned node stale only when that lines text changes; text that stands at other line numbers is reported as lines_moved (with old_lines, new_lines, and match count) rather than stale. Binary or non-UTF-8 files are checked against the whole file.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "d893b88fa0a5dd8f929fcf34df794a0b4fb208f846e0bbf1ab45e3fd0a77cf74",
+      "date": "",
+      "metadata": {},
+      "created_at": "2026-12-07T21:25:50+00:00",
+      "updated_at": "2026-12-07T21:25:50+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -231690,16 +232087,27 @@
     },
     "pinned-lines-requires-git-aware-and-pinned-sha": {
       "text": "The range-check fast path only runs inside `if git_aware and pinned_sha:` (`reasons/check_stale.py:106`); without a `pinned_sha`, `pinned_lines` is inert.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "pinned-lines-work-without-git-aware"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/11/24/topic-git-aware-pinning.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "3d7dffa2c939bdb66a5a17661ca5d5f67c7c01a4aea6278ea89cc0f168df6b0a",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-24T16:34:43"
+        "accepted_at": "2026-11-24T16:34:43",
+        "superseded_by": "pinned-lines-work-without-git-aware"
       },
       "created_at": "2026-11-24T16:34:43+00:00",
       "updated_at": "2026-11-24T16:34:43+00:00",
@@ -231802,6 +232210,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "pinned-lines-use-locate-for-fresh-moved-changed": {
+      "text": "When pinned lines have a lines hash, check_stale calls locate_pinned_lines to determine if the text is fresh (at same lines), moved (intact at different lines), or changed (nowhere in the file). Moved nodes are reported with new line numbers but are not stale.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/19/topic-git-aware-staleness.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "57a7c1b9bf251ea9a123ec92dffcbfcfd5079cd043b2525fc40c961818b18cd2",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "pinned-lines-fast-path-skips-hashing-on-no-overlap"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:38+00:00",
+      "updated_at": "2026-12-07T21:24:38+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "pinned-lines-value-is-start-end-string": {
       "text": "`pin_lines` stores `pinned_lines` as a `\"start-end\"` string (e.g. `\"89-93\"`), and `check_stale` parses it by splitting on `-`.",
       "truth_value": "IN",
@@ -231817,6 +232246,27 @@
       },
       "created_at": "2026-11-26T16:39:37+00:00",
       "updated_at": "2026-11-26T16:39:37+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "pinned-lines-work-without-git-aware": {
+      "text": "The line-range staleness check activates whenever a node has pinned_lines and pinned_lines_hash, regardless of git_aware or pinned_sha. The git_aware+pinned_sha path provides an additional fast path that can also backfill a lines hash from the pinned commit.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/24/topic-git-aware-pinning.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "7af25fe77bd650efc4069844ad88d0fee77325d90eea63339e6b4c2715dc8bf3",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "pinned-lines-requires-git-aware-and-pinned-sha"
+        ]
+      },
+      "created_at": "2026-12-07T21:24:36+00:00",
+      "updated_at": "2026-12-07T21:24:36+00:00",
       "reviewed_at": "",
       "verified_at": "",
       "retracted_at": ""
@@ -303724,8 +304174,8 @@
     },
     "resource-efficient-guarantees-are-supported-and-self-sustaining": {
       "text": "Resource efficiency, self-sustainability, and auditability form a self-reinforcing triad for supported auditability, maintaining supported traceability indefinitely without resource exhaustion; universal resource-efficient auditability across all belief types is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -303813,8 +304263,8 @@
     },
     "resource-efficient-self-maintenance-is-indefinitely-auditable-for-supported-operations": {
       "text": "The system's fully auditable self-maintenance for supported operations\u2014where self-corrections, maintenance actions, and belief revisions are traceable through the fully characterized maintenance loop\u2014operates within resource-efficient bounds across the supported pipeline, showing that indefinite auditability for supported operations does not require unbounded resource consumption.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -303898,8 +304348,8 @@
     },
     "resource-sustainable-lifecycle-for-supported-operations": {
       "text": "Lifecycle management for supported operations is resource-sustainable: accurate bidirectional token budgets support new belief derivation and staleness detection for IN nodes with both source fields, reducing lifecycle gaps from resource exhaustion without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -314424,8 +314874,8 @@
     },
     "revision-and-lifecycle-form-supported-closed-loop": {
       "text": "The system forms a maintenance loop for supported operations: revision safety covers internal and external belief origins, while lifecycle management consistently tracks beliefs through staleness checking and propagation for supported operations, ensuring revisability and monitoring for those cases without claiming a gapless no-escape path for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -315380,8 +315830,8 @@
     },
     "revision-trustworthiness-inherits-supported-permanent-verifiability": {
       "text": "The revision system's complete trustworthiness inherits the system's permanent and verifiable guarantee status for supported lifecycle operations, extending to external beliefs as first-class participants within those supported operations, without claiming exhaustive coverage for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -316097,8 +316547,8 @@
     },
     "rich-governance-is-exception-safe-for-supported-source-lifecycle": {
       "text": "The system's rich lifecycle governance \u2014 deterministic, lifecycle-complete, extending beyond binary truth to metadata-enabled state with monitoring \u2014 operates within an exception-safe framework spanning the TMS core and supported source-lifecycle operations: contradictions are resolved through deterministic backtracking, challenges reach correct truth states through crash-safe propagation, and source failures degrade gracefully through fail-safe path resolution for supported IN nodes with both source fields \u2014 ensuring supported state transitions do not produce corrupted or inconsistent lifecycle metadata, without claiming exhaustive source detection or gapless coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -322000,6 +322450,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "search-lookup-hint-hidden-out-on-stderr": {
+      "text": "search and lookup exclude OUT nodes by default but print a stderr hint (e.g. '2 matching nodes are OUT; add --show-out') when OUT matches were hidden; list_nodes, get_status, export_network, export_markdown, and compact still filter silently.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/11/19/tests-test_access_tags.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "92fe4521c96d92f3736298a6c23057c3cf54a8ce5dcaca5bde0903539e44fd97",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "listing-search-export-compact-filter-silently"
+        ]
+      },
+      "created_at": "2026-12-07T20:04:57+00:00",
+      "updated_at": "2026-12-07T20:04:57+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "search-multi-tag-filtering-is-not-directly-tested": {
       "text": "The observations contain no multi-tag search test and no captured `search` implementation, so the search path needs verification.",
       "truth_value": "IN",
@@ -324553,8 +325024,8 @@
     },
     "self-correction-is-deterministic-and-resource-sustainable-for-supported-operations": {
       "text": "Self-correction operates deterministically for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, and lifecycle management is resource-sustainable for supported operations through accurate bidirectional token budgets, reducing lifecycle gaps without claiming gapless or exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -324614,8 +325085,8 @@
     },
     "self-correction-is-evolution-tolerant-and-sustainable-for-supported-operations": {
       "text": "The system's self-correction, sustainable for supported operations through unfragile architecture and accurate bounded budgets, is additionally evolution-tolerant: parser fallbacks, forward-compatible import parsing, and schema migration tolerance at every boundary help keep supported self-correction mechanisms effective as external data formats change.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325174,8 +325645,8 @@
     },
     "self-correction-is-source-grounded-and-self-documenting-for-supported-lifecycle": {
       "text": "The system's self-correction is grounded in concrete source-level integrity (fail-safe path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields) and is fully self-documenting (every correction produces consistently-identifiable referenceable artifacts), connecting correctness guarantees for creation-time derivation and supported lifecycle maintenance to verifiable filesystem-level truth and auditable history, without claiming gapless or exhaustive lifecycle coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325235,8 +325706,8 @@
     },
     "self-correction-is-structurally-and-resource-sustainable-for-supported-operations": {
       "text": "The system's self-correction is doubly sustainable for supported operations: resource-sustainable through accurate bounded token budgets that prevent exhaustion, and structurally sustainable through operation on an architecture free of hidden fragility for supported lifecycle operations; neither resource scarcity nor architectural decay can undermine the supported self-correction loop without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325363,8 +325834,8 @@
     },
     "self-correction-operates-within-efficient-pipeline-for-supported-operations": {
       "text": "The system's structurally and resource sustainable self-correction for supported operations operates within a pipeline that is itself resource-efficient at every phase \u2014 from zero-dependency packaging through lazy-loading startup to budget-constrained derivation \u2014 ensuring supported self-correction does not outgrow its resource envelope without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325586,8 +326057,8 @@
     },
     "self-correction-sustains-lifecycle-indefinitely-for-supported-operations": {
       "text": "Resource-sustainable self-correction operating within a deterministic, architecturally-grounded, structurally-sound lifecycle for supported operations means the system can maintain belief quality indefinitely for supported lifecycle operations \u2014 resource efficiency prevents degradation while structural soundness prevents architectural drift for those supported operations, without claiming exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325708,8 +326179,8 @@
     },
     "self-maintenance-is-fully-auditable-for-supported-corrections": {
       "text": "The fully characterized self-maintaining loop provides operational auditability for supported corrections: every self-correction, maintenance action, and belief revision within supported correction types and origins leaves traceable history, conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -325739,8 +326210,8 @@
     },
     "self-maintenance-is-fully-auditable-for-supported-loop": {
       "text": "The supported fully characterized self-maintaining loop provides operational auditability for supported operations: every supported self-correction, maintenance action, and belief revision leaves traceable history across supported belief origins and correction types\u2014conditional on propagation soundness guaranteeing that cascade effects are faithfully recorded.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -326158,8 +326629,8 @@
     },
     "self-sustaining-preservation-encompasses-external-beliefs-for-supported-cases": {
       "text": "Supported self-sustaining invariant preservation encompasses supported external beliefs: the correction and equivalence guarantees for supported external beliefs are dynamically sustained by supported minimality's fixed-point property, not merely statically established\u2014supported external integration quality is actively maintained as part of the system's supported self-maintenance loop.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -332923,8 +333394,8 @@
     },
     "source-grounded-correction-has-tripartite-assurance-for-supported-cases": {
       "text": "The system's lifecycle self-correction \u2014 grounded in fail-safe source integrity verification with governed output \u2014 operates within a tripartite assurance framework for supported cases: external control via bounded interfaces with defensive ingestion, internal self-correction via contradiction resolution and conservative staleness detection for tracked IN nodes with both source fields, and query resilience via graceful degradation across all access paths, without claiming exhaustive drift coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -332955,8 +333426,8 @@
     },
     "source-grounded-correction-produces-governed-output": {
       "text": "The system's lifecycle self-correction \u2014 concretely grounded in fail-safe source integrity verification \u2014 feeds into a governed output pipeline that is authorized (access-tag gated), bounded (token-budget constrained), and CI-ready (deterministic with nonzero exit codes), ensuring that source-level drift detection translates into actionable, permission-respecting output",
-      "truth_value": "IN",
-      "supporting_justification": 1,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -333379,8 +333850,8 @@
     },
     "source-integrity-grounds-creation-and-supported-lifecycle-self-correction": {
       "text": "Creation-time exhaustive derivation and supported maintenance-time self-correction are grounded in fail-safe source integrity: convention-based path resolution, collision-resistant SHA-256 hashing, conservative staleness detection for supported IN nodes with both source fields, and CI-ready drift detection provide the verification mechanism for tracked evidential evolution without claiming gapless or exhaustive lifecycle coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -333471,8 +333942,8 @@
     },
     "source-integrity-is-deterministic-and-architecturally-grounded-for-supported-operations": {
       "text": "The fail-safe source integrity pipeline\u2014convention-based path resolution, collision-resistant SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields\u2014operates within a deterministic, architecturally grounded lifecycle framework for supported operations, ensuring predictable and structurally safe source verification without claiming comprehensive or gapless coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -333658,8 +334129,8 @@
     },
     "source-integrity-unifies-determinism-and-exception-safety-for-supported-operations-and-lifecycle": {
       "text": "The source integrity pipeline provides supported-operational assurance from two chains: the source-to-TMS path is deterministic and exception-safe across TMS exceptions and supported source-lifecycle operations, while lifecycle governance uses deterministic source integrity to drive staleness decisions and belief currency management for supported cases \u2014 source integrity serves pipeline correctness, supported failure recovery, and lifecycle governance without claiming comprehensive or gapless source coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -333752,8 +334223,8 @@
     },
     "source-lifecycle-is-fail-safe-and-supported": {
       "text": "The end-to-end fail-safe source integrity pipeline\u2014convention-based path resolution, collision-resistant SHA-256 hashing, and CI-ready drift detection\u2014feeds into lifecycle management that is consistent for supported operations: source changes are detected, surfaced, and managed for supported IN nodes with both source fields, without claiming exhaustive detection or gapless coverage of every lifecycle gap.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -334313,8 +334784,8 @@
     },
     "source-to-tms-integrity-is-deterministic-and-exception-safe-for-supported-operations": {
       "text": "The integrity pipeline from source files through TMS truth maintenance is deterministic for supported source-integrity operations (convention-based path resolution, collision-resistant SHA-256 hashing, uniform pure evaluation) and exception-safe across TMS exceptions and supported source-lifecycle operations (fail-safe source resolution, contradiction-triggered backtracking, challenge-to-justified recovery) \u2014 no supported failure in either source verification or truth maintenance is claimed to corrupt system state or produce unpredictable outcomes, without claiming comprehensive or gapless source coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -336396,6 +336867,27 @@
       "verified_at": "",
       "retracted_at": ""
     },
+    "stale-line-check-uses-hunk-mapping": {
+      "text": "In check_stale.py, map_lines_through_hunks treats a pinned range as modified when a hunk changes or deletes one of its lines or inserts between them, and shifts the range for hunks entirely above it; it replaces the previous inclusive old-side intersection test.",
+      "truth_value": "IN",
+      "supporting_justification": null,
+      "justifications": [],
+      "source": "summaries/2026/12/03/topic-git-diff-U0-generation.md",
+      "source_url": "",
+      "source_hash": "",
+      "text_hash": "6f620da424604fa1c43be385d7824df1e67172f7823b62d0f1f2af8670a04725",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "stale-overlap-check-is-inclusive"
+        ]
+      },
+      "created_at": "2026-12-07T21:25:34+00:00",
+      "updated_at": "2026-12-07T21:25:34+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
     "stale-maps-to-out": {
       "text": "STALE status in `beliefs.md` is mapped to OUT (retracted) in the network; there is no distinct STALE state in the TMS data model.",
       "truth_value": "OUT",
@@ -336546,16 +337038,27 @@
     },
     "stale-overlap-check-is-inclusive": {
       "text": "`reasons/check_stale.py:285` treats a stale annotation as affected when its line range inclusively intersects the hunk\u2019s old-side range.",
-      "truth_value": "IN",
+      "truth_value": "OUT",
       "supporting_justification": null,
-      "justifications": [],
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "stale-line-check-uses-hunk-mapping"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
       "source": "summaries/2026/12/03/topic-git-diff-U0-generation.md",
       "source_url": "",
       "source_hash": "",
       "text_hash": "fa27c92dfbc193d1b1270a8c1080753be27033b5ee9baea65d3be50c2077c804",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-12-03T16:39:13"
+        "accepted_at": "2026-12-03T16:39:13",
+        "superseded_by": "stale-line-check-uses-hunk-mapping"
       },
       "created_at": "2026-12-03T16:39:13+00:00",
       "updated_at": "2026-12-03T16:39:13+00:00",
@@ -336863,7 +337366,7 @@
     "staleness-gate-catches-all-drift": {
       "text": "The staleness CI gate detects all forms of source material drift without false negatives.",
       "truth_value": "OUT",
-      "supporting_justification": 0,
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -336948,8 +337451,8 @@
     },
     "staleness-is-conservative-ci-gate": {
       "text": "Staleness checking is designed as a safe CI gate: it never mutates state, only checks IN nodes, requires both source fields, and exits nonzero to fail the pipeline",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -336980,8 +337483,8 @@
     },
     "staleness-is-surfaced-despite-binary-truth-model": {
       "text": "Staleness information not only survives the binary IN/OUT truth model (via metadata-based preservation through import and compact surfacing) but also emerges as deterministic, uniformly-structured, machine-parseable CI output with conservative non-mutating semantics \u2014 no information is lost between the TMS representation and the external consumer.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -337010,8 +337513,8 @@
     },
     "staleness-output-is-ci-pipeline-ready": {
       "text": "Staleness checking produces deterministic, uniformly-structured, machine-parseable output with conservative non-mutating semantics and nonzero exit codes, making it directly consumable by automated CI pipelines without wrapper scripts",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348302,8 +348805,8 @@
     },
     "supported-closed-loop-preserves-all-invariants": {
       "text": "The supported revision-and-lifecycle maintenance loop sustains belief consistency and monitors supported beliefs through staleness checking and propagation, while the complete architecture preserves all system invariants through architecturally grounded enforcement (three-layer containment and atomic mutations); the loop is supported-maintaining and the architecture is invariant-preserving, without claiming a gapless no-escape path for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348395,8 +348898,8 @@
     },
     "supported-external-lifecycle-achieves-topology-accurate-quality": {
       "text": "Supported external beliefs receive quality-complete self-correction on accurate convergent topology\u2014supported corrections to externally originated beliefs propagate through verified dependency structure with fidelity, so supported external belief quality is maintained with the same topological accuracy as internal beliefs for those supported cases, without claiming exhaustive lifecycle coverage for every external belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348426,8 +348929,8 @@
     },
     "supported-external-lifecycle-is-source-integrity-grounded": {
       "text": "External beliefs' rich governance lifecycle for supported operations is grounded in source integrity (determinism + exception safety): the same source pipeline that supports internal lifecycle assurance also underpins supported external belief management with deterministic, recoverable state transitions, without claiming comprehensive or gapless source coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348457,8 +348960,8 @@
     },
     "supported-external-lifecycle-receives-quality-complete-self-correction": {
       "text": "External beliefs under supported operations follow deterministic, trust-bounded lifecycles and receive self-correction complete across all quality dimensions for those supported cases \u2014 grounded in source integrity, documented with referenceable artifacts, convergent on accurate topology, and evolution-tolerant \u2014 so supported external beliefs are actively maintained at the same quality standard as internal beliefs, without claiming exhaustive lifecycle coverage for every external belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348488,8 +348991,8 @@
     },
     "supported-invariant-preservation-encompasses-supported-external-beliefs": {
       "text": "Supported invariant preservation - comprehensive for supported beliefs and architecturally grounded - encompasses externally integrated beliefs that achieve integration parity along all quality axes within supported cases, establishing no internal/external distinction at the supported levels; total no-escape coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348519,8 +349022,8 @@
     },
     "supported-invariant-preservation-is-comprehensive": {
       "text": "System invariants are preserved through two complementary mechanisms: the supported revision/lifecycle loop provides temporal coverage for supported beliefs across forward computation and backward revision, while dual structural/dynamic enforcement provides orthogonal protection through architectural grounding and minimality-enforced self-correction; comprehensive no-escape coverage is not claimed for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348550,8 +349053,8 @@
     },
     "supported-invariant-preservation-is-self-sustaining": {
       "text": "Supported invariant preservation \u2014 spanning the supported revision/lifecycle loop, supported lifecycle management, and architectural grounding \u2014 is sustained by minimality's fixed-point property: the minimal primitives that preserve supported invariants are themselves invariants of the system, closing a meta-level consistency loop for supported cases, without claiming comprehensive no-escape coverage for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348581,8 +349084,8 @@
     },
     "supported-invariant-preservation-is-self-sustaining-via-supported-minimality": {
       "text": "Invariant preservation for supported operations is self-sustaining: supported comprehensive invariant preservation \u2014 spanning supported revision loops, supported lifecycle management, and architectural grounding \u2014 is sustained by minimality's supported fixed-point property, where minimal primitives preserving supported invariants are themselves system invariants, closing a meta-level consistency loop for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348612,8 +349115,8 @@
     },
     "supported-invariant-preservation-is-total-for-supported-beliefs": {
       "text": "Supported invariant preservation is comprehensive for supported beliefs across the supported revision/lifecycle loop and dual structural/dynamic enforcement, and is grounded across origin, time, and structure for those supported cases, without claiming total no-escape coverage for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348831,8 +349334,8 @@
     },
     "supported-operational-profile-spans-backends-and-traceable-equilibria": {
       "text": "The supported operational profile spans all backends while remaining traceable through documented equilibria.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -348865,8 +349368,8 @@
     },
     "supported-preservation-is-indefinitely-auditable": {
       "text": "Supported invariant preservation \u2014 comprehensive for supported cases and self-sustaining through supported minimality \u2014 is accompanied by indefinite auditability for supported operations: every supported invariant-preserving action leaves traceable history without temporal degradation, meaning the system can prove its correctness at any point for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349190,8 +349693,8 @@
     },
     "supported-self-correction-completeness-has-efficient-pipeline": {
       "text": "For supported operations, quality-complete self-correction\u2014grounded in source integrity, documented with referenceable artifacts, deterministically convergent, and evolution-tolerant\u2014operates through a fault-tolerant, resource-efficient quality lifecycle pipeline in which individual LLM failures are isolated at module and batch levels without compromising supported correction completeness or exhausting bounded resource budgets.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349221,8 +349724,8 @@
     },
     "supported-self-correction-is-auditable-efficient-and-quality-complete": {
       "text": "Supported self-correction simultaneously produces durable audit artifacts, runs through an efficient pipeline, and achieves quality completeness on accurate topology.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349254,8 +349757,8 @@
     },
     "supported-self-correction-is-complete-across-quality-dimensions": {
       "text": "For supported operations, self-correction simultaneously achieves the quality dimensions: grounded in source integrity verification, fully documented with referenceable artifacts, convergent on accurate topology, evolution-tolerant, and structurally and resource sustainable; no quality dimension is sacrificed for supported self-correction, without claiming exhaustive coverage for unsupported operations.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349285,8 +349788,8 @@
     },
     "supported-self-correction-is-grounded-documented-and-convergent": {
       "text": "For supported lifecycle maintenance, self-correction is grounded in concrete source-level integrity (fail-safe path resolution, SHA-256 hashing, and conservative staleness detection for supported IN nodes with both source fields), is fully self-documenting through traceable artifacts, and converges through accurate topology with complete dependency tracking to deterministic stable states; no gapless or exhaustive lifecycle coverage is claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349348,8 +349851,8 @@
     },
     "supported-self-maintenance-auditability-and-verified-correctness-converge-on-observable-history": {
       "text": "Self-maintenance auditability for supported corrections and verified-correctness documentation converge on a traceable correction history across the system lifecycle for supported correction types and origins.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349379,8 +349882,8 @@
     },
     "supported-self-sustainability-is-reinforced-by-resource-efficiency": {
       "text": "Supported self-sustaining minimality \u2014 where minimality generates the supported closed maintenance loop and self-correction mechanisms that actively maintain minimality itself \u2014 is reinforced by pervasive resource efficiency: zero external dependencies eliminate supply-chain risk to supported loop operation, lazy loading reduces maintenance overhead, and O(1) budget tracking keeps supported loop operation within bounded computational cost, without claiming a no-escape path for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349410,8 +349913,8 @@
     },
     "supported-self-sustaining-invariant-auditability-requires-robust-dependent-propagation": {
       "text": "For supported operations, self-sustaining invariants are independently verifiable through maintenance-loop observability only while dependent propagation is not assumed and the dependents index is robust for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349442,8 +349945,8 @@
     },
     "supported-self-sustaining-invariants-are-independently-verifiable": {
       "text": "For supported operations, self-sustaining invariant preservation does not require blind trust: the maintenance-loop observability that enables trustworthiness verification independently confirms that minimality's supported fixed-point continues to sustain supported invariant preservation, so supported self-sustainability is verifiable rather than merely claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349474,8 +349977,8 @@
     },
     "supported-source-correction-achieves-resource-efficient-assurance": {
       "text": "Source-grounded lifecycle correction with tripartite operational assurance\u2014external control, internal self-correction, and query resilience\u2014achieves those guarantees within resource-efficient bounds for supported operations, using accurate token budgets and minimal footprint across supported lifecycle phases, without claiming gapless or exhaustive coverage or absolute non-exhaustion of the computational budget.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -349536,8 +350039,8 @@
     },
     "supported-topology-accurate-self-correction-is-quality-complete": {
       "text": "For supported operations, self-correction achieves quality completeness on accurate convergent topology\u2014supported corrections are grounded, documented, convergent, evolution-tolerant, and structurally/resource sustainable, and they propagate through the specified topology's dependency tracking to deterministic stable states\u2014without claiming exhaustive quality completeness or complete dependency tracking for unsupported corrections.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -350400,8 +350903,8 @@
     },
     "sustainable-growth-is-indefinitely-self-correcting-for-supported-operations": {
       "text": "The system's knowledge growth \u2014 combining exhaustive deterministic reasoning with LLM-driven derivation \u2014 is sustainable and self-correcting indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministically grounded lifecycle maintains belief quality for those supported operations, without claiming exhaustive coverage outside supported operations.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353176,8 +353679,8 @@
     },
     "system-assurance-is-supported-multidimensional-and-universally-operationally-safe": {
       "text": "The system's operational assurance spans supported correction, resource-sustainability, and external-control dimensions \u2014 deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion \u2014 while operational safety holds universally across architectural layers, storage backends, and adverse graph conditions; assurance gaps are reduced for supported operations without claiming gapless or exhaustive correction coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353267,8 +353770,8 @@
     },
     "system-assurance-spans-correction-reliability-and-control-for-supported-operations": {
       "text": "The system's operational assurance spans three dimensions: deterministic self-correction for creation-time contradiction resolution and supported maintenance-time staleness detection for IN nodes with both source fields, resource sustainability for supported operations via accurate bidirectional token budgets, and external controllability via bidirectional interface bounds with defensive ingestion \u2014 reducing assurance gaps without claiming gapless or exhaustive coverage.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353533,8 +354036,8 @@
     },
     "system-guarantees-are-universal-and-permanent-for-supported-operations": {
       "text": "The system's ultimate properties\u2014self-sustainability, auditability, and invariant preservation\u2014are maintained indefinitely for supported lifecycle operations and extend to external beliefs as first-class participants within those supported operations; exhaustive coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353592,8 +354095,8 @@
     },
     "system-guarantees-are-universal-permanent-and-verifiable-for-supported-operations": {
       "text": "The system's ultimate guarantees\u2014self-sustainability, auditability, and invariant preservation\u2014are maintained indefinitely for supported lifecycle operations, extend to external beliefs as first-class participants within those supported operations, and are independently verifiable through origin-agnostic observability for supported operations; exhaustive coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353786,8 +354289,8 @@
     },
     "system-is-fully-characterized-supported-self-maintaining-loop": {
       "text": "The closed maintenance loop is fully characterized for supported operations along three dimensions: it operates identically regardless of belief origin within supported integration, every self-correction leaves traceable history, and minimality generates the mechanisms that sustain the supported loop itself; no no-escape path is claimed for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353914,8 +354417,8 @@
     },
     "system-is-resource-efficient-self-sustaining-and-auditable-for-supported-auditability": {
       "text": "The system achieves a self-reinforcing triad for supported auditability: resource efficiency reinforces self-sustainability (preventing exhaustion of the minimality-generated maintenance loop), self-sustainability maintains indefinite auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and supported auditability remains resource-efficient (the overhead of traceability for supported operations does not threaten sustainability)\u2014forming a closed positive-feedback cycle for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -353945,8 +354448,8 @@
     },
     "system-is-resource-efficient-self-sustaining-and-auditable-for-supported-self-sustainability": {
       "text": "The system achieves a self-reinforcing triad for supported self-sustainability: resource efficiency reinforces supported self-sustainability (preventing exhaustion of the supported minimality-generated maintenance loop), supported self-sustainability maintains auditability for supported operations (the audit trail does not degrade for supported operations because the maintenance loop that produces it is self-maintaining), and auditability remains resource-efficient for supported operations (the overhead of traceability does not threaten supported sustainability)\u2014forming a closed positive-feedback cycle for supported cases.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -354067,8 +354570,8 @@
     },
     "system-is-self-sustaining-and-supported-invariant-preserving": {
       "text": "The fully characterized self-maintaining loop sustains its own operation through minimality's fixed-point property for supported operations and preserves system invariants for supported beliefs through temporal coverage of the supported revision/lifecycle loop and orthogonal structural/dynamic enforcement; comprehensive no-escape coverage is not claimed for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -354128,8 +354631,8 @@
     },
     "system-is-self-sustaining-auditable-and-supported-invariant-complete": {
       "text": "The system simultaneously realizes supported self-sustainability through minimality's fixed-point for supported operations, supported invariant preservation for supported beliefs across the supported revision/lifecycle loop and structural/dynamic enforcement, and complete operational auditability for maintenance actions (conditional on propagation soundness), within a single closed architecture for supported cases; no exhaustive no-escape invariant coverage is claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -354307,8 +354810,8 @@
     },
     "system-properties-are-indefinitely-maintained-for-supported-operations": {
       "text": "The system's ultimate properties\u2014self-sustainability, auditability, and invariant preservation\u2014are maintained indefinitely for supported lifecycle operations: resource-sustainable self-correction within a deterministic, structurally sound lifecycle preserves these properties for supported operations over time, provided propagation correctness is maintained; exhaustive coverage for every possible belief is not claimed.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -354425,8 +354928,8 @@
     },
     "system-properties-extend-to-supported-external-beliefs-via-supported-preservation": {
       "text": "The system's three ultimate properties extend to supported externally-sourced beliefs through supported self-sustaining invariant preservation that dynamically encompasses supported external beliefs as first-class participants.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -364748,8 +365251,8 @@
     },
     "trustworthiness-is-verifiable-through-observability": {
       "text": "The revision system's complete trustworthiness (verifiable soundness, end-to-end reliability, full auditability) is independently verifiable because the minimality-sustained maintenance loop provides complete observability \u2014 every self-correction and maintenance action leaves traceable evidence that can be inspected.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -366389,8 +366892,8 @@
     },
     "universal-verified-guarantees-are-backend-and-reference-complete-for-supported-operations": {
       "text": "Supported system guarantees and supported verified correctness across both SQLite and PostgreSQL backends hold only when backend coverage and reference-validation gaps are absent for supported operations, without claiming exhaustive coverage for every possible belief.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -367948,18 +368451,50 @@
       "verified_at": "",
       "retracted_at": ""
     },
-    "upgrade-hashes-is-not-schema-upgrade": {
-      "text": "`reasons/check_stale.py:66` `upgrade_hashes` expands truncated git commit SHAs to full length and is unrelated to package or schema upgrades.",
+    "upgrade-hashes-expands-shas-and-stores-lines-hashes": {
+      "text": "check_stale.py upgrade_hashes expands truncated git commit SHAs to full length and also stores a pinned_lines_hash for nodes pinned to lines whose file is unchanged; it is unrelated to package or schema upgrades.",
       "truth_value": "IN",
       "supporting_justification": null,
       "justifications": [],
       "source": "summaries/2026/11/22/topic-schema-version-compatibility.md",
       "source_url": "",
       "source_hash": "",
+      "text_hash": "5f776d6b7b7b02c11b6a47f8b767ab396d91a03988ae6b0cc124665a127b8001",
+      "date": "",
+      "metadata": {
+        "supersedes": [
+          "upgrade-hashes-is-not-schema-upgrade"
+        ]
+      },
+      "created_at": "2026-12-07T21:25:36+00:00",
+      "updated_at": "2026-12-07T21:25:36+00:00",
+      "reviewed_at": "",
+      "verified_at": "",
+      "retracted_at": ""
+    },
+    "upgrade-hashes-is-not-schema-upgrade": {
+      "text": "`reasons/check_stale.py:66` `upgrade_hashes` expands truncated git commit SHAs to full length and is unrelated to package or schema upgrades.",
+      "truth_value": "OUT",
+      "supporting_justification": null,
+      "justifications": [
+        {
+          "type": "SL",
+          "antecedents": [],
+          "outlist": [
+            "upgrade-hashes-expands-shas-and-stores-lines-hashes"
+          ],
+          "label": "",
+          "content_hash": ""
+        }
+      ],
+      "source": "summaries/2026/11/22/topic-schema-version-compatibility.md",
+      "source_url": "",
+      "source_hash": "",
       "text_hash": "e3c0b8008500054203b07d3d303f63715f61692d0e80c425128b1b5348c29ba0",
       "date": "",
       "metadata": {
-        "accepted_at": "2026-11-22T16:42:23"
+        "accepted_at": "2026-11-22T16:42:23",
+        "superseded_by": "upgrade-hashes-expands-shas-and-stores-lines-hashes"
       },
       "created_at": "2026-11-22T16:42:23+00:00",
       "updated_at": "2026-11-22T16:42:23+00:00",
@@ -370129,8 +370664,8 @@
     },
     "verified-correctness-across-backends-is-reference-auditable-for-supported-operations": {
       "text": "Verified production correctness across both SQLite and PostgreSQL backends is reference-auditable under supported system guarantees for supported operations, with deterministic state trajectories and maintenance-loop observability independently verifiable indefinitely for those supported operations.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370190,8 +370725,8 @@
     },
     "verified-correctness-extends-to-all-backends-for-supported-operations": {
       "text": "Verified production correctness for supported belief origins with deterministic state trajectories and maintenance-loop observability is independently verifiable indefinitely for supported operations, and it extends identically across both SQLite and PostgreSQL storage backends with no backend-specific safety gaps.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370249,8 +370784,8 @@
     },
     "verified-correctness-has-indefinitely-auditable-equilibria-for-supported-cases": {
       "text": "Verified production correctness for supported belief origins \u2014 observable through the maintenance loop and durably documented for supported operations \u2014 converges to equilibria that are trajectory-documented and indefinitely auditable for supported invariants/cases, creating a self-reinforcing documentation loop where supported correctness verification and equilibrium auditability share the same durable evidence base.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370339,8 +370874,8 @@
     },
     "verified-correctness-is-indefinitely-observable-for-supported-operations": {
       "text": "Verified production correctness for supported belief origins with deterministic state trajectories is independently observable through the fully characterized maintenance loop and indefinitely sustainable through supported minimality's fixed-point self-maintenance for supported operations, ensuring correctness can be verified at any future point for supported cases without temporal degradation of either the correctness or the ability to observe it.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370398,8 +370933,8 @@
     },
     "verified-correctness-is-independently-observable-for-supported-origins": {
       "text": "Production correctness verified across supported belief origins is independently observable through the fully characterized maintenance loop \u2014 every supported correctness claim can be audited by inspecting the same deterministic traceable history that the maintenance loop produces, without trusting the system's self-assessment.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370430,8 +370965,8 @@
     },
     "verified-correctness-is-observable-and-documented-for-supported-cases": {
       "text": "Verified production correctness is independently observable for supported belief origins through the fully characterized maintenance loop, and self-corrections under supported operations are durably documented in a referenceable and durable audit trail; supported correctness is externally auditable with durable evidence, without claiming exhaustive lifetime coverage, gap-free documentation, or observability for unsupported origins.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
@@ -370762,8 +371297,8 @@
     },
     "verified-universal-guarantees-ground-in-auditable-equilibria-for-supported-operations": {
       "text": "Supported universal, permanent, and verifiable system guarantees are grounded in indefinitely auditable correctness equilibria for supported lifecycle operations.",
-      "truth_value": "IN",
-      "supporting_justification": 0,
+      "truth_value": "OUT",
+      "supporting_justification": null,
       "justifications": [
         {
           "type": "SL",
