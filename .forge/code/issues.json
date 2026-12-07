@@ -681,5 +681,330 @@
     "gated_beliefs": [
       "determinism-spans-specified-revision-semantics-through-source-integrity"
     ]
+  },
+  {
+    "belief_id": "ask-invoke-claude-raises-filenotfound",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/349",
+    "type": "gate",
+    "state": "open",
+    "title": "[ask-invoke-claude-raises-filenotfound] _invoke_claude raises FileNotFoundError when the claude binary is not on $PATH, ",
+    "description": "_invoke_claude raises FileNotFoundError when the claude binary is not on $PATH, and this is the only LLM error that propagates to the caller without being caught by ask()",
+    "filed_at": "2026-12-07T01:05:44+00:00",
+    "gated_beliefs": [
+      "ask-fallback-covers-all-common-failures",
+      "ask-fallback-covers-all-common-failures",
+      "ask-fallback-covers-all-common-failures",
+      "ask-guarantees-termination-with-response"
+    ]
+  },
+  {
+    "belief_id": "compact-budget-soft-ceiling",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/350",
+    "type": "gate",
+    "state": "open",
+    "title": "[compact-budget-soft-ceiling] The `compact` function treats the token budget as approximate; structural overhe",
+    "description": "The `compact` function treats the token budget as approximate; structural overhead (headers, truncation messages) can cause output to exceed the budget by up to ~25%.",
+    "filed_at": "2026-12-07T01:05:45+00:00",
+    "gated_beliefs": [
+      "compact-budget-enforcement-is-architecturally-sound"
+    ]
+  },
+  {
+    "belief_id": "derive-apply-proposals-trusts-input",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/351",
+    "type": "gate",
+    "state": "open",
+    "title": "[derive-apply-proposals-trusts-input] `apply_proposals` trusts its input unconditionally without internal validation; ",
+    "description": "`apply_proposals` trusts its input unconditionally without internal validation; callers must run `validate_proposals` first to prevent database errors from missing antecedents or duplicate IDs",
+    "filed_at": "2026-12-07T01:05:47+00:00",
+    "gated_beliefs": [
+      "apply-writes-are-gated-by-validation",
+      "derive-apply-guarantees-full-structural-validity",
+      "derive-apply-is-recovery-complete",
+      "derive-identity-protection-is-complete",
+      "derive-pipeline-end-to-end-qa-holds",
+      "derive-quality-lifecycle-trusts-code-enforcement",
+      "self-reinforcing-modification-governance-yields-guided-recovery-traceable-invariant-equilibria",
+      "supported-bidirectional-revision-traceability-holds-without-propagation-or-proposal-gaps",
+      "supported-revision-and-backend-traceability-close-unless-proposal-and-propagation-gaps",
+      "supported-revision-converges-on-governance-assured-documented-invariant-equilibria"
+    ]
+  },
+  {
+    "belief_id": "import-agent-no-exception-handling",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/352",
+    "type": "gate",
+    "state": "open",
+    "title": "[import-agent-no-exception-handling] import_agent.py contains no try/except blocks; exceptions from network.add_node(",
+    "description": "import_agent.py contains no try/except blocks; exceptions from network.add_node() or network.retract() propagate unhandled to the caller, and dangling references in justifications are silently dropped during normalization instead of raising.",
+    "filed_at": "2026-12-07T01:05:48+00:00",
+    "gated_beliefs": [
+      "agent-beliefs-achieve-full-outlist-gated-visibility",
+      "agent-import-is-exceptionally-contained",
+      "agent-lifecycle-is-fully-reversible",
+      "agent-reimport-is-graph-safe-and-idempotent",
+      "import-defensiveness-is-exception-safe-at-all-boundaries",
+      "import-defensiveness-is-exception-safe-at-all-boundaries",
+      "import-is-input-tolerant-robust",
+      "import-is-production-safe",
+      "import-lifecycle-is-non-destructive",
+      "import-module-is-safe-for-expected-failures",
+      "import-normal-operations-are-gracefully-handled",
+      "import-normal-operations-are-gracefully-handled",
+      "import-normal-operations-are-gracefully-handled",
+      "import-operations-are-exception-safe",
+      "import-operations-are-exception-safe",
+      "import-reimport-is-safely-idempotent",
+      "import-structural-integrity-holds",
+      "import-system-achieves-exception-safe-ingestion",
+      "import-truth-preservation-is-exception-safe"
+    ]
+  },
+  {
+    "belief_id": "import-agent-silently-filters-invalid-references",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/353",
+    "type": "gate",
+    "state": "open",
+    "title": "[import-agent-silently-filters-invalid-references] `reasons/import_agent.py` raises no exceptions for normal operational issues: mi",
+    "description": "`reasons/import_agent.py` raises no exceptions for normal operational issues: missing outlist/antecedent IDs are silently filtered during normalization, nogoods with <2 valid nodes are skipped, and topo-sort cycles are force-appended rather than raised.",
+    "filed_at": "2026-12-07T01:05:49+00:00",
+    "gated_beliefs": [
+      "import-kill-switch-cascade-is-atomically-safe"
+    ]
+  },
+  {
+    "belief_id": "pg-namespace-isolation-not-implemented",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/354",
+    "type": "gate",
+    "state": "open",
+    "title": "[pg-namespace-isolation-not-implemented] PgApi supports multi-tenancy via project_id but does not implement namespace-pre",
+    "description": "PgApi supports multi-tenancy via project_id but does not implement namespace-prefixed belief isolation within a single project \u2014 add_node and add_justification with namespace parameter raise NotImplementedError",
+    "filed_at": "2026-12-07T01:05:50+00:00",
+    "gated_beliefs": [
+      "agent-kill-switch-universal-across-backends",
+      "agent-namespace-provides-complete-isolation",
+      "pg-backend-achieves-functional-parity",
+      "pg-namespace-achieves-full-isolation-parity",
+      "pg-sqlite-full-behavioral-parity",
+      "pg-transaction-safety-guarantees-isolation",
+      "two-axis-multi-tenancy-spans-namespace-and-project"
+    ]
+  },
+  {
+    "belief_id": "pg-what-if-mutates-then-rollback",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/355",
+    "type": "gate",
+    "state": "open",
+    "title": "[pg-what-if-mutates-then-rollback] PgApi's what_if performs real mutations then rollback (transaction-based simulat",
+    "description": "PgApi's what_if performs real mutations then rollback (transaction-based simulation) rather than being purely read-only, as described by pg-what-if-is-safely-simulated",
+    "filed_at": "2026-12-07T01:05:51+00:00",
+    "gated_beliefs": [
+      "pg-whatif-is-safely-equivalent-to-sqlite"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-dir-exposes-internal-imports",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/356",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-dir-exposes-internal-imports] `dir(reasons.api)` currently includes internal imports and re-exports such as `c",
+    "description": "`dir(reasons.api)` currently includes internal imports and re-exports such as `copy`, `json`, `sqlite3`, `Path`, `logger`, `Justification`, and `Storage`.",
+    "filed_at": "2026-12-07T01:05:52+00:00",
+    "gated_beliefs": [
+      "reasons-api-export-gateway-has-bounded-public-contract",
+      "reasons-api-wildcard-surface-can-be-treated-as-stable-public-contract"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-has-no-all",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/357",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-has-no-all] Neither `reasons/api.py` nor `reasons_lib` defines `__all__`, so star import fal",
+    "description": "Neither `reasons/api.py` nor `reasons_lib` defines `__all__`, so star import falls back to \"all non-underscore names\", leaking `json`, `logging`, `os`, `sqlite3`, `Path`, etc. into the shim namespace.",
+    "filed_at": "2026-12-07T01:05:53+00:00",
+    "gated_beliefs": [
+      "reasons-api-export-gateway-has-bounded-public-contract"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-imports-via-reasons-lib",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/358",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-imports-via-reasons-lib] `reasons/api.py` (the canonical package's public API layer) imports modules such",
+    "description": "`reasons/api.py` (the canonical package's public API layer) imports modules such as `contradictions`, `derive`, `export_markdown`, and `hf` through the `reasons_lib` shim path rather than directly from `reasons`, creating an intra-project dependency that blocks deletion of the `reasons_lib` package.",
+    "filed_at": "2026-12-07T01:05:54+00:00",
+    "gated_beliefs": [
+      "reasons-lib-compatibility-surface-can-enter-removal-window"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-requires-legacy-shim",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/359",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-requires-legacy-shim] `reasons/api.py` imports `reasons_lib.mind_service`, so removing the shim would ",
+    "description": "`reasons/api.py` imports `reasons_lib.mind_service`, so removing the shim would break the in-repo API module.",
+    "filed_at": "2026-12-07T01:05:55+00:00",
+    "gated_beliefs": [
+      "reasons-lib-can-be-deprecated-without-breaking-public-entrypoints"
+    ]
+  },
+  {
+    "belief_id": "reasons-cli-requires-shim",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/360",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-cli-requires-shim] `reasons/cli.py` imports this shim rather than `reasons.mcp_client` directly, so",
+    "description": "`reasons/cli.py` imports this shim rather than `reasons.mcp_client` directly, so removing the shim without updating the CLI would break imports.",
+    "filed_at": "2026-12-07T01:05:56+00:00",
+    "gated_beliefs": [
+      "reasons-lib-can-be-deprecated-without-breaking-public-entrypoints",
+      "reasons-migration-to-canonical-imports-is-complete"
+    ]
+  },
+  {
+    "belief_id": "reasons-hf-401-message-misleading-when-custom-hf-home",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/361",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-hf-401-message-misleading-when-custom-hf-home] A 401 from `download_network` reports \"run `huggingface-cli login`\" even when th",
+    "description": "A 401 from `download_network` reports \"run `huggingface-cli login`\" even when the user is logged in under a non-default `HF_HOME` or `HF_TOKEN_PATH`",
+    "filed_at": "2026-12-07T01:05:57+00:00",
+    "gated_beliefs": [
+      "reasons-hf-custom-home-token-resolution-is-supported-when-local-resolver-path-gaps-out",
+      "reasons-hf-import-is-portable-across-hf-token-configurations",
+      "reasons-import-hf-respects-explicit-token-sources-and-raw-http-fallback"
+    ]
+  },
+  {
+    "belief_id": "reasons-hf-ignores-hf-home-and-hf-token-path",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/362",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-hf-ignores-hf-home-and-hf-token-path] `_resolve_token` never reads `HF_TOKEN_PATH` or `HF_HOME`; line 21 hardcodes the",
+    "description": "`_resolve_token` never reads `HF_TOKEN_PATH` or `HF_HOME`; line 21 hardcodes the cache path",
+    "filed_at": "2026-12-07T01:05:58+00:00",
+    "gated_beliefs": [
+      "reasons-hf-custom-home-token-resolution-is-supported-when-local-resolver-path-gaps-out",
+      "reasons-hf-import-is-portable-across-hf-token-configurations",
+      "reasons-hf-token-resolution-is-self-contained-and-standard-compatible",
+      "reasons-import-hf-respects-explicit-token-sources-and-raw-http-fallback"
+    ]
+  },
+  {
+    "belief_id": "reasons-hf-tests-simulate-tokens-via-path-home-patch",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/363",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-hf-tests-simulate-tokens-via-path-home-patch] `TestResolveToken` in `tests/test_import_hf.py` fabricates the token file by pat",
+    "description": "`TestResolveToken` in `tests/test_import_hf.py` fabricates the token file by patching `Path.home`, so it can never exercise `HF_HOME`/`HF_TOKEN_PATH` behavior",
+    "filed_at": "2026-12-07T01:06:00+00:00",
+    "gated_beliefs": [
+      "reasons-hf-import-is-portable-across-hf-token-configurations",
+      "reasons-hf-token-resolution-is-self-contained-and-standard-compatible"
+    ]
+  },
+  {
+    "belief_id": "reasons-internal-modules-still-route-through-shim",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/364",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-internal-modules-still-route-through-shim] At least 9 modules inside the canonical `reasons/` package (api.py, cli.py, stor",
+    "description": "At least 9 modules inside the canonical `reasons/` package (api.py, cli.py, storage.py, check_stale.py, compact.py, export_card.py, export_markdown.py, import_agent.py, import_beliefs.py) import from `reasons_lib.*` rather than `reasons.*`, making the shim a hard runtime dependency of active code.",
+    "filed_at": "2026-12-07T01:06:01+00:00",
+    "gated_beliefs": [
+      "reasons-lib-can-be-deprecated-without-breaking-public-entrypoints",
+      "reasons-lib-compatibility-surface-can-enter-removal-window",
+      "reasons-lib-is-internally-retirable-only-after-canonical-shim-imports-migrate",
+      "reasons-lib-is-retirable-as-compatibility-layer",
+      "reasons-lib-is-safe-to-retire-only-when-canonical-internal-shim-routes-are-migrated",
+      "reasons-lib-shim-retirement-readiness",
+      "reasons-migration-to-canonical-imports-is-complete"
+    ]
+  },
+  {
+    "belief_id": "reasons-lacks-py-typed-marker",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/365",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lacks-py-typed-marker] The `reasons/` directory listing contains no `py.typed` file.",
+    "description": "The `reasons/` directory listing contains no `py.typed` file.",
+    "filed_at": "2026-12-07T01:06:02+00:00",
+    "gated_beliefs": [
+      "reasons-dual-package-layout-preserves-legacy-imports-while-duplication-and-export-gaps-out",
+      "reasons-lib-api-backward-compatibility-holds-while-export-leakage-and-typing-gaps-out",
+      "reasons-lib-api-backward-compatibility-holds-while-export-leakage-and-typing-gaps-out"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-api-has-no-local-all-or-getattr",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/366",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-api-has-no-local-all-or-getattr] The shim does not define `__all__`, `__getattr__`, or deprecation warnings.",
+    "description": "The shim does not define `__all__`, `__getattr__`, or deprecation warnings.",
+    "filed_at": "2026-12-07T01:06:03+00:00",
+    "gated_beliefs": [
+      "reasons-lib-api-enables-bounded-user-facing-compatibility-parity",
+      "reasons-lib-api-star-import-surface-is-a-clean-public-boundary"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-api-leaks-imported-modules",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/367",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-api-leaks-imported-modules] `reasons_lib/api.py`'s `from reasons.api import *` re-exports `copy`, `json`, `l",
+    "description": "`reasons_lib/api.py`'s `from reasons.api import *` re-exports `copy`, `json`, `logging`, `os`, `re`, `sqlite3`, `sys`, `Path`, `Storage`, `logger`, etc., because `reasons/api.py` lacks `__all__`",
+    "filed_at": "2026-12-07T01:06:05+00:00",
+    "gated_beliefs": [
+      "reasons-lib-api-backward-compatibility-holds-while-export-leakage-and-typing-gaps-out",
+      "reasons-lib-api-backward-compatibility-holds-while-export-leakage-and-typing-gaps-out"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-api-rebinding-is-isolated",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/368",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-api-rebinding-is-isolated] Rebinding a top-level name in `reasons_lib.api` does not change the correspondin",
+    "description": "Rebinding a top-level name in `reasons_lib.api` does not change the corresponding name in `reasons.api`; the two modules have distinct `__dict__`s.",
+    "filed_at": "2026-12-07T01:06:06+00:00",
+    "gated_beliefs": [
+      "dual-package-distribution-is-import-path-interchangeable"
+    ]
+  },
+  {
+    "belief_id": "review-batch-failure-is-silent-skip",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/369",
+    "type": "gate",
+    "state": "open",
+    "title": "[review-batch-failure-is-silent-skip] When an LLM call fails for a review batch, the error is logged to stderr but the",
+    "description": "When an LLM call fails for a review batch, the error is logged to stderr but the batch is skipped with no indication in the returned results; callers cannot distinguish \"skipped due to error\" from \"no problems found.\"",
+    "filed_at": "2026-12-07T01:06:07+00:00",
+    "gated_beliefs": [
+      "derive-review-pair-is-self-correcting-for-depth",
+      "llm-fail-soft-is-independently-verifiable",
+      "llm-fail-soft-is-independently-verifiable",
+      "llm-fail-soft-is-independently-verifiable",
+      "review-ensures-complete-quality-classification",
+      "review-provides-complete-quality-coverage",
+      "review-quality-gate-effectiveness",
+      "review-validity-is-trustworthy"
+    ]
+  },
+  {
+    "belief_id": "review-evaluates-direct-antecedents-only",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/370",
+    "type": "gate",
+    "state": "open",
+    "title": "[review-evaluates-direct-antecedents-only] `review-beliefs` presents each derived belief with only its direct antecedents t",
+    "description": "`review-beliefs` presents each derived belief with only its direct antecedents to the LLM reviewer, not the transitive chain \u2014 producing occasional sufficiency false positives when support exists one level deeper, which must be triaged manually.",
+    "filed_at": "2026-12-07T01:06:08+00:00",
+    "gated_beliefs": [
+      "review-achieves-full-chain-justification-validation"
+    ]
   }
 ]
