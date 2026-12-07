@@ -1,0 +1,1026 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-07T16:00:42 ===
+
+=== Round 1: Explore (up to 100 topics) ===
+
+
+========================================
+[1-10/100] (1142 remaining in queue)
+========================================
+  [function] reasons/pg.py:_validate_refs
+  [function] reasons/pg.py:add_node
+  [general] psycopg3-transaction-semantics
+  [general] connection-reuse-after-failure
+  [function] reasons/network.py:challenge
+  [general] dependents-integrity-invariant
+  [general] retracted-target-add-justification
+  [general] supporting-justification-lifecycle
+  [general] cycle-semantics
+  [general] visible-to-semantics
+Explaining [function] reasons/pg.py:_validate_refs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:add_node with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] psycopg3-transaction-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] connection-reuse-after-failure with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:challenge with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dependents-integrity-invariant with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] retracted-target-add-justification with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] supporting-justification-lifecycle with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cycle-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] visible-to-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/reasons-pg-_validate_refs.md
+Queued 1 new topic(s) (1143 pending)
+Surfaced 6 belief(s):
+  validation-omitted-from-import-paths: `_validate_refs` is called only by `add_node` and `add_justification`; all `_add
+  validate-refs-requires-domain-scoped-lookup: The existence check is scoped to `self.domain_id`, so a reference to a node that
+  validate-refs-does-not-check-self: Because it runs before the new node is inserted, a justification that references
+  validate-refs-ignores-truth-value: The existence query filters only on `id` and `domain_id`; `OUT`/retracted nodes 
+  validate-refs-raises-keyerror-not-domain-error: On failure it raises Python's built-in `KeyError` with a comma-joined, sorted li
+Entry: summaries/2026/12/07/reasons-pg-add_node.md
+Queued 1 new topic(s) (1144 pending)
+Surfaced 6 belief(s):
+  add-node-requires-unique-domain-scoped-id: `add_node` enforces `(node_id, domain_id)` uniqueness twice: a `SELECT 1` pre-ch
+  add-node-produces-committed-transaction: On success, `add_node` calls `self.conn.commit()` before returning; the caller m
+  add-node-enforces-reference-existence: Any antecedent/outlist that does not resolve to an existing (domain-scoped) node
+  namespace-mode-injects-active-premise-as-antecedent: Every justification produced under `namespace=` (synthesized or provided) has `n
+  ensure-namespace-breaks-add-node-atomicity: Because `ensure_namespace` commits its own transaction before the main insert, a
+Entry: summaries/2026/12/07/topic-psycopg3-transaction-semantics.md
+Queued 2 new topic(s) (1146 pending)
+Surfaced 5 belief(s):
+  pgapi-close-only-closes-owned-connections: `PgApi.close()` is a no-op whenever `PgApi` was constructed with a caller-suppli
+  pgapi-exit-rolls-back-before-close: `PgApi.__exit__` calls `self.conn.rollback()` before `self.close()` whenever the
+  pgapi-exit-does-not-commit-on-success: Normal exit of a `with PgApi(...)` block only calls `close()`; committing is the
+  pgapi-has-no-__del__: No `__del__` exists on `PgApi`, so an unclosed instance falls through to `psycop
+  pgapi-requires-explicit-commits: `_add_node_raw` explicitly documents that it does not commit, and the module ass
+Entry: summaries/2026/12/07/topic-connection-reuse-after-failure.md
+Queued 1 new topic(s) (1147 pending)
+Surfaced 5 belief(s):
+  pgapi-uses-manual-commit: `PgApi.__init__` opens psycopg with `autocommit=False`, and public mutation meth
+  validation-keyerrors-are-python-level: `retract_node`, `assert_node`, and `add_justification` raise `KeyError` after a 
+  duplicate-node-raises-valueerror-before-write: `add_node` checks for an existing node and raises `ValueError` before any insert
+  no-infailedsqltransaction-handling: The observed codebase contains no references to `InFailedSqlTransaction`.
+  existing-tests-do-not-continue-after-keyerror: Existing `KeyError`/`ValueError` tests use `pytest.raises` and end the test with
+Entry: summaries/2026/12/07/reasons-network-challenge.md
+Queued 1 new topic(s) (1148 pending)
+Surfaced 5 belief(s):
+  challenge-enables-outlist-defeat: A challenge node is appended to every existing justification's outlist on the ta
+  challenge-creates-in-premise-by-default: The challenge node is constructed as a justification-less premise and relies on 
+  challenge-converts-premise-target-to-justified: If the target has no justifications, `challenge` appends a synthetic `SL` justif
+  challenge-generates-suffixed-ids: Auto-generated challenge IDs follow `challenge-{target_id}`, then `challenge-{ta
+  challenge-bypasses-add_node-hashing: The challenge node is inserted directly into `self.nodes` without invoking `add_
+Entry: summaries/2026/12/07/topic-dependents-integrity-invariant.md
+Surfaced 5 belief(s):
+  dependents-is-reverse-index: `Node.dependents` is a set of node IDs that reference the node through justifica
+  rebuild-dependents-resets-and-recomputes: `Network._rebuild_dependents()` clears every node’s `dependents` set before rebu
+  verify-dependents-is-read-only: `Network.verify_dependents()` detects extra and missing dependents without modif
+  import-agent-requires-rebuild: Agent import paths call `_fixup_dependents(network)`, which invokes `network._re
+  convert-to-premise-unregisters-former-parents: `convert_to_premise` must remove the converted node from its former parents’ `de
+Entry: summaries/2026/12/07/topic-retracted-target-add-justification.md
+Queued 1 new topic(s) (1149 pending)
+Surfaced 5 belief(s):
+  add-justification-restores-indirect-out-nodes: `Network.add_justification` can change a node from `OUT` to `IN` when the node w
+  direct-retraction-restoration-is-untested: No observed test or search result covers adding a valid justification to a node 
+  add-justification-cascades-restoration: `test_add_justification_cascades` asserts that restoring `b` also restores depen
+  retracted-at-field-exists: The node model includes a `retracted_at` field at `reasons/__init__.py:49`, sugg
+  add-justification-exposed-via-api-and-mcp: `add_justification` is exposed in both `reasons/api.py:406` and `reasons/mcp_ser
+Entry: summaries/2026/12/07/topic-supporting-justification-lifecycle.md
+Queued 1 new topic(s) (1150 pending)
+Surfaced 5 belief(s):
+  supporting-justification-is-index: `supporting_justification` is typed as `int | None` and is used as an index into
+  supporting-justification-defaults-to-null: Both the Python model and SQL schema default the field to `None`/`NULL` (`reason
+  network-mutations-can-null-supporting-justification: Network code explicitly assigns `None` at `reasons/network.py:685` and `reasons/
+  storage-persists-supporting-justification-verbatim: Storage inserts and reads `supporting_justification` without observed recomputat
+  add-justification-tests-do-not-assert-supporting-justification: The observed `add_justification` tests exercise `IN`/`OUT` transitions but conta
+Entry: summaries/2026/12/07/topic-cycle-semantics.md
+Queued 2 new topic(s) (1152 pending)
+Surfaced 5 belief(s):
+  rms-depth-computation-has-cycle-guard: `reasons/derive.py:_get_depth` memoizes an in-progress node as `0` to prevent in
+  rms-truth-propagation-not-observed: The observed files contain no definition of `compute_truth` and no truth-propaga
+  rms-derive-prompt-defines-depth-0-premises: The `reasons/derive.py` prompt defines base premises as depth-0 and derived conc
+  rms-cycle-behavior-lacks-observed-tests: The searched tests contain no matches for cycle, recursion, depth, or truth term
+  rms-depth-cycle-guard-produces-finite-but-traversal-dependent-depth: The `_get_depth` cycle guard returns a finite value for a back-edge instead of r
+Entry: summaries/2026/12/07/topic-visible-to-semantics.md
+Queued 1 new topic(s) (1153 pending)
+Surfaced 5 belief(s):
+  untagged-nodes-bypass-visibility-filter: In `reasons/api.py:_is_visible`, nodes without `access_tags` hit `if not tags: r
+  visible-to-uses-subset-not-intersection: `_is_visible` returns `all(t in set(visible_to) for t in node_tags)`, so `node.a
+  _is_visible-requires-non-none-visible-to: The parameter is typed `list[str]` (not Optional) and immediately calls `set(vis
+  _get_node_tags-treats-empty-list-distinctly-from-none: `_get_node_tags(node_ids=[])` returns `{}` (no rows), while `node_ids=None` retu
+  show-node-docstring-omits-none-bypass: The `show_node` docstring at `reasons/api.py:947` states unconditionally "Raises
+
+========================================
+[11-20/100] (1143 remaining in queue)
+========================================
+  [function] reasons/pg.py:_expand_neighbors
+  [function] reasons/cli.py:cmd_set_metadata
+  [general] cli-visible-to-access-control
+  [general] permission-error-cli-coverage
+  [general] review-justifications-api
+  [general] non-monotonic-outlist-semantics
+  [general] justification-type-extension-pathway
+  [general] CP-vs-SL-justification-semantics
+  [general] sld-resolution-semantics
+  [function] reasons/cli.py:cmd_retract
+Explaining [function] reasons/pg.py:_expand_neighbors with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_set_metadata with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cli-visible-to-access-control with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] permission-error-cli-coverage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] review-justifications-api with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] non-monotonic-outlist-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] justification-type-extension-pathway with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] CP-vs-SL-justification-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sld-resolution-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_retract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/reasons-pg-_expand_neighbors.md
+Queued 1 new topic(s) (1144 pending)
+Surfaced 5 belief(s):
+  expand-neighbors-is-read-only: `_expand_neighbors` performs only SELECTs and never commits, rolls back, or logs
+  expand-neighbors-excludes-matched-ids: The returned neighbor list never contains any ID present in `matched_ids` becaus
+  expand-neighbors-follows-antecedents-not-outlist: Expansion pulls anchors' `antecedents` and all dependents referencing the anchor
+  expand-neighbors-requires-list-for-any-param: `matched_ids` is passed directly to `= ANY(%s)`, so callers must supply a list (
+  expand-neighbors-scoped-to-domain: The fetch filters by `self.domain_id`, so referenced IDs that don't exist in the
+Entry: summaries/2026/12/07/reasons-cli-cmd_set_metadata.md
+Queued 1 new topic(s) (1145 pending)
+Surfaced 5 belief(s):
+  cmd-set-metadata-catches-only-keyerror: `cmd_set_metadata` catches `KeyError` from `api.set_metadata` and converts it to
+  cmd-set-metadata-passes-backend-kwargs: The command forwards `_backend_kwargs(args)` to `api.set_metadata`, so backend s
+  cmd-set-metadata-prints-api-return-values: The success confirmation uses `result['key']` and `result['node_id']` from the A
+  cmd-set-metadata-returns-none-on-success: On success the handler has no explicit return value and prints `Set <key> on <no
+  cmd-set-metadata-passes-value-as-string: The CLI parser defines `value` as a positional argument with no type conversion,
+Entry: summaries/2026/12/07/topic-cli-visible-to-access-control.md
+Queued 1 new topic(s) (1146 pending)
+Surfaced 5 belief(s):
+  visible-to-registrations-are-command-scoped: `--visible-to` is registered through 21 `add_argument` calls in `reasons/cli.py`
+  pg-visible-to-defaults-to-none: All observed `reasons/pg.py` methods that accept `visible_to` default it to `Non
+  pg-visible-to-enables-metadata-filtering: Methods such as `get_status`, `show_node`, `search`, `lookup`, `compact`, `expla
+  cmd-get-metadata-has-no-observed-visible-to-registration: `cmd_get_metadata` is defined at `reasons/cli.py:760`, while no `--visible-to` r
+  cli-to-api-visible-to-wiring-is-unobserved: The observations show CLI flag registration and `pg.py` filtering, but do not sh
+Entry: summaries/2026/12/07/topic-permission-error-cli-coverage.md
+Queued 1 new topic(s) (1147 pending)
+Surfaced 5 belief(s):
+  permissionerror-search-returns-zero-matches: The structured search reports no `PermissionError` occurrences in the full test 
+  err-and-code-one-search-results-conflict-with-test-cli-excerpt: The reported zero matches for `err` and `code == 1` conflict with visible occurr
+  test-cli-uses-run-cli-helper-to-capture-exit-code-and-stderr: `run_cli` returns stdout, stderr, and exit code and is used throughout CLI tests
+  no-test-combines-permissionerror-err-and-code-one: Available evidence does not show any test that combines all three signals becaus
+  test-cli-file-partially-inspected: Only the first 500 of 1,795 lines of `tests/test_cli.py` were returned in the ob
+Entry: summaries/2026/12/07/topic-review-justifications-api.md
+Queued 1 new topic(s) (1148 pending)
+Surfaced 5 belief(s):
+  reasons-lib-api-is-shim: `reasons_lib/api.py` is a 3-line backwards-compatibility shim that re-exports `r
+  summarize-dispatch-to-backend: `api.summarize` routes to `_pg_dispatch(..., "summarize", ...)` when `pg_conninf
+  summarize-contract-enforced-by-metadata: The visible summary contract is implemented via node metadata keys `summarizes` 
+  summarize-persists-across-reload: `tests/test_summarize.py::TestSummarizePersistence::test_round_trip` asserts tha
+  reviewed-key-is-passthrough-in-mcp-server: The only non-timestamp occurrence of `reviewed` in the observations is `"reviewe
+Entry: summaries/2026/12/07/topic-non-monotonic-outlist-semantics.md
+Surfaced 5 belief(s):
+  outlist-requires-all-nodes-out: An SL justification is valid only when all antecedents are `IN` and all `outlist
+  defeat-justification-appends-defeater-to-outlist: `api.defeat_justification` creates an `IN` defeater node and adds its ID to the 
+  retracting-defeater-restores-target: Retracting a defeater clears its outlist violation and can restore the target be
+  challenge-creates-in-node-and-outlist-gate: `Network.challenge` creates an `IN` challenge premise and adds the challenge ID 
+  supersede-uses-outlist-and-metadata: `Network.supersede` is documented to mark an old node as superseded by a new nod
+Entry: summaries/2026/12/07/topic-justification-type-extension-pathway.md
+Queued 1 new topic(s) (1149 pending)
+Surfaced 5 belief(s):
+  explain-has-multiple-implementations: `explain` exists in `reasons/mcp_server.py:88`, `reasons/network.py:817`, `reaso
+  justification-types-are-plain-strings: No `JustificationType`, `JUSTIFICATION_TYPES`, or equivalent enum was found; `ty
+  network-explain-uses-j-type-in-reason: `reasons/network.py:867` and `:890` format valid/invalid reasons using `j.type`.
+  pg-explain-node-has-parallel-reason-strings: `reasons/pg.py:3479` and `:3514` format valid/invalid reasons using `jtype`.
+  import-agent-only-builds-SL: `reasons/import_agent.py:62` constructs `Justification(type="SL", ...)`, so new-
+Entry: summaries/2026/12/07/topic-CP-vs-SL-justification-semantics.md
+Entry: summaries/2026/12/07/topic-sld-resolution-semantics.md
+Queued 1 new topic(s) (1150 pending)
+Surfaced 5 belief(s):
+  sl-justification-requires-all-antecedents-in: An SL justification is valid only when every antecedent is IN and every outlist 
+  outlist-implements-defeasible-default-reasoning: An outlist node going IN invalidates that justification, which can flip the conc
+  node-truth-is-or-of-justifications: A node remains IN if at least one of its justifications is valid, so duplicate o
+  outlist-nodes-are-dependency-edges: Outlist nodes are registered as dependency sources, so changes to them cascade t
+  missing-outlist-node-is-treated-as-out: A referenced outlist node absent from the network is treated as OUT and does not
+Entry: summaries/2026/12/07/reasons-cli-cmd_retract.md
+Queued 1 new topic(s) (1151 pending)
+Surfaced 5 belief(s):
+  cmd-retract-catches-only-keyerror: `cmd_retract` catches only `KeyError`; any `ValueError` or backend error raised 
+  retract-node-result-must-contain-changed: `cmd_retract` assumes `result["changed"]` exists, and that access occurs outside
+  retract-reason-defaults-to-empty-string: `args.reason or ""` normalizes an omitted `--reason` to the empty string before 
+  cmd-retract-exits-with-code-1-on-missing-node: A `KeyError` from `api.retract_node` causes `cmd_retract` to print to stderr and
+  cmd-retract-delegates-backend-selection: `cmd_retract` does not know whether it is talking to SQLite or Postgres; `_backe
+
+========================================
+[21-30/100] (1141 remaining in queue)
+========================================
+  [general] restoration-hints-api
+  [general] any-mode-justification
+  [general] any-flag-cli-plumbing
+  [function] reasons/mcp_server.py:add_justification
+  [general] structured-output-contract
+  [general] sqlite-fts5-bm25-ranking
+  [general] postgres-plainto-vs-to-tsquery
+  [general] all-results-element-type
+  [general] sort-relevance-callers
+  [general] fts5-rank-limit-semantics
+Explaining [general] restoration-hints-api with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] any-mode-justification with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] any-flag-cli-plumbing with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/mcp_server.py:add_justification with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] structured-output-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sqlite-fts5-bm25-ranking with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] postgres-plainto-vs-to-tsquery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] all-results-element-type with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sort-relevance-callers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] fts5-rank-limit-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-restoration-hints-api.md
+Queued 1 new topic(s) (1142 pending)
+Surfaced 5 belief(s):
+  retract-node-reports-all-premises-as-justification-antecedents: In `reasons/api.py:504`, `all_premises` is assigned directly from `j.antecedents
+  retract-node-reports-surviving-premises-as-still-in: In `reasons/api.py:505`, `surviving_premises` is assigned directly from the loca
+  surviving-premises-contain-only-still-in-nodes: `tests/test_any_mode.py:208` states that only premises still IN appear in `survi
+  retracted-premise-appears-in-all-premises-not-surviving-premises: `tests/test_any_mode.py:160-163` asserts `a` is in `all_premises` but absent fro
+  cli-exposes-retract-hint-premise-sets: `reasons/cli.py:131` and `reasons/cli.py:133` print `surviving_premises` and `al
+Entry: summaries/2026/12/07/topic-any-mode-justification.md
+Queued 2 new topic(s) (1144 pending)
+Surfaced 5 belief(s):
+  any-mode-splits-sl-into-single-premise-justifications: With `any_mode=True`, an SL string containing N premises produces N justificatio
+  default-sl-encoding-is-conjunctive-all: Without `any_mode`, multiple SL premises are stored as one justification contain
+  multiple-justifications-encode-disjunction-any: The engine treats separate justifications as alternative support, so a node rema
+  any-mode-preserves-outlist-per-expanded-justification: Each expanded justification receives the same outlist/unless condition.
+  add-justification-is-additive-not-replacing: `api.add_justification` appends new justifications and does not remove an existi
+Entry: summaries/2026/12/07/topic-any-flag-cli-plumbing.md
+Queued 1 new topic(s) (1145 pending)
+Surfaced 5 belief(s):
+  cli-any-maps-to-any-mode: Both `cmd_add` (`cli.py:57`) and `cmd_add_justification` (`cli.py:80`) forward `
+  any-mode-enables-sl-expansion: When `any_mode=True` and an SL has more than one antecedent, the API expands it 
+  any-mode-rejected-by-postgres: Passing `any_mode=True` to `add_node` or `add_justification` on a PostgreSQL bac
+  getattr-any-defaults-false: `getattr(args, "any", False)` silently returns `False` when the `any` attribute 
+  premise-count-tip-gated-on-any: The multi-premise tip in `_warn_multi_premise` fires only when `premise_count >=
+Entry: summaries/2026/12/07/reasons-mcp_server-add_justification.md
+Surfaced 5 belief(s):
+  add-justification-delegates-to-api-add-justification: The MCP tool is a thin wrapper; all parsing, validation, and propagation live in
+  add-justification-returns-error-dict-on-value-or-key-error: `ValueError` and `KeyError` are caught and converted to a JSON `{"error": ...}` 
+  add-justification-does-not-catch-generic-exceptions: `sqlite3.Error`, `OSError`, `RuntimeError`, and other non-`ValueError`/`KeyError
+  add-justification-can-restore-out-belief-to-in: Per the docstring, adding a satisfied justification can flip an `OUT` belief bac
+  add-justification-passes-comma-separated-strings-verbatim: The `sl`/`unless` parameters are forwarded to the API as raw strings without spl
+Entry: summaries/2026/12/07/topic-structured-output-contract.md
+Queued 2 new topic(s) (1147 pending)
+Surfaced 6 belief(s):
+  cli-machine-readable-output-is-per-subcommand: The CLI has no global `--json` flag; instead, JSON output is opt-in per subcomma
+  mcp-server-implements-machine-readable-mode: `reasons/mcp_server.py` exposes `output_format` parameters (defaults `"json"` on
+  search-cli-maps-format-to-output_format: `search` accepts `--format markdown|json|minimal|names-only` (cli.py:3776) and r
+  stats-json-flag-produces-parseable-json: `reasons stats --json` emits JSON that `json.loads` parses successfully, as asse
+  mcp-server-enables-900x-compression-via-names-only: `output_format="names-only"` in `reasons/mcp_server.py` reduces payloads to bare
+Entry: summaries/2026/12/07/topic-sqlite-fts5-bm25-ranking.md
+Queued 3 new topic(s) (1150 pending)
+Surfaced 5 belief(s):
+  fts5-rank-is-negated-bm25: SQLite's `rank` column for FTS5 virtual tables returns the negation of the BM25 
+  api-sorts-rank-ascending-implicitly: `reasons/api.py:3323` uses bare `ORDER BY rank LIMIT ?`, relying on the default 
+  no-bm25-weights-configured: No `bm25(...)` invocation or weight tuple exists in the observed code, so `nodes
+  nodes-fts-indexes-id-column: The `nodes_fts` schema declared in `reasons/storage.py:22` and `:78` indexes bot
+  chunks-fts-is-external-content: The test fixtures (`tests/test_search_sources.py:23`, and four sites in `tests/t
+Entry: summaries/2026/12/07/topic-postgres-plainto-vs-to-tsquery.md
+Queued 2 new topic(s) (1152 pending)
+Surfaced 5 belief(s):
+  search-uses-plainto-tsquery: `reasons/pg.py:746` builds the full-text predicate with `plainto_tsquery('englis
+  plainto-tsquery-ands-tokens: `plainto_tsquery` joins lexemes with `&`, so multi-word queries narrow rather th
+  index-config-must-match-query-config: `idx_rms_nodes_fts` indexes `to_tsvector('english', text)`; queries must keep `'
+  to-tsquery-rejected-for-user-input: The comment at `reasons/pg.py:740` documents the deliberate choice of `plainto_t
+  other-tsquery-variants-unused-and-untested: No observed line or test in the observed files calls `phraseto_tsquery`, `websea
+Entry: summaries/2026/12/07/topic-all-results-element-type.md
+Queued 3 new topic(s) (1155 pending)
+Surfaced 5 belief(s):
+  all-results-is-a-list: Every observed initialization assigns an empty list (`[]`) to `all_results`.
+  all-results-element-type-comes-from-results-or-result: Observed elements enter through `extend(results)` or `append(result)`, so the el
+  no-exact-sorted-all-results-call-observed: The gathered search for `sorted(all_results)` found zero matches.
+  all-results-definitions-are-scoped-per-location: The seven empty-list initializations occur in separate file/line contexts, so di
+  callbacks-receive-all-results: Observed `on_batch` and `on_result` callbacks are invoked with the mutable `all_
+Entry: summaries/2026/12/07/topic-sort-relevance-callers.md
+Queued 1 new topic(s) (1156 pending)
+Surfaced 5 belief(s):
+  api-default-sort-is-relevance: The API parameter at `reasons/api.py:3169` defaults `sort` to `"relevance"`.
+  cli-parser-default-sort-is-relevance: The CLI argument at `reasons/cli.py:3778` defaults `--sort` to `"relevance"` wit
+  cli-handler-falls-back-to-relevance: The CLI handler at `reasons/cli.py:1381` uses `getattr(args, "sort", "relevance"
+  reasons-cli-entry-point-is-main: `pyproject.toml` maps the public `reasons` console script to `reasons.cli:main`.
+  mcp-sort-path-is-unconfirmed: Observations show no `sort` mentions in `reasons/mcp_server.py`, but the contrad
+Entry: summaries/2026/12/07/topic-fts5-rank-limit-semantics.md
+Queued 2 new topic(s) (1158 pending)
+Surfaced 5 belief(s):
+  pg-limit-applied-after-id-order: `reasons/pg.py` appends `LIMIT %s OFFSET %s` after `ORDER BY n.id`, so the gener
+  api-limit-offset-use-positional-slicing: `reasons/api.py` applies offset/limit with list slices such as `nodes[offset:]`,
+  topics-limit-follows-python-sort: `reasons/pg.py:topics` sorts `word_counts` and then slices `[:limit]`, so its li
+  search-sources-definition-missing: The observations contain no definition of `search_sources`, only callers in `rea
+  ordered-fts-limit-follows-rank: `reasons/ask.py` and the ranked FTS query in `reasons/pg.py` apply `LIMIT` after
+
+========================================
+[31-40/100] (1148 remaining in queue)
+========================================
+  [general] stop-word-set-contents
+  [general] PROPOSALS_SCHEMA-constraints
+  [function] reasons/api.py:store_llm_proposals
+  [general] rag-fts-ingestion-pipeline
+  [general] chunk-section-detection
+  [general] chunk-cluster-assignment
+  [general] dual-mode-vs-simple-mode
+  [general] natural-mode-semantics
+  [general] dual-mode-latency-budget
+  [function] reasons/ask.py:_strip_belief_metadata
+Explaining [general] stop-word-set-contents with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] PROPOSALS_SCHEMA-constraints with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/api.py:store_llm_proposals with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] rag-fts-ingestion-pipeline with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] chunk-section-detection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] chunk-cluster-assignment with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dual-mode-vs-simple-mode with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] natural-mode-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dual-mode-latency-budget with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/ask.py:_strip_belief_metadata with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-stop-word-set-contents.md
+Queued 1 new topic(s) (1149 pending)
+Surfaced 5 belief(s):
+  topic-stop-words-has-two-definitions: `_TOPIC_STOP_WORDS` is assigned in both `reasons/build_wiki.py:13` and `reasons/
+  pg-imports-topic-stop-words-from-api: `reasons/pg.py:1324` imports `_TOPIC_STOP_WORDS` from `reasons.api`, so `pg.py` 
+  api-topic-stop-words-filters-topic-words: `reasons/api.py:3723` and `reasons/api.py:3784` exclude words found in `_TOPIC_S
+  set-membership-relationship-is-unknown-from-observations: The observations show only the set-literal opening lines, not the members, so su
+  stop-words-is-distinct-from-topic-stop-words: `_STOP_WORDS` at `reasons/api.py:3329` is a separate `frozenset` symbol from `_T
+Entry: summaries/2026/12/07/topic-PROPOSALS_SCHEMA-constraints.md
+Queued 3 new topic(s) (1152 pending)
+Surfaced 5 belief(s):
+  nodes-id-primary-key-enforces-unique-non-null-ids: `nodes.id` is declared `TEXT PRIMARY KEY` at `reasons/storage.py:25`, so SQLite 
+  storage-init-schema-executes-schema: `_init_schema` calls `executescript(SCHEMA)` at `reasons/storage.py:146`, creati
+  foreign-key-pragma-is-not-uniqueness-enforcement: `PRAGMA foreign_keys=ON` at `reasons/storage.py:138` enforces references to `nod
+  nodes-fts-id-is-not-unique: The `nodes_fts` virtual table at `reasons/storage.py:77` has an `id` column but 
+  proposals-id-primary-key-is-in-proposals-schema: `proposals.id` is declared `TEXT PRIMARY KEY` at `reasons/storage.py:103` inside
+Entry: summaries/2026/12/07/reasons-api-store_llm_proposals.md
+Surfaced 9 belief(s):
+  store-llm-proposals-does-not-mutate-truth-values: The function only inserts pending proposal rows; no node's truth value changes.
+  store-llm-proposals-maps-retract-to-propose-retraction: Items with `action == "retract"` dispatch to `propose_retraction`.
+  store-llm-proposals-maps-update-with-text-to-propose-supersession: Items with `action == "update"` and a truthy `proposed_text` dispatch to `propos
+  store-llm-proposals-skips-update-without-text: Any item reaching the `else` branch is skipped with reason string `"update actio
+  store-llm-proposals-swallows-keyerror-and-valueerror: Only `KeyError` and `ValueError` are converted to `skipped`; other exceptions ab
+Entry: summaries/2026/12/07/topic-rag-fts-ingestion-pipeline.md
+Queued 2 new topic(s) (1154 pending)
+Surfaced 5 belief(s):
+  chunks-fts-writer-absent-from-production: No module under `reasons/` contains `INSERT INTO chunks`, `INSERT INTO chunks_ft
+  rag-fts-reader-requires-chunks-table: `reasons/ask.py:240-243` joins `chunks_fts` to `chunks` on `chunks.id`, so any w
+  chunks-fts-is-external-content-fts5: The schema used everywhere is `CREATE VIRTUAL TABLE chunks_fts USING fts5(text, 
+  chunks-fts-populated-by-rebuild-not-triggers: In the observed tests, the only population mechanism used alongside a fresh sche
+  cli-surfaces-rag-fts-path-without-writing: `reasons/cli.py:3816`, `:3828`, `:3904` expose the `rag_fts.db` path only as arg
+Entry: summaries/2026/12/07/topic-chunk-section-detection.md
+Queued 2 new topic(s) (1156 pending)
+Surfaced 5 belief(s):
+  chunk-section-is-not-assigned: No assignment to `section` (pattern `section\s*=`) exists in the observed codeba
+  import-beliefs-parses-h3-only: `reasons/import_beliefs.py` parses markdown using `^###`-anchored regex patterns
+  import-beliefs-uses-split-newline: `reasons/import_beliefs.py` tokenizes text with `text.split("\n")`; `splitlines(
+  chunks-section-requires-new-search: Locating `chunks.section` requires searching for `chunk`/`Chunk(` beyond the `ch
+  reasons-lib-import-beliefs-is-shim: `reasons_lib/import_beliefs.py` is a 3-line compatibility shim that re-exports `
+Entry: summaries/2026/12/07/topic-chunk-cluster-assignment.md
+Surfaced 5 belief(s):
+  cluster-py-has-no-chunk-code: All `KMeans` and `embed` calls in `reasons/cluster.py` (lines 43, 64, 118, 122, 
+  clustercache-requires-node-id: `ClusterCache.embed` (line 43) caches by `(node_id, sha256(text)[:16])`, so chun
+  chunks-cluster-column-populated-externally: The `chunks` table exposes a `cluster` column (`reasons/ask.py:239`) whose write
+  search-source-chunks-is-fts5-not-embedding: `reasons/ask.py:search_source_chunks` retrieves chunks via SQLite FTS5 (`chunks_
+  three-belief-cluster-functions-exist: `reasons/cluster.py` defines three KMeans-based functions (`cluster_beliefs`, `c
+Entry: summaries/2026/12/07/topic-dual-mode-vs-simple-mode.md
+Queued 1 new topic(s) (1157 pending)
+Surfaced 5 belief(s):
+  dual-requires-sources-db: `ask(..., dual=True)` raises `ValueError("--dual requires --full-sources")` when
+  dual-runs-three-llm-calls-in-tested-simple-path: `test_dual_calls_three_times` calls `ask` with `simple=True, dual=True` and expe
+  simple-mode-uses-single-pass-prompt: Simple mode is built from `SIMPLE_ASK_PROMPT`, which contains no tool-call secti
+  normal-mode-has-variable-call-count: Non-simple, non-dual asks use `ASK_PROMPT` and can make additional LLM calls whe
+  short-circuit-search-found-no-matches: The observed search for explicit “short-circuit” terminology returned zero match
+Entry: summaries/2026/12/07/topic-natural-mode-semantics.md
+Queued 2 new topic(s) (1159 pending)
+Surfaced 5 belief(s):
+  natural-mode-suppresses-belief-ids-not-filenames: Under current code, `natural=True` only swaps in `_CITE_RULE_NATURAL` ("Do not c
+  dual-tms-leg-receives-natural-flag: The `dual` branch at `reasons/ask.py:412-422` forwards `natural` only to the rec
+  _fts_rag_answer-omits-natural-parameter: `_fts_rag_answer(question, sources_db, model, timeout)` has no `natural` paramet
+  _merge_answers-omits-natural-parameter: `_merge_answers(question, answer_tms, answer_fts, model, timeout)` has no `natur
+  source-documents-bypass-natural-stripping: In both `simple` and non-simple paths, `_search_source_chunks` output is appende
+Entry: summaries/2026/12/07/topic-dual-mode-latency-budget.md
+Queued 4 new topic(s) (1163 pending)
+Surfaced 6 belief(s):
+  ask-dual-requires-full-sources: The `--dual` flag is defined only on the `ask` subparser and its help text state
+  ask-timeout-is-per-llm-call: The `ask` subparser exposes `--timeout` (`type=int`, `default=600`) described as
+  cli-has-no-deadline-imports: `reasons/cli.py` imports only `argparse`, `json`, `os`, `sys`, `pathlib.Path`, `
+  cli-delegates-ask-to-api: `reasons/cli.py` performs `from . import api`, so ask/dual execution (and any ou
+  dual-runs-tms-and-rag-then-merges: Per the `--dual` help text, dual mode runs TMS and FTS RAG separately and then m
+Entry: summaries/2026/12/07/reasons-ask-_strip_belief_metadata.md
+Queued 1 new topic(s) (1164 pending)
+Surfaced 5 belief(s):
+  _strip-belief-metadata-is-pure: The function performs no I/O and mutates no external state; all work is local to
+  _strip-belief-metadata-requires-column-zero-prefix: Line filters use `line.startswith(...)`, so indented metadata lines will not be 
+  _strip-belief-metadata-passes-falsy-input-verbatim: `if not beliefs_context: return beliefs_context` returns `None`/`""` unchanged r
+  _strip-belief-metadata-collapses-blank-runs: Any run of 3+ newlines in the result is collapsed to exactly two (`\n\n`).
+  _strip-belief-metadata-is-gated-by-natural-flag: All three call sites inside `ask()` require `natural is True` and a truthy `beli
+
+========================================
+[41-50/100] (1154 remaining in queue)
+========================================
+  [general] citation-mode-contract
+  [general] mcp-bridge-contract
+  [general] exception-semantics
+  [general] gemini-cli-stdin-contract
+  [general] mutable-model-commands
+  [general] native-tool-schema-integration
+  [function] reasons/pg.py:trace_assumptions
+  [general] beliefs-type-score-mapping
+  [general] reasons-vs-reasons-lib-score-api
+  [general] rms-nodes-schema
+Explaining [general] citation-mode-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-bridge-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] exception-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] gemini-cli-stdin-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mutable-model-commands with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] native-tool-schema-integration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:trace_assumptions with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] beliefs-type-score-mapping with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] reasons-vs-reasons-lib-score-api with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] rms-nodes-schema with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-citation-mode-contract.md
+Queued 1 new topic(s) (1155 pending)
+Surfaced 5 belief(s):
+  natural-flag-selects-cite-rule: In all three prompt builders, `natural=True` substitutes `_CITE_RULE_NATURAL` fo
+  natural-flag-strips-belief-metadata-before-prompting: When `natural=True`, `ask()` applies `_strip_belief_metadata` to belief context 
+  tool-loop-prompt-enables-search-tool: `build_ask_prompt` uses `ASK_PROMPT` with `tools_section` and `mcp_instructions`
+  simple-and-final-prompts-disable-tools: `build_simple_prompt` and `build_final_prompt` use prompt templates without tool
+  natural-flag-does-not-change-tool-definitions: In the tool-loop path, `natural` changes the citation rule and result sanitizati
+Entry: summaries/2026/12/07/topic-mcp-bridge-contract.md
+Queued 2 new topic(s) (1157 pending)
+Surfaced 5 belief(s):
+  bridge-core-interface-requires-list-tools-get-instructions-call-tool: The minimum bridge contract used by `reasons/ask.py` is `list_tools()`, `get_ins
+  bridge-lifecycle-interface-requires-connect-close: CLI-managed bridges additionally require `connect()` and `close()` as shown in `
+  mcp-bridge-implements-core-and-lifecycle-interface: `McpBridge` in `reasons/mcp_client.py:30` implements `list_tools`, `get_instruct
+  ask-py-does-not-require-bridge-lifecycle-methods: `reasons/ask.py` only calls `list_tools`, `get_instructions`, and `call_tool`, s
+  runtime-protocol-checks-do-not-validate-signatures: Python `@runtime_checkable` protocol checks validate presence only, so productio
+Entry: summaries/2026/12/07/topic-exception-semantics.md
+Queued 1 new topic(s) (1158 pending)
+Surfaced 5 belief(s):
+  mcp-bridge-calls-are-duck-typed: Call sites invoke `list_tools`, `get_instructions`, and `call_tool` directly on 
+  missing-bridge-method-causes-attributeerror: If an object in `mcp_servers` lacks `list_tools`, `get_instructions`, or `call_t
+  no-attributeerror-handling-exists: The observed code contains no `AttributeError` handling.
+  invalid-bridge-behavior-is-untested: Observed tests use `FakeBridge` with required methods but do not test invalid br
+  mcp-bridge-construction-uses-mcpbridge: `reasons/cli.py:1432` constructs `McpBridge(cmd)` and appends it after `connect(
+Entry: summaries/2026/12/07/topic-gemini-cli-stdin-contract.md
+Queued 3 new topic(s) (1161 pending)
+Surfaced 6 belief(s):
+  model-commands-contains-gemini-empty-prompt: `MODEL_COMMANDS["gemini"]` at `reasons/llm.py:51` includes a literal empty strin
+  invoke-model-pipes-prompt-via-stdin: `invoke_model` delivers the prompt through `subprocess.run(..., input=prompt)` a
+  gemini-path-depends-on-empty-prompt-idiom: The Gemini invocation is only correct if the CLI treats `-p ""` as "non-interact
+  unit-tests-mock-subprocess: All execution tests in `tests/test_llm.py` mock `reasons.llm.subprocess.run`, so
+  claude-and-gemini-p-flags-have-different-semantics: Claude's `-p` (`--print`) and Gemini's `-p` (`--prompt`) share a flag name but r
+Entry: summaries/2026/12/07/topic-mutable-model-commands.md
+Queued 3 new topic(s) (1164 pending)
+Surfaced 5 belief(s):
+  model-commands-is-module-level-mapping: `MODEL_COMMANDS` is defined as a module-level dict at `reasons/llm.py:49`.
+  model-commands-accessor-returns-shared-value: The code at `reasons/llm.py:182` returns `MODEL_COMMANDS[model]` directly withou
+  list-model-commands-copies-keys-not-values: `list(MODEL_COMMANDS)` at `reasons/llm.py:195` creates a new list of dictionary 
+  model-commands-direct-references-are-in-llm-py: All observed direct `MODEL_COMMANDS` references are in `reasons/llm.py`.
+  model-command-mutation-risk-requires-mutable-values: The shared-list mutation risk exists only if `MODEL_COMMANDS[model]` values are 
+Entry: summaries/2026/12/07/topic-native-tool-schema-integration.md
+Queued 1 new topic(s) (1165 pending)
+Surfaced 5 belief(s):
+  invoke-model-is-string-only: `reasons/llm.py:invoke_model` accepts only `(prompt: str, model: str, timeout: i
+  ask-tool-calls-are-line-scanned-json: `reasons/ask.py:extract_tool_call` only recognizes a tool call as JSON that begi
+  mcp-schemas-are-flattened-to-prompt-examples: `_build_tools_section` in `reasons/ask.py` converts MCP `input_schema.properties
+  api-invocations-do-not-bind-native-tools: `_invoke_api` calls `llm.invoke(prompt, config=config)` and `_invoke_openai` cal
+  ask-loop-caps-tool-rounds-at-three: `reasons/ask.py` defines `MAX_ITERATIONS = 3` and switches to `FINAL_ASK_PROMPT`
+Entry: summaries/2026/12/07/reasons-pg-trace_assumptions.md
+Queued 2 new topic(s) (1167 pending)
+Surfaced 5 belief(s):
+  trace-assumptions-traverses-antecedents-only: The DFS follows only the `antecedents` field of `rms_justifications`; `outlist` 
+  trace-assumptions-ignores-visible-to: `visible_to` is accepted but never forwarded to `_trace_assumptions_recursive`, 
+  trace-assumptions-treats-missing-nodes-as-premises: A `node_id` absent from `rms_nodes` returns `{"node_id": node_id, "premises": [n
+  trace-assumptions-uses-shared-visited-set-for-cycle-safety: The `visited` set is allocated once per public call and shared across all recurs
+  trace-assumptions-is-read-only: The function performs no `INSERT`/`UPDATE`/`DELETE` and never calls `self.conn.c
+Entry: summaries/2026/12/07/topic-beliefs-type-score-mapping.md
+Queued 4 new topic(s) (1171 pending)
+Surfaced 5 belief(s):
+  type-scores-not-present-in-observations: The collected observations have zero matches for `type_scores`, `TYPE_SCORES`, `
+  source-type-validation-rejects-unknown: `tests/test_source_type.py` expects `api.add_node(..., source_type="unknown")` t
+  empty-source-type-is-omitted: `tests/test_source_type.py` expects nodes created without a source type to omit 
+  derived-nodes-receive-source-type-derived: `tests/test_source_type.py` expects `apply_proposals` to set `metadata["source_t
+  build-meta-omits-tier-scoring: `reasons/metadata.py:build_meta` returns metadata fields only and contains no ty
+Entry: summaries/2026/12/07/topic-reasons-vs-reasons-lib-score-api.md
+Queued 2 new topic(s) (1173 pending)
+Surfaced 6 belief(s):
+  reasons-lib-modules-are-shims: Every file in `reasons_lib/` observed is a 3-line re-export (`from reasons.X imp
+  review-functions-return-booleans-not-scores: `review_beliefs`, `review_justifications`, and `review_premises` emit dicts of b
+  defeat-reason-types-is-an-enum: `DEFEAT_REASON_TYPES` in `reasons/review.py` is a closed list of seven string ca
+  classify-defeat-reason-returns-empty-on-failure: `reasons/review.py:classify_defeat_reason` catches exceptions and returns `""` r
+  review-batching-is-controlled-by-module-constants: Each review module sets its own `REVIEW_BATCH_SIZE` (`20`, `15`, `5` for review,
+Entry: summaries/2026/12/07/topic-rms-nodes-schema.md
+Queued 1 new topic(s) (1174 pending)
+Surfaced 5 belief(s):
+  node-data-output-comes-from-export-network: The canonical node-data dict is the per-node value of `api.export_network()["nod
+  node-data-requires-justifications-and-supporting-justification: `reasons/derive.py:125-126` reads `node_data["justifications"]` and `node_data["
+  node-data-requires-truth-value: `reasons/cli.py:2673` branches on `node_data.get("truth_value") == "OUT"`, so ex
+  node-data-requires-nonempty-created-at: `tests/test_api.py:1233-1234` asserts `"created_at" in node_data` and that the v
+  pg-api-fixture-isolates-tests-by-domain-id: The `pg_api` fixture in `tests/conftest.py` creates a fresh `uuid.uuid4()` `doma
+
+========================================
+[51-60/100] (1164 remaining in queue)
+========================================
+  [general] score-equality-semantics
+  [general] dual-implementation-test-layout
+  [general] code-block-stripping
+  [general] node-id-charset
+  [diff] linkify-boundary-and-replacement-hardening
+  [general] slug-collision-suffix-policy
+  [general] unicode-normalization-strategy
+  [function] reasons/cli.py:cmd_build_wiki
+  [general] generated-page-fallback
+  [general] dependents-shape
+Explaining [general] score-equality-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dual-implementation-test-layout with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] code-block-stripping with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] node-id-charset with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [diff] linkify-boundary-and-replacement-hardening with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...linkify-boundary-and-replacement-hardening': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Explaining [general] slug-collision-suffix-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unicode-normalization-strategy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_build_wiki with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] generated-page-fallback with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dependents-shape with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-score-equality-semantics.md
+Queued 2 new topic(s) (1166 pending)
+Surfaced 5 belief(s):
+  observations-contain-no-score-definitions: The provided searches found zero matches for score definitions such as `def .*sc
+  score-equality-logic-not-observed: The provided search for score equality or tolerance patterns returned zero match
+  score-type-handling-not-observed: The only match for score type handling is an unrelated stemming comment in `reas
+  reasons-lib-modules-are-backwards-compatibility-shims: `reasons_lib/verify.py`, `reasons_lib/derive.py`, and `reasons_lib/storage.py` e
+  shim-files-do-not-define-score-types: The observed shim files contain only docstrings and wildcard imports, so score t
+Entry: summaries/2026/12/07/topic-dual-implementation-test-layout.md
+Surfaced 5 belief(s):
+  parity-test-should-use-pg-api-fixture: A parity test comparing SQLite and PostgreSQL must depend on the `pg_api` fixtur
+  pg-api-fixture-requires-database-url: The `pg_api` fixture skips the test when `DATABASE_URL` is not set (tests/confte
+  pg-api-fixture-cleans-up-test-data: After each test, the `pg_api` fixture deletes rows for its unique `domain_id` fr
+  reasons-lib-api-is-a-shim: `reasons_lib/api.py` re-exports from `reasons.api` and is a backwards-compatibil
+  reasons-lib-pg-is-a-shim: `reasons_lib/pg.py` re-exports from `reasons.pg` and is a backwards-compatibilit
+Entry: summaries/2026/12/07/topic-code-block-stripping.md
+Queued 1 new topic(s) (1167 pending)
+Surfaced 5 belief(s):
+  json-raw-decode-avoids-requiring-backtick-stripping: `propose_update`, `repair_premises`, and `review` parse via `json.JSONDecoder.ra
+  verify-uses-greedy-brace-regex-instead-of-raw-decode: `parse_verify_response` in `reasons/verify.py` locates the JSON object with `re.
+  no-regex-text-replacement-in-any-of-the-four-parsers: None of the four parse/format functions perform regex-based text substitution; t
+  code-fences-are-prompt-literal-not-stripped: ```json fences in `propose_update.py`, `repair_premises.py`, `review.py`, and `v
+  verify-format-wraps-source-content-in-literal-fences: `format_belief_for_verify` and `format_premise_for_repair` wrap source documents
+Entry: summaries/2026/12/07/topic-node-id-charset.md
+Queued 2 new topic(s) (1169 pending)
+Surfaced 5 belief(s):
+  assign-topics-body-not-in-observations: `_assign_topics` is defined at `reasons/build_wiki.py:24`, but its split impleme
+  derive-tokenizer-normalizes-colons-to-hyphens: `reasons/derive.py:_tokenize_id` lowercases IDs, replaces `:` with `-`, and spli
+  derive-tokenizer-does-not-split-dots-or-underscores: `_tokenize_id` leaves `.` and `_` inside tokens, unlike the stated `[-._:]` spli
+  id-format-validator-not-observed: The gathered matches show `valid_ids` used for membership filtering in `contradi
+  hyphenated-ids-are-exercised-in-tests: Test examples include IDs such as `some-node`, `boundary-input-checking`, and `i
+Entry: summaries/2026/12/07/topic-slug-collision-suffix-policy.md
+Queued 1 new topic(s) (1170 pending)
+Surfaced 5 belief(s):
+  duplicate-slug-suffix-is-repeated--2: For filename collisions, `build_wiki` repeatedly appends `-2` to the current slu
+  reserved-index-slug-maps-to-index-topic: A sanitized label equal to `index` is rewritten to `index-topic` before collisio
+  duplicate-slug-assignment-depends-on-groups-insertion-order: Which label receives the unsuffixed slug depends on iteration order of the `grou
+  index-sorting-does-not-affect-slug-assignment: The sorted index-rendering loop runs after `label_to_file` is populated and ther
+  duplicate-of-metadata-does-not-drive-slug-suffixes: `duplicate_of` metadata is rendered as page text and is separate from filename c
+Entry: summaries/2026/12/07/topic-unicode-normalization-strategy.md
+Queued 1 new topic(s) (1171 pending)
+Surfaced 5 belief(s):
+  page-name-is-ascii-only-slug: `_page_name` lowercases labels and replaces every character outside `[a-z0-9]`, 
+  topic-assignment-uses-exact-topic-string-match: `_assign_topics` tests `word in topic_set` against ID segments without Unicode n
+  wiki-filename-collisions-are-order-dependent: `build_wiki` appends `-2` suffixes to duplicate slugs based on `groups` iteratio
+  stable-hash-support-exists-in-repo: `reasons/cluster.py` already imports `sha256` and uses truncated hex digests for
+  topic-tests-lack-unicode-coverage: `tests/test_topics.py` covers ASCII extraction, stop words, delimiters, limits, 
+Entry: summaries/2026/12/07/reasons-cli-cmd_build_wiki.md
+Queued 1 new topic(s) (1172 pending)
+Surfaced 6 belief(s):
+  cmd-build-wiki-requires-sqlite: `cmd_build_wiki` exits with status 1 when PostgreSQL mode is active, via `_requi
+  empty-model-disables-llm-pages: An empty `model` string (the result of coercing `None` to `""`) causes `api.buil
+  wiki-result-requires-three-keys: `api.build_wiki`'s return value must contain `output_dir`, `total_nodes`, and `p
+  cmd-build-wiki-resets-cost-tracker-conditionally: `reset_cost_tracker()` is called only when `model` is non-empty, immediately bef
+  cmd-build-wiki-prints-cost-to-stderr: When a model is used and `format_cost_summary()` returns a non-empty string, tha
+Entry: summaries/2026/12/07/topic-generated-page-fallback.md
+Queued 1 new topic(s) (1173 pending)
+Surfaced 5 belief(s):
+  fallback-is-keyed-by-membership: A page falls back to `_format_node` output iff its label is absent from `generat
+  failed-llm-generation-does-not-abort-build: Exceptions from `generate_wiki_page` are caught per-label in `build_wiki` and lo
+  generated-content-exception-only: The fallback is triggered only by an exception or by `model` being empty; an emp
+  _format_node-requires-all_details-for-defeaters: The defeater (`**Defeated by:**`) section is only rendered when `all_details` is
+  _linkify-preserves-_format_node-links: `_linkify` skips node IDs already wrapped in `[nid](...)`, so the links produced
+Entry: summaries/2026/12/07/topic-dependents-shape.md
+Queued 1 new topic(s) (1174 pending)
+Surfaced 5 belief(s):
+  dependents-key-is-never-list-dict: No `"dependents"` construction anywhere produces `list[dict]`; constructions are
+  network-dependents-is-set-str: `Network.nodes[*].dependents` is stored as a `set` of node-ID strings (`reasons/
+  api-dependents-list-is-sorted-ids: When a list is emitted, it is `sorted(...dependents)`, i.e. `list[str]` of IDs (
+  api-dependents-int-is-len-dependents: Multiple API outputs set `"dependents"` to `len(...)`, an integer count (`reason
+  cli-join-requires-string-dependents: `reasons/cli.py:602` uses `', '.join(node['dependents'])`, requiring `list[str]`
+
+========================================
+[61-70/100] (1164 remaining in queue)
+========================================
+  [general] reverse-index-invariant
+  [general] pathlib-parent-name-recomposition
+  [general] git-diff-quiet-exit-status
+  [general] external-reasons_lib-usage-audit
+  [general] grep-tooling-configuration
+  [general] pytest-markers
+  [general] pytest-hook-order
+  [general] environment-gated-tests
+  [general] version-discrepancy
+  [general] grep-query-semantics
+Explaining [general] reverse-index-invariant with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pathlib-parent-name-recomposition with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-diff-quiet-exit-status with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] external-reasons_lib-usage-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] grep-tooling-configuration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pytest-markers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pytest-hook-order with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] environment-gated-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] version-discrepancy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] grep-query-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-reverse-index-invariant.md
+Surfaced 5 belief(s):
+  dependents-mirrors-antecedents-plus-outlist: For every node `X`, `X.dependents` equals the set of `Y` such that `X ∈ j.antece
+  rebuild-dependents-clears-then-reconstructs: `Network._rebuild_dependents()` sets every `node.dependents` to `set()` before r
+  verify-dependents-is-read-only: `Network.verify_dependents()` returns `[]` when the invariant holds and reports 
+  import-agent-requires-rebuild-dependents: `reasons/import_agent.py:_fixup_dependents` calls `network._rebuild_dependents()
+  propagation-iterates-dependents: `Network._propagate` walks `dependents` to cascade truth-value changes, so any m
+Entry: summaries/2026/12/07/topic-pathlib-parent-name-recomposition.md
+Queued 1 new topic(s) (1165 pending)
+Surfaced 7 belief(s):
+  path-name-returns-basename: `Path.name` yields only the final path component and is used as the git pathspec
+  path-parent-returns-directory: `Path.parent` yields the containing directory and is passed as `cwd` to git subp
+  subprocess-split-enables-scoped-git: Running git with `cwd=filepath.parent` and `-- filepath.name` scopes log/diff ca
+  path-parent-slash-reconstructs-sibling: `beliefs_path.parent / "nogoods.md"` reconstructs a sibling file without string 
+  path-resolve-parent-derives-repo-dir: `Path(source_path).resolve().parent` produces the absolute repo directory string
+Entry: summaries/2026/12/07/topic-git-diff-quiet-exit-status.md
+Queued 3 new topic(s) (1168 pending)
+Surfaced 5 belief(s):
+  git-diff-quiet-usage-is-list-argv: `reasons/check_stale.py:239` invokes `git diff --quiet` as a tokenized argv list
+  git-diff-quiet-suppresses-output: The `--quiet` flag at `reasons/check_stale.py:239` causes differences to be repo
+  git-diff-quiet-usage-checks-nonzero-returncode: `reasons/check_stale.py:244` branches on `result.returncode != 0`.
+  git-diff-quiet-collapses-difference-and-error: The check at `reasons/check_stale.py:244` does not distinguish exit status `1` f
+  git-diff-quiet-search-missed-tokenized-argv: The zero-match search results are explained by the command being stored as separ
+Entry: summaries/2026/12/07/topic-external-reasons_lib-usage-audit.md
+Queued 2 new topic(s) (1170 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-a-backwards-compat-shim: `reasons_lib/__init__.py` lines 1–2 describe it as a backwards-compatibility shi
+  pyproject-packages-reasons-and-reasons-lib: `pyproject.toml` `[tool.setuptools] packages` lists both `reasons` and `reasons_
+  observed-python-search-finds-no-reasons-lib-imports: The `search_python_for_reasons_lib` result has `total_count: 0` and no matches.
+  changelog-references-reasons-lib-api: `CHANGELOG.md` line 136 mentions `reasons_lib.api` as the historical Python API 
+  deprecation-search-matches-do-not-target-reasons-lib: The only deprecation matches are in `reasons/api.py:4447`, `reasons/cli.py:3263`
+Entry: summaries/2026/12/07/topic-grep-tooling-configuration.md
+Queued 2 new topic(s) (1172 pending)
+Surfaced 6 belief(s):
+  gitignore-excludes-all-sqlite-databases: `.gitignore` lists `*.db`, so `reasons.db` and `chunks.db` are never present in 
+  gitignore-excludes-search-inputs: `.gitignore` lists `network.json`, `beliefs.md`, `entries/`, and `logs/`, so ing
+  mcp-server-requires-cwd-ancestor-db: `reasons/mcp_server.py:31-34` locates `reasons.db` by walking up from `os.getcwd
+  search-source-chunks-raises-on-missing-db: Per `tests/test_search_sources.py:113-115`, a nonexistent DB path raises `sqlite
+  empty-query-returns-empty-list: Per `tests/test_search_sources.py:82-85`, `search_source_chunks("")` returns `[]
+Entry: summaries/2026/12/07/topic-pytest-markers.md
+Queued 2 new topic(s) (1174 pending)
+Surfaced 5 belief(s):
+  pg-marker-registered-via-pytest-configure: The `pg` marker is registered dynamically in `tests/conftest.py:10` via `config.
+  pyproject-markers-config-is-absent: `pyproject.toml`'s `[tool.pytest.ini_options]` (lines 33–35) declares only `test
+  unknown-markers-are-not-suppressed: No `PytestUnknownMarkWarning` filter or suppression appears in the observed conf
+  pg-marker-description-maps-to-fixture-gating: The `pg` marker's description ("requires PostgreSQL (set DATABASE_URL)") matches
+  cli-markers-dict-not-a-pytest-config: `reasons/cli.py:2434` (`markers = {`) is a CLI-internal data structure and is no
+Entry: summaries/2026/12/07/topic-pytest-hook-order.md
+Queued 2 new topic(s) (1176 pending)
+Surfaced 5 belief(s):
+  pytest-configure-registers-pg-marker: `tests/conftest.py:9-10` defines `pytest_configure` and calls `config.addinivalu
+  tests-conftest-has-single-lifecycle-hook: The observed conftest defines only `pytest_configure`; no `pytest_collection`, `
+  pg-availability-is-computed-at-conftest-import: `tests/conftest.py:13` sets `pg_available` from `DATABASE_URL` during conftest i
+  testpaths-limits-default-collection-to-tests: `pyproject.toml` sets `[tool.pytest.ini_options] testpaths = ["tests"]`, constra
+  pg-api-fixture-depends-on-pg-available: `tests/conftest.py:pg_api` skips when `pg_available` is false, so fixture behavi
+Entry: summaries/2026/12/07/topic-environment-gated-tests.md
+Surfaced 5 belief(s):
+  database-url-presence-enables-postgres-tests: `tests/conftest.py:13` derives `pg_available` from `DATABASE_URL`, and line 14 u
+  pg-api-fixture-enforces-skip-guard: `tests/conftest.py:pg_api` calls `pytest.skip("DATABASE_URL not set")` before im
+  pg-marker-is-registered-in-pytest-configure: `tests/conftest.py:pytest_configure` registers the `pg` marker with the descript
+  cluster-test-modules-define-local-skip-no-cluster: `tests/test_cluster.py:17`, `tests/test_contradictions.py:380`, `tests/test_deri
+  runtime-resource-skips-use-pytest-skip: `tests/test_cluster.py:26`, `tests/test_import_beliefs.py:255`, and `tests/test_
+Entry: summaries/2026/12/07/topic-version-discrepancy.md
+Queued 2 new topic(s) (1178 pending)
+Surfaced 6 belief(s):
+  pyproject-version-is-0-59-0: `pyproject.toml` line 7 declares `version = "0.59.0"`; the string `0.58.0` appea
+  changelog-latest-entry-is-0-18-0: The topmost heading in `CHANGELOG.md` is line 7, `## [0.18.0] - 2026-04-25`, and
+  changelog-contains-no-removal-notice: A `remov|deprecat|drop|breaking` search returns zero matches inside `CHANGELOG.m
+  changelog-has-missing-release-headings: Versions 0.11.0, 0.9.0, and 0.8.0 have no `## [x]` heading; 0.8.0 and 0.9.0 are 
+  changelog-is-a-keep-a-changelog-format-file: `CHANGELOG.md:5` cites `keepachangelog.com/en/1.1.0/`, making it the only change
+Entry: summaries/2026/12/07/topic-grep-query-semantics.md
+Queued 1 new topic(s) (1179 pending)
+Surfaced 5 belief(s):
+  grep-not-present-in-observed-code: `find_grep_occurrences` returns zero matches, so `grep` is neither a literal sea
+  search-source-chunks-uses-or: `reasons/ask.py:search_source_chunks` joins tokenized query words with `" OR "` 
+  regex-search-uses-python-re: `reasons/api.py:_regex_search` compiles the query with `re.compile(query, re.IGN
+  regex-flag-maps-to-api-search: The CLI `--regex` flag sets `args.regex`, which `reasons/cli.py:1385-1389` passe
+  combined-matches-are-test-data: The `find_combined_search` matches are test strings, labels, and node IDs, not a
+
+========================================
+[71-80/100] (1169 remaining in queue)
+========================================
+  [general] prompt-type-list-format
+  [general] prompt-generation-vs-prompt-assertion
+  [function] reasons/network.py:_inherit_access_tags
+  [function] reasons/pg.py:trace_access_tags
+  [general] retracted-vs-retracted-at
+  [general] json-export-roundtrip
+  [general] naive-vs-utc-timestamps-in-reasons
+  [general] search-order-parity
+  [general] DEFEAT_REASON_TYPES
+  [general] defeater-type-values
+Explaining [general] prompt-type-list-format with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] prompt-generation-vs-prompt-assertion with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:_inherit_access_tags with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:trace_access_tags with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] retracted-vs-retracted-at with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] json-export-roundtrip with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] naive-vs-utc-timestamps-in-reasons with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-order-parity with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] DEFEAT_REASON_TYPES with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] defeater-type-values with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-prompt-type-list-format.md
+Queued 1 new topic(s) (1170 pending)
+Surfaced 5 belief(s):
+  ask-prompts-do-not-enumerate-source-types: The prompt constants in `reasons/ask.py` contain no `source_type` enum or backti
+  source-type-validation-uses-source-types: `reasons/api.py:370` rejects non-empty `source_type` values not contained in `SO
+  markdown-export-uses-source-type-prefix: `reasons/export_markdown.py:70` writes source type as `- Source type: {value}`.
+  import-beliefs-parses-source-type-prefix: `reasons/import_beliefs.py:115` extracts source type by removing the exact prefi
+  derived-nodes-set-source-type-derived: `reasons/derive.py:663` sets `source_type="derived"` on derived nodes.
+Entry: summaries/2026/12/07/topic-prompt-generation-vs-prompt-assertion.md
+Queued 1 new topic(s) (1171 pending)
+Surfaced 5 belief(s):
+  defeat-reason-types-is-source-of-truth: `DEFEAT_REASON_TYPES` at `reasons/review.py:85` is the canonical list used both 
+  classify-prompt-is-formatted: `CLASSIFY_DEFEAT_REASON_PROMPT` is invoked via `.format(...)` at `reasons/review
+  prompt-and-constant-can-drift: The prompt body at `reasons/review.py:95` is maintained separately from the cons
+  failure-modes-has-same-duplication: `FAILURE_MODES` and `BASES` in `reasons/propose_update.py` are duplicated inside
+  test-only-pins-length: `tests/test_classify_defeaters.py:160` asserts the list has exactly 7 entries bu
+Entry: summaries/2026/12/07/reasons-network-_inherit_access_tags.md
+Queued 2 new topic(s) (1173 pending)
+Surfaced 5 belief(s):
+  access-tags-inherit-only-direct-antecedents: The function reads tags only from `j.antecedents`; it does not recurse or inspec
+  access-tag-inheritance-is-additive: Existing node tags are unioned with antecedent tags, so previously inherited tag
+  access-tag-inheritance-ignores-truth-values: Tags are collected from every antecedent of every justification regardless of wh
+  access-tag-key-created-only-when-union-nonempty: `node.metadata["access_tags"]` is assigned only when the computed union is non-e
+  access-tag-propagation-requires-explicit-bfs: `_inherit_access_tags` updates only the supplied node; forwarding changes to dep
+Entry: summaries/2026/12/07/reasons-pg-trace_access_tags.md
+Queued 1 new topic(s) (1174 pending)
+Surfaced 5 belief(s):
+  trace-access-tags-ignores-outlist: The traversal follows only `antecedents` from `rms_justifications`; `outlist` re
+  trace-access-tags-checks-root-visibility-only: `visible_to` is enforced only against the requested root node, not against recur
+  trace-access-tags-is-read-only: The method performs only `SELECT` queries and does not mutate persistent state o
+  trace-access-tags-returns-sorted-unique-tags: The returned `access_tags` is a lexicographically sorted list of unique tags fro
+  trace-access-tags-skips-missing-antecedents: If a recursively referenced antecedent row is missing, `_trace_access_tags_recur
+Entry: summaries/2026/12/07/topic-retracted-vs-retracted-at.md
+Queued 2 new topic(s) (1176 pending)
+Surfaced 5 belief(s):
+  retracted-flag-drives-propagation: Propagation and dependent-gating logic (`network.py:915`, `network.py:946`, `pg.
+  retracted-at-is-audit-only: `retracted_at` is only written by the retract/assert mutators and read by persis
+  network-retract-writes-flag-and-timestamp-together: `Network.retract` and the restore path set both `metadata["_retracted"]` and `no
+  pg-retract-writes-flag-and-timestamp-together: `PgApi.retract_node` and `PgApi.assert_node` update the `metadata._retracted` bo
+  import-agent-writes-retracted-flag-without-timestamp: `reasons/import_agent.py` sets `metadata["_retracted"]` at multiple sites (311, 
+Entry: summaries/2026/12/07/topic-json-export-roundtrip.md
+Queued 1 new topic(s) (1177 pending)
+Surfaced 5 belief(s):
+  retraction-state-is-metadata-key: `_retracted` is stored as `node.metadata["_retracted"] = True` (set at `network.
+  access-tags-are-metadata-key: `access_tags` lives in `node.metadata["access_tags"]` (written at `network.py:21
+  export-network-is-the-json-exporter: The exported JSON function called in round-trip tests is `api.export_network`, n
+  import-json-round-trip-tests-cover-retracted-via-truth-value: `tests/test_import_json.py:99-118` (`test_round_trip_retracted_state`) verifies 
+  access-tags-have-no-json-roundtrip-test: `tests/test_access_tags.py:140-148` covers SQLite persistence only; no test in `
+Entry: summaries/2026/12/07/topic-naive-vs-utc-timestamps-in-reasons.md
+Queued 1 new topic(s) (1178 pending)
+Surfaced 5 belief(s):
+  propose-update-module-is-stateless: `reasons/propose_update.py` contains no `datetime`, `timezone`, or timestamp ref
+  propose-retraction-delegates-persistence-to-pg-dispatch: `reasons/api.py:5745`'s `propose_retraction` calls `_pg_dispatch(pg_conninfo, do
+  propose-update-vs-propose-retraction-are-different-layers: `propose_updates` (LLM prompt/parse pipeline) and `propose_retraction` (PG-backe
+  propose-update-shim-re-exports-reasons-package: `reasons_lib/propose_update.py` is a one-line re-export (`from reasons.propose_u
+  existing-tests-do-not-cover-timestamps: `tests/test_propose_update.py` contains 0 assertions referencing `utcnow`, `time
+Entry: summaries/2026/12/07/topic-search-order-parity.md
+Queued 2 new topic(s) (1180 pending)
+Surfaced 5 belief(s):
+  pg-search-uses-ts-rank-with-english-dict: The only Postgres ranking path is `ORDER BY ts_rank(to_tsvector('english', text)
+  fts5-bm25-not-explicitly-invoked: There are zero `bm25` references in the codebase; FTS5 ranking relies on the imp
+  fts5-node-index-uses-porter-unicode61: `nodes_fts` is created with `tokenize='porter unicode61'` at `reasons/storage.py
+  no-cross-backend-ranking-test-exists: `tests/test_search_sources.py` and `tests/test_pg.py:TestSearch` use disjoint fi
+  fts-search-applies-progressive-relaxation: `_fts_search` (`reasons/api.py:3351`) loosens the query across stages and merges
+Entry: summaries/2026/12/07/topic-DEFEAT_REASON_TYPES.md
+Queued 1 new topic(s) (1181 pending)
+Surfaced 5 belief(s):
+  defeat-reason-types-has-7-values: `DEFEAT_REASON_TYPES` is asserted to contain exactly 7 entries.
+  defeat-reason-types-values-contain-hyphens: Every value in `DEFEAT_REASON_TYPES` contains a hyphen according to the test sui
+  classify-defeat-reason-produces-defeat-reason-type: `classify_defeat_reason` returns one of `DEFEAT_REASON_TYPES` or an empty string
+  classify-defeat-reason-types-persists-metadata: `classify_defeat_reason_types` writes successful classifications into node metad
+  propose-update-failure-mode-is-distinct-from-defeat-reason-type: `propose_update.py` validates its own `failure_mode` against `FAILURE_MODES`; th
+Entry: summaries/2026/12/07/topic-defeater-type-values.md
+Queued 2 new topic(s) (1183 pending)
+Surfaced 5 belief(s):
+  creation-reason-symbol-absent: The observations contain no `CreationReason` symbol and no `creation_reason =` a
+  invalid-inference-is-default-defeater-type: Both API defaults and CLI fallback paths default `defeater_type` to `invalid-inf
+  migrated-retraction-produces-migration-defeater-ids-and-metadata: Migration code writes IDs prefixed `migrated-retraction-` and metadata `defeater
+  cli-type-choices-constrain-user-supplied-defeater-types: The CLI `--type` argument is restricted to `invalid-inference`, `over-generalize
+  migrated-retraction-not-in-cli-type-choices: `migrated-retraction` appears in migration/default ID code but is absent from th
+
+========================================
+[81-90/100] (1173 remaining in queue)
+========================================
+  [general] node-metadata-schema
+  [general] storage-cache-invalidation
+  [general] pubsub-caller-audit
+  [general] access-tag-semantics
+  [function] reasons/cli.py:cmd_status
+  [general] visible-to-flag-coverage
+  [general] pubsub-subscribers
+  [general] agent-budget-fairness
+  [general] inertia-vs-silhouette-selection
+  [general] summarizes-vs-summarized_by
+Explaining [general] node-metadata-schema with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] storage-cache-invalidation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pubsub-caller-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] access-tag-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_status with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] visible-to-flag-coverage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pubsub-subscribers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] agent-budget-fairness with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] inertia-vs-silhouette-selection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] summarizes-vs-summarized_by with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-node-metadata-schema.md
+Surfaced 5 belief(s):
+  build-meta-produces-network-meta-only: `build_meta` returns a single six-key dict (`schema_version`, `project_name`, `c
+  network-meta-persisted-in-network-meta-table: Network-level metadata is stored as key/value rows in the SQLite `network_meta` 
+  node-metadata-is-free-form-dict: Each serialized node carries its own `"metadata": {}` field alongside `text`, `t
+  build-meta-enables-markdown-frontmatter: `reasons/export_markdown.py:17` uses `build_meta` to emit YAML frontmatter whose
+  taxonomy-serialization-unverified: The only `taxonomy` occurrence is a docstring in `reasons/propose_update.py:4`; 
+Entry: summaries/2026/12/07/topic-storage-cache-invalidation.md
+Queued 1 new topic(s) (1174 pending)
+Surfaced 5 belief(s):
+  read-only-loads-share-cached-network: Two valid read-only `_with_network(db)` loads return the same `Network` object.
+  writable-loads-bypass-cache: `_with_network(db, write=True)` loads a fresh network distinct from the cached r
+  successful-write-updates-cache: Successful mutation paths such as `add_node` leave the updated network in `_netw
+  write-exception-preserves-cache: If a writable `_with_network` context raises, the previously cached network rema
+  external-mtime-change-invalidates-cache: Changing the db file mtime causes the next read-only load to refresh `_network_c
+Entry: summaries/2026/12/07/topic-pubsub-caller-audit.md
+Queued 1 new topic(s) (1175 pending)
+Surfaced 5 belief(s):
+  pubsub-registry-is-unlocked-global-dict: `reasons/pubsub.py` stores subscribers in a module-level `_subscribers` dict and
+  api-write-path-publishes-events: `reasons/api.py:158` calls `pubsub.publish(events, db_path)` as part of the writ
+  visible-production-registration-calls-are-absent: In the provided matches, `subscribe` and `unsubscribe` are called only from `tes
+  threaded-modules-do-not-reference-pubsub: The visible `threading`/`ThreadPoolExecutor` modules do not contain matched `sub
+  pubsub-publish-copies-target-lists-before-dispatch: `reasons/pubsub.py:publish` builds a local `targets` list from global and db-sco
+Entry: summaries/2026/12/07/topic-access-tag-semantics.md
+Queued 1 new topic(s) (1176 pending)
+Surfaced 5 belief(s):
+  access-tags-are-security-labels: `access_tags` are enforced by `visible_to` filtering and `PermissionError` in `t
+  access-tag-inheritance-uses-antecedents-only: `_inherit_access_tags` merges tags from justification antecedents, not from `out
+  access-tag-inheritance-is-monotonic-union: Derived nodes union inherited tags with explicit tags, and multi-tag nodes requi
+  outlist-is-negative-condition-not-provenance: `outlist` nodes must be OUT for a justification and are not read by `_inherit_ac
+  trace-access-tags-doc-includes-all-visited-nodes: `trace_access_tags` documents unioning tags from every visited node, so its trav
+Entry: summaries/2026/12/07/reasons-cli-cmd_status.md
+Queued 2 new topic(s) (1178 pending)
+Surfaced 5 belief(s):
+  cmd-status-writes-only-stdout: `cmd_status` performs no database writes, filesystem I/O, or state mutations; al
+  cmd-status-delegates-to-api-get-status: All querying, filtering, and pagination math is performed by `api.get_status`; `
+  cmd-status-offset-does-not-trigger-listing: Passing `--offset` without `--all`, `--namespace`, `--status`, `--premises`, or 
+  cmd-status-summary-ignores-filters: The IN/OUT/premises/derived summary header reflects whole-network counts regardl
+  cmd-status-has-no-exception-handler: Unlike sibling handlers such as `cmd_show`, `cmd_status` has no `try/except`, so
+Entry: summaries/2026/12/07/topic-visible-to-flag-coverage.md
+Queued 2 new topic(s) (1180 pending)
+Surfaced 6 belief(s):
+  cli-visible-to-flows-through-parse-visible-to: Every confirmed command (`search`, `lookup`, `export`, `compact`, `trace-access-
+  _parse-visible-to-returns-none-or-list: `_parse_visible_to` returns `None` when `args.visible_to` is unset and otherwise
+  cmd-export-uses-api-export-network: `cmd_export` calls `api.export_network`, not a lower-level function, so the CLI 
+  trace-access-tags-cli-matches-api-cmd-name: The CLI handler for `trace-access-tags` is `cmd_trace_access_tags` in `reasons/c
+  search-and-lookup-pass-visible-to: Both `cmd_search` and `cmd_lookup` explicitly pass `visible_to=_parse_visible_to
+Entry: summaries/2026/12/07/topic-pubsub-subscribers.md
+Queued 1 new topic(s) (1181 pending)
+Surfaced 5 belief(s):
+  no-qualified-pubsub-subscribe-callsites-observed: The searches for `pubsub.subscribe` and `.subscribe(` both returned zero matches
+  subscribe-is-defined-in-reasons-pubsub: `subscribe` is defined in `reasons/pubsub.py` at line 38.
+  tests-register-subscribers-via-bare-subscribe: The provided tests import `subscribe` directly and call it without a `pubsub.` p
+  publish-logs-subscriber-exceptions-and-continues: `publish` catches subscriber exceptions, logs them via `logger.exception`, and d
+  reasons-lib-pubsub-reexports-reasons-pubsub: `reasons_lib/pubsub.py` wildcard re-exports `reasons.pubsub`.
+Entry: summaries/2026/12/07/topic-agent-budget-fairness.md
+Queued 2 new topic(s) (1183 pending)
+Surfaced 5 belief(s):
+  derive-budget-uses-actual-agent-selections: The remaining local budget is based on the number of agent beliefs actually sele
+  derive-unused-agent-quota-goes-to-local-beliefs: When an agent has fewer beliefs than its proportional target, the unused slots a
+  derive-local-belief-floor-is-five: Local beliefs receive at least 5 slots even when agents already meet or exceed t
+  derive-agent-budget-floor-is-five: Per-agent budget is at least 5 before capping at the agent’s available belief co
+  derive-budget-count-bug-was-quadratic: The historical bug inflated the agent `count` to N², which starved local beliefs
+Entry: summaries/2026/12/07/topic-inertia-vs-silhouette-selection.md
+Queued 2 new topic(s) (1185 pending)
+Surfaced 5 belief(s):
+  no-silhouette-score-implementation: `reasons/cluster.py` contains no import of `silhouette_score` and no call site; 
+  auto-k-heuristic-is-n-div-5: `_auto_k` returns `min(max(n_beliefs // 5, 2), max_k)` further clamped to `n_bel
+  k-selection-coupled-to-budget: `cluster_beliefs` and `cluster_beliefs_intra` pass `max_k=min(budget // 3, 20)` 
+  kmeans-n-init-is-10: All three `KMeans(...)` constructions in `reasons/cluster.py` use `n_init=10` an
+  pattern-search-results-unreliable: The observation `find_sampling_in_cluster_modules` reports zero matches for `ran
+Entry: summaries/2026/12/07/topic-summarizes-vs-summarized_by.md
+Queued 1 new topic(s) (1186 pending)
+Surfaced 5 belief(s):
+  summary-forward-coverage-is-stored-in-summarizes: A summary node stores covered node IDs under `metadata["summarizes"]`.
+  covered-nodes-store-backrefs-in-summarized-by: Each covered node stores summary IDs under `metadata["summarized_by"]`, appendin
+  compact-uses-forward-coverage-to-hide-covered-nodes: `compact()` builds `covered_by_summary` from `summarizes` and filters regular no
+  summary-truth-is-driven-by-sl-justification-not-coverage-metadata: Summary IN/OUT state follows the `SL` justification over covered nodes, not the 
+  summarize-persists-both-coverage-directions: The persistence round-trip test asserts both `summarizes` and `summarized_by` su
+
+========================================
+[91-100/100] (1176 remaining in queue)
+========================================
+  [general] budget-call-sites
+  [function] reasons/network.py:summarize
+  [general] summarized_by-metadata-lifecycle
+  [function] reasons/api.py:_format_names_only
+  [general] names-only-900x-claim-provenance
+  [general] tokenizer-baseline-selection
+  [function] reasons/compact.py:_over_budget
+  [general] compaction-telemetry
+  [general] llm-output-parsing-robustness
+  [function] reasons/contradictions.py:_flush_results
+Explaining [general] budget-call-sites with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:summarize with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] summarized_by-metadata-lifecycle with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/api.py:_format_names_only with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] names-only-900x-claim-provenance with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] tokenizer-baseline-selection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/compact.py:_over_budget with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] compaction-telemetry with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] llm-output-parsing-robustness with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/contradictions.py:_flush_results with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/07/topic-budget-call-sites.md
+Queued 1 new topic(s) (1177 pending)
+Surfaced 5 belief(s):
+  estimate-tokens-implements-chars-over-four: `estimate_tokens` (`reasons/compact.py:13-15`) returns `max(1, len(text) // 4)`,
+  compact-default-budget-is-500-tokens: `compact()` in `reasons/compact.py:20-24` declares `budget: int = 500`, and no l
+  char-count-enables-o-1-current-tokens: `_char_count` (`reasons/compact.py:66-71`) is incremented per appended line so `
+  footer-tokens-reserved-before-content: `footer_tokens` is pre-computed at `compact.py:64` and added to every `_over_bud
+  pg-py-duplicates-compact-heuristic: `reasons/pg.py:1928-1943` reimplements `_estimate_tokens`, `_char_count`, and `_
+Entry: summaries/2026/12/07/reasons-network-summarize.md
+Queued 1 new topic(s) (1178 pending)
+Surfaced 6 belief(s):
+  summarize-delegates-to-add-node: The summary node is created exclusively via `self.add_node` with a single `SL` j
+  summary-is-in-only-when-all-antecedents-in: The summary's `truth_value` is `"IN"` iff every node in `over` is `"IN"` (and va
+  summary-produces-summarized-by-backrefs: `summarize` appends `summary_id` to each covered node's `metadata["summarized_by
+  summarize-requires-preexisting-over-nodes: `summarize` raises `KeyError` on any `over` ID not already present in `self.node
+  summarize-rejects-duplicate-summary-ids: `summarize` raises `ValueError` if `summary_id` is already present in `self.node
+Entry: summaries/2026/12/07/topic-summarized_by-metadata-lifecycle.md
+Queued 1 new topic(s) (1179 pending)
+Surfaced 5 belief(s):
+  summarized_by-is-written-in-both-network-and-pg-paths: `reasons/network.py:809` and `reasons/pg.py:1791` both assign to `metadata["summ
+  summarized_by-has-no-observed-cleanup-site: The exact-reference search contains no removal, reset, or deletion of `summarize
+  storage-persists-summarized_by-via-metadata-json: `Storage.save()` serializes the entire `node.metadata` dict, including `summariz
+  summarized-by-round-trip-is-tested: `tests/test_summarize.py:157` asserts `summarized_by` exists after loading.
+  compact-uses-summarizes-not-summarized-by: `reasons/compact.py` reads `node.metadata.get("summarizes")` and does not refere
+Entry: summaries/2026/12/07/reasons-api-_format_names_only.md
+Surfaced 5 belief(s):
+  names-only-preserves-matched-order: `_format_names_only` preserves the order of `matched_ids` and appends `neighbor_
+  names-only-does-not-deduplicate: Overlap between `matched_ids` and `neighbor_ids` causes duplicate IDs in the out
+  search-names-only-passes-empty-neighbors: `search()` calls `_format_names_only(matched_ids, set())`, so current names-only
+  names-only-fallback-requires-empty-combined-list: The function returns `"No results found."` only when the combined `all_ids` list
+  names-only-is-pure: The function performs no I/O, mutation, validation, or database access.
+Entry: summaries/2026/12/07/topic-names-only-900x-claim-provenance.md
+Queued 2 new topic(s) (1181 pending)
+Surfaced 5 belief(s):
+  compact-token-estimate-is-chars-div-4: `estimate_tokens` in `reasons/compact.py` returns `max(1, len(text) // 4)`.
+  compact-budget-is-token-budget-approximated-from-char-count: `compact` documents `budget` as a token budget using a `chars/4` BPE approximati
+  compact-tests-enforce-character-based-estimate: `tests/test_compact.py:TestEstimateTokens` asserts token estimates equal `len(te
+  compact-current-tree-has-no-900x-match: Searches for `"900x"`, `900` variants, `"900"` in markdown, and `900` near ratio
+  compact-current-tree-has-no-benchmark-match: The observed search for `"benchmark"` returned zero matches.
+Entry: summaries/2026/12/07/topic-tokenizer-baseline-selection.md
+Queued 1 new topic(s) (1182 pending)
+Surfaced 7 belief(s):
+  compact-uses-chars-per-4-approximation: `compact.py:32` documents token budget as `chars/4 BPE approximation`, with no t
+  llm-default-is-anthropic-claude: `invoke_model` defaults to `claude` (`llm.py:249`), and both `api:`/`vertex:` br
+  cli-json-yields-ground-truth-tokens: `_parse_cli_json` (`llm.py:118-160`) records provider-reported `input_tokens`/`o
+  no-tiktoken-dependency: `pyproject.toml` lists no `tiktoken`; `cl100k_base`/`o200k_base` are unavailable
+  storage-tokenizer-is-fts5-not-llm: `storage.py:17,157` refer to SQLite FTS5 hyphen-splitting, unrelated to `count_t
+Entry: summaries/2026/12/07/reasons-compact-_over_budget.md
+Queued 1 new topic(s) (1183 pending)
+Surfaced 5 belief(s):
+  over-budget-is-look-ahead: `_over_budget` returns `True` only when the current char/4 estimate plus the can
+  estimate-tokens-returns-min-1: Both `estimate_tokens` and `_current_tokens` clamp to a minimum of 1 token, so e
+  footer-tokens-is-a-reservation: `footer_tokens` is computed once using `budget` in place of the final `_current_
+  omitted-sentinels-not-budgeted: The `... (N more … omitted)` lines, blank `_add_line("")` separators, and the su
+  over-budget-has-no-side-effects: `_over_budget` performs no mutations or I/O; it is a pure read over `_char_count
+Entry: summaries/2026/12/07/topic-compaction-telemetry.md
+Queued 1 new topic(s) (1184 pending)
+Surfaced 5 belief(s):
+  token-estimation-uses-chars-4-heuristic: `estimate_tokens` (compact.py:13) and `_estimate_tokens` (pg.py:1928) both retur
+  token-estimation-tests-are-tautological: `tests/test_compact.py:12` asserts `estimate_tokens(text) == len(text) // 4`, te
+  cost-tracker-lacks-estimate-linkage: `_cost_tracker` stores only aggregate provider integers, not source text or esti
+  provider-token-extraction-is-two-pronged: CLI tokens come from `_parse_cli_json` (llm.py:149-153) including cache counters
+  estimate-token-budget-consumed-by-compact-over-budget: `_over_budget` (compact.py:77) uses `estimate_tokens`, so estimation bias direct
+Entry: summaries/2026/12/07/topic-llm-output-parsing-robustness.md
+Queued 1 new topic(s) (1185 pending)
+Surfaced 6 belief(s):
+  llm-parser-returns-raw-output-on-json-decode-failure: `_parse_cli_json` returns the original string unchanged whenever `json.loads` ra
+  llm-parser-requires-dict-top-level: Non-dict JSON (arrays, scalars) is returned verbatim rather than inspected.
+  llm-parser-does-not-strip-markdown-fences: Fenced JSON passes through `json.loads` as invalid and is returned with fences i
+  llm-module-contains-no-regex-extraction: No `re.*` usage appears in `reasons/llm.py`; parsing is JSON-strict with a raw-s
+  ollama-thinking-stripping-is-substring-split: Thinking-marker removal is a literal `"Thinking...\n"` / `"...done thinking.\n"`
+Entry: summaries/2026/12/07/reasons-contradictions-_flush_results.md
+Queued 1 new topic(s) (1186 pending)
+Surfaced 5 belief(s):
+  flush-results-noop-without-output-path: When `output_path` is falsy, `_flush_results` performs no file I/O and returns `
+  flush-results-noop-on-empty-results: When `results` is empty or falsy, `_flush_results` performs no file I/O and retu
+  flush-results-uses-header-written-as-append-flag: `_flush_results` passes `header_written` directly as the `append` argument to `w
+  flush-results-returns-true-after-successful-write: After a successful `write_contradiction_plan` call, `_flush_results` returns `Tr
+  flush-results-propagates-write-exceptions: `_flush_results` does not catch exceptions from `write_contradiction_plan`; call
+
+Explored 100 topic(s). 1186 remaining in queue.
+  Round 1: Explore (up to 100 topics) took 16m 15s
