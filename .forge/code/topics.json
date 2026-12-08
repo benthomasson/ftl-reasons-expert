@@ -25486,5 +25486,173 @@
     "source": "function:reasons/contradictions.py:_flush_results",
     "status": "pending",
     "added": "2026-12-07T16:16:56"
+  },
+  {
+    "title": "Shows how query embedding, `rank`, and `format_similar` are assembled into a user-facing similarity operation.",
+    "kind": "function",
+    "target": "reasons/api.py:similar",
+    "source": "file:reasons/embeddings.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Covers endpoint parsing, fidelity behavior, storage, and ranking contracts; useful before changing response validation or batching.",
+    "kind": "file",
+    "target": "tests/test_embeddings.py",
+    "source": "file:reasons/embeddings.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Background for why multi-input embedding requests can return altered vectors and why `DEFAULT_BATCH_SIZE` is 1.",
+    "kind": "general",
+    "target": "llama.cpp-multi-slot-fidelity",
+    "source": "file:reasons/embeddings.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Explains how `node_embeddings` is populated and why `save()` intentionally leaves it untouched.",
+    "kind": "file",
+    "target": "reasons/embeddings.py",
+    "source": "file:reasons/storage.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "How `_backend_kwargs` + `_require_sqlite` split the command surface between the two storage engines, and which commands are still SQLite-only.",
+    "kind": "general",
+    "target": "pg-vs-sqlite-backend-dispatch",
+    "source": "file:reasons/cli.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Orchestrates node selection, dimension probing, batching, fidelity checks, storage, and vector pruning.",
+    "kind": "function",
+    "target": "reasons/api.py:embed_nodes",
+    "source": "file:tests/test_embeddings.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "`mcp_server.py`, `ask.py`, `pg.py`, and `pubsub.py` have tests but no README coverage; determine whether the README or the code is behind.",
+    "kind": "general",
+    "target": "undocumented-surfaces",
+    "source": "file:README.md",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "The manifest ownership and stale-removal rules are the most subtle behavior in this module.",
+    "kind": "function",
+    "target": "reasons/build_wiki.py:write_pages",
+    "source": "file:reasons/build_wiki.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Audit whether index counts, duplicate/superseded links, `used_by`, `dependents`, and `_linkify` can leak hidden IDs.",
+    "kind": "general",
+    "target": "hidden-node-masking",
+    "source": "file:reasons/build_wiki.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "The crash-safety boundary; interruption tests here explain the two-phase manifest write.",
+    "kind": "function",
+    "target": "reasons/build_wiki.py:_write_manifest",
+    "source": "file:tests/test_build_wiki.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Understand why test files reference this workflow YAML; there is likely a coverage-assertion test that needs updating when node IDs change here.",
+    "kind": "function",
+    "target": "tests/test_check_stale_pinned_lines.py",
+    "source": "file:.github/workflows/tests.yml",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "Whether 3.13 is genuinely supported today or being added speculatively; the CI matrix and `pyproject.toml`'s `requires-python` must agree.",
+    "kind": "general",
+    "target": "ci-matrix-coverage",
+    "source": "file:.github/workflows/tests.yml",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "The IN/OUT + SL + outlist semantics shared with the SQLite backend; useful for checking behavioral parity across backends.",
+    "kind": "general",
+    "target": "truth-maintenance-graph",
+    "source": "file:tests/test_pg.py",
+    "status": "pending",
+    "added": "2026-12-08T09:02:09"
+  },
+  {
+    "title": "the `active`/`inactive` two-node circuit breaker; trace how retracting `active` flows through `_compute_truth` to defeat every prefixed belief.",
+    "kind": "general",
+    "target": "namespace-kill-switch",
+    "source": "file:reasons/pg.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "The `--format names-only` convention pinned by `TestNamesOnlyFormat`; worth checking every subcommand honors it uniformly.",
+    "kind": "general",
+    "target": "names-only-format-contract",
+    "source": "file:tests/test_cli.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "If the suite is ever parallelized, `pytest_sessionstart`/`finish` fire per worker, and the root-hygiene diff becomes racy (one worker's artefact may be another's baseline). Worth verifying before enabling `-n auto`.",
+    "kind": "general",
+    "target": "pytest-xdist-and-session-hooks",
+    "source": "file:tests/conftest.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "The allow-list is static; any new tool that writes to the root (e.g. `.ruff_cache`, `.mypy_cache`, `dist/`, `*.egg-info`) will fail the whole suite. Understanding the intended update procedure matters for contributors.",
+    "kind": "general",
+    "target": "test-hygiene-guard-false-positives",
+    "source": "file:tests/conftest.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "How `--auto-retract` transitions a node to `truth_value=\"OUT\"` and whether dependents are cascaded; the tests here only cover the single-node case.",
+    "kind": "general",
+    "target": "retraction-semantics",
+    "source": "file:tests/test_review.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "Pure line-mapping algorithm whose semantics the `TestMapLinesThroughHunks` parametrization directly documents.",
+    "kind": "function",
+    "target": "reasons/check_stale.py:map_lines_through_hunks",
+    "source": "file:tests/test_check_stale_pinned_lines.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "How `run_cli(\"pin-lines\"/\"hash-sources\"/\"check-stale\")` wires into `reasons/cli.py` and reports stale/moved/fresh counts.",
+    "kind": "general",
+    "target": "pin-lines-cli-surface",
+    "source": "file:tests/test_check_stale_pinned_lines.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
+  },
+  {
+    "title": "How pinned SHAs, content hashes, line ranges, and auto-bumps interact to decide freshness",
+    "kind": "general",
+    "target": "git-aware-staleness-semantics",
+    "source": "file:tests/test_pin_sources.py",
+    "status": "pending",
+    "added": "2026-12-08T09:03:52"
   }
 ]
