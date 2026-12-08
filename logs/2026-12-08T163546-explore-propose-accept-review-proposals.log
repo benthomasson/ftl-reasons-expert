@@ -1,0 +1,380 @@
+=== explore-propose-accept / review-proposals (round 1) — 2026-12-08T16:35:46 ===
+
+=== Round 1: Review proposals ===
+
+Reviewing 704 proposals (59 already rejected)...
+  Batch 2/141 done (1 completed)
+  Batch 3/141 done (2 completed)
+  REJECT cli-counts-may-diverge-from-report-counts: speculative: asserts a conditional divergence risk ("can disagree if the API filters") rather than a grounded observable fact
+  Batch 6/141 done (3 completed)
+  Batch 1/141 done (4 completed)
+  Batch 4/141 done (5 completed)
+  Batch 9/141 done (6 completed)
+  REJECT supersede-mutates-all-justifications: duplicate: restates supersede-uses-outlist-mechanism's claim that each target justification gets new_id in its outlist.
+  Batch 8/141 done (7 completed)
+  REJECT dry-run-guards-mutations-not-review: speculative: the claim that the API “may suppress additional internal actions” is unverified/uncertain
+  Batch 7/141 done (8 completed)
+  Batch 10/141 done (9 completed)
+  Batch 5/141 done (10 completed)
+  REJECT propose-update-requires-mcp-package: trivial: Describes an obvious test-module skip via pytest.importorskip rather than a durable codebase invariant.
+  Batch 12/141 done (11 completed)
+  REJECT test-propose-update-is-a-test-class: ephemeral: specific test-method count and coverage snapshot change with test edits.
+  Batch 11/141 done (12 completed)
+  REJECT normative-schema-not-vendored-in-repo: ephemeral: negative search/count snapshot ("zero EEM references", no spec file) that changes with documentation or file additions.
+  Batch 13/141 done (13 completed)
+  REJECT challenge-symbol-has-three-implementations: trivial: just lists symbol definitions/locations without a behavioral invariant
+  REJECT api-challenge-delegates-to-network: trivial: obvious thin delegation from API to backend
+  REJECT cli-exposes-challenge-command: trivial: obvious CLI wrapper/exposure
+  Batch 16/141 done (14 completed)
+  REJECT import-agent-uses-sentinel-defeater: duplicate: duplicates existing active/inactive outlist sentinel beliefs such as active-premise-is-not-an-antecedent and active-node-retraction-revokes-agent-or-namespace.
+  REJECT hf-home-not-referenced-in-codebase: duplicate: restates the same HF_HOME blind spot as resolve-token-ignores-hf-home and is a transient grep result.
+  Batch 15/141 done (15 completed)
+  REJECT reasons-lib-cli-is-a-reexport-shim: trivial: only restates a module’s import/re-export with a line count.
+  REJECT test-suite-is-the-external-caller: ephemeral: observed call-site inventory is a point-in-time search result.
+  Batch 17/141 done (16 completed)
+  REJECT pytest-not-invoked-in-ci: ephemeral: Search-result snapshot ("zero pytest references") is a point-in-time count that changes with any CI edit.
+  REJECT no-test-count-assertion-exists: ephemeral: Negative existence claim tied to a specific snapshot count (211) that expires immediately.
+  REJECT test-count-assertion-prevents-doc-drift: speculative: Conditional/recommendation ("would catch divergence") predicting an outcome, not an observable code fact.
+  Batch 18/141 done (17 completed)
+  REJECT cost-dollars-identifier-absent: ephemeral: exact zero-occurrence and 18-call-site counts are snapshot search results that change with edits
+  Batch 21/141 done (18 completed)
+  REJECT verify-dependents-has-no-production-call-sites: ephemeral: unstable exact usage count; claim should be stated without the count.
+  REJECT reasons-network-is-canonical: ephemeral: includes an unstable line count.
+  Batch 22/141 done (19 completed)
+  REJECT claude-input-tokens-aggregates-three-usage-fields: duplicate: subsumed by claude-cli-payload-uses-result-and-usage
+  Batch 20/141 done (20 completed)
+  Batch 19/141 done (21 completed)
+  REJECT no-existing-deps-dev-client: speculative: "must be added rather than extended" is an editorial recommendation, and the 0-match search result is a point-in-time observation.
+  REJECT registry-matches-are-beliefs-md: ephemeral: exact "all 9 matches" count and file:line enumeration is a grep snapshot that changes with any edit.
+  REJECT agent-budget-has-floor-of-five: duplicate: the `max(5, ...)` floor is already fully contained in the formula stated by `agent-budget-formula-location`.
+  Batch 23/141 done (22 completed)
+  REJECT provided-numbered-pattern-header-grep-has-zero-matches: meta: reports a one-off search result, not a durable codebase fact
+  REJECT provided-numbered-case-header-grep-has-zero-matches: meta: reports a one-off search result, not a durable codebase fact
+  REJECT provided-enum-like-class-grep-has-zero-matches: meta: reports a one-off search result, not a durable codebase fact
+  Batch 25/141 done (23 completed)
+  REJECT cli-exhaust-flag-is-store-true: trivial: the argparse `store_true` definition is an obvious implementation detail visible from the flag setup.
+  Batch 24/141 done (24 completed)
+  REJECT no-unification-refactor-is-documented: meta: describes absence in search results/exploration notes, not a stable codebase invariant.
+  REJECT docstring-constraints-not-in-schema: ephemeral: relies on an exact grep count and a point-in-time full-repo absence snapshot.
+  Batch 28/141 done (25 completed)
+  REJECT only-in-true-only-in-test-observed: meta: describes an observation-session search/test inventory, not a stable code invariant.
+  REJECT no-in-repo-http-query-parser-for-only-in: meta: grep/search-result claim about the exploration session rather than a durable codebase fact.
+  Batch 31/141 done (26 completed)
+  REJECT provided-uppercase-constant-grep-has-zero-matches: meta: reports an audit grep result, not a durable codebase invariant.
+  REJECT observation-set-lacks-file-and-line-locations: meta: describes limitations of the exploration notes, not code behavior.
+  Batch 26/141 done (27 completed)
+  Batch 32/141 done (28 completed)
+  REJECT no-http-fetch-of-source-url: ephemeral: the grep-zero result is a point-in-time search snapshot rather than a durable code invariant.
+  REJECT network-metadata-route-owns-access-tag-inheritance: duplicate: already covered by existing access-tag inheritance beliefs such as `access-tag-inheritance-uses-antecedents-only`.
+  Batch 27/141 done (29 completed)
+  REJECT paper-download-path-is-unobserved: meta: absence in observed search results is an exploration-session fact, not a durable codebase invariant.
+  REJECT repo-example-search-results-are-empty: meta: reports the state of provided search-result objects, not codebase behavior.
+  REJECT tests-test-example-py-contains-example-tests: trivial: inventory of test class names is visible from file structure and not a durable invariant.
+  REJECT cli-add-supports-example-option: duplicate: storage of example values in node metadata is already covered by add-node-persists-example-in-metadata.
+  Batch 30/141 done (30 completed)
+  REJECT forge-proposed-entries-missing: meta: describes an inaccessible exploration snapshot, not a codebase invariant.
+  REJECT proposed-entries-has-no-code-references: ephemeral: negative search result is a point-in-time exploration observation, not a durable code fact.
+  REJECT shortcut-download-note-is-untraceable: ephemeral: exact-search zero-match result is an exploration snapshot, not codebase behavior.
+  Batch 29/141 done (31 completed)
+  Batch 14/141 done (32 completed)
+  REJECT forge-absent-from-python-source: ephemeral: point-in-time grep absence, not a durable codebase invariant
+  REJECT no-forge-config-constant: ephemeral: negative search result for constants, not a stable architectural fact
+  Batch 33/141 done (33 completed)
+  REJECT pyproject-version-disagrees-with-changelog: ephemeral: exact version pair and line number are a point-in-time snapshot that changes with any release/version edit.
+  REJECT reasons-lib-re-exports-reasons-submodules: ephemeral: specific match/file counts and line numbers are snapshot data, even if the underlying re-export pattern is real.
+  REJECT reasons-db-is-ignored-but-present: ephemeral: presence of a local generated DB file is a point-in-time filesystem observation.
+  REJECT observations-are-inconsistent: meta: describes inconsistencies in exploration observations rather than a codebase invariant.
+  Batch 36/141 done (34 completed)
+  REJECT no-git-log-usage-in-codebase: ephemeral: zero-match pattern searches are a point-in-time exploration snapshot, not a durable code invariant.
+  REJECT reasons-lib-check-stale-is-a-wildcard-shim: ephemeral: line-count and exact shim contents are a brittle snapshot.
+  REJECT git-follow-requires-single-path: trivial: general Git CLI behavior, not a codebase invariant.
+  Batch 37/141 done (35 completed)
+  REJECT ast-based-import-scanning-absent: speculative: Absence of grep matches only shows no observed AST scanner; it is negative search evidence, not a durable code invariant.
+  REJECT regex-import-audit-not-evidenced: speculative: A single grep hit or test name does not establish absence of regex import auditing; this is an exploration limitation.
+  REJECT leading-whitespace-handling-not-evidenced: speculative: No-match grep results are negative evidence about the search, not a stable code behavior.
+  REJECT caret-import-pattern-not-evidenced: meta: The claim is about a grep/search pattern rather than a codebase invariant.
+  REJECT audit-hits-are-tms-audits: meta: It only interprets grep hits and cites unstable line locations; it is not an architectural or behavioral invariant.
+  Batch 39/141 done (36 completed)
+  REJECT grep-cli-option-not-observed: meta: reports zero-match search results from exploration notes, not a codebase invariant.
+  REJECT all-match-option-not-observed: meta: reports zero-match search results from exploration notes, not a codebase invariant.
+  REJECT issue-16-references-import-agent: ephemeral: exact line references and observed count are point-in-time observations.
+  REJECT any-mode-tests-are-not-grep-tests: trivial: test-file coverage/absence claim is an obvious, unstable observation rather than a durable invariant.
+  REJECT cli-preview-lacks-grep-handler: ephemeral: absence in a 250-line preview is a partial point-in-time observation, not a durable codebase fact.
+  Batch 38/141 done (37 completed)
+  REJECT reasons-lib-referenced-only-outside-package-dirs: meta: grep-match count is an exploration snapshot, not a durable codebase invariant.
+  REJECT makefile-presence-unconfirmed: meta: describes incomplete exploration output and an unconfirmed absence, not a code fact.
+  REJECT readme-read-was-truncated: meta: records a tool/read limitation, not codebase behavior.
+  REJECT skill-tree-has-two-entries: ephemeral: exact directory-entry count is a point-in-time snapshot.
+  Batch 40/141 done (38 completed)
+  REJECT hf-env-vars-unimplemented: ephemeral: a zero-match grep result is a point-in-time search snapshot that changes with any edit, not a durable invariant.
+  REJECT hf-tests-assume-default-cache-path: ephemeral: describes a specific test's patch behavior with line numbers; derivative of the hardcoded-path fact and shifts with test edits.
+  Batch 42/141 done (39 completed)
+  REJECT token-file-writes-are-not-in-this-repo: speculative: The “chmod logic is never exercised” conclusion is an inference about third-party library internals and test coverage, not an observed codebase invariant.
+  Batch 43/141 done (40 completed)
+  Batch 45/141 done (41 completed)
+  REJECT git-ls-files-pattern-has-zero-matches: ephemeral: A zero-match count from one observed search is a point-in-time snapshot of the exploration, not a durable codebase fact.
+  REJECT truncation-pattern-has-zero-matches: ephemeral: The "0 matches" result is a snapshot of a single search run and expires with any repo/search change.
+  REJECT grep-symbol-has-no-definitions: meta: Describes the limits of the observation/search for a tooling symbol, not a codebase invariant.
+  REJECT grep-mentions-has-zero-matches: ephemeral: A zero-match pattern count is an unstable point-in-time search artifact, not a durable claim.
+  REJECT reasons_lib-llm-py-is-a-reexport-shim: trivial: The core claim is just that the file does `from reasons.llm import *` (an import/file-structure fact); the "3 lines" count is also ephemeral.
+  Batch 41/141 done (42 completed)
+  Batch 46/141 done (43 completed)
+  Batch 44/141 done (44 completed)
+  REJECT no-datasets-or-spaces-tests-exist: ephemeral: "Grep found zero matches" is a point-in-time search-result snapshot that expires with any test edit
+  REJECT cli-imports-api-relative: trivial: "module X imports Y" is exactly the listed trivial pattern derivable from imports
+  Batch 47/141 done (45 completed)
+  REJECT issue-16-contract-is-inline-not-docstring: ephemeral: exact in-repo reference count and line number are unstable point-in-time snapshots.
+  REJECT issue-linking-requires-docstring-discipline-not-ci: speculative: claims about contributor compliance are editorial inference, not an observable code invariant.
+  Batch 50/141 done (46 completed)
+  REJECT bulk-updates-scale-multiplicatively: speculative: Performance complexity estimate O(k*(N+E)) is an analytical projection, not an observed code fact.
+  Batch 51/141 done (47 completed)
+  REJECT import-agent-docstring-documents-both-subcommands: trivial: docstring invocation mentions are superficial documentation details, not a durable architectural invariant.
+  REJECT agent-strings-absent-from-searched-cli-scope: meta: describes search scope and unconfirmed exploration limits, not a stable codebase fact.
+  REJECT propagate-tolerates-missing-dependents: speculative: states an expected design behavior rather than observed implementation.
+  REJECT propagation-logs-dangling-dependents: speculative: design/issue note predicts logging behavior rather than confirming implemented code.
+  Batch 48/141 done (48 completed)
+  REJECT gemini-parser-ignores-usage-metadata: ephemeral: zero-reference search result is a point-in-time count, not a durable invariant
+  REJECT gemini-json-tests-are-synthetic: speculative: test-adequacy judgment about validation against real binaries, not a codebase invariant
+  REJECT gemini-version-is-not-tracked: speculative: parser-drift detection risk inference, not an observable code fact
+  Batch 35/141 done (49 completed)
+  REJECT langfuse-dependency-allows-both-v2-and-v3: speculative: the claim that behavior may differ between v2 and v3 is a prediction, not an observed codebase invariant
+  Batch 52/141 done (50 completed)
+  Batch 34/141 done (51 completed)
+  REJECT current-import-path-is-langfuse-langchain: trivial: simple import statement, observable from file structure
+  REJECT repo-has-no-langfuse-callback-references: ephemeral: regex search-result counts are point-in-time snapshots
+  Batch 53/141 done (52 completed)
+  REJECT fastmcp-internal-paths-unverified: meta: describes exploration verification status, not a codebase invariant.
+  REJECT merkle-module-exists: ephemeral: includes a specific line count that changes with edits.
+  REJECT reasons-api-imports-merkle: trivial: import existence is obvious from file structure.
+  Batch 56/141 done (53 completed)
+  REJECT mcp-json-dumps-uses-indent-2: speculative: includes a heuristic “format tell” and generalization about model-emitted JSON, not a durable codebase invariant
+  Batch 55/141 done (54 completed)
+  REJECT observations-lack-upstream-version-date: meta: describes missing information in exploration notes, not a codebase invariant.
+  Batch 54/141 done (55 completed)
+  REJECT reasons-network-imports-merkle: trivial: Import statements are obvious from file structure and naming.
+  REJECT reasons-lib-has-no-merkle-shim: ephemeral: Shim inventory and absence are point-in-time migration details.
+  REJECT nearest-centroid-sampling-not-implemented: duplicate: Same claim as representatives-are-random-samples, which already states selection is not centroid-distance based.
+  Batch 57/141 done (56 completed)
+  REJECT dangling-dependents-not-returned: speculative: phrased as a design requirement (“must not”) from an issue design summary rather than an observed code fact.
+  REJECT add-node-skips-absent-antecedents: duplicate: same claim as existing `add-node-does-not-retroactively-index-forward-references`.
+  REJECT issue-linked-test-filenames-encode-issue-numbers: trivial: test-file naming convention obvious from file structure.
+  REJECT issue-linked-test-modules-document-contract-in-docstring: trivial: documentation-style convention, not a durable behavioral invariant.
+  Batch 49/141 done (57 completed)
+  REJECT no-cli-version-probe-in-searched-scope: meta: Reports absence in a narrowly scoped search rather than a codebase fact.
+  REJECT dependents-index-includes-antecedents-and-outlist: duplicate: Already covered by existing beliefs that dependents are populated from both justification antecedents and outlist entries.
+  REJECT current-dependents-tests-use-antecedent-first-order: meta: Describes exploration/test-snippet coverage rather than a durable codebase invariant.
+  REJECT grep-def-test-counts-definitions-not-items: meta: About grep counting methodology, not the codebase.
+  Batch 60/141 done (58 completed)
+  Batch 62/141 done (59 completed)
+  REJECT parametrize-multiplies-collected-items: trivial: generic pytest framework behavior, not a repo-specific codebase invariant
+  REJECT repo-has-thirteen-parametrize-decorators: ephemeral: exact decorator count and file list are point-in-time snapshots that change with edits
+  REJECT find-probes-are-inconsistent-with-grep: meta: about exploration probe reliability, not codebase behavior
+  Batch 61/141 done (60 completed)
+  REJECT ensure-namespace-creates-namespace-active-premise: duplicate: covered by existing `active-node-is-namespace-premise` belief.
+  Batch 58/141 done (61 completed)
+  REJECT ollama-markers-are-hardcoded-literals: trivial: low-level implementation detail visible in code, with transient line references
+  Batch 59/141 done (62 completed)
+  Batch 64/141 done (63 completed)
+  REJECT reasons-lib-has-33-entries: ephemeral: exact file count is a point-in-time snapshot that changes with edits.
+  REJECT reasons-lib-missing-merkle-shim: ephemeral: missing-shim status is a transient snapshot of shim completeness.
+  REJECT reasons-lib-missing-check-quotes-and-embeddings-shims: ephemeral: missing-shim status is a transient snapshot of shim completeness.
+  REJECT reasons-lib-shims-use-star-import: trivial: re-export/import mechanics are obvious from the module source.
+  REJECT sample-beliefs-defined-in-derive-py: ephemeral: exact line-number definition location is unstable file-structure trivia.
+  Batch 67/141 done (64 completed)
+  REJECT single-percent-at-line-1067-causes-psycopg-placeholder-error: speculative: hypothetical change/error prediction, not an observed current invariant
+  REJECT reasons-pg-uses-psycopg-v3: trivial: basic import/connect fact visible from the file
+  REJECT reasons-has-36-entries: ephemeral: directory file count is a point-in-time snapshot
+  Batch 66/141 done (65 completed)
+  REJECT issue-17-file-search-conflicts-with-changelog: meta: describes an exploration/search-scope inconsistency, not a codebase invariant.
+  REJECT changelog-references-pr-17: trivial: historical release-note pointer to PR #17 is version-specific trivia, not a durable architecture/API fact.
+  REJECT search-merge-pr-17-returns-zero: ephemeral: point-in-time search result that can change and is not a codebase invariant.
+  REJECT head-reflog-contains-no-pr-17: ephemeral: exact reflog contents/count are a transient snapshot, not durable code behavior.
+  REJECT pr-17-sha-author-not-in-observations: meta: describes missing data in the exploration observations rather than codebase behavior.
+  Batch 63/141 done (66 completed)
+  Batch 65/141 done (67 completed)
+  Batch 72/141 done (68 completed)
+  REJECT root-gitignore-exists-with-ignore-patterns: ephemeral: exact `.gitignore` contents are a point-in-time file snapshot that changes with edits.
+  REJECT root-dot-ignore-is-absent: ephemeral: absence of a root `.ignore` file is a point-in-time condition, not a durable codebase invariant.
+  Batch 70/141 done (69 completed)
+  REJECT check-quotes-uses-regex-module: trivial: import and regex-call usage is obvious from the file, and the "first 200 lines returned" detail is an exploration artifact.
+  REJECT find-regex-usage-zero-is-not-a-content-result: meta: concerns search-tool scope/results rather than a durable codebase fact.
+  REJECT find-noqa-zero-is-inconclusive: meta: describes the inconclusiveness of an exploration search, not codebase behavior.
+  Batch 73/141 done (70 completed)
+  REJECT reasons-db-is-present-and-gitignored: ephemeral: root-listing presence is a point-in-time snapshot, and the gitignore/regenerable detail is repo housekeeping rather than a durable code invariant.
+  REJECT python-ignore-grep-matches-are-mostly-unrelated: meta: summarizes grep/search-result noise, not a codebase fact.
+  REJECT skills-grep-zero-may-be-hidden-file-false-negative: meta: caveat about search methodology, not codebase behavior.
+  Batch 71/141 done (71 completed)
+  REJECT api-sampling-sorts-candidate-keys-before-random-sample: ephemeral: specific call-site count and line numbers are a point-in-time snapshot
+  REJECT derive-tests-cover-sample-beliefs-budget-and-reproducibility: ephemeral: line-numbered test inventory expires with edits
+  REJECT derive-budget-tests-cover-sample-mode-budget-and-determinism: ephemeral: line-numbered test inventory expires with edits
+  Batch 68/141 done (72 completed)
+  REJECT list-skills-scope-differs-from-read-scope: meta: describes exploration/search tooling scope rather than a codebase invariant.
+  REJECT import-agent-has-no-re-or-noqa-in-sample: ephemeral: point-in-time sample-content reasoning about why a search returned zero hits.
+  REJECT propose-update-contains-stale: trivial: grep-level observation that a file contains a string literal, not an architectural invariant.
+  Batch 74/141 done (73 completed)
+  REJECT no-tests-for-external-write-detection: ephemeral: query-count snapshot and unstable absence of tests, not a durable code invariant
+  REJECT string-template-substitute-not-used: trivial: non-use of string.Template is a search-level absence, not an architecture invariant
+  Batch 76/141 done (74 completed)
+  REJECT collect-only-usage-is-absent: ephemeral: zero-match grep result is a point-in-time repository snapshot, not a durable codebase invariant.
+  Batch 78/141 done (75 completed)
+  REJECT str-format-is-used-for-prompts: ephemeral: exact count of `.format` calls is a point-in-time snapshot that changes with edits.
+  REJECT double-braces-collapse-under-str-format: trivial: standard `.format` brace-escaping behavior in prompt constants, not a durable codebase invariant.
+  REJECT tests-assert-no-double-braces-after-formatting: trivial: a single test assertion about brace escaping, not an architectural or API-level fact.
+  REJECT f-strings-also-use-double-brace-escaping: trivial: generic Python f-string escaping behavior, not a codebase invariant.
+  Batch 77/141 done (76 completed)
+  REJECT locate-search-sources-definition-mismatch: meta: search-result discrepancy, not a durable codebase invariant
+  REJECT stale-zero-result-is-not-file-content-absence: meta: describes a search-result anomaly rather than observable code behavior
+  Batch 75/141 done (77 completed)
+  REJECT reasons-lib-re-exports-reasons-pg: trivial: one-line wildcard re-export is obvious from the import statement.
+  REJECT tests-file-contains-search-terms: ephemeral: exact search terms and line range are a point-in-time snapshot of file contents.
+  Batch 80/141 done (78 completed)
+  REJECT pg-log-calls-pass-database-cursor: trivial: Passing `cur` as the first argument is an obvious call convention and the line reference is unstable.
+  REJECT rms-propagation-log-table-created-in-pg: ephemeral: Exact line-number claims about table/index creation are point-in-time snapshots.
+  REJECT storage-datetime-pattern-search-found-no-matches: meta: Describes an exploration search result, not a codebase invariant.
+  Batch 82/141 done (79 completed)
+  Batch 69/141 done (80 completed)
+  REJECT grep-default-glob-is-scoped-to-reasons: ephemeral: exact match count and search-scope observation are point-in-time tooling results.
+  REJECT recursive-glob-result-contradicts-default-glob: speculative: infers glob-expansion behavior from ephemeral counts rather than an observable codebase invariant.
+  REJECT read-and-grep-roots-differ: speculative: posits differing cwd/root or ignore rules from a tool discrepancy, not a durable codebase fact.
+  REJECT network-log-method-signature-defined: trivial: private `_log` signature and line number are low-level implementation detail, not a durable architecture/API contract.
+  REJECT network-log-calls-pass-three-arguments: trivial: call-argument shape is obvious from the method signature and specific line observations.
+  Batch 81/141 done (81 completed)
+  REJECT hf-token-env-overrides-cached-file: duplicate: subsumed by hf-token-precedence-is-explicit-over-env-over-cached-file
+  REJECT hf-token-cached-file-is-fallback: duplicate: subsumed by hf-token-precedence-is-explicit-over-env-over-cached-file
+  Batch 83/141 done (82 completed)
+  REJECT pytest-output-includes-non-test-lines: ephemeral: pytest quiet-output formatting is version-dependent and not a stable codebase invariant.
+  REJECT conftest-can-emit-extra-terminal-output: trivial: test-harness side effect with limited architectural value.
+  REJECT pytest-version-is-unpinned: ephemeral: exact line-number claim and output-format variance are unstable.
+  REJECT pytest-config-is-testpaths-only: ephemeral: exact line-number/config snapshot may change and is not a durable invariant.
+  Batch 79/141 done (83 completed)
+  REJECT backtracking-has-no-production-symbol: speculative: Limited negative sampling plus test-name inference; not a stable code invariant.
+  Batch 87/141 done (84 completed)
+  REJECT no-gemini-references: ephemeral: zero-match search result is a point-in-time observation, not a durable codebase invariant
+  REJECT no-gemini-cli-dependency: ephemeral: absence of a dependency in pyproject is a point-in-time configuration snapshot
+  REJECT no-gemini-version-documentation: ephemeral: documentation absence is a point-in-time snapshot, not a durable invariant
+  Batch 89/141 done (85 completed)
+  Batch 84/141 done (86 completed)
+  REJECT http-error-is-a-url-error: duplicate: same exception-hierarchy claim already exists as HTTPError-is-a-URLError / http-error-is-a-urlerror-subclass
+  Batch 88/141 done (87 completed)
+  REJECT metadata-module-is-shared-infrastructure: trivial: describes an import relationship and an editorial "established location" inference, not a durable code invariant.
+  Batch 86/141 done (88 completed)
+  REJECT gemini-cli-support-is-undocumented: speculative: absence in observed files is a search-session limitation, not a stable codebase invariant
+  Batch 90/141 done (89 completed)
+  Batch 93/141 done (90 completed)
+  Batch 92/141 done (91 completed)
+  Batch 95/141 done (92 completed)
+  REJECT truth-value-literals-are-duplicated-across-backends: ephemeral: specific module count/search result is unstable.
+  REJECT no-truth-value-constant-exists: ephemeral: grep result and "exists today" are point-in-time.
+  REJECT network-and-pg-implement-duplicate-propagation: speculative: editorial judgment about refactor scope.
+  Batch 85/141 done (93 completed)
+  Batch 96/141 done (94 completed)
+  REJECT no-unpriced-flag-exists: speculative: it is a design inference (net-new discriminator) derived from a negative search rather than an observable code invariant.
+  Batch 91/141 done (95 completed)
+  Batch 98/141 done (96 completed)
+  Batch 97/141 done (97 completed)
+  Batch 99/141 done (98 completed)
+  Batch 104/141 done (99 completed)
+  REJECT schema-version-1-0-is-only-asserted-in-tests: ephemeral: “only occurrence” is a point-in-time search result that can change with tests or docs.
+  Batch 100/141 done (100 completed)
+  REJECT hf-401-login-advice-is-emitted-from-four-surfaces: ephemeral: exact "four surfaces" count/list is a point-in-time snapshot that changes with edits.
+  Batch 102/141 done (101 completed)
+  REJECT cli-challenge-command-calls-api-challenge: trivial: CLI command invoking the same-named API function is an obvious wrapper detail.
+  REJECT observed-external-challenge-call-sites-are-tests: ephemeral: Specific observed call-site locations are a point-in-time search snapshot that can change with tests.
+  Batch 103/141 done (102 completed)
+  Batch 106/141 done (103 completed)
+  REJECT single-ci-workflow-does-not-run-pytest: ephemeral: point-in-time CI configuration/count observation, not a durable codebase invariant.
+  REJECT claude-md-documents-211-tests: ephemeral: exact test count claim changes with any test edit.
+  REJECT pyproject-configures-pytest-testpaths: trivial: obvious configuration detail directly visible in `pyproject.toml`.
+  REJECT no-automated-test-count-guard: ephemeral: negative migration/guard observation tied to the current 211-test count.
+  Batch 105/141 done (104 completed)
+  Batch 107/141 done (105 completed)
+  Batch 108/141 done (106 completed)
+  Batch 94/141 done (107 completed)
+  REJECT git-remote-uses-ftl-reasons: trivial: repository remote config is an obvious mutable detail, not a codebase invariant.
+  Batch 109/141 done (108 completed)
+  Batch 110/141 done (109 completed)
+  Batch 101/141 done (110 completed)
+  REJECT test-import-hf-exercises-download-network: trivial: The test file's role is evident from its name and does not state a durable architectural invariant.
+  REJECT download-network-not-linked-to-paper-provenance: ephemeral: A negative reference-search result is a point-in-time observation rather than a stable code invariant.
+  REJECT example-field-is-persisted-in-node-metadata: duplicate: Already covered by add-node-persists-example-in-metadata.
+  Batch 112/141 done (111 completed)
+  REJECT gemini-token-tests-use-handwritten-json: speculative: includes a test-efficacy judgment ("cannot detect real CLI schema drift") rather than a durable code invariant.
+  Batch 116/141 done (112 completed)
+  REJECT gitignore-lacks-forge-workspace-entry: ephemeral: point-in-time `.gitignore` contents and exact ignored-entry list will change with edits.
+  Batch 115/141 done (113 completed)
+  REJECT only-in-is-not-an-http-query-parameter-in-observed-code: ephemeral: search-result absence about the current tree, not a durable code invariant
+  Batch 114/141 done (114 completed)
+  REJECT resolve-symbols-target-local-state-or-auth: speculative: "Every observed" helper-name sweep is an exploration generalization, not a durable code invariant.
+  REJECT node-tags-index-enables-visibility-filtering: speculative: index support for `visible_to` filtering is not grounded; access filtering uses access-tag metadata and separate tag axes.
+  Batch 111/141 done (115 completed)
+  REJECT pyproject-version-newer-than-changelog: ephemeral: version/changelog mismatch is a point-in-time snapshot that changes with releases.
+  REJECT reasons-db-present-under-db-gitignore: ephemeral: presence of an ignored local database file is transient workspace state.
+  REJECT issue-16-references-import-agent-active-premise: speculative: interpretation of issue references is not a durable codebase invariant.
+  REJECT audit-and-scan-hits-are-tms-not-import-auditing: ephemeral: file-specific grep-match meanings are a point-in-time observation, not an invariant.
+  Batch 117/141 done (116 completed)
+  Batch 120/141 done (117 completed)
+  Batch 119/141 done (118 completed)
+  Batch 118/141 done (119 completed)
+  REJECT issue-16-reference-is-inline-not-docstring: ephemeral: specific location of an issue reference is a point-in-time code-layout detail.
+  REJECT issue-test-linking-not-documented-or-ci-enforced: speculative: process/convention claims including absence of CI enforcement and contributor imitation are not stable code facts.
+  Batch 123/141 done (120 completed)
+  REJECT bulk-node-updates-have-quadratic-rebuild-cost: speculative: complexity estimate rather than an observable code invariant
+  Batch 124/141 done (121 completed)
+  REJECT dangling-dependent-warning-includes-parent-and-dangling-text: speculative: Describes an expected design/warning format rather than an observed code fact.
+  REJECT issue-test-docstring-states-contract: trivial: Test docstring style convention is not a durable code invariant or API contract.
+  Batch 122/141 done (122 completed)
+  REJECT download-network-is-hf-type-agnostic: speculative: The "only by accident" conclusion is an editorial inference, not an observed code invariant.
+  REJECT hf-tests-cover-only-model-repos: ephemeral: Test coverage absence is a point-in-time snapshot that can change with any test edit.
+  REJECT cli-imports-api-module-not-functions: trivial: Import style is directly visible and is the kind of obvious fact excluded by the criteria.
+  Batch 121/141 done (123 completed)
+  REJECT parametrize-decorators-make-grep-undercount: trivial: obvious pytest-mechanics observation about grep counts, not a durable codebase invariant.
+  Batch 128/141 done (124 completed)
+  REJECT network-imports-merkle-hash-functions: trivial: simply states an import relationship visible from the source.
+  Batch 126/141 done (125 completed)
+  Batch 113/141 done (126 completed)
+  REJECT api-imports-merkle-verification-and-backfill: trivial: import statements are visible from module source and do not establish an invariant.
+  REJECT namespace-active-is-antecedent-not-outlist: duplicate: already covered by active-node-presence-gates-namespace-beliefs and related namespace-active beliefs.
+  REJECT dependents-integrity-tests-use-antecedent-first-order: meta: describes a test-snippet observation/coverage limitation, not a durable codebase invariant.
+  Batch 127/141 done (127 completed)
+  Batch 129/141 done (128 completed)
+  REJECT repo-imports-callback-handler-from-langfuse-langchain: trivial: Direct import statement is obvious from code/imports.
+  REJECT repo-has-no-langfuse-callback-imports: trivial: Negative grep result about an import path is not a durable architectural fact.
+  Batch 125/141 done (129 completed)
+  REJECT gitignore-aware-grep-can-miss-references-in-data-files: meta: describes a search-tool/.gitignore caveat, not codebase behavior.
+  Batch 135/141 done (130 completed)
+  REJECT root-gitignore-ignores-runtime-state-and-proposal-files: trivial: exact .gitignore pattern list is obvious file configuration, not an architecture invariant.
+  REJECT reasons-db-is-present-gitignored-and-regenerable: ephemeral: "is present" is a point-in-time file-system snapshot.
+  Batch 134/141 done (131 completed)
+  REJECT reasons-lib-check-quotes-and-embeddings-shims-are-missing: ephemeral: point-in-time missing-file snapshot that changes if shims are added
+  Batch 131/141 done (132 completed)
+  REJECT reservoir-sampling-bounds-auxiliary-memory-to-budget: speculative: complexity comparison/documentation claim is not an observable code invariant
+  REJECT langfuse-extra-allows-sdk-versions-below-langchain-import: speculative: predicts incompatible dependency resolution rather than stating a stable code fact
+  Batch 132/141 done (133 completed)
+  Batch 133/141 done (134 completed)
+  REJECT verify-prompt-brace-unescaping-occurs-in-format-call: trivial: Restates standard str.format brace-unescaping behavior already implied by the template.
+  Batch 130/141 done (135 completed)
+  REJECT network-log-has-three-arg-signature: trivial: private method signature is an implementation detail visible in its definition, not an architectural or API invariant.
+  REJECT network-log-calls-omit-database-cursor: trivial: call-site argument convention is an implementation detail, not a durable codebase rule.
+  REJECT pg-log-calls-require-database-cursor: trivial: call-site cursor argument is an implementation detail, not an architectural or API invariant.
+  Batch 137/141 done (136 completed)
+  REJECT truth-value-literals-duplicated-across-backends: trivial: Observation about literal duplication and import structure, not a behavioral invariant.
+  REJECT claim-status-and-truth-value-share-string-domain: trivial: String-value overlap is an obvious naming artifact visible from the code, not a durable invariant.
+  Batch 139/141 done (137 completed)
+  REJECT import-noqa-adjacency-pattern-is-single-line: meta: describes an exploration/search regex, not codebase behavior
+  REJECT propose-update-contains-stale-literal: trivial: grep-level literal presence, not a behavioral invariant
+  Batch 136/141 done (138 completed)
+  REJECT network-and-pg-implement-separate-truth-propagation: speculative: includes a refactor prediction about unifying algorithms, not just an observable code invariant.
+  Batch 140/141 done (139 completed)
+  Batch 138/141 done (140 completed)
+  REJECT no-gemini-cli-dependency-in-pyproject: trivial: Negative dependency listing is directly visible in pyproject and is not a durable architectural invariant.
+  REJECT vertex-extra-is-langchain-google-vertexai-not-gemini-cli: trivial: Optional-dependency declaration and package naming are obvious from pyproject; not a codebase invariant.
+  Batch 141/141 done (141 completed)
+
+Reviewed 704 proposals: 479 kept, 225 rejected
+Rejections by category:
+  ephemeral: 79
+  trivial: 55
+  meta: 40
+  speculative: 35
+  duplicate: 16
+  Round 1: Review proposals took 8m 17s
