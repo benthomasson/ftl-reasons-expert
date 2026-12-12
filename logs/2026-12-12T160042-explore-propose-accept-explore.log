@@ -1,0 +1,998 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-12T16:00:42 ===
+
+=== Round 1: Explore (up to 100 topics) ===
+
+
+========================================
+[1-10/100] (1370 remaining in queue)
+========================================
+  [general] repo-root-file-inventory
+  [general] forge-vs-github-actions-premise
+  [function] reasons/api.py:import_beliefs
+  [general] import-idempotency-contract
+  [function] reasons/pg.py:PgApi.export_network
+  [general] access-control-removes-edges
+  [general] audit-trail-patterns
+  [general] skill-vs-mcp-surface-drift
+  [general] contradiction-apply-path
+  [function] reasons/api.py:_format_compact
+Explaining [general] repo-root-file-inventory with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] forge-vs-github-actions-premise with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/api.py:import_beliefs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] import-idempotency-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:PgApi.export_network with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'PgApi.export_network' not found in reasons/pg.py (skipping)
+Explaining [general] access-control-removes-edges with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] audit-trail-patterns with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] skill-vs-mcp-surface-drift with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] contradiction-apply-path with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/api.py:_format_compact with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-repo-root-file-inventory.md
+Queued 3 new topic(s) (1373 pending)
+Surfaced 5 belief(s):
+  no-root-makefile: The root directory contains no `Makefile`; all 11 listed root entries are direct
+  no-root-forge-yaml: No `forge.yml`/`forge.yaml` exists at the repo root; the only `forge` matches ar
+  build-system-is-setuptools-not-make: `pyproject.toml`'s `[build-system]` declares `setuptools>=68.0` with `build-back
+  package-set-is-explicit: `pyproject.toml` sets `[tool.setuptools] packages = ["reasons", "reasons_lib"]`,
+  install-path-uses-pip-and-pytest: `CONTRIBUTING.md` and `README.md` prescribe `python -m venv`, `pip install -e ".
+Entry: summaries/2026/12/12/topic-forge-vs-github-actions-premise.md
+Queued 3 new topic(s) (1376 pending)
+Surfaced 5 belief(s):
+  forge-search-is-empty: The repository-wide search for `forge` returned 0 matches.
+  reasonsforge-is-a-remote-branch-ref: `.git/packed-refs` contains `refs/remotes/origin/fix/port-nogood-fixes-from-reas
+  build-system-is-setuptools: `pyproject.toml:2` declares `build-backend = "setuptools.build_meta"`, not a for
+  ci-workflow-search-has-no-forge-run-or-uses: The only observed workflow is `.github/workflows/tests.yml`, and the search for 
+  docs-do-not-mention-fork-lineage: The docs search for `fork|lineage|reasonsforge` returned 0 matches.
+Entry: summaries/2026/12/12/reasons-api-import_beliefs.md
+Surfaced 5 belief(s):
+  import-beliefs-auto-discovers-nogoods: When `nogoods_file` is falsy, `import_beliefs` reads `<beliefs_dir>/nogoods.md` 
+  import-beliefs-requires-beliefs-file-exists: Raises `FileNotFoundError` before touching the database if `beliefs_file` does n
+  import-beliefs-pg-backend-receives-text-not-paths: With `pg_conninfo` set, files are read locally and passed as `beliefs_text`/`nog
+  import-beliefs-write-rolls-back-on-exception: `_with_network(write=True)` skips `Storage.save` when the inner call raises, so 
+  import-beliefs-empty-string-misses-existence-check: `Path("")` resolves to `.` (which exists) so `beliefs_file=""` passes the `FileN
+Entry: summaries/2026/12/12/topic-import-idempotency-contract.md
+Surfaced 5 belief(s):
+  claims-skipped-counts-preexisting-namespaced-nodes: In `import_agent`, `claims_skipped` increments exactly when `{agent_name}:{claim
+  import-agent-skips-existing-claims-without-updating-them: The `import_agent` skip branch continues immediately, so existing claim text, so
+  import-beliefs-skips-by-raw-claim-id: `import_into_network` increments `claims_skipped` when `claim["id"]` already exi
+  import-agent-deduplicates-nogoods-by-prefixed-id: `_import_nogoods` uses `{prefix}{nogood_id}` against existing nogood IDs before 
+  claims-skipped-excludes-nogoods: Only claim existence checks increment `claims_skipped`; skipped or deduplicated 
+Entry: summaries/2026/12/12/topic-access-control-removes-edges.md
+Surfaced 5 belief(s):
+  export-markdown-includes-out-and-stale-nodes: `export_markdown` writes every `network.nodes` entry and only relabels OUT nodes
+  export-markdown-does-not-filter-by-visibility: `export_markdown` has no `include_out`, `visible_to`, or access-tag filtering; q
+  missing-inlist-antecedents-are-exported-without-validation: `all_deps` appends every justification antecedent without checking `network.node
+  missing-outlist-nodes-are-semantically-valid: An absent outlist node is treated as OUT/not believed in `tests/test_outlist.py`
+  defeated-by-requires-existing-node: `export_markdown` only emits `Defeated by` when the outlist target exists and ha
+Entry: summaries/2026/12/12/topic-audit-trail-patterns.md
+Queued 2 new topic(s) (1378 pending)
+Surfaced 6 belief(s):
+  propagation-log-is-network-level-append-only-list: `Network.log` is initialized empty at `reasons/network.py:24` and written only t
+  retract-records-reason-on-node-not-only-log: `retract` stores the reason in `node.metadata["retract_reason"]` and sets `_retr
+  build-meta-is-single-source-of-truth-for-export-provenance: `reasons/metadata.py:build_meta` is documented as the shared source for `schema_
+  similar-matches-contain-id-and-score-only: `reasons/derive.py:611–619` returns a sorted list of `(nid, similarity)` tuples 
+  keyword-matches-return-node-objects: `reasons/api.py:_match`/`_find` yield `Node` instances, so callers get the node'
+Entry: summaries/2026/12/12/topic-skill-vs-mcp-surface-drift.md
+Queued 1 new topic(s) (1379 pending)
+Surfaced 5 belief(s):
+  mcp-server-defines-tool-surface-in-first-500-lines: `reasons/mcp_server.py` lines 1–500 define approximately 20 tools across Core, R
+  mcp-tests-reference-tools-beyond-line-500: `tests/test_mcp_server.py` invokes `status`, `list_gated`, `export_markdown`, an
+  six-skill-operations-have-no-python-implementation: Package-wide search for `challenge`, `defend`, `convert_to_premise`, `import_bel
+  propose-update-exposes-stale-only-flag: `mcp_server.propose_update` accepts `stale_only: bool = False` and filters belie
+  mind-service-pushes-one-belief-per-call: `reasons/mind_service.py:push_belief` POSTs a single belief per request, so bulk
+Entry: summaries/2026/12/12/topic-contradiction-apply-path.md
+Queued 1 new topic(s) (1380 pending)
+Surfaced 5 belief(s):
+  propose-update-emits-markdown-for-human-review: `reasons/propose_update.py:format_proposal_markdown` outputs a markdown section 
+  cli-is-a-thin-api-wrapper: `reasons/cli.py` is documented as thin wrappers around `reasons.api`, and visibl
+  reasons-lib-is-a-reexport-shim: `reasons_lib/cli.py` contains only `from reasons.cli import *`, so it is not an 
+  deprecated-markers-target-aliases-not-accept: The only `deprecated` strings in `reasons/cli.py` are the `--domain-id` alias (l
+  accept-appears-only-in-prompt-prose: In the returned excerpts, the token "accept" appears only as "cheap to accept" i
+Entry: summaries/2026/12/12/reasons-api-_format_compact.md
+Surfaced 5 belief(s):
+  _format_compact-preserves-matched-order: It emits `matched_ids` in the supplied order and sorts `neighbor_ids` before emi
+  _format_compact-requires-valid-node-ids: It raises `KeyError` if any supplied ID is absent from `net.nodes`.
+  _format_compact-does-not-filter-results: It performs no visibility, truth-value, namespace, tag, or OUT-node filtering.
+  _format_compact-does-not-escape-text: It inserts `node.text` verbatim, so embedded newlines can break the one-line-per
+  _format_compact-produces-single-string: It returns a newline-joined string, or exactly `"No results found."` when there 
+
+========================================
+[11-20/100] (1370 remaining in queue)
+========================================
+  [general] visibility-filtering-in-neighbor-expansion
+  [general] search-depth-vs-derivation-depth
+  [general] node-justification-nogood-model
+  [general] retraction-cascade-and-restoration
+  [general] openai-responses-output-items
+  [general] provider-token-normalization
+  [general] claude-cli-flag-surface
+  [general] gemini-cli-flag-surface
+  [function] reasons/cli.py:_parse_tag_filters
+  [general] iterable-contract-hardening
+Explaining [general] visibility-filtering-in-neighbor-expansion with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-depth-vs-derivation-depth with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] node-justification-nogood-model with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] retraction-cascade-and-restoration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] openai-responses-output-items with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] provider-token-normalization with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] claude-cli-flag-surface with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] gemini-cli-flag-surface with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:_parse_tag_filters with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] iterable-contract-hardening with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-visibility-filtering-in-neighbor-expansion.md
+Queued 1 new topic(s) (1371 pending)
+Surfaced 5 belief(s):
+  visible-to-is-subset-allowlist: `_is_visible` returns true only when every node `access_tags` entry is contained
+  visible-to-none-disables-access-checks: Every observed access check is guarded by `visible_to is not None`, so omitting 
+  visible-to-threads-through-read-apis: `get_status`, `show_node`, `explain_node`, `trace_assumptions`, `trace_access_ta
+  search-matched-ids-do-not-use-visible-to: The observed `matched_ids` pipeline at `reasons/api.py:3290-3348` contains no `v
+  ask-has-no-visible-to-parameter: The `ask()` signature in `reasons/ask.py` does not accept `visible_to`, so it ca
+Entry: summaries/2026/12/12/topic-search-depth-vs-derivation-depth.md
+Queued 1 new topic(s) (1372 pending)
+Surfaced 5 belief(s):
+  derive-depth-is-justification-chain-depth: `_get_depth` returns `0` for non-derived nodes and otherwise `1 + max(antecedent
+  derive-depth-uses-supporting-justification: `_get_depth` uses only the selected `supporting_justification` when it is valid,
+  derive-depth-filters-use-computed-depth: `min_depth` and `max_depth_filter` include or exclude derived nodes based on `_g
+  max-depth-recomputed-after-filters: `derive.py` recomputes `max_depth` after filtering at line 500 and returns it in
+  ask-depth-semantics-not-evidenced: The observations show only `reasons/ask.py:435 depth=2)`; surrounding context is
+Entry: summaries/2026/12/12/topic-node-justification-nogood-model.md
+Queued 1 new topic(s) (1373 pending)
+Surfaced 5 belief(s):
+  IN-maps-to-truth-value-asserted: A node's IN status is stored in the `nodes.truth_value` column with default `'IN
+  premise-is-node-without-justifications: Premise vs. derived is not a stored flag; `derive.py:_get_depth` classifies a no
+  SL-requires-all-inlist-IN-and-all-outlist-OUT: An SL justification is valid only when every antecedent is IN and every outlist 
+  outlist-enables-non-monotonic-reasoning: Asserting an outlist node cascades dependent nodes OUT and retracting restores t
+  node-holds-if-any-justification-valid: A node is IN if at least one of its justifications is valid; `nodes.supporting_j
+Entry: summaries/2026/12/12/topic-retraction-cascade-and-restoration.md
+Queued 1 new topic(s) (1374 pending)
+Surfaced 5 belief(s):
+  out-cascade-uses-dependents-reverse-index: Retraction propagation targets nodes recorded in each node’s `dependents` set, w
+  retracted-nodes-remain-in-network: Nodes marked `OUT` are retained in the network so they can later be restored wit
+  in-status-requires-valid-justification: A node is `IN` only if at least one justification is valid; a premise with no ju
+  outlist-inversion-can-restore-dependents: A justification with an outlist entry is invalid when the outlist node is `IN`, 
+  retract-restore-keeps-dependents-consistent: The test suite retracts and restores a node and verifies the `dependents` index 
+Entry: summaries/2026/12/12/topic-openai-responses-output-items.md
+Queued 1 new topic(s) (1375 pending)
+Surfaced 5 belief(s):
+  response-output-contains-mixed-item-types: `response.output` is a heterogeneous SDK list, so `reasons/llm.py:265`’s `item.t
+  message-content-parts-require-type-filtering: Message content parts are typed as `output_text` or `refusal`; only `output_text
+  responses-api-output-parsing-is-not-visible-in-tests: The visible `tests/test_llm.py` coverage exercises CLI and LangChain API/Vertex 
+  openai-responses-api-requires-newer-sdk-than-declared-floor: `pyproject.toml` declares `openai>=1.0`, which is too broad to guarantee the Res
+  item-type-message-is-a-valid-response-output-message-check: `item.type == "message"` corresponds to the SDK’s `ResponseOutputMessage`, so th
+Entry: summaries/2026/12/12/topic-provider-token-normalization.md
+Queued 2 new topic(s) (1377 pending)
+Surfaced 5 belief(s):
+  all-provider-token-paths-flow-through-record-cost: Every provider parser in `reasons/llm.py` (Gemini at 143-145, Anthropic at 150-1
+  cache-fields-collapse-into-input-tokens: `cache_creation_input_tokens` and `cache_read_input_tokens` are summed into `inp
+  tracker-is-module-level-dicts-not-a-class: There is no `TokenTracker` or `Usage` class; tracking state lives in module-leve
+  record-cost-produces-two-aggregations: `_record_cost` updates both a global `_cost_tracker` (lines 107-108) and a per-m
+  gemini-and-openai-paths-hardcode-zero-cost: The Gemini path (`reasons/llm.py:145`) and OpenAI path (`reasons/llm.py:271`) pa
+Entry: summaries/2026/12/12/topic-claude-cli-flag-surface.md
+Queued 2 new topic(s) (1379 pending)
+Surfaced 5 belief(s):
+  claude-print-invocation-uses-p-and-output-format-json: `reasons/llm.py:50` constructs the base `claude` command as `["claude", "-p", "-
+  claude-print-invocation-adds-model-flag: `reasons/llm.py:185` extends the command with `--model <submodel>` for the submo
+  reasons-mcp-flag-is-independent-of-claude: The `--mcp` flag at `reasons/cli.py:4017-4018` is the `reasons ask` command's ow
+  repo-has-no-claude-tool-or-mcp-flags: Searches for `--allowedTools`, `--disallowedTools`, `--permission-mode`, `--mcp-
+  claude-subprocess-default-timeout-is-300s: `reasons/llm.py:243` raises `subprocess.TimeoutExpired(model, timeout)` and `tes
+Entry: summaries/2026/12/12/topic-gemini-cli-flag-surface.md
+Queued 1 new topic(s) (1380 pending)
+Surfaced 5 belief(s):
+  gemini-invocation-uses-o-json-with-empty-p-prompt: Both `MODEL_COMMANDS["gemini"]` and the `gemini:<submodel>` branch invoke the CL
+  gemini-invocation-omits-tool-and-mcp-flags: No `--allowed-tools`, `--tools`, or MCP server flags are passed to the Gemini CL
+  _parse_cli_json-expects-response-and-stats: The Gemini JSON parser reads `data["response"]` and `data["stats"]["models"][*][
+  mcp-client-is-app-level-not-gemini-flag: `McpBridge` in `reasons/mcp_client.py` connects directly to MCP servers over std
+  gemini-flag-enumeration-requires-external-help-output: The repository contains no `gemini --help` output or CLI changelog, so tool/MCP 
+Entry: summaries/2026/12/12/reasons-cli-_parse_tag_filters.md
+Queued 2 new topic(s) (1382 pending)
+Surfaced 6 belief(s):
+  _parse_tag_filters-returns-none-when-empty: The function returns `None` (not `{}`) when no filter flags are set, so callers 
+  _parse_tag_filters-renames-workflow-status: It maps the argparse dest `workflow_status` to the returned key `status`, aligni
+  _parse_tag_filters-requires-list-values: It assumes each value comes from `action="append"` (a `list[str]`); scalar or it
+  _parse_tag_filters-is-pure: It performs no I/O, raises no exceptions, and does not mutate `args` (it stores 
+  _parse_tag_filters-feeds-api-search-and-list: It is used exclusively as the `tag=` argument to `api.search` and `api.list_node
+Entry: summaries/2026/12/12/topic-iterable-contract-hardening.md
+Queued 1 new topic(s) (1383 pending)
+Surfaced 5 belief(s):
+  assign-topics-has-no-input-normalization: `_assign_topics` currently does not call `topics = list(topics)` and has no `top
+  assign-topics-callers-pass-list: Both the production caller at `reasons/api.py:4070` and the tests in `tests/test
+  api-topics-produces-list: `api.topics` returns a `"topics"` key containing a list of topic dicts, as exerc
+  assign-topics-is-private: `_assign_topics` is a private helper in `reasons/build_wiki.py` with only intern
+  sequence-annotation-does-not-normalize: Annotating `topics` as `Sequence` documents re-iterability but does not enforce 
+
+========================================
+[21-30/100] (1373 remaining in queue)
+========================================
+  [general] sqlite-cache-invalidation-signals
+  [general] uv-lockfile-operations
+  [general] library-vs-application-locking
+  [general] github-actions-run-history
+  [general] backward-compatibility-shims
+  [general] unified-diff-zero-count-anchors
+  [general] stale-hunk-overlap
+  [general] unified-diff-new-side-mapping
+  [general] hunk-context-headings
+  [general] unified-diff-hunk-semantics
+Explaining [general] sqlite-cache-invalidation-signals with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] uv-lockfile-operations with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] library-vs-application-locking with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] github-actions-run-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] backward-compatibility-shims with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unified-diff-zero-count-anchors with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] stale-hunk-overlap with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unified-diff-new-side-mapping with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] hunk-context-headings with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unified-diff-hunk-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-sqlite-cache-invalidation-signals.md
+Surfaced 5 belief(s):
+  storage-enables-wal-journal-mode: `reasons/storage.py:154` and `reasons/api.py:5994` execute `PRAGMA journal_mode=
+  data-version-is-not-used: No `PRAGMA data_version` usage appears in the observations.
+  filesystem-stat-fields-are-not-used: No `st_mtime_ns`, `st_ino`, or `st_size` usage appears in the observations.
+  merkle-content-hash-implements-graph-sensitive-fingerprint: `reasons/merkle.py:59-67` computes content hashes from node text hashes plus sor
+  cluster-embedding-cache-requires-content-hash: `reasons/cluster.py:58-73` keys cached embeddings by `(nid, sha256(text)[:16])`.
+Entry: summaries/2026/12/12/topic-uv-lockfile-operations.md
+Queued 3 new topic(s) (1376 pending)
+Surfaced 6 belief(s):
+  repo-root-lacks-uv-lock: The repository root contains no `uv.lock` file; `check_root_for_uv_lock` lists o
+  ci-workflow-does-not-invoke-uv: `.github/workflows/tests.yml` is the only workflow and contains zero matches for
+  contributing-uses-pip-not-uv: `CONTRIBUTING.md` instructs `python -m venv .venv` + `pip install -e ".[test]"`,
+  docs-use-bare-uv-run: All 30 uv-related doc mentions use bare `uv run`; the only test invocations (`CL
+  test-deps-are-optional-extras: Test dependencies live in `[project.optional-dependencies].test` in `pyproject.t
+Entry: summaries/2026/12/12/topic-library-vs-application-locking.md
+Queued 2 new topic(s) (1378 pending)
+Surfaced 5 belief(s):
+  pyproject-declares-no-runtime-dependencies: `pyproject.toml` line 12 sets `dependencies = []`, so the library has no mandato
+  test-extra-has-unpinned-tools: `pyproject.toml` line 15 declares `pytest`, `pytest-cov`, and `pyyaml` without v
+  optional-extras-use-lower-bound-specifiers: `pyproject.toml` lines 16–24 specify optional dependencies with lower bounds suc
+  uv-lock-is-gitignored: `.gitignore` line 9 ignores `uv.lock`, so the current repository does not commit
+  contributing-uses-editable-test-install: `CONTRIBUTING.md` line 13 documents `pip install -e ".[test]"` as the developmen
+Entry: summaries/2026/12/12/topic-github-actions-run-history.md
+Queued 1 new topic(s) (1379 pending)
+Surfaced 6 belief(s):
+  threadpool-executor-requires-parallel-arg: All four parallel call sites (`reasons/repair_premises.py:151`, `reasons/review_
+  timeout-is-per-call-not-per-run: The `timeout` parameter defaulting to 300 seconds is applied per LLM invocation 
+  elapsed-seconds-omits-timeouts: `_cost_tracker` elapsed is only incremented at `reasons/llm.py:324`, after `time
+  cost-tracker-updates-are-not-thread-safe: `_cost_tracker[...] += elapsed` at `reasons/llm.py:324` and `:326` is a non-atom
+  parallel-modules-contain-no-queue-instrumentation: None of the four `ThreadPoolExecutor` call sites record submission or task-start
+Entry: summaries/2026/12/12/topic-backward-compatibility-shims.md
+Surfaced 5 belief(s):
+  reasons-lib-is-packaged: `pyproject.toml:31` lists `reasons_lib` in `[tool.setuptools].packages`, so its 
+  reasons-lib-api-is-a-shim: `reasons_lib/api.py:2` re-exports `reasons.api` with `from reasons.api import *`
+  reasons-lib-mcp-server-is-a-shim: `reasons_lib/mcp_server.py:2` re-exports `reasons.mcp_server` with `from reasons
+  reasons-lib-has-no-internal-consumers: Repository searches found zero matches for `reasons_lib.api`, `reasons_lib.mcp_s
+  reasons-mcp-script-uses-new-module: `pyproject.toml:28` maps the `reasons-mcp` script to `reasons.mcp_server:main`, 
+Entry: summaries/2026/12/12/topic-unified-diff-zero-count-anchors.md
+Queued 1 new topic(s) (1380 pending)
+Surfaced 5 belief(s):
+  no-difflib-usage: The codebase has zero matches for `difflib`, `SequenceMatcher`, `unified_diff`, 
+  check-stale-parses-hunks: `reasons/check_stale.py` defines `parse_diff_hunks` at line 448, `parse_diff_hun
+  top-insertion-uses-zero-old-range: `tests/test_check_stale_pinned_lines.py:531` expects `(0, 0, 1, 2)` for an inser
+  boundary-coverage-is-sparse: A search for boundary-related test patterns such as beginning/end of file, empty
+  sync-diff-entrypoint-exists: `reasons/api.py:4150` defines `_compute_sync_diff`, but its implementation was n
+Entry: summaries/2026/12/12/topic-stale-hunk-overlap.md
+Queued 1 new topic(s) (1381 pending)
+Surfaced 5 belief(s):
+  pinned-lines-hash-is-primary-staleness-signal: For pinned nodes with `pinned_lines_hash`, `check_stale` calls `locate_pinned_li
+  git-aware-old-pin-falls-through-to-whole-file: If `git_pinned_lines_hash` does not produce a fresh verdict, `check_stale` does 
+  lines-moved-results-come-from-_pinned_result: `_pinned_result` sets `reason: "lines_moved"` only when `verdict["status"] == "m
+  file-lines-changed-since-test-shows-overlap-semantics: Tests assert insertion inside pinned range 3-4 counts as a change while insertio
+  call-site-284-285-is-not-hunk-parsing-in-observations: The observed line 285 is `current_hash = hash_file(path)`, not a call to a hunk-
+Entry: summaries/2026/12/12/topic-unified-diff-new-side-mapping.md
+Queued 2 new topic(s) (1383 pending)
+Surfaced 5 belief(s):
+  new-start-and-new-count-are-parsed-from-unified-diff-hunk-headers: `reasons/check_stale.py:464-474` parses hunk headers into `(old_start, old_count
+  map-lines-through-hunks-ignores-new-start: The loop at `reasons/check_stale.py:487` destructures `new_start` as `_new_start
+  new-count-drives-cumulative-offset-for-old-to-new-mapping: Insertions add `new_count`, and normal hunks add `new_count - old_count` to the 
+  explicit-zero-counts-are-preserved-by-the-parser: The parser uses `int(...) if ... is not None else 1`, so explicit `0` counts rem
+  no-patch-application-function-found-in-observations: Searches for `apply_patch`, `patch_application`, `patch application`, and `apply
+Entry: summaries/2026/12/12/topic-hunk-context-headings.md
+Queued 2 new topic(s) (1385 pending)
+Surfaced 5 belief(s):
+  hunk-header-regex-captures-only-ranges: The regexes at `reasons/check_stale.py:454` and `:470` stop at the closing `@@` 
+  hunk-header-section-is-optional: Git hunk headers may omit trailing context, as shown by the bare headers in `tes
+  lookahead-capture-preserves-header-span: A positive lookahead after `@@` can capture section text while keeping `Match.en
+  check-stale-results-have-reason-field: Stale diagnostics include a `reason` value such as `content_changed`, `lines_mov
+  pinned-line-verdicts-use-pinned-lines-hash: `check_stale` uses `pinned_lines` and `pinned_lines_hash` to generate pinned-lin
+Entry: summaries/2026/12/12/topic-unified-diff-hunk-semantics.md
+Queued 2 new topic(s) (1387 pending)
+Surfaced 5 belief(s):
+  pure-insertions-use-old-start-as-preceding-line: For `old_count == 0`, `parse_diff_hunks_full` records `old_start` as the old lin
+  map-lines-treats-insertion-between-pinned-lines-as-change: In `map_lines_through_hunks`, a pure insertion with `line_start <= old_start < l
+  insertion-after-last-pinned-line-does-not-shift-range: For a pin `[line_start, line_end]`, a pure insertion at `old_start == line_end` 
+  omitted-hunk-count-defaults-to-one: Both `parse_diff_hunks` and `parse_diff_hunks_full` treat an omitted old or new 
+  parse-diff-hunks-skips-pure-insertions: `parse_diff_hunks` skips hunks whose old-side count is zero.
+
+========================================
+[31-40/100] (1377 remaining in queue)
+========================================
+  [function] reasons/check_stale.py:_parse_diff_hunks caller
+  [general] unified-diff-boundary-conventions
+  [general] git-diff-U0-zero-count-semantics
+  [general] stale-line-overlap-policy
+  [general] zero-value-parser-audit
+  [general] count-start-edge-tests
+  [general] parser-definition-triage
+  [general] unified-diff-hunk-header-syntax
+  [general] stale-detection-overlap-boundaries
+  [general] subprocess-argument-construction
+Explaining [function] reasons/check_stale.py:_parse_diff_hunks caller with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol '_parse_diff_hunks caller' not found in reasons/check_stale.py (skipping)
+Explaining [general] unified-diff-boundary-conventions with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-diff-U0-zero-count-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] stale-line-overlap-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] zero-value-parser-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] count-start-edge-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] parser-definition-triage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unified-diff-hunk-header-syntax with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] stale-detection-overlap-boundaries with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] subprocess-argument-construction with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-unified-diff-boundary-conventions.md
+Surfaced 5 belief(s):
+  empty-old-range-uses-preceding-line-as-start: For pure-insertion hunks (`old_count == 0`), the insertion-retaining parser reco
+  parse-diff-hunks-drops-pure-insertions: `parse_diff_hunks` (`reasons/check_stale.py:451`) skips hunks with `old_count ==
+  insertion-inside-pinned-range-produces-none: When `old_start` falls in `[line_start, line_end)` (e.g., `(3,0,4,1)` against li
+  insertion-above-pinned-range-causes-moved-not-stale: Insertions with `old_start < line_start` shift the pinned range (3-4 → 4-5 or 5-
+  check-stale-reports-old-and-new-line-ranges: `check_stale.py:336-348` populates both `old_lines` (pinned) and `new_lines` (cu
+Entry: summaries/2026/12/12/topic-git-diff-U0-zero-count-semantics.md
+Surfaced 5 belief(s):
+  parse-diff-hunks-returns-inclusive-old-ranges: `parse_diff_hunks` returns inclusive old-side tuples, so `@@ -89,5 +89,7 @@` yie
+  parse-diff-hunks-skips-zero-old-count: `parse_diff_hunks` returns no range for `@@ -89,0 +90,3 @@`, as asserted at `tes
+  unified-diff-omitted-count-defaults-to-one: An omitted hunk range count is treated as one; `@@ -42 +42,2 @@` yields `(42, 42
+  parse-diff-hunks-full-preserves-zero-counts: `parse_diff_hunks_full` uses a regex that captures both old and new counts, incl
+  pure-insertion-header-has-zero-old-count: A pure insertion is encoded as `@@ -old_start,0 +new_start,new_count @@`, with `
+Entry: summaries/2026/12/12/topic-stale-line-overlap-policy.md
+Queued 1 new topic(s) (1378 pending)
+Surfaced 5 belief(s):
+  pinned-lines-are-inclusive-ranges: `hash_lines` hashes lines `line_start..line_end` using 1-based inclusive indexin
+  map-lines-through-hunks-invalidates-on-inclusive-old-side-overlap: For `old_count > 0`, `map_lines_through_hunks` returns `None` when `old_end >= l
+  parse-diff-hunks-full-preserves-pure-insertions: It keeps `old_count == 0` hunks and defines `old_start` as the old line after wh
+  git-aware-check-uses-pinned-lines-hash: In `check_stale`, when `git_aware` and `pinned_sha` are set and `pinned_lines_ha
+  lines-moved-is-not-stale: `check_stale` includes `lines_moved` results, but its docstring states those ent
+Entry: summaries/2026/12/12/topic-zero-value-parser-audit.md
+Queued 1 new topic(s) (1379 pending)
+Surfaced 5 belief(s):
+  not-count-grep-yields-only-prose: The only match for `not\s+count` is `reasons/cli.py:3865`, inside a message stri
+  count-less-equal-zero-absent-in-observations: No code match for `count\s*<=\s*0` was found in the gathered search results.
+  line-start-guards-exist-in-check-stale: `reasons/check_stale.py` contains `line_start < 1` validations at lines 83 and 7
+  argparse-parser-constructs-at-cli-line-3391: `reasons/cli.py` imports argparse at line 7 and constructs an `ArgumentParser` a
+  tests-bypass-argparse-via-namespace: Several tests instantiate `argparse.Namespace` directly, e.g. `tests/test_pg_dis
+Entry: summaries/2026/12/12/topic-count-start-edge-tests.md
+Queued 4 new topic(s) (1383 pending)
+Surfaced 5 belief(s):
+  parser-definition-search-returned-zero: The observed regex for parser-like definitions returned zero matches in both sou
+  diff-range-mentions-returned-zero: The observed `(diff|range)` searches returned zero matches in both source and te
+  start-count-cooccurrence-returned-zero: The observed searches for `start` and `count` together returned zero matches in 
+  check-stale-contains-zero-count-checks: `reasons/check_stale.py` contains `if count == 0:` at line 457 and `if old_count
+  parser-specific-zero-boundary-tests-not-observed: No parser definitions or parser tests were identified by the observations, so ex
+Entry: summaries/2026/12/12/topic-parser-definition-triage.md
+Queued 2 new topic(s) (1385 pending)
+Surfaced 5 belief(s):
+  response-parser-audit-scope: Numeric-zero audit rules should target functions that parse LLM/API response pay
+  cli-py-contains-argparse-parser: `reasons/cli.py` contains `argparse.ArgumentParser` at line 3391 and many `add_a
+  parse-line-range-is-cli-value-parser: `reasons/check_quotes.py:parse_line_range` and `reasons/check_stale.py:parse_pin
+  parse-verify-response-uses-json-loads: `reasons/verify.py:parse_verify_response` calls `json.loads` at line 101 and is 
+  parser-like-count-discrepancy: The parser-like query reports `total_count: 91` but only 30 matches are shown, s
+Entry: summaries/2026/12/12/topic-unified-diff-hunk-header-syntax.md
+Queued 2 new topic(s) (1387 pending)
+Surfaced 5 belief(s):
+  hunk-header-count-defaults-to-one: When `,count` is omitted (e.g. `@@ -42 +42,2 @@`), `reasons/check_stale.py:472-4
+  zero-old-count-marks-pure-insertion: `old_count == 0` selects a distinct code path at `reasons/check_stale.py:488-492
+  hunk-overlap-test-is-inclusive: `reasons/check_stale.py:494-495` computes `old_end = old_start + old_count - 1` 
+  hunk-offset-accumulates-net-delta: `reasons/check_stale.py:498` shifts subsequent line numbers by `new_count - old_
+  hunk-header-regex-requires-closing-at-at: Both regexes in `reasons/check_stale.py` (lines 454, 470) anchor on `^` with `re
+Entry: summaries/2026/12/12/topic-stale-detection-overlap-boundaries.md
+Queued 3 new topic(s) (1390 pending)
+Surfaced 5 belief(s):
+  line-ranges-are-1-based-inclusive: All observed span parsers and hash helpers treat `end` as included, e.g. `_hash_
+  check-stale-pin-parser-requires-dash: `parse_pinned_lines` in `check_stale.py` returns `None` for a single-line value 
+  check-quotes-pin-parser-accepts-single-line: `parse_line_range` in `check_quotes.py` converts `"12"` to `(12, 12)` and `"12-4
+  check-quotes-uses-pin-as-search-window: `_check_pieces` first searches quotation pieces inside `_FileIndex.lines(*pin)`;
+  check-stale-locate-uses-inclusive-width: `locate_pinned_lines` derives `width = line_end - line_start + 1` and searches c
+Entry: summaries/2026/12/12/topic-subprocess-argument-construction.md
+Queued 1 new topic(s) (1391 pending)
+Surfaced 5 belief(s):
+  diff-U-flag-is-literal: The only observed `-U` flag is a literal argv entry `"-U0"` at `reasons/check_st
+  diff-quiet-flag-is-literal: `"--quiet"` is a literal argv entry at `reasons/check_stale.py:436`, not sourced
+  no-diff-flag-variable-search-hits: Patterns for `diff_flags|diff_args|context_lines` return zero matches, consisten
+  zero-context-required-by-hunk-parser: `-U0` output is what `parse_diff_hunks_full` and `parse_diff_hunks` consume (tes
+  dash-U-search-is-unreliable: The `-U` search returned 0 despite `-U0` existing at line 514, so any conclusion
+
+========================================
+[41-50/100] (1381 remaining in queue)
+========================================
+  [general] exact-search-discrepancy
+  [general] truncated-hash-migration
+  [general] cost-tracking-invariant
+  [general] llm-cost-lock-reentrancy
+  [general] sqlite-connection-thread-affinity
+  [general] threading-primitives-audit
+  [general] cost-lock-scope
+  [general] llm-cost-locking
+  [general] io-outside-locks-pattern
+  [function] reasons/llm.py:_cost_lock
+Explaining [general] exact-search-discrepancy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] truncated-hash-migration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cost-tracking-invariant with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] llm-cost-lock-reentrancy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sqlite-connection-thread-affinity with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] threading-primitives-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cost-lock-scope with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] llm-cost-locking with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] io-outside-locks-pattern with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/llm.py:_cost_lock with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-exact-search-discrepancy.md
+Surfaced 5 belief(s):
+  u0-occurrence-is-at-check-stale-line-514: The only `-U0` literal in the observed tree is `reasons/check_stale.py:514` in t
+  check-stale-line-277-is-not-u0: Line 277 of `reasons/check_stale.py` is `results.append(_pinned_result(...))`; i
+  reasons-lib-check-stale-is-shim: `reasons_lib/check_stale.py` has 3 lines and no content at line 277, distinct fr
+  search-sources-symbol-is-search-source-chunks: No `search_sources` definition exists; the implemented function is `reasons/ask.
+  search-source-chunks-queries-sqlite-fts5: `search_source_chunks` queries an SQLite FTS5 `chunks` table populated from docu
+Entry: summaries/2026/12/12/topic-truncated-hash-migration.md
+Surfaced 5 belief(s):
+  legacy-source-hashes-are-truncated-sha256-prefixes: 16-character legacy source hashes are prefixes of full SHA-256 digests, as teste
+  upgrade-hashes-defaults-to-false: API, core checker, and Postgres backend all default `upgrade_hashes=False`.
+  upgrade-hashes-enables-hash-backfill: `api.check_stale` sets `needs_write` true only when `upgrade_hashes` or `git_awa
+  truncated-hash-reason-requires-prefix-match: `reason="truncated_hash"` is emitted for a legacy short hash that prefix-matches
+  cli-separates-truncated-hash-from-stale: The CLI filters `reason == "truncated_hash"` into a distinct list from other sta
+Entry: summaries/2026/12/12/topic-cost-tracking-invariant.md
+Queued 2 new topic(s) (1383 pending)
+Surfaced 5 belief(s):
+  by-model-is-nested-under-cost-tracker: `_cost_tracker["by_model"]` is initialized and reset alongside token and cost fi
+  by-model-contains-call-and-token-fields: Tests assert both `by_model[model]["calls"]` and `by_model[model]["input_tokens"
+  by-model-entry-creation-gates-elapsed-updates: `reasons/llm.py:325-326` updates `elapsed_seconds` only if the model already exi
+  by-model-has-no-documentation: The observation found zero `by_model` matches in docs.
+  get-cost-summary-returns-deep-copy: `get_cost_summary()` returns `copy.deepcopy(_cost_tracker)` under `_cost_lock` i
+Entry: summaries/2026/12/12/topic-llm-cost-lock-reentrancy.md
+Queued 2 new topic(s) (1385 pending)
+Surfaced 5 belief(s):
+  cost-lock-is-plain-lock: `_cost_lock` is initialized with `threading.Lock()` at `reasons/llm.py:57`, not 
+  cost-lock-has-five-with-sites: The five `with _cost_lock:` blocks are at `reasons/llm.py:71`, `83`, `89`, `105`
+  cost-lock-is-local-to-llm: All observed `_cost_lock` references are in `reasons/llm.py`; no other observed 
+  storage-does-not-participate-in-cost-lock: `reasons/storage.py` imports no `reasons.llm` module and contains no `_cost_lock
+  call-graph-is-unavailable-from-observations: The observations lack the bodies and enclosing functions of the `with _cost_lock
+Entry: summaries/2026/12/12/topic-sqlite-connection-thread-affinity.md
+Surfaced 5 belief(s):
+  storage-connection-uses-default-check-same-thread: The `sqlite3.connect(str(self.db_path))` call at `reasons/storage.py:153` does n
+  storage-connection-is-bound-to-constructor-thread: Because of that default, `self.conn` may only be used on the thread that invoked
+  storage-has-no-connection-level-lock: There is no `RLock`/`Lock` wrapping `self.conn` anywhere in `reasons/storage.py`
+  storage-save-uses-a-transaction-context-not-a-lock: The `with self.conn:` at `reasons/storage.py:176` opens a transaction (commit/ro
+  storage-cross-thread-use-raises-sqlite-programmingerror: Any use of `Storage.conn` from a non-constructor thread raises `sqlite3.Programm
+Entry: summaries/2026/12/12/topic-threading-primitives-audit.md
+Queued 2 new topic(s) (1387 pending)
+Surfaced 5 belief(s):
+  pubsub-has-no-lock: `reasons/pubsub.py` mutates the module-global `_subscribers` dict in `subscribe`
+  mcp-client-contains-both-sync-and-async-events: `reasons/mcp_client.py` uses both `threading.Event` (line 45) and `asyncio.Event
+  change-event-is-not-a-sync-primitive: The `ChangeEvent(` matches in `reasons/pubsub.py` and `tests/test_pubsub.py` are
+  four-thread-pool-executor-sites: Exactly four modules create `ThreadPoolExecutor(max_workers=parallel)`: `repair_
+  mind-service-uses-blocking-http: `reasons/mind_service.py` uses synchronous `urllib.request.urlopen` with 60s (`f
+Entry: summaries/2026/12/12/topic-cost-lock-scope.md
+Queued 1 new topic(s) (1388 pending)
+Surfaced 5 belief(s):
+  cost-tracker-runtime-mutations-require-cost-lock: All runtime mutations of `_cost_tracker` inside `reasons/llm.py` occur within `w
+  cost-tracker-initialization-is-module-scope-unlocked: `_cost_tracker` is initialized once at module import outside `_cost_lock`.
+  cost-summary-reads-are-locked-and-deep-copied: `get_cost_summary()` acquires `_cost_lock` and returns `copy.deepcopy(_cost_trac
+  record-cost-mutates-nested-by-model-under-lock: `_record_cost()` updates both top-level counters and per-model counters while ho
+  invoke-model-updates-elapsed-under-lock: `invoke_model()` adds elapsed time to top-level and per-model tracker state insi
+Entry: summaries/2026/12/12/topic-llm-cost-locking.md
+Queued 2 new topic(s) (1390 pending)
+Surfaced 4 belief(s):
+  _cost-lock-is-declared-in-reasons-llm: `_cost_lock = threading.Lock()` is defined in `reasons/llm.py` at line 57.
+  _cost-lock-has-five-acquisition-sites: `_cost_lock` is acquired at `reasons/llm.py` lines 71, 83, 89, 105, and 323.
+  _cost-lock-critical-section-bodies-not-observed: The provided observations omit the statements inside every `with _cost_lock:` bl
+  derive-budget-tests-do-not-cover-cost-lock: `tests/test_derive_budget.py` tests `_build_beliefs_section` budget behavior, no
+Entry: summaries/2026/12/12/topic-io-outside-locks-pattern.md
+Queued 2 new topic(s) (1392 pending)
+Surfaced 5 belief(s):
+  only-one-threading-lock-exists: `reasons/llm.py:57` (`_cost_lock`) is the sole `threading.Lock` instantiation re
+  cost-lock-guards-five-critical-sections: `with _cost_lock:` appears at exactly five sites in `reasons/llm.py` (lines 71, 
+  lock-intent-comment-search-is-false-positive: The only comment matching the "outside/before/after lock" intent regex is a docs
+  pubsub-publishes-after-commit: `pubsub.publish` is documented as being called from `_with_network.__exit__ afte
+  db-transactions-replace-locks: `Storage.save` serializes mutations via `with self.conn:` and `PgApi` methods vi
+Entry: summaries/2026/12/12/reasons-llm-_cost_lock.md
+Queued 2 new topic(s) (1394 pending)
+Surfaced 5 belief(s):
+  cost-lock-guards-all-cost-tracker-access: Every `_cost_tracker` read/write in `reasons/llm.py` happens while holding `_cos
+  cost-lock-is-non-reentrant: `_cost_lock = threading.Lock()` cannot be re-acquired by the same thread; no cur
+  cost-summary-returns-deep-copy: `get_cost_summary()` deep-copies `_cost_tracker` under the lock so callers canno
+  elapsed-seconds-accumulates-regardless-of-outcome: The `finally` in `invoke_model` adds elapsed time even when the call raises or w
+  by-model-entry-requires-record-cost: A per-model entry (including its `elapsed_seconds`) exists only after `_record_c
+
+========================================
+[51-60/100] (1384 remaining in queue)
+========================================
+  [function] reasons/mcp_client.py:start
+  [general] test-deps
+  [general] find_lock_tests-scope
+  [general] thread-safety-audit
+  [general] cost-tracker-reset-concurrency
+  [general] multi-worker-deployment
+  [general] cost-stats-consumers
+  [general] sentence-transformers-embedding-cache
+  [function] reasons/pg.py:_require_psycopg
+  [general] optional-dependency-policy
+Explaining [function] reasons/mcp_client.py:start with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'start' not found in reasons/mcp_client.py (skipping)
+Explaining [general] test-deps with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] find_lock_tests-scope with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] thread-safety-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cost-tracker-reset-concurrency with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] multi-worker-deployment with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cost-stats-consumers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sentence-transformers-embedding-cache with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:_require_psycopg with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] optional-dependency-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-test-deps.md
+Queued 2 new topic(s) (1386 pending)
+Surfaced 5 belief(s):
+  pyproject-test-extra-lacks-pytest-timeout: The `test` extra at `pyproject.toml:15` contains `pytest`, `pytest-cov`, and `py
+  pytest-config-has-no-timeout-setting: `[tool.pytest.ini_options]` at `pyproject.toml:33-34` defines only `testpaths`, 
+  no-existing-deadlock-tests: Searching for `deadlock|hang|threading.Thread|Thread\(` found zero matches in th
+  no-existing-join-timeout-assertions: Searching for `join(... timeout=...)` found zero matches.
+  conftest-has-no-timeout-fixture: `tests/conftest.py` defines PostgreSQL marker/session hooks at lines 9-10 and 26
+Entry: summaries/2026/12/12/topic-find_lock_tests-scope.md
+Queued 2 new topic(s) (1388 pending)
+Surfaced 5 belief(s):
+  find-lock-tests-symbol-has-no-definitions: `find_lock_tests` has zero definitions across the repository.
+  lock-tests-phrase-has-zero-matches: The substring `lock_tests` returns zero matches in any file, Python or otherwise
+  no-tests-phrase-maps-to-reason-label: The only `no tests` occurrence is a string literal at `reasons/api.py:4741`, ins
+  claude-skills-contains-only-reasons-skill: `.claude/skills` contains exactly one skill (`reasons`), so the `find_lock_tests
+  find-lock-tests-scope-is-unrecoverable-from-observations: The file scope of the assumed search cannot be determined because no definition,
+Entry: summaries/2026/12/12/topic-thread-safety-audit.md
+Queued 2 new topic(s) (1390 pending)
+Surfaced 5 belief(s):
+  llm-py-defines-thread-lock: `reasons/llm.py` line 57 initializes `_cost_lock` as `threading.Lock()`.
+  llm-py-uses-cost-lock-in-five-with-blocks: `reasons/llm.py` enters `with _cost_lock:` at lines 71, 83, 89, 105, and 323.
+  mcp-client-uses-asyncio-contexts-not-lock: `reasons/mcp_client.py` imports `asyncio` and uses `async with` at lines 69–70, 
+  lock-symbol-search-is-not-textual: The `find_lock_symbol` result has zero definitions because `Lock` is an external
+  unescaped-lock-parenthesis-breaks-regex: A regex `Lock(` is not a literal search for `Lock(` because the parenthesis is a
+Entry: summaries/2026/12/12/topic-cost-tracker-reset-concurrency.md
+Queued 1 new topic(s) (1391 pending)
+Surfaced 5 belief(s):
+  cost-tracker-is-process-global: `_cost_tracker` is a module-level dict in `reasons/llm.py:59`, shared by all cal
+  cost-lock-serializes-mutations-only: `_cost_lock` protects concurrent reads/writes at `reasons/llm.py:57`, `71`, `83-
+  reset-callers-are-cli-command-boundaries-and-tests: All observed production reset calls are in `reasons/cli.py`, paired with local i
+  thread-pools-share-one-cost-summary: Parallel workers created in repair, review, and wiki modules all accumulate into
+  reset-does-not-isolate-in-flight-calls: Because no generation id is attached to `invoke_model()` or `_record_cost()`, a 
+Entry: summaries/2026/12/12/topic-multi-worker-deployment.md
+Surfaced 5 belief(s):
+  no-asgi-wsgi-server-in-repo: The repository contains zero references to `uvicorn`, `gunicorn`, or a worker-co
+  no-deployment-descriptors-in-repo: There are no `Procfile`, systemd, `.service`, Docker, or orchestration files amo
+  pyproject-entrypoints-are-cli-and-mcp-only: `pyproject.toml` registers exactly two console scripts, `reasons` and `reasons-m
+  network-cache-is-process-local: `_network_cache` in `reasons/api.py` is a module-level dict, so any cache cohere
+  multi-process-concern-is-not-live: The search evidence indicates the multi-process concern is latent for external e
+Entry: summaries/2026/12/12/topic-cost-stats-consumers.md
+Queued 1 new topic(s) (1392 pending)
+Surfaced 5 belief(s):
+  get-cost-summary-has-no-observed-production-callers: `get_cost_summary` is referenced only in `reasons/llm.py` docstrings/definition 
+  format-cost-summary-is-used-by-cli: `format_cost_summary` is imported and called at multiple `reasons/cli.py` call s
+  cli-cost-display-is-unproven: The observed CLI call sites assign `format_cost_summary()` to `cost` but do not 
+  cross-worker-cost-aggregation-not-evidenced: Grep for cross-worker/aggregate cost terms found no worker-level aggregation cod
+  cost-total-is-tracked-in-llm-py: `reasons/llm.py` maintains and formats a `total_cost_usd` field at lines 63, 75,
+Entry: summaries/2026/12/12/topic-sentence-transformers-embedding-cache.md
+Queued 1 new topic(s) (1393 pending)
+Surfaced 7 belief(s):
+  remote-embedding-is-stdlib-only: `reasons/embeddings.py` imports no ML libraries; it talks to `/v1/embeddings` us
+  default-batch-size-is-one: `DEFAULT_BATCH_SIZE = 1`; `embed_texts` sends one text per request unless a call
+  multi-text-batches-require-fidelity-check: When `batch_size > 1` and more than one item is pending, `embed_texts` runs `fid
+  vectors-are-l2-normalized-float32: `embed_texts` calls `normalize(vector)` before `pack`, and `pack`/`unpack` use l
+  stored-dimension-is-fixed-per-model: `stored_dimension` + `dimension_error` reject any vector whose dimension differs
+Entry: summaries/2026/12/12/reasons-pg-_require_psycopg.md
+Queued 2 new topic(s) (1395 pending)
+Surfaced 5 belief(s):
+  _require-psycopg-raises-import-error-when-missing: When the module-level `psycopg` is `None`, the function raises `ImportError` con
+  _require-psycopg-is-called-by-pgapi-init: `PgApi.__init__` is the only production caller and invokes the guard before touc
+  psycopg-is-optional-dependency: `reasons.pg` imports successfully without `psycopg` installed because the top-of
+  import-error-is-caught-by-try-except: Any `ImportError` from either `import psycopg` or `from psycopg.rows import dict
+  guard-does-not-validate-version: The error message advertises `psycopg>=3.1`, but neither the try/except nor `_re
+Entry: summaries/2026/12/12/topic-optional-dependency-policy.md
+Surfaced 5 belief(s):
+  cluster-exposes-public-deps-flag: `reasons/cluster.py` sets `HAS_CLUSTER_DEPS` to `True`/`False` based on importin
+  cluster-requires-lazy-check: `ClusterCache.__init__`, `cluster_beliefs`, `cluster_beliefs_intra`, and `list_c
+  pg-uses-lazy-raise: `reasons/pg.py` has no public `HAS_PG_DEPS`; `PgApi.__init__` calls `_require_ps
+  mcp-uses-private-availability: `reasons/mcp_client.py` stores `_mcp_available` privately and `McpBridge.__init_
+  cluster-flag-consumed-by-multiple-tests: `tests/test_cluster.py`, `tests/test_contradictions.py`, `tests/test_derive.py`,
+
+========================================
+[61-70/100] (1385 remaining in queue)
+========================================
+  [general] pyproject-optional-extras
+  [general] python-re-escape-version-semantics
+  [general] replacement-string-escaping
+  [general] progressive-relaxation-strategy
+  [general] structured-error-contract
+  [general] lazy-import-boundaries
+  [general] import-failure-error-semantics
+  [general] optional-extra-matrix-helper
+  [general] optional-dependency-error-messages
+  [general] extra-helper-implementation
+Explaining [general] pyproject-optional-extras with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] python-re-escape-version-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] replacement-string-escaping with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] progressive-relaxation-strategy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] structured-error-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] lazy-import-boundaries with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] import-failure-error-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] optional-extra-matrix-helper with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] optional-dependency-error-messages with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] extra-helper-implementation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-pyproject-optional-extras.md
+Queued 1 new topic(s) (1386 pending)
+Surfaced 5 belief(s):
+  psycopg-is-declared-under-pg-extra: `psycopg[binary]>=3.1` is declared in the `pg` extra at `pyproject.toml` line 16
+  mcp-is-declared-under-mcp-extra: `mcp>=1.0` is declared in the `mcp` extra at `pyproject.toml` line 19.
+  langchain-is-not-a-single-extra: LangChain dependencies are split across `api` line 20, `vertex` line 21, and agg
+  extras-use-capability-names-not-package-names: `psycopg` maps to `pg`, and LangChain packages map to `api`/`vertex`/`llm`, show
+  core-dependencies-are-empty: `dependencies = []` at `pyproject.toml` line 11 means all observed optional inte
+Entry: summaries/2026/12/12/topic-python-re-escape-version-semantics.md
+Queued 3 new topic(s) (1389 pending)
+Surfaced 5 belief(s):
+  project-requires-python-310: `pyproject.toml` line 11 requires Python >=3.10, so the project operates under t
+  re-escape-escapes-context-sensitive-chars: Modern `re.escape` escapes `-`, ASCII whitespace, and `#` because they can be sp
+  build-wiki-escapes-nid-before-lookarounds: `reasons/build_wiki.py:356` inserts `re.escape(nid)` between lookarounds that tr
+  test-derive-budget-escapes-agent-name: `tests/test_derive_budget.py:56` escapes `agent_name` before embedding it in a l
+  re-escape-has-no-observed-tests: The gathered test search found no matches for `escape`, so context-sensitive esc
+Entry: summaries/2026/12/12/topic-replacement-string-escaping.md
+Queued 3 new topic(s) (1392 pending)
+Surfaced 5 belief(s):
+  build-wiki-link-substitution-uses-dynamic-replacement: `reasons/build_wiki.py:357` passes `link` directly as the `re.sub` replacement, 
+  re-escape-uses-are-pattern-side-only: Both `re.escape` call sites (`reasons/build_wiki.py:356` and `tests/test_derive_
+  re-sub-with-re-escape-scan-cannot-detect-multiline-use: The `all_re_sub_with_re_escape` search returns 0 because `reasons/build_wiki.py:
+  no-escape-tests-observed: The `escape_tests` search found 0 matches, so no tests containing `"escape"` wer
+  reasons-lib-modules-are-compatibility-shims: `reasons_lib/export_markdown.py`, `reasons_lib/build_wiki.py`, and `reasons_lib/
+Entry: summaries/2026/12/12/topic-progressive-relaxation-strategy.md
+Queued 1 new topic(s) (1393 pending)
+Surfaced 5 belief(s):
+  lookup-implements-drop-terms-retry: `lookup` at `reasons/api.py:3112` retries queries via `itertools.combinations(qu
+  _fts_search-implements-drop-terms-retry: `_fts_search` at `reasons/api.py:3622` uses the same pattern via `combinations(t
+  combination-retry-is-a-cross-backend-idiom: The identical `combinations(query_terms, n)` loop appears in `reasons/pg.py:1018
+  lookup-depends-on-fts-primitive: `lookup` adds visibility scoping (`visible_to`) on top of a bare search primitiv
+  combination-retry-requires-a-query-budget: Enumerating all `combinations` costs `2^k − 1` queries for `k` terms, so the ret
+Entry: summaries/2026/12/12/topic-structured-error-contract.md
+Queued 2 new topic(s) (1395 pending)
+Surfaced 5 belief(s):
+  api-raises-exceptions-instead-of-returning-errors: `reasons/api.py` signals failures via `FileExistsError`, `KeyError`, `ValueError
+  mcp-tools-return-ad-hoc-error-dicts: Every `@mcp.tool()` in `reasons/mcp_server.py` catches exceptions and returns `j
+  error-type-is-domain-not-transport: `error_type` in this codebase classifies premise-review results (`misread_source
+  mcp-error-dicts-preserve-error-key: Existing MCP tests only assert `"error" in result`, so any new schema must keep 
+  mcp-tools-do-not-raise-protocol-errors: MCP tools return plain JSON strings even on failure, so FastMCP's `isError`/JSON
+Entry: summaries/2026/12/12/topic-lazy-import-boundaries.md
+Queued 1 new topic(s) (1396 pending)
+Surfaced 5 belief(s):
+  mcp-server-top-level-import-requires-mcp: `reasons/mcp_server.py` imports `FastMCP` at module top level and re-raises `Imp
+  psycopg-missing-is-deferred-to-pgapi-construction: `reasons/pg.py` catches a missing `psycopg` import at module load and raises onl
+  llm-optional-imports-are-guarded-by-has-flags: `reasons/llm.py` top-level imports `ChatAnthropic`, `ChatAnthropicVertex`, `Lang
+  vertex-import-is-not-function-local: `ChatAnthropicVertex` is imported at module top level from `langchain_google_ver
+  observed-function-local-imports-are-not-optional-extras: The observed function-local imports are `copy` in `get_cost_summary`, `time` in 
+Entry: summaries/2026/12/12/topic-import-failure-error-semantics.md
+Queued 2 new topic(s) (1398 pending)
+Surfaced 5 belief(s):
+  production-code-catches-importerror: Production modules catch `ImportError` around optional dependency imports in `re
+  no-modulenotfounderror-references: No observed code references `ModuleNotFoundError`.
+  no-find-spec-checks: No observed code references `find_spec` or importlib finder machinery such as `M
+  importerror-catches-cover-modulenotfounderror: Existing `except ImportError` handlers will catch `ModuleNotFoundError` because 
+  non-importerror-finder-failures-bypass-handlers: Current `except ImportError` handlers do not catch non-`ImportError` exceptions 
+Entry: summaries/2026/12/12/topic-optional-extra-matrix-helper.md
+Queued 2 new topic(s) (1400 pending)
+Surfaced 5 belief(s):
+  required-fields-have-no-observed-matches: The symbols `fire_time`, `exception_type`, `secondary_env_var`, and `meta_of` ha
+  meta-of-has-no-definitions-or-usages: The provided symbol searches found no definitions or usages of `meta_of`.
+  reasons-metadata-provides-build-meta: `reasons/metadata.py` defines `build_meta`, which constructs export/storage meta
+  reasons-lib-metadata-reexports-reasons-metadata: `reasons_lib/metadata.py` is a shim that re-exports from `reasons.metadata`.
+  extras-search-results-do-not-show-required-table: The shown `extras|EXTRA|extra` matches are extraction functions, set differences
+Entry: summaries/2026/12/12/topic-optional-dependency-error-messages.md
+Queued 1 new topic(s) (1401 pending)
+Surfaced 5 belief(s):
+  pyproject-declares-six-checked-extras: `pyproject.toml` defines optional dependencies named `pg`, `cluster`, `mcp`, `ap
+  cluster-import-error-names-cluster-extra: `reasons/cluster.py:28` raises an ImportError whose message at line 30 names `ft
+  llm-import-errors-name-api-vertex-openai-extras: `reasons/llm.py` names `[api]`, `[vertex]`, and `[openai]` at lines 210, 217, an
+  mcp-client-import-error-names-package-not-extra: `reasons/mcp_client.py:23` tells users to install `mcp>=1.0`, not `ftl-reasons[m
+  pg-import-error-names-package-not-extra: `reasons/pg.py:92` tells users to install `psycopg[binary]>=3.1`, not `ftl-reaso
+Entry: summaries/2026/12/12/topic-extra-helper-implementation.md
+Queued 1 new topic(s) (1402 pending)
+Surfaced 6 belief(s):
+  no-extra-token-in-production-scope: `\bextra\b` has zero matches in `reasons/` and `reasons/lib` according to the ob
+  extract-matches-are-false-positives: `extract_tool_call`, `parse_extract_response`, `extract_smuggled_claim`, and `ex
+  extra-synthesis-tests-exist: `tests/test_ask.py` contains tests around `extra_synthesis` at lines 275, 320, a
+  extra-dependent-tests-exist: `tests/test_dependents_integrity.py` contains tests for extra dependent detectio
+  validate-extra-and-map-extra-absent: No definitions for `validate_extra` or `map_extra` appear in the observations.
+
+========================================
+[71-80/100] (1392 remaining in queue)
+========================================
+  [function] tests/test_llm.py:TestInvokeApi
+  [general] langchain-anthropic-version
+  [general] content-block-normalization
+  [general] langchain-anthropic-usage-metadata
+  [general] LLMResult-normalization-boundary
+  [general] dedup-plan-format-injection
+  [general] proposal-pipeline
+  [general] search-beliefs-tool-dispatch
+  [general] cyclic-justification-tests
+  [general] justification-order-stability
+Explaining [function] tests/test_llm.py:TestInvokeApi with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] langchain-anthropic-version with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] content-block-normalization with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] langchain-anthropic-usage-metadata with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] LLMResult-normalization-boundary with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dedup-plan-format-injection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] proposal-pipeline with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-beliefs-tool-dispatch with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cyclic-justification-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] justification-order-stability with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/tests-test_llm-TestInvokeApi.md
+Queued 1 new topic(s) (1393 pending)
+Surfaced 7 belief(s):
+  _invoke-api-requires-dep-flag: `_invoke_api` requires `_HAS_LANGCHAIN_ANTHROPIC` or `_HAS_LANGCHAIN_VERTEX` to 
+  _invoke-api-produces-subprocess-timeout-expired: A backend exception whose message contains `"timeout"` is re-raised as `subproce
+  vertex-path-requires-google-cloud-project: The Vertex branch raises `RuntimeError` mentioning `GOOGLE_CLOUD_PROJECT` when t
+  vertex-default-location-is-us-east5: Absent `GOOGLE_CLOUD_REGION`, `_invoke_api` passes `location="us-east5"` to `Cha
+  invoke-api-uses-float-timeouts: Timeouts are coerced to floats before being passed downstream (`timeout=120.0`, 
+Entry: summaries/2026/12/12/topic-langchain-anthropic-version.md
+Queued 2 new topic(s) (1395 pending)
+Surfaced 5 belief(s):
+  langchain-anthropic-has-lower-only-bound: `pyproject.toml` declares `langchain-anthropic>=0.3` in both `api` and `llm` ext
+  llm-py-detects-langchain-anthropic-by-import-only: `reasons/llm.py` flags availability via `try/except ImportError` (`_HAS_LANGCHAI
+  invoke-api-requires-langchain-anthropic-presence-not-version: `_invoke_api` raises `ImportError` only when `_HAS_LANGCHAIN_ANTHROPIC` is `Fals
+  llm-tests-mock-presence-not-version: `tests/test_llm.py` only patches `_HAS_LANGCHAIN_ANTHROPIC`/`ChatAnthropic`; no 
+  ci-workflow-no-langchain-install-grep: The grep for `langchain|pip install|uv sync|poetry install` in `.github/workflow
+Entry: summaries/2026/12/12/topic-content-block-normalization.md
+Queued 2 new topic(s) (1397 pending)
+Surfaced 5 belief(s):
+  _invoke-api-returns-response-content-raw: `_invoke_api` currently returns `response.content` directly at `reasons/llm.py:2
+  api-and-vertex-share-invoke-path: Both `api:` and `vertex:` prefixes converge on the same `llm.invoke` and return 
+  invoke-model-requires-text-return: `invoke_model` documents and dispatches API models as returning response text at
+  ollama-path-strips-thinking: The Ollama CLI path strips `"Thinking...\n"` through `"...done thinking.\n"` bef
+  invoke-api-has-no-tool-loop: `_invoke_api` does not pass tools or execute `tool_use` blocks; it only performs
+Entry: summaries/2026/12/12/topic-langchain-anthropic-usage-metadata.md
+Queued 1 new topic(s) (1398 pending)
+Surfaced 6 belief(s):
+  invoke-api-does-not-record-cost: `_invoke_api` at `reasons/llm.py:223-283` returns `response.content` and never c
+  cli-path-adds-cache-read-explicitly: `_parse_cli_json` at `reasons/llm.py:150` sums `input_tokens + cache_creation_in
+  usage-metadata-is-unreferenced: No source file in the repo references the symbol `usage_metadata` (search return
+  langchain-anthropic-pin-is-open: `pyproject.toml` declares `api = ["langchain-anthropic>=0.3"]`, so the installed
+  openai-path-trusts-raw-input-tokens: `_invoke_openai` at `reasons/llm.py:269-270` reads `response.usage.input_tokens`
+Entry: summaries/2026/12/12/topic-LLMResult-normalization-boundary.md
+Entry: summaries/2026/12/12/topic-dedup-plan-format-injection.md
+Queued 1 new topic(s) (1399 pending)
+Surfaced 5 belief(s):
+  export-markdown-produces-markdown-claim-structure: `export_markdown` emits claim headings such as `### a [IN] OBSERVATION` and meta
+  import-agent-implements-markdown-normalization: `reasons/import_agent.py:95` `_normalize_markdown` converts Markdown beliefs int
+  raw-justifications-is-normalized-not-escaped-text: `reasons/import_agent.py:89-90` documents `raw_justifications` as `{type, antece
+  markdown-heading-format-is-a-parse-boundary: Both the exporter tests and importer fixture use `### <id> [<status>] <type>` as
+  shown-tests-lack-plan-like-markdown-round-trip-coverage: The visible `tests/test_export_markdown.py` and `tests/test_import_agent.py` con
+Entry: summaries/2026/12/12/topic-proposal-pipeline.md
+Queued 2 new topic(s) (1401 pending)
+Surfaced 5 belief(s):
+  proposals-schema-is-generic-proposal-queue: `PROPOSALS_SCHEMA` creates a `proposals` table with actions `retract`, `supersed
+  proposals-schema-executed-only-at-api-5996: The only observed `executescript(PROPOSALS_SCHEMA)` call is at `reasons/api.py:5
+  apply-dedup-plan-initializes-proposals-schema: `apply_dedup_plan` begins at `reasons/api.py:5955`, and `PROPOSALS_SCHEMA` is ex
+  nogood-path-does-not-import-proposals-schema: No observed nogood-related module imports or executes `PROPOSALS_SCHEMA`.
+  dedup-cli-uses-markdown-plan-file: `cmd_deduplicate` at `reasons/cli.py:1625` uses `parse_dedup_plan` / `apply_dedu
+Entry: summaries/2026/12/12/topic-search-beliefs-tool-dispatch.md
+Queued 2 new topic(s) (1403 pending)
+Surfaced 5 belief(s):
+  search-beliefs-is-a-built-in-protocol-tool: `search_beliefs` is recognized by exact string comparison at `reasons/ask.py:521
+  extract-tool-call-produces-tool-dict: The loop calls `extract_tool_call(response)` and expects either `None` or a dict
+  search-beliefs-executes-via-api-search: The `search_beliefs` branch calls `api.search(query, db_path=db_path, format="ma
+  search-beliefs-updates-beliefs-context: A non-empty result other than `"No results found."` replaces `beliefs_context`, 
+  unknown-tool-call-terminates-the-loop: If the extracted tool name is neither `search_beliefs` nor in `mcp_tool_map`, th
+Entry: summaries/2026/12/12/topic-cyclic-justification-tests.md
+Queued 2 new topic(s) (1405 pending)
+Surfaced 5 belief(s):
+  outlist-grep-result-is-unreliable: The reported `grep_outlist_sl_tests` count of 0 is contradicted by `tests/test_o
+  outlist-tests-implement-two-node-sl-pairs: `TestOutlistBasic` and `TestOutlistCascading` in `tests/test_outlist.py` constru
+  explain-exposes-outlist-keys: `Network.explain()` returns dicts containing `outlist` (on valid justifications)
+  dialectical-tests-use-sl-justifications: `tests/test_dialectical.py` builds derived nodes with `Justification(type="SL", 
+  no-explicit-cycle-symbols-observed: `find_cycle_detection_symbol` found no `def .*cycle`, `_check_cycle`, or `has_cy
+Entry: summaries/2026/12/12/topic-justification-order-stability.md
+Queued 1 new topic(s) (1406 pending)
+Surfaced 5 belief(s):
+  supporting-justification-is-positional-index: `Node.supporting_justification` is documented as an index into the `justificatio
+  remove-justification-pops-by-index: `Network.remove_justification` calls `node.justifications.pop(index)` at `reason
+  append-preserves-existing-indices: Appending to `node.justifications` does not change the positions of existing ele
+  import-agent-replaces-justifications-list: `reasons/import_agent.py:83` assigns a new list to `network.nodes[node_id].justi
+  remove-justification-test-confirms-index-shift: `tests/test_remove_justification.py::TestNetworkRemoveJustification::test_remove
+
+========================================
+[81-90/100] (1396 remaining in queue)
+========================================
+  [general] defeater-node-metadata-contract
+  [general] grep-scope-configuration
+  [function] reasons/cli.py:2650
+  [general] defeater-artifact-discovery
+  [general] hf-create-repo-api-docs
+  [function] tests/test_hf_default_org.py:test_hf_default_org
+  [general] integration-capture-hf-409
+  [general] environment-config-policy
+  [general] fixpoint-iteration
+  [general] topological-sort-invariant
+Explaining [general] defeater-node-metadata-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] grep-scope-configuration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:2650 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] defeater-artifact-discovery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] hf-create-repo-api-docs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] tests/test_hf_default_org.py:test_hf_default_org with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'test_hf_default_org' not found in tests/test_hf_default_org.py (skipping)
+Explaining [general] integration-capture-hf-409 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] environment-config-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] fixpoint-iteration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] topological-sort-invariant with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-defeater-node-metadata-contract.md
+Queued 1 new topic(s) (1397 pending)
+Surfaced 5 belief(s):
+  defeater-type-is-a-taxonomy-string: `metadata["defeater_type"]` holds one of the `DEFEAT_REASON_TYPES` values (e.g. 
+  defeats-node-links-defeater-to-target: `metadata["defeats_node"]` stores the ID of the target node; without it, `classi
+  defeater-id-embeds-type-and-target: Defeater node IDs follow `f"{defeater_type}-{node_id}-j{justification_index}"`, 
+  migrate-retract-produces-canonical-defeater: `migrate_retract_to_defeaters` emits a defeater node with `defeater_type="migrat
+  renderers-depend-on-defeater-metadata-shape: `export_markdown.py` (lines 86-87) and `build_wiki.py` (lines 199-203) reconstru
+Entry: summaries/2026/12/12/topic-grep-scope-configuration.md
+Queued 1 new topic(s) (1398 pending)
+Surfaced 5 belief(s):
+  grep-defeater-terms-is-undefined: The identifier `grep_defeater_terms` has 0 definitions and 0 mentions in the ind
+  defeater-search-scope-excludes-tests: `search_defeater_terms_in_source` returned 0 for pattern `"defeater"` even thoug
+  migrate-retract-to-defeaters-is-api-surface: `tests/test_migrate_defeaters.py` calls `api.migrate_retract_to_defeaters(...)`,
+  cmd-migrate-defeaters-is-cli-registered: `cmd_migrate_defeaters` is defined at `reasons/cli.py:285` and mapped to the `"m
+  reasons-lib-is-reexport-shim: `reasons_lib/repair.py` is a 3-line `from reasons.repair import *` shim, so it c
+Entry: summaries/2026/12/12/reasons-cli-L2650.md
+Queued 1 new topic(s) (1399 pending)
+Surfaced 5 belief(s):
+  reset-cost-tracker-runs-only-with-model: In `cmd_build_wiki`, `reset_cost_tracker()` is invoked only when `args.model` is
+  cost-summary-goes-to-stderr: `cmd_build_wiki` prints the cost summary to `sys.stderr` (via `print(..., file=s
+  build-wiki-requires-sqlite: `_require_sqlite(args, "build-wiki")` exits the process before any other work if
+  build-wiki-output-dict-has-required-keys: The handler indexes `result['output_dir']`, `result['total_nodes']`, `result['pa
+  reset-and-summary-are-paired: Every code path that calls `reset_cost_tracker()` in this file is paired with a 
+Entry: summaries/2026/12/12/topic-defeater-artifact-discovery.md
+Queued 1 new topic(s) (1400 pending)
+Surfaced 5 belief(s):
+  outlist-defines-nonmonotonic-gating: `Justification.outlist` stores node IDs that must be OUT for the justification t
+  defeats-node-metadata-used-in-export: `reasons/export_markdown.py` checks `o_node.metadata.get("defeats_node") == node
+  defeats-justification-not-observed: No observed code match uses `defeats_justification`.
+  for-defeater-not-observed: No observed code match uses `for_defeater`.
+  outlist-used-by-import-and-derive: `reasons/derive.py` and `reasons/import_agent.py` both read or write `outlist` f
+Entry: summaries/2026/12/12/topic-hf-create-repo-api-docs.md
+Queued 1 new topic(s) (1401 pending)
+Surfaced 5 belief(s):
+  create-repo-sends-json-name-organization-private: `create_repo` sends a JSON body containing `name`, `organization`, and `private`
+  create-repo-treats-409-as-success: A 409 `HTTPError` is caught and converted into a successful return of the resolv
+  create-repo-does-not-explicitly-check-2xx-status: No `status_code`, `raise_for_status`, or `HTTPStatus` handling appears in the ob
+  create-repo-2xx-response-schema-unverified: The 2xx tests mock an empty `{}` response and assert only the returned repo ID a
+  create-repo-409-response-schema-unverified: The 409 test uses an empty body and asserts only that no exception is raised and
+Entry: summaries/2026/12/12/topic-integration-capture-hf-409.md
+Queued 1 new topic(s) (1402 pending)
+Surfaced 5 belief(s):
+  create-repo-swallows-409: `create_repo` treats any HTTP `409` from `/api/repos/create` as success and retu
+  create-repo-ignores-409-body: The `409` handler does not read or parse the Hub response body, so the collision
+  create-repo-hardcodes-model-type: The create-repo payload always sends `"type": "model"` alongside the requested `
+  existing-409-test-uses-empty-body: The only observed `409` test mocks an empty response body and asserts silent suc
+  upload-file-targets-models-endpoint: After `create_repo` returns, `upload_file` PUTs to `/api/models/{repo_id}/upload
+Entry: summaries/2026/12/12/topic-environment-config-policy.md
+Queued 1 new topic(s) (1403 pending)
+Surfaced 5 belief(s):
+  empty-string-env-values-are-not-uniformly-treated-as-absent: `reasons/hf.py:45` and `reasons/llm.py:225` return `""` for explicitly empty val
+  mind-service-contains-local-config-helper: `reasons/mind_service.py:9` defines `_resolve_config`, which centralizes env and
+  pg-conninfo-env-lookup-is-duplicated: `REASONS_PG_CONNINFO` is read in `reasons/cli.py` at lines 156, 178, 200, 231, 2
+  embeddings-api-key-distinguishes-explicit-empty-from-unset: `reasons/embeddings.py:116` uses `api_key is not None`, so an explicit empty str
+  no-generic-env-validation-helper-is-observed: Existing helper search found only local/test helpers such as `reasons/mind_servi
+Entry: summaries/2026/12/12/topic-fixpoint-iteration.md
+Queued 1 new topic(s) (1404 pending)
+Surfaced 5 belief(s):
+  _get_depth-computes-longest-antecedent-depth: `reasons/derive.py:_get_depth` returns `0` for non-derived nodes and `1 + max(an
+  _get_depth-prevents-infinite-recursion-with-cycle-guard: `reasons/derive.py:123` and `reasons/api.py:3820` set memoized nodes to `0` befo
+  outlist-causes-nonmonotonic-truth-flips: Outlist semantics in `reasons/__init__.py:15` and `reasons/network.py:980` allow
+  derive-prompt-uses-depth-n-plus-one-heuristic: `reasons/derive.py:44` explicitly proposes combining depth-`N` conclusions into 
+  cycle-guard-does-not-implement-cycle-semantics: `tests/test_merkle.py:193-200` verifies only that antecedent cycles do not infin
+Entry: summaries/2026/12/12/topic-topological-sort-invariant.md
+Queued 1 new topic(s) (1405 pending)
+Surfaced 6 belief(s):
+  search-for-one-node-per-pass-returns-zero-matches: Grepping for both `one node per pass` and `per pass` across the searched corpus 
+  derive-py-observation-window-is-partial: Only lines 1–300 of the 697-line `reasons/derive.py` were returned, leaving 397 
+  get-depth-uses-memo-as-cycle-guard: `_get_depth` in `reasons/derive.py` sets `memo[node_id] = 0` before recursing in
+  build-beliefs-section-assumes-budget-proportional-allocation: `_build_beliefs_section` allocates `agent_budget = max(5, int(max_beliefs * len(
+  derive-budget-tests-pin-linear-count: `tests/test_derive_budget.py::TestCountLinearNotQuadratic::test_six_beliefs_one_
+
+========================================
+[91-100/100] (1395 remaining in queue)
+========================================
+  [general] full-repo-dependents-search
+  [general] dependents-invariant
+  [general] tms-cycle-semantics
+  [general] justification-validation
+  [general] case-insensitive-repo-search
+  [general] truth-cache-definition
+  [general] unknown-value-producers
+  [general] installed-langfuse-callbackhandler-source
+  [general] langfuse-client-flush-lifecycle
+  [general] langfuse-sdk-lifecycle
+Explaining [general] full-repo-dependents-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dependents-invariant with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] tms-cycle-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] justification-validation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] case-insensitive-repo-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] truth-cache-definition with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unknown-value-producers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] installed-langfuse-callbackhandler-source with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] langfuse-client-flush-lifecycle with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] langfuse-sdk-lifecycle with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/12/topic-full-repo-dependents-search.md
+Queued 1 new topic(s) (1396 pending)
+Surfaced 5 belief(s):
+  node-dependents-is-dataclass-field: `Node.dependents` is declared as a set-valued dataclass field at `reasons/__init
+  dependents-is-rebuilt-from-justifications: `Network._rebuild_dependents()` clears `.dependents` and repopulates it from ant
+  verify-dependents-detects-extra-and-missing-edges: `Network.verify_dependents()` compares the live reverse index against justificat
+  dependents-is-not-a-storage-column-in-observed-schema: The observed `Storage` schema in `reasons/storage.py` defines no `dependents` co
+  getattr-dependents-search-misses-real-usage: The `getattr(... "dependents")` search found zero matches while direct attribute
+Entry: summaries/2026/12/12/topic-dependents-invariant.md
+Queued 1 new topic(s) (1397 pending)
+Surfaced 5 belief(s):
+  storage-save-skips-dependents: `Storage.save` writes `nodes`, `justifications`, `node_tags`, `node_sources`, `n
+  storage-load-rebuilds-dependents: `Storage.load` constructs a `Network`, populates `nodes` and `justifications`, t
+  justifications-are-canonical-for-dependents: The persisted `justifications.antecedents_json` and `justifications.outlist_json
+  dependents-drift-cannot-survive-round-trip: Any phantom or missing entry in `node.dependents` is discarded when the network 
+  save-does-not-heal-in-memory-drift: `Storage.save` neither persists nor repairs `dependents`; only an explicit `_reb
+Entry: summaries/2026/12/12/topic-tms-cycle-semantics.md
+Queued 1 new topic(s) (1398 pending)
+Surfaced 5 belief(s):
+  doyle-tms-is-the-documented-algorithm: `reasons/network.py:1-9` explicitly states the implementation is Doyle's (1979) 
+  reject-proposal-is-workflow-not-tms-rejection: All 60 `reject*` matches trace to proposal status, git hooks, or input validatio
+  stratification-is-not-documented: Pattern `stratifi|stratification|stratified|strata` returns 0 matches across the
+  well-founded-is-not-documented: Pattern `well[-_ ]?founded|wellfounded|WFS|WFT` returns 0 matches; the well-foun
+  outlist-cycles-are-not-prevented: `reasons/derive.py:_get_depth` contains a cycle guard (`memo[node_id] = 0`) sugg
+Entry: summaries/2026/12/12/topic-justification-validation.md
+Queued 2 new topic(s) (1400 pending)
+Surfaced 5 belief(s):
+  justification-defined-in-reasons-init: `Justification` is declared at `reasons/__init__.py:7`.
+  justification-constructor-body-not-observed: The gathered observations do not include the implementation of `Justification.__
+  network-premise-membership-check-exists: `Network` appends a node ID to `premises` only if it is not already present at `
+  no-visible-self-reference-validator: None of the observed snippets show an explicit check that an antecedent ID equal
+  network-convert-to-premise-does-not-imply-self-reference-check: `Network.convert_to_premise` at `reasons/network.py:660` is premise conversion l
+Entry: summaries/2026/12/12/topic-case-insensitive-repo-search.md
+Queued 1 new topic(s) (1401 pending)
+Surfaced 5 belief(s):
+  pending-is-a-proposal-status: `'pending'` is the default and an allowed value for `proposals.status`, enforced
+  search-tool-missed-known-string: The case-insensitive search for the literal `pending` in `reasons/storage.py` re
+  truth-cache-not-confirmed: No definition or match for `truth_cache` exists in the reported symbol index or 
+  reasons-storage-lacks-status-constants: `IN_PROGRESS`, `PENDING`, and `UNKNOWN` do not appear literally in the returned 
+  proposals-schema-is-in-storage-dot-py: The proposals table schema (including the `'pending'` status) is defined as a mo
+Entry: summaries/2026/12/12/topic-truth-cache-definition.md
+Queued 1 new topic(s) (1402 pending)
+Surfaced 5 belief(s):
+  truth-cache-is-in-reasons-pg: The `truth_cache` search returned 16 matches, all in `reasons/pg.py`.
+  truth-cache-has-five-rebinding-assignments: `truth_cache` is rebound at `reasons/pg.py` lines 3071, 3148, 3501, 3508, and 35
+  truth-cache-mutates-by-key: `truth_cache` receives key writes at `reasons/pg.py` lines 3079, 3113, and 3156.
+  truth-cache-reads-default-to-out: All observed `truth_cache.get(...)` reads use `"OUT"` as the missing-key default
+  network-cache-is-keyed-by-db-path: `_network_cache` is read with `db_path` in `reasons/api.py:130`, and `tests/test
+Entry: summaries/2026/12/12/topic-unknown-value-producers.md
+Queued 2 new topic(s) (1404 pending)
+Surfaced 5 belief(s):
+  truth-value-is-untyped-string: `reasons/__init__.py:35` declares `truth_value: str = "IN"`, and observations fi
+  truth-value-defaults-to-in: The observed default assignment is `"IN"` in `reasons/__init__.py:35`; observed 
+  import-agent-reads-raw-truth-value: `reasons/import_agent.py:135` filters with `v.get("truth_value") == "IN"` and `:
+  derive-condition-true-for-non-out: The condition at `reasons/derive.py:613` is `node.get("truth_value") != "OUT"`, 
+  api-db-read-filters-in-only: The observed SQL truth-value read in `reasons/api.py:915` selects only rows with
+Entry: summaries/2026/12/12/topic-installed-langfuse-callbackhandler-source.md
+Queued 2 new topic(s) (1406 pending)
+Surfaced 6 belief(s):
+  langfuse-callbackhandler-is-external: The `CallbackHandler` used here is imported from the external `langfuse` PyPI pa
+  langfuse-import-path-implies-v3: The import `from langfuse.langchain import CallbackHandler` (reasons/llm.py:35) 
+  handler-instantiation-is-lazy-singleton: `reasons/llm.py:157-167` instantiates exactly one handler on the first `_get_lan
+  langfuse-dependency-pin-permits-v2-and-later: `pyproject.toml` declares `langfuse>=2.0` in both the `langfuse` and `llm` extra
+  no-vendored-callbackhandler: The repo root listing and `search_callbackhandler_class` both confirm no `langfu
+Entry: summaries/2026/12/12/topic-langfuse-client-flush-lifecycle.md
+Queued 2 new topic(s) (1408 pending)
+Surfaced 5 belief(s):
+  langfuse-handler-is-lazy-singleton: `_get_langfuse_handler()` caches the callback handler in `_langfuse_handler` aft
+  langfuse-tracing-requires-public-key: `_get_langfuse_handler()` returns `None` unless the `langfuse` import succeeded 
+  no-explicit-langfuse-flush: No Langfuse `flush()`, `atexit`, `shutdown`, `close`, `__del__`, or signal handl
+  langfuse-callback-handler-attached-to-api-invocations: API/Vertex invocations attach the Langfuse handler through `config["callbacks"]`
+  flush-behavior-is-not-owned-by-repo: The observed repository delegates any buffered Langfuse event flushing to the ex
+Entry: summaries/2026/12/12/topic-langfuse-sdk-lifecycle.md
+Queued 1 new topic(s) (1409 pending)
+Surfaced 5 belief(s):
+  langfuse-dependency-is-unpinned: `pyproject.toml` declares `langfuse>=2.0` without a lockfile, so the exact insta
+  python-code-has-no-flush-calls: The Python code contains zero calls matching `flush(`, so the application never 
+  python-code-has-no-langfuse-atexit-handler: The only `shutdown`/`atexit` matches are in `reasons/mcp_client.py`, not in the 
+  langfuse-handler-is-cached-singleton: `_get_langfuse_handler()` stores the created `LangfuseCallbackHandler` in `_lang
+  langfuse-integration-uses-langchain-callback-import: The code imports `CallbackHandler` from `langfuse.langchain` at `reasons/llm.py:
+
+Explored 100 topic(s). 1409 remaining in queue.
+  Round 1: Explore (up to 100 topics) took 13m 26s
