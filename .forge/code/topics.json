@@ -20004,7 +20004,7 @@
     "kind": "general",
     "target": "find_lazy_initialization_terms-implementation",
     "source": "general:lazy-init-observation-gap",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20012,7 +20012,7 @@
     "kind": "general",
     "target": "search-scope-and-ignore-rules",
     "source": "general:lazy-init-observation-gap",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20020,7 +20020,7 @@
     "kind": "general",
     "target": "unlocked-init-location",
     "source": "general:lazy-init-observation-gap",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20028,7 +20028,7 @@
     "kind": "repo",
     "target": "repository-search-tooling",
     "source": "general:lazy-init-observation-gap",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20036,7 +20036,7 @@
     "kind": "general",
     "target": "double-checked-locking-in-python",
     "source": "general:double-checked-locking",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20044,7 +20044,7 @@
     "kind": "function",
     "target": "reasons/llm.py:invoke",
     "source": "general:lock-contention-audit",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20052,7 +20052,7 @@
     "kind": "general",
     "target": "cost-tracker-callers",
     "source": "general:lock-contention-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20060,7 +20060,7 @@
     "kind": "general",
     "target": "thread-pool-design",
     "source": "general:lock-contention-audit",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20068,7 +20068,7 @@
     "kind": "general",
     "target": "cost-read-audit",
     "source": "general:read-vs-write-locking",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20076,7 +20076,7 @@
     "kind": "general",
     "target": "asymmetric-locking-regression-test",
     "source": "general:read-vs-write-locking",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20084,7 +20084,7 @@
     "kind": "general",
     "target": "test-tree-optional-imports",
     "source": "general:optional-dependency-test-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20092,7 +20092,7 @@
     "kind": "general",
     "target": "missing-extra-test-strategy",
     "source": "general:optional-dependency-test-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20100,7 +20100,7 @@
     "kind": "general",
     "target": "search-scope-and-regex",
     "source": "general:cli-grep-verification",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20108,7 +20108,7 @@
     "kind": "general",
     "target": "tests-directory-search-scope",
     "source": "general:optional-dependency-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20116,7 +20116,7 @@
     "kind": "general",
     "target": "import-error-production-sites",
     "source": "general:optional-dependency-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20124,7 +20124,7 @@
     "kind": "general",
     "target": "pytest-raises-match-coverage",
     "source": "general:optional-dependency-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20132,7 +20132,7 @@
     "kind": "general",
     "target": "optional-dependency-error-contract",
     "source": "general:optional-dependency-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20140,7 +20140,7 @@
     "kind": "general",
     "target": "exception-message-regression-strategy",
     "source": "general:optional-dependency-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20148,7 +20148,7 @@
     "kind": "general",
     "target": "codebase-wide-ResourceRef-search",
     "source": "general:mcp-content-block-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20156,7 +20156,7 @@
     "kind": "general",
     "target": "content-parts-module-discovery",
     "source": "general:mcp-content-block-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20164,7 +20164,7 @@
     "kind": "general",
     "target": "normalizer-call-sites",
     "source": "general:mcp-content-block-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20172,7 +20172,7 @@
     "kind": "general",
     "target": "normalizer-tests",
     "source": "general:mcp-content-block-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20180,7 +20180,7 @@
     "kind": "function",
     "target": "reasons/ask.py:build_ask_prompt",
     "source": "general:tool-error-propagation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20188,7 +20188,7 @@
     "kind": "general",
     "target": "mcp-isError-semantics",
     "source": "general:tool-error-propagation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:11:24"
   },
   {
@@ -20196,7 +20196,7 @@
     "kind": "general",
     "target": "installed-mcp-client-session",
     "source": "general:mcp-sdk-client-session-concurrency",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20204,7 +20204,7 @@
     "kind": "function",
     "target": "mcp/client/session.py:ClientSession.call_tool",
     "source": "general:mcp-sdk-client-session-concurrency",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20212,7 +20212,7 @@
     "kind": "function",
     "target": "mcp/client/session.py:ClientSession.send_request",
     "source": "general:mcp-sdk-client-session-concurrency",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20220,7 +20220,7 @@
     "kind": "general",
     "target": "mcp-concurrency-tests",
     "source": "general:mcp-sdk-client-session-concurrency",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20228,7 +20228,7 @@
     "kind": "general",
     "target": "mcp-installed-version",
     "source": "general:mcp-sdk-errorcode-source",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20236,7 +20236,7 @@
     "kind": "general",
     "target": "mcp-error-code-enum",
     "source": "general:mcp-sdk-errorcode-source",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20244,7 +20244,7 @@
     "kind": "function",
     "target": "reasons/mcp_client.py:70",
     "source": "general:mcp-sdk-errorcode-source",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20252,7 +20252,7 @@
     "kind": "general",
     "target": "fastmcp-error-code-map",
     "source": "general:protocol-level-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20260,7 +20260,7 @@
     "kind": "general",
     "target": "mcp-sdk-version-pinning",
     "source": "general:protocol-level-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20268,7 +20268,7 @@
     "kind": "general",
     "target": "mcp-tool-error-contract",
     "source": "general:mcp-error-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20276,7 +20276,7 @@
     "kind": "general",
     "target": "thread-join-timeout-handling",
     "source": "general:asyncio-cross-thread-shutdown",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20284,7 +20284,7 @@
     "kind": "general",
     "target": "event-loop-close-safety",
     "source": "general:asyncio-cross-thread-shutdown",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20292,7 +20292,7 @@
     "kind": "file",
     "target": "mcp/client/stdio.py",
     "source": "general:mcp-stdio-session-lifecycle",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20300,7 +20300,7 @@
     "kind": "function",
     "target": "mcp/client/session.py:ClientSession.__aexit__",
     "source": "general:mcp-stdio-session-lifecycle",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20308,7 +20308,7 @@
     "kind": "general",
     "target": "close-before-shutdown-race",
     "source": "general:mcp-stdio-session-lifecycle",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:12:40"
   },
   {
@@ -20316,7 +20316,7 @@
     "kind": "general",
     "target": "FastMCP exception handling",
     "source": "function:reasons/mcp_server.py:show",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:08"
   },
   {
@@ -20324,7 +20324,7 @@
     "kind": "general",
     "target": "reasons-vs-reasons-lib-package-split",
     "source": "repo-overview",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20332,7 +20332,7 @@
     "kind": "general",
     "target": "sqlite-wal-and-busy-timeout",
     "source": "general:mcp-client-concurrency-tests",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20340,7 +20340,7 @@
     "kind": "general",
     "target": "mcp-sdk-schema-dialect-history",
     "source": "general:mcp-version-resolution",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20348,7 +20348,7 @@
     "kind": "file",
     "target": "mcp/server/fastmcp/tools/base.py",
     "source": "general:mcp-server-fastmcp-source",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20356,7 +20356,7 @@
     "kind": "file",
     "target": "mcp/server/fastmcp/utilities/func_metadata.py",
     "source": "general:mcp-server-fastmcp-source",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20364,7 +20364,7 @@
     "kind": "function",
     "target": "mcp/server/fastmcp/utilities/func_metadata.py:func_metadata",
     "source": "general:mcp-server-fastmcp-source",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20372,7 +20372,7 @@
     "kind": "general",
     "target": "mcp-sdk-version-pin",
     "source": "general:mcp-server-fastmcp-source",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20380,7 +20380,7 @@
     "kind": "general",
     "target": "mcp-tool-inputschema",
     "source": "function:reasons/mcp_client.py:82",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20388,7 +20388,7 @@
     "kind": "general",
     "target": "anthropic-tool-format",
     "source": "function:reasons/mcp_client.py:82",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20396,7 +20396,7 @@
     "kind": "function",
     "target": "reasons/mcp_server.py:list_beliefs",
     "source": "general:pydantic-v2-model_json_schema",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20404,7 +20404,7 @@
     "kind": "general",
     "target": "inputSchema-snapshot-testing",
     "source": "general:pydantic-v2-model_json_schema",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20412,7 +20412,7 @@
     "kind": "general",
     "target": "$defs-appearance-trigger",
     "source": "general:pydantic-v2-model_json_schema",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20420,7 +20420,7 @@
     "kind": "general",
     "target": "cycle-hash-canonicalization",
     "source": "general:cycle-handling-in-merkle-hash",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20428,7 +20428,7 @@
     "kind": "general",
     "target": "supporting-justification-selection",
     "source": "general:justification-validity-rules",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20436,7 +20436,7 @@
     "kind": "general",
     "target": "forward-vs-reverse-edge-semantics",
     "source": "general:missing-antecedent-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:14:09"
   },
   {
@@ -20444,7 +20444,7 @@
     "kind": "function",
     "target": "reasons/cli.py:cmd_check_integrity",
     "source": "function:reasons/cli.py:cmd_backfill_hashes",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20452,7 +20452,7 @@
     "kind": "general",
     "target": "merkle-hash-integrity-model",
     "source": "function:reasons/cli.py:cmd_backfill_hashes",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20460,7 +20460,7 @@
     "kind": "general",
     "target": "full-dynamic-pattern-grep",
     "source": "general:backfill-hashes-call-graph",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20468,7 +20468,7 @@
     "kind": "general",
     "target": "doyle-tms-fixpoints",
     "source": "general:tms-well-foundedness",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20476,7 +20476,7 @@
     "kind": "general",
     "target": "reasons-verify-verdict-semantics",
     "source": "function:reasons/cli.py:cmd_verify",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20484,7 +20484,7 @@
     "kind": "general",
     "target": "reasons-cli-error-handling-conventions",
     "source": "function:reasons/cli.py:cmd_verify",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20492,7 +20492,7 @@
     "kind": "general",
     "target": "exception-taxonomy",
     "source": "general:strict-mode-exception-contract",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20500,7 +20500,7 @@
     "kind": "general",
     "target": "setuptools editable_wheel",
     "source": "general:pep-660-editable-install",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20508,7 +20508,7 @@
     "kind": "general",
     "target": "PEP 660 build_editable",
     "source": "general:pep-660-editable-install",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20516,7 +20516,7 @@
     "kind": "general",
     "target": "dist-info-contents",
     "source": "general:pep-660-editable-install",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20524,7 +20524,7 @@
     "kind": "general",
     "target": "editable-vs-wheel-metadata",
     "source": "general:editable-install-behavior",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20532,7 +20532,7 @@
     "kind": "general",
     "target": "importlib-metadata-search-path",
     "source": "general:editable-install-behavior",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20540,7 +20540,7 @@
     "kind": "general",
     "target": "downstream-pyz-build",
     "source": "general:zipapp-packaging-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20548,7 +20548,7 @@
     "kind": "general",
     "target": "pyz-archive-inspection",
     "source": "general:zipapp-packaging-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20556,7 +20556,7 @@
     "kind": "general",
     "target": "distribution-version-0-58-0",
     "source": "general:zipapp-packaging-strategy",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-03T16:15:38"
   },
   {
@@ -20564,7 +20564,7 @@
     "kind": "general",
     "target": "justification-types",
     "source": "scan:repo",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:00:42"
   },
   {
@@ -20572,7 +20572,7 @@
     "kind": "general",
     "target": "packaging-version-drift",
     "source": "general:version-alignment-test",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20580,7 +20580,7 @@
     "kind": "general",
     "target": "editable-vs-wheel-install",
     "source": "general:installed-environment-probe",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20588,7 +20588,7 @@
     "kind": "general",
     "target": "pep-660-editable-installs",
     "source": "general:importlib-metadata-editable-installs",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20596,7 +20596,7 @@
     "kind": "general",
     "target": "importlib-metadata-resolution",
     "source": "general:importlib-metadata-editable-installs",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20604,7 +20604,7 @@
     "kind": "general",
     "target": "transaction-boundaries",
     "source": "function:reasons/pg.py:hash_sources",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20612,7 +20612,7 @@
     "kind": "general",
     "target": "repo-registration-lifecycle",
     "source": "function:reasons/pg.py:_load_repos",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20620,7 +20620,7 @@
     "kind": "general",
     "target": "file-vs-db-staleness-parity",
     "source": "general:non-pg-check-stale-comparison",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20628,7 +20628,7 @@
     "kind": "general",
     "target": "grep-tooling-sanity-check",
     "source": "general:postgresql-domain-isolation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20636,7 +20636,7 @@
     "kind": "general",
     "target": "output-path-leakage-rule",
     "source": "general:output-path-contract",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:02:05"
   },
   {
@@ -20644,7 +20644,7 @@
     "kind": "general",
     "target": "gitignore-anchoring-semantics",
     "source": "general:gitignore-anchoring",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20652,7 +20652,7 @@
     "kind": "general",
     "target": "search-tool-scope",
     "source": "general:test-search-scope",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20660,7 +20660,7 @@
     "kind": "general",
     "target": "database-url-ci-secret-policy",
     "source": "general:database-url-secret-handling",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20668,7 +20668,7 @@
     "kind": "general",
     "target": "entrenchment-scoring-implementation",
     "source": "general:Doyle 1979 vs de Kleer 1986 vs AGM",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20676,7 +20676,7 @@
     "kind": "general",
     "target": "support-graph-explanations",
     "source": "general:truth-maintenance-explanation",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20684,7 +20684,7 @@
     "kind": "function",
     "target": "reasons/network.py:check_justification",
     "source": "general:sl-vs-cp-semantics",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20692,7 +20692,7 @@
     "kind": "general",
     "target": "nogood-enforcement-semantics",
     "source": "general:nogood-test-coverage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20700,7 +20700,7 @@
     "kind": "general",
     "target": "Doyle TMS justification taxonomy",
     "source": "general:Doyle-1979-SL-justifications",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:03:22"
   },
   {
@@ -20708,7 +20708,7 @@
     "kind": "general",
     "target": "transaction-boundary-policy",
     "source": "function:reasons/pg.py:explain_node",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20716,7 +20716,7 @@
     "kind": "general",
     "target": "explanation-tree-pruning",
     "source": "general:access-tag-inheritance",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20724,7 +20724,7 @@
     "kind": "general",
     "target": "CP-consistency-tests",
     "source": "general:cp-consistency-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20732,7 +20732,7 @@
     "kind": "function",
     "target": "reasons/pg.py:justify",
     "source": "general:jsonb-containment-semantics",
-    "status": "pending",
+    "status": "failed",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20740,7 +20740,7 @@
     "kind": "general",
     "target": "jsonb-check-constraints",
     "source": "general:jsonb-containment-semantics",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20748,7 +20748,7 @@
     "kind": "function",
     "target": "reasons/pg.py:init_db",
     "source": "general:gin-index-usage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20756,7 +20756,7 @@
     "kind": "general",
     "target": "jsonb-gin-opclass",
     "source": "general:gin-index-usage",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20764,7 +20764,7 @@
     "kind": "function",
     "target": "reasons/pg.py:_parse_justifications",
     "source": "general:node-id-json-encoding",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20772,7 +20772,7 @@
     "kind": "general",
     "target": "jsonb-containment-type-safety",
     "source": "general:node-id-json-encoding",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20780,7 +20780,7 @@
     "kind": "general",
     "target": "gin-bitmapor-plan-shape",
     "source": "general:EXPLAIN-ANALYZE-benchmark",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20788,7 +20788,7 @@
     "kind": "general",
     "target": "jsonb-gin-statistics",
     "source": "general:EXPLAIN-ANALYZE-benchmark",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -20796,7 +20796,7 @@
     "kind": "general",
     "target": "pg-stat-user-indexes-vs-explain-analyze",
     "source": "general:index-usage-counters",
-    "status": "pending",
+    "status": "done",
     "added": "2026-12-04T16:04:59"
   },
   {
@@ -31270,5 +31270,1117 @@
     "source": "general:langfuse-sdk-lifecycle",
     "status": "pending",
     "added": "2026-12-12T16:14:08"
+  },
+  {
+    "title": "How SL, CP, and outlist justifications are represented and evaluated, and how non-monotonicity interacts with the cascade.",
+    "kind": "general",
+    "target": "justification-semantics",
+    "source": "scan:repo",
+    "status": "pending",
+    "added": "2026-12-13T16:00:43"
+  },
+  {
+    "title": "The end-to-end path from a CLI/API mutation through storage, propagation, log append, and durable state.",
+    "kind": "general",
+    "target": "propagation-lifecycle",
+    "source": "scan:repo",
+    "status": "pending",
+    "added": "2026-12-13T16:00:43"
+  },
+  {
+    "title": "`reasons.mcp_server:main` is the entry point, but its tool definitions were not in the observations.",
+    "kind": "general",
+    "target": "mcp-server-tool-registration",
+    "source": "general:find_lazy_initialization_terms-implementation",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "Verify how `porter unicode61` and default FTS5 tokenization affect case folding and stemming across both `nodes_fts` and `chunks_fts`.",
+    "kind": "general",
+    "target": "sqlite-fts-tokenizer-config",
+    "source": "general:search-scope-and-ignore-rules",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "Determine what `initialize()` actually does and whether it is guarded by lock, auth, or state checks.",
+    "kind": "function",
+    "target": "reasons/mcp_client.py:session.initialize",
+    "source": "general:unlocked-init-location",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "Clarify whether \u201cunlocked initialization\u201d is a literal string, a conceptual security state, or an internal naming convention.",
+    "kind": "general",
+    "target": "unlocked-initialization-definition",
+    "source": "general:unlocked-init-location",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "The heart of the TMS engine: retraction cascade and restoration logic; its handling of SL/CP/outlist validity determines most of the correctness guarantees.",
+    "kind": "function",
+    "target": "reasons/derive.py:recompute",
+    "source": "repo-overview",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "Compare `lru_cache`/`cache` duplicate-computation behavior with explicit single-flight locking patterns.",
+    "kind": "general",
+    "target": "functools-cache-thread-safety",
+    "source": "general:double-checked-locking-in-python",
+    "status": "pending",
+    "added": "2026-12-13T16:02:42"
+  },
+  {
+    "title": "Map which `model` prefixes route to `.invoke()` vs. subprocess vs. OpenAI SDK, since this bounds contention.",
+    "kind": "general",
+    "target": "api-vs-cli-routing",
+    "source": "general:cost-tracker-callers",
+    "status": "pending",
+    "added": "2026-12-13T16:02:43"
+  },
+  {
+    "title": "Determine what `parallel` resolves to by default; `max_workers=1` would collapse the contention argument entirely",
+    "kind": "general",
+    "target": "parallel-default-config",
+    "source": "general:thread-pool-design",
+    "status": "pending",
+    "added": "2026-12-13T16:02:43"
+  },
+  {
+    "title": "Map the set of functions invoked inside pool workers against the set of functions that acquire `_cost_lock`",
+    "kind": "general",
+    "target": "lock-scope-vs-pool-scope",
+    "source": "general:thread-pool-design",
+    "status": "pending",
+    "added": "2026-12-13T16:02:43"
+  },
+  {
+    "title": "Patterns for deterministic thread tests (Barrier vs Event vs concurrent.futures) so the assertion can't pass by race luck",
+    "kind": "general",
+    "target": "pytest-threaded-race-tests",
+    "source": "general:asymmetric-locking-regression-test",
+    "status": "pending",
+    "added": "2026-12-13T16:02:43"
+  },
+  {
+    "title": "Explore whether environment variables or cluster dependency flags are set before pytest imports test modules.",
+    "kind": "general",
+    "target": "skipif-import-order",
+    "source": "general:test-tree-optional-imports",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Re-run the path-printing grep under `tests/` with a narrower pattern to see whether any test emits paths or mutates filesystem state.",
+    "kind": "general",
+    "target": "test-scoped-path-printing-search",
+    "source": "general:test-tree-optional-imports",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Search source for lazy imports, dynamic imports, CLI error paths, and optional feature modules to identify what behavior should be asserted.",
+    "kind": "general",
+    "target": "missing-extra-import-sites",
+    "source": "general:missing-extra-test-strategy",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Design a small helper that runs `sys.executable -c` or CLI commands with controlled environment variables and asserts exit codes/stderr.",
+    "kind": "general",
+    "target": "subprocess-test-harness",
+    "source": "general:missing-extra-test-strategy",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Locate configuration or CLI parsing that defines check globs, ignore rules, cached indexes, and maximum source file length.",
+    "kind": "general",
+    "target": "check-targeting-config",
+    "source": "general:search-scope-and-regex",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "A full recursive search for `test_*.py` and `*_test.py` is needed to conclusively find test files outside `tests/`.",
+    "kind": "general",
+    "target": "repo-wide-test-file-search",
+    "source": "general:tests-directory-search-scope",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Understand how `testpaths` affects collection and when CLI arguments can override it.",
+    "kind": "general",
+    "target": "pytest-collection-behavior",
+    "source": "general:tests-directory-search-scope",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Investigate why a repo-wide search for `def test_` returned zero matches despite visible test files.",
+    "kind": "general",
+    "target": "test-function-search-discrepancy",
+    "source": "general:tests-directory-search-scope",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Trace `reasons/cli.py:1891` to see whether it prints install guidance, degrades gracefully, or re-raises.",
+    "kind": "general",
+    "target": "cli-import-error-fallback",
+    "source": "general:import-error-production-sites",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Confirm which directories/files were searched, since zero matches may mean no tests exist in scope, tests are excluded, or the repository uses a different test layout.",
+    "kind": "general",
+    "target": "pytest-raises-search-scope",
+    "source": "general:pytest-raises-match-coverage",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Check for `unittest.TestCase.assertRaises`, `assertRaisesRegex`, or similar exception-assertion APIs not covered by the `pytest.raises` search.",
+    "kind": "general",
+    "target": "unittest-assertraises-patterns",
+    "source": "general:pytest-raises-match-coverage",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Search for multiline `pytest.raises` calls and aliased imports such as `from pytest import raises` that may not match the single-line regex.",
+    "kind": "general",
+    "target": "multiline-and-aliased-pytest-calls",
+    "source": "general:pytest-raises-match-coverage",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Look for contributor docs, lint rules, or test conventions that prescribe whether exception messages should be asserted via `match=`, `str(exc.value)`, or not at all.",
+    "kind": "general",
+    "target": "test-style-guidelines",
+    "source": "general:pytest-raises-match-coverage",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Inspect existing tests around error paths to see whether messages are intentionally left unasserted or whether coverage is missing.",
+    "kind": "general",
+    "target": "exception-assertion-coverage",
+    "source": "general:pytest-raises-match-coverage",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Decide whether a custom `OptionalDependencyError` would improve clarity or whether `ImportError` is the stable API.",
+    "kind": "general",
+    "target": "optional-dependency-exception-contract",
+    "source": "general:optional-dependency-error-contract",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Verify which directories, file extensions, and files the regex scans covered; zero matches may reflect scan scope rather than absent coverage.",
+    "kind": "general",
+    "target": "message-assertion-search-scope",
+    "source": "general:exception-message-regression-strategy",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Determine whether this project typically asserts exception text, only exception types, or relies on logs/return values.",
+    "kind": "general",
+    "target": "error-message-testing-conventions",
+    "source": "general:exception-message-regression-strategy",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Obtain a full `rg --files` or `git ls-files` inventory to see whether any package containing `ResourceRef` exists outside the observed search scope.",
+    "kind": "general",
+    "target": "repo-file-tree",
+    "source": "general:codebase-wide-ResourceRef-search",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Identify whether `ResourceRef` is expected from this repo, a dependency, a submodule, generated code, or an older/newer package version.",
+    "kind": "general",
+    "target": "resource-ref-origin",
+    "source": "general:codebase-wide-ResourceRef-search",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Re-run the symbol search with `NamedTuple`, `@dataclass`, `TypedDict`, `TypeAlias`, and bare `Text(`/`Image(`/`ResourceRef(` patterns to catch non-`class` definitions",
+    "kind": "general",
+    "target": "content-type-definition-location",
+    "source": "general:content-parts-module-discovery",
+    "status": "pending",
+    "added": "2026-12-13T16:04:14"
+  },
+  {
+    "title": "Why this one returns a bare list while `get_status` returns a dict; confirm it's intentional.",
+    "kind": "function",
+    "target": "reasons/api.py:get_belief_set",
+    "source": "general:normalizer-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Whether \"mutation ops return `{changed: [...]}`\" is a documented rule or an emergent coincidence across `retract`, `assert`, and `propagate`.",
+    "kind": "general",
+    "target": "api-return-shape-convention",
+    "source": "general:normalizer-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "The one place where adding a placeholder to `ASK_PROMPT` will silently `KeyError` the whole `ask()` loop; a useful spot to consider a template schema check.",
+    "kind": "general",
+    "target": "prompt-template-coupling",
+    "source": "function:reasons/ask.py:build_ask_prompt",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Fetch the exact `CallToolResult` definition and its `isError` prose from the pinned `mcp>=1.0` version; the repo snapshot has zero mentions of it, so the contract must be re-sourced externally.",
+    "kind": "general",
+    "target": "mcp-spec-calltoolresult-schema",
+    "source": "general:mcp-isError-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Once you have the installed package path, diff `initialize`, `list_tools`, and `call_tool` signatures against `mcp_client.py`'s usage to detect API drift",
+    "kind": "general",
+    "target": "mcp-client-session-signatures",
+    "source": "general:installed-mcp-client-session",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "The only observed `call_tool` dispatch path; inspect whether the bridge is intentionally serialized.",
+    "kind": "function",
+    "target": "tests/test_ask_mcp.py:TestAskWithMcpDispatch.test_mcp_tool_dispatched",
+    "source": "general:mcp-concurrency-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Need the actual `reasons` import path/site-packages location to search the installed distribution rather than just the checkout.",
+    "kind": "general",
+    "target": "installed-package-location",
+    "source": "general:mcp-concurrency-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Need the git remote URL and branch to search upstream tests for `send_request` or concurrent MCP client usage.",
+    "kind": "repo",
+    "target": "upstream-repository",
+    "source": "general:mcp-concurrency-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Broaden the search beyond the current regex to include `TaskGroup`, `anyio`, `threading`, `ThreadPoolExecutor`, `run_in_executor`, and `multiprocessing`.",
+    "kind": "general",
+    "target": "broader-concurrency-patterns",
+    "source": "general:mcp-concurrency-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "How `mcp.types` has evolved across the 1.x line and why a lower-bound-only spec can silently break content parsing.",
+    "kind": "general",
+    "target": "mcp-sdk-types-versioning",
+    "source": "general:mcp-installed-version",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "The general pattern of using `importlib.metadata.version(...)` to lock a transitive dependency before reading its source.",
+    "kind": "general",
+    "target": "importlib-metadata-pinning",
+    "source": "general:mcp-installed-version",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Inspect the actual runtime `mcp.types.ErrorCode` members and integer values in the active environment.",
+    "kind": "general",
+    "target": "installed-mcp-errorcode",
+    "source": "general:mcp-error-code-enum",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "`pyproject.toml` uses `mcp>=1.0`, so different environments may install different SDK versions with different error-code behavior.",
+    "kind": "general",
+    "target": "mcp-version-pinning",
+    "source": "general:mcp-error-code-enum",
+    "status": "pending",
+    "added": "2026-12-13T16:05:15"
+  },
+  {
+    "title": "Understand what MCP `ClientSession.__aenter__`/`__aexit__` actually start, stop, and cancel.",
+    "kind": "general",
+    "target": "mcp-python-sdk-session-lifecycle",
+    "source": "function:reasons/mcp_client.py:70",
+    "status": "pending",
+    "added": "2026-12-13T16:06:23"
+  },
+  {
+    "title": "Explains how tool calls are safely scheduled onto the background event loop.",
+    "kind": "general",
+    "target": "asyncio-run_coroutine_threadsafe",
+    "source": "function:reasons/mcp_client.py:70",
+    "status": "pending",
+    "added": "2026-12-13T16:06:23"
+  },
+  {
+    "title": "The `call_tool` path where Pydantic `ValidationError` becomes `McpError(code=-32602)` and unknown tool names become `-32601`; verify against your installed version.",
+    "kind": "file",
+    "target": "mcp.server.fastmcp.server",
+    "source": "general:fastmcp-error-code-map",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Add a small integration test that spawns the server over stdio and asserts `-32601` (unknown tool) and `-32602` (bad arg) so the pin is genuinely enforced rather than aspirational.",
+    "kind": "general",
+    "target": "fastmcp-error-code-contract",
+    "source": "general:fastmcp-error-code-map",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "`ask.py` is only visible via tests; tracing how `bridge.call_tool` exceptions are stored in tool history would clarify the actual policy",
+    "kind": "general",
+    "target": "ask-tool-error-propagation",
+    "source": "general:mcp-tool-error-contract",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "The thread target passed at line 51; inspect its exit conditions to reason about the 5-second join timeout.",
+    "kind": "function",
+    "target": "reasons/mcp_client.py:_run_loop",
+    "source": "general:thread-join-timeout-handling",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Check whether 5 seconds is intentional and how callers handle a worker that remains alive after the join timeout.",
+    "kind": "general",
+    "target": "join-timeout-behavior",
+    "source": "general:thread-join-timeout-handling",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Explore the required ordering and safety checks for `call_soon_threadsafe`, `thread.join`, `loop.is_running()`, and `loop.close()`.",
+    "kind": "general",
+    "target": "event-loop-shutdown-ordering",
+    "source": "general:event-loop-close-safety",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Review how `Thread.join(timeout=...)` behaves when the timeout expires and why `is_alive()` matters.",
+    "kind": "general",
+    "target": "thread-join-timeout-semantics",
+    "source": "general:event-loop-close-safety",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Compare a persistent close-request flag versus a second event for recording shutdown before `_shutdown` exists.",
+    "kind": "general",
+    "target": "lost-wakeup-race-fix",
+    "source": "general:close-before-shutdown-race",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Add a deterministic test where `close()` is invoked before the run path reaches line 87.",
+    "kind": "general",
+    "target": "shutdown-test-coverage",
+    "source": "general:close-before-shutdown-race",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "FastMCP's `Tool.run`/`call_tool` docs/source determine the actual wire representation of uncaught exceptions",
+    "kind": "general",
+    "target": "fastmcp-exception-handling",
+    "source": "general:FastMCP exception handling",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "MCP spec vs. FastMCP JS/Python SDK behavior for error responses distinguishes protocol errors from in-band JSON errors",
+    "kind": "general",
+    "target": "mcp-protocol-error-format",
+    "source": "general:FastMCP exception handling",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "A missing test that raises `RuntimeError` from `api.show_node` would pin the surfacing contract",
+    "kind": "general",
+    "target": "test-show-non-keyerror",
+    "source": "general:FastMCP exception handling",
+    "status": "pending",
+    "added": "2026-12-13T16:06:24"
+  },
+  {
+    "title": "Compare the packages to ensure the shim has not drifted into containing duplicate implementation code.",
+    "kind": "diff",
+    "target": "reasons_lib vs reasons",
+    "source": "general:reasons-vs-reasons-lib-package-split",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "CPython's `sqlite3.connect(timeout=5.0)` \u2192 `sqlite3_busy_timeout(5000)`; the semantics of what happens when the handler expires.",
+    "kind": "general",
+    "target": "sqlite-busy-handler-defaults",
+    "source": "general:sqlite-wal-and-busy-timeout",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "The exact boundary where `t.inputSchema` is preserved verbatim (line 82) and everything else is discarded; any schema drift is observable only here.",
+    "kind": "function",
+    "target": "reasons/mcp_client.py:list_tools",
+    "source": "general:mcp-sdk-schema-dialect-history",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "Diff the emitted `inputSchema` for the same tool signatures (e.g. `search`, `nogood`, `propose_retract`) across `mcp` 1.x minors to isolate title-stripping, `additionalProperties`, and optional-list-union behavior.",
+    "kind": "diff",
+    "target": "fastmcp-inputschema-across-1x",
+    "source": "general:mcp-sdk-schema-dialect-history",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "Checklist of dump signals (root `title`, `additionalProperties`, `anyOf` vs `type:[...,\"null\"]`, presence of `default`) to map a captured schema to an `mcp` release.",
+    "kind": "general",
+    "target": "inputSchema-version-fingerprinting",
+    "source": "general:mcp-sdk-schema-dialect-history",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "Inspect the installed `mcp.server.fastmcp` implementation for `Tool` fields and `Args:` docstring parsing behavior.",
+    "kind": "general",
+    "target": "mcp-fastmcp-source",
+    "source": "general:mcp-sdk-version-pin",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "The authoritative MCP spec section defining `Tool`, `inputSchema`, and the `tools/list` response.",
+    "kind": "general",
+    "target": "mcp-tools-list-spec",
+    "source": "general:mcp-tool-inputschema",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "The rename boundary at `mcp_client.py:82`; worth deciding whether it should live in a single helper if more MCP fields are ever forwarded.",
+    "kind": "general",
+    "target": "mcp-to-anthropic-schema-normalization",
+    "source": "general:anthropic-tool-format",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "How FastMCP turns a Python signature into an MCP tool schema, including how defaults surface to clients, which affects what an LLM caller sees for `list_beliefs`.",
+    "kind": "general",
+    "target": "fastmcp-tool-schema",
+    "source": "function:reasons/mcp_server.py:list_beliefs",
+    "status": "pending",
+    "added": "2026-12-13T16:07:18"
+  },
+  {
+    "title": "Understand how FastMCP converts type hints like `list[str] | None` into JSON Schema (`anyOf`, `$defs`, defaults) \u2014 this is exactly the contract a golden test would freeze.",
+    "kind": "general",
+    "target": "mcp-pydantic-schema-generation",
+    "source": "general:inputSchema-snapshot-testing",
+    "status": "pending",
+    "added": "2026-12-13T16:08:43"
+  },
+  {
+    "title": "Smallest enum pilot (`action: str` at line 176, branches at 189\u2013196); validates `$defs` end-to-end at low cost",
+    "kind": "function",
+    "target": "reasons/mcp_server.py:what_if",
+    "source": "general:$defs-appearance-trigger",
+    "status": "pending",
+    "added": "2026-12-13T16:08:43"
+  },
+  {
+    "title": "Find the add-justification path where cycle rejection should be enforced",
+    "kind": "general",
+    "target": "justification-write-validation",
+    "source": "general:cycle-hash-canonicalization",
+    "status": "pending",
+    "added": "2026-12-13T16:08:43"
+  },
+  {
+    "title": "Find where propagation/validation writes `supporting_justification`; this determines whether multiple valid justifications are resolved deterministically.",
+    "kind": "general",
+    "target": "supporting-justification-assignment",
+    "source": "general:supporting-justification-selection",
+    "status": "pending",
+    "added": "2026-12-13T16:08:44"
+  },
+  {
+    "title": "Confirm whether the dependents reverse index is intentionally non-persisted and rebuilt in memory, which would explain why dangling dependents are tolerated differently from missing antecedents.",
+    "kind": "general",
+    "target": "dependents-index-persistence",
+    "source": "general:forward-vs-reverse-edge-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:08:44"
+  },
+  {
+    "title": "Determine whether the 30-item cap in the observation JSON comes from the `reasons` code or the result-display tool, since both are consistent with the counts here.",
+    "kind": "general",
+    "target": "observation-tooling-truncation",
+    "source": "general:full-dynamic-pattern-grep",
+    "status": "pending",
+    "added": "2026-12-13T16:08:44"
+  },
+  {
+    "title": "Compare Doyle\u2019s well-founded support notion with this codebase\u2019s apparent lack of an explicitly named guard.",
+    "kind": "general",
+    "target": "well-foundedness-guard",
+    "source": "general:doyle-tms-fixpoints",
+    "status": "pending",
+    "added": "2026-12-13T16:08:44"
+  },
+  {
+    "title": "Trace every path that converts `STALE` or `OUT` into `network.retract(...)` across verify, import, and markdown export.",
+    "kind": "general",
+    "target": "status-to-retraction-mapping",
+    "source": "general:reasons-verify-verdict-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:08:44"
+  },
+  {
+    "title": "Search all command handlers to separate \u201ccatch expected API exceptions\u201d commands from \u201creturn status and exit nonzero\u201d commands.",
+    "kind": "general",
+    "target": "cli-error-handling-convention",
+    "source": "general:reasons-cli-error-handling-conventions",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Enumerate all files/subpackages under `reasons/` to confirm the pattern search covered the full package (not just `__init__.py`).",
+    "kind": "general",
+    "target": "reasons-package-structure",
+    "source": "general:exception-taxonomy",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Explore whether `Nogood` is intended to *replace* exceptions as the domain's contradiction-handling mechanism.",
+    "kind": "general",
+    "target": "nogood-as-error-model",
+    "source": "general:exception-taxonomy",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Search outside `reasons/` for existing `*Error` / `*Exception` classes that consumers of these dataclasses already raise.",
+    "kind": "general",
+    "target": "external-exception-hierarchy",
+    "source": "general:exception-taxonomy",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Investigate where `\"IN\"` / `\"OUT\"` transitions on `Node.truth_value` are enforced and what happens on invalid input.",
+    "kind": "general",
+    "target": "truth-value-transition-policy",
+    "source": "general:exception-taxonomy",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "The command itself; start at `_run` and `_create_wheel_file` to see where `_EditableMode` is resolved and which `_Finder` subclass is instantiated.",
+    "kind": "file",
+    "target": "setuptools/command/editable_wheel.py",
+    "source": "general:setuptools editable_wheel",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "The class that writes `__editable__*.pth` and `__editable__*_finder.py`; its `__call__` and the `MAPPING`/`install()` template explain the generated artifacts.",
+    "kind": "function",
+    "target": "setuptools/command/editable_wheel.py:_TopLevelFinder",
+    "source": "general:setuptools editable_wheel",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "The enum of `STRICT`/`LENIENT`/`COMPAT`; the value tells you which strategy branch fires.",
+    "kind": "function",
+    "target": "setuptools/command/editable_wheel.py:_EditableMode",
+    "source": "general:setuptools editable_wheel",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "The editable-install spec that defines the wheel contract this command must satisfy.",
+    "kind": "general",
+    "target": "pep-660",
+    "source": "general:setuptools editable_wheel",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Supplies package/file discovery used to build the finder `MAPPING`; comparing strict vs. lenient here clarifies why strict exposes fewer files.",
+    "kind": "file",
+    "target": "setuptools/command/build_py.py",
+    "source": "general:setuptools editable_wheel",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Compare setuptools' two strategies: a plain `.pth` with a path vs. `__editable___<pkg>_finder.py` with a `MAPPING` dict used when packages must be remapped.",
+    "kind": "general",
+    "target": "pep-660-editable-wheel-internals",
+    "source": "general:PEP 660 build_editable",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Enumerate `METADATA`, `WHEEL`, `RECORD`, `entry_points.txt`, `top_level.txt` and map each back to the exact `pyproject.toml` lines that produce it.",
+    "kind": "general",
+    "target": "wheel-dist-info-layout",
+    "source": "general:PEP 660 build_editable",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Explains how modern pip installs editable wheels, `.pth`/finder hooks, and `.dist-info` metadata.",
+    "kind": "general",
+    "target": "PEP 660 editable installs",
+    "source": "general:editable-vs-wheel-metadata",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Verifies the generator string format but only requires a non-empty version, so it tolerates the `\"unknown\"` fallback.",
+    "kind": "function",
+    "target": "tests/test_metadata_extended.py:TestBuildMetaEdgeCases.test_generator_format",
+    "source": "general:editable-vs-wheel-metadata",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Understand how `importlib.metadata` walks `sys.path` and which directory names (`.dist-info` vs `.egg-info`) it accepts in your Python version",
+    "kind": "general",
+    "target": "importlib-metadata-lookup",
+    "source": "general:importlib-metadata-search-path",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Compare PEP 660 `.dist-info` editable installs with legacy `.egg-info` installs, since they place metadata differently on `sys.path`",
+    "kind": "general",
+    "target": "editable-install-modes",
+    "source": "general:importlib-metadata-search-path",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Missing list of downstream repositories or paths; needed to actually search outside the observed codebase.",
+    "kind": "general",
+    "target": "downstream-repository-inventory",
+    "source": "general:downstream-pyz-build",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Missing deployment/release script directories or commands; current observations show no matches, but cannot prove absence without search scope.",
+    "kind": "general",
+    "target": "deployment-script-locations",
+    "source": "general:downstream-pyz-build",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "How `shiv`/`pex` synthesize `*.dist-info/` versus `python -m zipapp`, which copies only `__main__.py` and package directories.",
+    "kind": "general",
+    "target": "pyz-metadata-bundling",
+    "source": "general:pyz-archive-inspection",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "The spec defining `.pyz` layout; explains why `__main__.py` must be at the zip root and why dist-info is optional.",
+    "kind": "general",
+    "target": "pep-441-zipapp",
+    "source": "general:pyz-archive-inspection",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "How `importlib.metadata` discovers distributions on `sys.path` when the path is a zip archive, and why a missing `*.dist-info/` causes `PackageNotFoundError`.",
+    "kind": "general",
+    "target": "importlib-metadata-in-zip",
+    "source": "general:pyz-archive-inspection",
+    "status": "pending",
+    "added": "2026-12-13T16:10:20"
+  },
+  {
+    "title": "Inspect Git tags and hosted release assets, since releases may not appear in checked-in files.",
+    "kind": "repo",
+    "target": "git-tags-and-releases",
+    "source": "general:distribution-version-0-58-0",
+    "status": "pending",
+    "added": "2026-12-13T16:10:21"
+  },
+  {
+    "title": "How CP justifications query `network.nogoods`; the code path that turns \"no nogood satisfied\" into warrant.",
+    "kind": "general",
+    "target": "cp-consistency-checking",
+    "source": "general:justification-types",
+    "status": "pending",
+    "added": "2026-12-13T16:11:45"
+  },
+  {
+    "title": "How editable wheels freeze `.dist-info/METADATA` at install time, and why `pyproject.toml` version bumps require a reinstall.",
+    "kind": "general",
+    "target": "pep-660-editable-metadata",
+    "source": "general:packaging-version-drift",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "How `setuptools.build_meta` (declared at `pyproject.toml` line 3) generates `METADATA` from `[project]` in `pyproject.toml`.",
+    "kind": "general",
+    "target": "setuptools-build-meta",
+    "source": "general:packaging-version-drift",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Compare `dist-info/METADATA` and `direct_url.json` for `pip install -e .` versus a PyPI wheel install.",
+    "kind": "general",
+    "target": "editable-vs-wheel-dist-info",
+    "source": "general:editable-vs-wheel-install",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Understand how wheel `METADATA` is frozen at build/publish time and not updated by local `pyproject.toml` edits.",
+    "kind": "general",
+    "target": "pypi-release-cache",
+    "source": "general:editable-vs-wheel-install",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "The `_StaticPth` / `_LinkTree` / `_TopLevelFinder` selection logic in setuptools' `editable_wheel.py`; this is what determines whether you get a one-line `.pth` or a `__editable__*_finder.py`.",
+    "kind": "general",
+    "target": "setuptools-editable-strategies",
+    "source": "general:pep-660-editable-installs",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "The backend hook contract (`build_editable`, `prepare_metadata_for_build_editable`) that pip and uv implement against, and why `editable_mode=compat` exists as an escape hatch.",
+    "kind": "general",
+    "target": "pep-660-build-editable",
+    "source": "general:pep-660-editable-installs",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Read CPython's `MetadataPathFinder`, `FastPath`, and `_normalized_name` to see `.dist-info` vs `.egg-info` scanning and PEP 503 canonicalization.",
+    "kind": "general",
+    "target": "importlib-metadata-internals",
+    "source": "general:importlib-metadata-resolution",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Confirm how psycopg behaves when a `SELECT` runs under `autocommit=False` and no commit/rollback follows.",
+    "kind": "general",
+    "target": "psycopg-transaction-lifecycle",
+    "source": "general:transaction-boundaries",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Locate the missing `_load_repos` implementation or its equivalent in another backend to explain its role.",
+    "kind": "general",
+    "target": "_load_repos-search",
+    "source": "general:repo-registration-lifecycle",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Search for any indirect PG backend tests that exercise stale checks through higher-level APIs.",
+    "kind": "general",
+    "target": "pg-check-stale-test-coverage",
+    "source": "general:file-vs-db-staleness-parity",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Produce a systematic diff of result keys, counters, and persistence side effects between the two implementations.",
+    "kind": "diff",
+    "target": "check-stale-core-vs-pg",
+    "source": "general:file-vs-db-staleness-parity",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Confirm cwd, root, ignore rules, hidden files, file filters, and case/regex mode before trusting any zero-result grep.",
+    "kind": "general",
+    "target": "grep-tool-scope-validation",
+    "source": "general:grep-tooling-sanity-check",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Identify the actual file or symbol location containing `read_pg_head`; this is absent from the observations.",
+    "kind": "general",
+    "target": "read-pg-head-artifact-location",
+    "source": "general:grep-tooling-sanity-check",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Understand why `locate_read_pg_head_symbol` can return no definitions while a textual grep might still find usages.",
+    "kind": "general",
+    "target": "locate-vs-text-search-semantics",
+    "source": "general:grep-tooling-sanity-check",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Run a known-present token through the same grep scope to validate that the tooling can produce non-zero matches.",
+    "kind": "general",
+    "target": "negative-search-positive-control",
+    "source": "general:grep-tooling-sanity-check",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "`derive.py:apply_proposals` and the `proposed-beliefs.md` / `proposed-dedup.md` targets listed in `.gitignore` are unaccounted for in the observed code",
+    "kind": "general",
+    "target": "proposal-workflow-write-paths",
+    "source": "general:output-path-leakage-rule",
+    "status": "pending",
+    "added": "2026-12-13T16:11:46"
+  },
+  {
+    "title": "Use `git check-ignore -v reviews/file` to see which ignore rule wins for a path.",
+    "kind": "general",
+    "target": "git-check-ignore",
+    "source": "general:gitignore-anchoring-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:13:25"
+  },
+  {
+    "title": "Check whether the app normalizes `\"reviews\"` vs `\"reviews/\"` with `pathlib.Path`, `os.path.join`, or similar before writing report files.",
+    "kind": "general",
+    "target": "report-directory-normalization",
+    "source": "general:gitignore-anchoring-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:13:25"
+  },
+  {
+    "title": "The missing piece: where the tool logs its `root`/`glob`/`ignore` arguments so a zero-result search can be diagnosed instead of guessed.",
+    "kind": "general",
+    "target": "search-invocation-logging",
+    "source": "general:search-tool-scope",
+    "status": "pending",
+    "added": "2026-12-13T16:13:25"
+  },
+  {
+    "title": "How to provision an ephemeral PostgreSQL service container for a dedicated CI job without using GitHub Secrets.",
+    "kind": "general",
+    "target": "github-actions-postgres-service",
+    "source": "general:database-url-ci-secret-policy",
+    "status": "pending",
+    "added": "2026-12-13T16:13:25"
+  },
+  {
+    "title": "Since `search_constraint_propagation_terms` returned 0 matches, hunt for alternates in `reasons/network.py`: `recompute`, `cascade`, `settle`, `update_truth_values`. This is the missing half of the semantics.",
+    "kind": "general",
+    "target": "network-recompute-loop",
+    "source": "general:nogood-enforcement-semantics",
+    "status": "pending",
+    "added": "2026-12-13T16:13:25"
+  },
+  {
+    "title": "The external paper (Doyle, *A Truth Maintenance System*) is the authoritative definition; compare its SUM/GF rules against `reasons/derive.py` ALL/ANY + outlist handling.",
+    "kind": "general",
+    "target": "doyle-sum-gf-rules",
+    "source": "general:Doyle TMS justification taxonomy",
+    "status": "pending",
+    "added": "2026-12-13T16:13:26"
+  },
+  {
+    "title": "Understand psycopg 3's `autocommit=False` autobegin semantics, which underlie the entire interaction.",
+    "kind": "general",
+    "target": "psycopg-autobegin",
+    "source": "general:transaction-boundary-policy",
+    "status": "pending",
+    "added": "2026-12-13T16:13:26"
+  },
+  {
+    "title": "How `access_tags`/`--visible-to` filtering interacts with truth-value filtering before output rendering.",
+    "kind": "general",
+    "target": "access-control-visibility-filter",
+    "source": "general:explanation-tree-pruning",
+    "status": "pending",
+    "added": "2026-12-13T16:13:26"
+  },
+  {
+    "title": "Search source for `environment`, `context`, `label_set`, `label-set`, `assumption-based`, and conditioned justification structures.",
+    "kind": "general",
+    "target": "ATMS-label-model",
+    "source": "general:CP-consistency-tests",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Explore `NOT VALID` and `VALIDATE CONSTRAINT` patterns for safely adding checks to existing tables.",
+    "kind": "general",
+    "target": "postgres-check-constraint-migration",
+    "source": "general:jsonb-check-constraints",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Compare `jsonpath` versus function-backed checks because PostgreSQL `CHECK` constraints cannot contain subqueries.",
+    "kind": "general",
+    "target": "jsonb-array-element-validation",
+    "source": "general:jsonb-check-constraints",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Evaluate whether switching `antecedents`/`outlist` to `jsonb_path_ops` would reduce index size given the code only uses `@>`.",
+    "kind": "general",
+    "target": "jsonb_path_ops-index-tradeoffs",
+    "source": "general:jsonb-gin-opclass",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Run `EXPLAIN ANALYZE` on the queries at `reasons/pg.py:1676` and `reasons/pg.py:3272` to verify GIN index usage.",
+    "kind": "general",
+    "target": "query-plan-for-jsonb-containment",
+    "source": "general:jsonb-gin-opclass",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "The observed search found no tests for `jsonb_ops`/`jsonb_path_ops`; add coverage or inspect missing test coverage for these index choices.",
+    "kind": "general",
+    "target": "jsonb-index-tests",
+    "source": "general:jsonb-gin-opclass",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "The PG semantics behind `@>` (container vs. element equality, scalar-on-right behavior, nested arrays) which are what the psql pattern is exercising.",
+    "kind": "general",
+    "target": "jsonb-containment-type-strictness",
+    "source": "general:jsonb-containment-type-safety",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Why the `idx_rms_justifications_antecedents` / `outlist` GIN indexes (defined in `INDEXES` in `reasons/pg.py`) do not warn about type-mismatched searches.",
+    "kind": "general",
+    "target": "gin-index-and-jsonb-ops",
+    "source": "general:jsonb-containment-type-safety",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Learn when PostgreSQL picks `BitmapOr` vs. `BitmapAnd` and why GIN multi-key scans are always bitmap scans rather than plain index scans.",
+    "kind": "general",
+    "target": "bitmap-or-vs-bitmap-and",
+    "source": "general:gin-bitmapor-plan-shape",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Understand what `shared hit` vs. `shared read` mean in `BUFFERS` and why `hit=0 read=0` on a child proves the index was not consulted.",
+    "kind": "general",
+    "target": "buffers-hit-vs-read",
+    "source": "general:gin-bitmapor-plan-shape",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "The two GIN opclasses for JSONB differ in operator coverage and index size; both currently default to `jsonb_ops`",
+    "kind": "general",
+    "target": "jsonb_path_ops-vs-jsonb_ops",
+    "source": "general:jsonb-gin-statistics",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "`fastupdate`/`gin_pending_list_limit` affect GIN maintenance and scan cost but not planner statistics",
+    "kind": "general",
+    "target": "gin-fastupdate-and-pending-list",
+    "source": "general:jsonb-gin-statistics",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Why a freshly-loaded `rms_justifications` may still have no stats even after `init_db` returns",
+    "kind": "general",
+    "target": "autovacuum-analyze-thresholds",
+    "source": "general:jsonb-gin-statistics",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Understand `gin_pending_list_limit`, when the pending list merges (checkpoint vs `gin_clean_pending_list`), and why `pg_stat_user_indexes.idx_scan` under-counts work.",
+    "kind": "general",
+    "target": "gin-pending-list-semantics",
+    "source": "general:pg-stat-user-indexes-vs-explain-analyze",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "Why `pg_stat_database` / `pg_stat_user_tables` lag by seconds to minutes and why `EXPLAIN (ANALYZE, BUFFERS)` is the synchronous fallback.",
+    "kind": "general",
+    "target": "pgstat-flush-interval",
+    "source": "general:pg-stat-user-indexes-vs-explain-analyze",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
+  },
+  {
+    "title": "How to read `Buffers: shared hit / read / dirtied` on a GIN `Bitmap Index Scan` node and distinguish pending-list work from main-index work.",
+    "kind": "general",
+    "target": "explain-analyze-buffers",
+    "source": "general:pg-stat-user-indexes-vs-explain-analyze",
+    "status": "pending",
+    "added": "2026-12-13T16:14:46"
   }
 ]

@@ -1,0 +1,967 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-13T16:00:47 ===
+
+=== Round 1: Explore (up to 100 topics) ===
+
+
+========================================
+[1-10/100] (1401 remaining in queue)
+========================================
+  [general] find_lazy_initialization_terms-implementation
+  [general] search-scope-and-ignore-rules
+  [general] unlocked-init-location
+  [repo] repository-search-tooling
+  [general] double-checked-locking-in-python
+  [function] reasons/llm.py:invoke
+  [general] cost-tracker-callers
+  [general] thread-pool-design
+  [general] cost-read-audit
+  [general] asymmetric-locking-regression-test
+Explaining [general] find_lazy_initialization_terms-implementation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-scope-and-ignore-rules with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] unlocked-init-location with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [repo] repository-search-tooling with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] double-checked-locking-in-python with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/llm.py:invoke with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'invoke' not found in reasons/llm.py (skipping)
+Explaining [general] cost-tracker-callers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] thread-pool-design with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cost-read-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] asymmetric-locking-regression-test with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-find_lazy_initialization_terms-implementation.md
+Queued 1 new topic(s) (1402 pending)
+Surfaced 5 belief(s):
+  tool-entrypoints-are-declared-in-pyproject: `pyproject.toml [project.scripts]` registers `reasons` and `reasons-mcp`; no `sc
+  llm-tool-protocol-is-prompt-based: `reasons/ask.py:extract_tool_call` parses a JSON `{"tool": ...}` object from mod
+  skill-allowed-tools-configures-external-invocation: `.claude/skills/reasons/SKILL.md:5` restricts the skill to Bash-wrapped `reasons
+  ci-workflow-does-not-define-a-scanner: The only workflow, `.github/workflows/tests.yml`, has zero matches for `scanner|
+  search-beliefs-is-the-only-default-llm-tool: `reasons/ask.py:53` and `:353` hard-code `search_beliefs` as the single default 
+Entry: summaries/2026/12/13/topic-search-scope-and-ignore-rules.md
+Queued 1 new topic(s) (1403 pending)
+Surfaced 5 belief(s):
+  mcp-db-discovery-requires-reasons-db-or-fallback: MCP `_find_db` resolves `REASONS_DB`, then walks parent directories for `reasons
+  mcp-search-has-no-path-filter-argument: MCP `search` exposes no include/exclude path parameters and delegates only query
+  storage-nodes-fts-indexes-only-id-and-text: `nodes_fts` is created with columns `id, text`, so source paths and URLs are not
+  storage-save-rebuilds-nodes-fts: `Storage.save` drops and recreates `nodes_fts` and inserts every node id/text, p
+  chunks-fts-freshness-is-not-observable: The observations show test-only manual inserts into `chunks` and `chunks_fts`; n
+Entry: summaries/2026/12/13/topic-unlocked-init-location.md
+Queued 2 new topic(s) (1405 pending)
+Surfaced 5 belief(s):
+  no-unlock-literal-in-observations: No occurrences of `unlock`, `Unlock`, `UNLOCK`, or `unlocked` were found in the 
+  initialization-match-is-session-initialize: The only executable initialization call observed is `session.initialize()` at `r
+  cli-reinitialize-is-message-only: `reasons/cli.py:31` contains `reinitialize` only inside a printed CLI message, n
+  unlocked-initialization-phrase-absent: The exact phrase `unlocked initialization` has zero matches in all searched file
+  unlock-init-cooccurrence-absent: No line matches the regex `unlock.*init|init.*unlock`.
+Entry: summaries/2026/12/13/repo-overview.md
+Queued 1 new topic(s) (1406 pending)
+Surfaced 6 belief(s):
+  core-has-no-required-dependencies: `[project].dependencies` is empty in `pyproject.toml`; every non-stdlib capabili
+  reasons-cli-and-reasons-mcp-are-separate-entry-points: `pyproject.toml` declares `reasons = "reasons.cli:main"` and `reasons-mcp = "rea
+  storage-and-pg-are-the-only-persistence-layers: Every reasoning and command module reaches durable state through `storage.py` (S
+  embeddings-module-avoids-sdk-dependency: `embeddings.py` talks to an OpenAI-compatible endpoint over plain HTTP (`REASONS
+  embedding-storage-is-sqlite-only: The README states vectors and `similar` are "SQLite only," so Postgres deploymen
+Entry: summaries/2026/12/13/topic-double-checked-locking-in-python.md
+Queued 1 new topic(s) (1407 pending)
+Surfaced 6 belief(s):
+  network-cache-is-module-level-dict: `_network_cache` is a module-level `dict[str, tuple[float, Network]]` in `reason
+  _with_network-has-check-then-act: `_with_network` reads `_network_cache` at `reasons/api.py:130` and writes it at 
+  network-cache-lacks-explicit-lock: The gathered lock matches show only `_cost_lock = threading.Lock()` in `reasons/
+  functools-cache-not-used: The codebase search found zero matches for `functools.cache`, `@cache`, or `lru_
+  network-cache-tests-require-mtime-invalidation: `tests/test_network_cache.py:test_external_modification_invalidates_cache` asser
+Entry: summaries/2026/12/13/topic-cost-tracker-callers.md
+Queued 1 new topic(s) (1408 pending)
+Surfaced 6 belief(s):
+  invoke-has-single-production-call-site: The only production call to `.invoke(...)` is at `reasons/llm.py:239` inside `_i
+  invoke-is-a-langchain-method: `invoke` is not defined in the repo (`find_invoke_symbol_definition` returns 0);
+  api-and-vertex-route-through-invoke: Only `api:` and `vertex:` model prefixes reach `.invoke()`; CLI, `ollama:`, and 
+  langfuse-handler-init-is-not-thread-safe: `_get_langfuse_handler` uses an unsynchronized `_langfuse_checked` flag, allowin
+  cost-tracking-uses-lock-but-not-on-invoke-path: `_record_cost`, `get_cost_summary`, and `reset_cost_tracker` serialize on `_cost
+Entry: summaries/2026/12/13/topic-thread-pool-design.md
+Queued 2 new topic(s) (1410 pending)
+Surfaced 5 belief(s):
+  threadpool-executor-used-in-four-modules: `ThreadPoolExecutor` with `as_completed` is instantiated in `repair_premises.py`
+  single-explicit-lock-is-cost-lock: The only explicit `threading.Lock()` in the codebase is `_cost_lock` defined at 
+  cost-lock-requires-llm-call-from-worker: Contention on `_cost_lock` requires the thread-pool worker functions to transiti
+  parallel-max-workers-is-caller-controlled: Every `ThreadPoolExecutor` in the four modules is constructed with `max_workers=
+  no-locks-in-storage-or-transport-layers: Scans for lock/acquire/release in the storage, pg, mind_service, and mcp_server 
+Entry: summaries/2026/12/13/topic-cost-read-audit.md
+Surfaced 5 belief(s):
+  cost-tracker-mutations-are-lock-protected: After module initialization, direct `_cost_tracker` mutations in `reset_cost_tra
+  cost-tracker-initialization-is-unlocked: `_cost_tracker` is initialized at import time outside `_cost_lock` at lines 59–6
+  cost-summary-reads-are-lock-protected: `get_cost_summary` and `format_cost_summary` read `_cost_tracker` only while hol
+  record-cost-calls-are-protected-by-callee: Call sites at lines 145, 153, and 271 do not hold `_cost_lock`, but `_record_cos
+  cost-lock-has-five-acquisition-sites: `_cost_lock` is acquired by `with` blocks at lines 71, 83, 89, 105, and 323.
+Entry: summaries/2026/12/13/topic-asymmetric-locking-regression-test.md
+Queued 1 new topic(s) (1411 pending)
+Surfaced 6 belief(s):
+  _cost_lock-is-a-module-level-lock: `_cost_lock` is instantiated as `threading.Lock()` at `reasons/llm.py:57` and sh
+  _record_cost-holds-_cost_lock-for-all-mutations: All state mutations performed by `_record_cost` occur inside `with _cost_lock:` 
+  get_cost_summary-holds-_cost_lock-for-all-reads: `get_cost_summary` acquires the same lock (line 83) before reading, so a snapsho
+  get_cost_summary-produces-calls-key: The dict returned by `get_cost_summary` includes a `calls` key (verified by `tes
+  no-concurrency-tests-exist: A `threading|Thread|Barrier|Event|concurrent` scan over the test tree returned z
+
+========================================
+[11-20/100] (1401 remaining in queue)
+========================================
+  [general] test-tree-optional-imports
+  [general] missing-extra-test-strategy
+  [general] search-scope-and-regex
+  [general] tests-directory-search-scope
+  [general] import-error-production-sites
+  [general] pytest-raises-match-coverage
+  [general] optional-dependency-error-contract
+  [general] exception-message-regression-strategy
+  [general] codebase-wide-ResourceRef-search
+  [general] content-parts-module-discovery
+Explaining [general] test-tree-optional-imports with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] missing-extra-test-strategy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-scope-and-regex with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] tests-directory-search-scope with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] import-error-production-sites with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pytest-raises-match-coverage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] optional-dependency-error-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] exception-message-regression-strategy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] codebase-wide-ResourceRef-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] content-parts-module-discovery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-test-tree-optional-imports.md
+Queued 2 new topic(s) (1403 pending)
+Surfaced 5 belief(s):
+  pg-available-is-import-time: `tests/conftest.py` computes `pg_available` from `DATABASE_URL` at module import
+  skip-no-cluster-is-duplicated: `skip_no_cluster` is defined independently in four test modules and is not centr
+  test-cli-uses-has-cluster-deps: `tests/test_cli.py:1001` uses `HAS_CLUSTER_DEPS` rather than the shared-looking 
+  path-printing-search-matches-production-paths: The observed `find_path_printing` matches are dominated by `reasons/api.py` `rep
+  conftest-repo-root-guard-fails-session: `tests/conftest.py` marks the pytest session failed if new non-artifact entries 
+Entry: summaries/2026/12/13/topic-missing-extra-test-strategy.md
+Queued 2 new topic(s) (1405 pending)
+Surfaced 5 belief(s):
+  base-project-dependencies-are-empty: `[project].dependencies` is `[]` at `pyproject.toml:11`, so optional runtime fea
+  optional-dependencies-defined-in-pyproject: `pyproject.toml:13-23` defines `test`, `pg`, `test-pg`, `cluster`, `mcp`, `api`,
+  no-monkeypatch-or-sys-modules-test-usage-observed: The observed test searches for `monkeypatch` and `sys.modules` both returned zer
+  no-import-error-or-optional-marker-tests-observed: The observed searches for `ModuleNotFoundError|ImportError|ImportWarning` and `i
+  ci-workflow-content-not-observed: `.github/workflows/tests.yml` exists, but its contents were not provided, so its
+Entry: summaries/2026/12/13/topic-search-scope-and-regex.md
+Queued 1 new topic(s) (1406 pending)
+Surfaced 5 belief(s):
+  check-quotes-path-mismatch: `reasons_lib/check_quotes.py` was not found, while regex hits reference `reasons
+  api-search-regex-uses-re-ignorecase: `reasons/api.py:_regex_search` compiles the query with `re.IGNORECASE` and raise
+  api-search-regex-is-experimental: `reasons/api.py:3288-3290` calls `_warn_regex_experimental()` before executing `
+  compact-truncates-node-text-at-80-chars: `reasons/compact.py:60` truncates node text when `truncate` is true and text len
+  verify-truncates-source-content-at-max-source-chars: `reasons/verify.py:70` truncates fetched file content to `MAX_SOURCE_CHARS` and 
+Entry: summaries/2026/12/13/topic-tests-directory-search-scope.md
+Queued 3 new topic(s) (1409 pending)
+Surfaced 5 belief(s):
+  pytest-testpaths-is-tests: `pyproject.toml` line 34 sets pytest `testpaths` to `["tests"]`.
+  tests-directory-exists-at-repo-root: The repo listing includes a root-level `tests/` directory with `conftest.py` and
+  visible-test-files-are-under-tests: The depth-3 listing shows displayed test files only under `tests/`, not under `r
+  find-test-functions-search-returned-zero: A repo-wide search for `def test_` returned zero matches despite test files bein
+  workflow-search-found-no-pytest-matches: No `.github/workflows` matches were returned for `pytest|testpaths|tests/`, so n
+Entry: summaries/2026/12/13/topic-import-error-production-sites.md
+Queued 1 new topic(s) (1410 pending)
+Surfaced 5 belief(s):
+  pyproject-declares-optional-extras-not-runtime-dependencies: `pyproject.toml` sets `dependencies = []` and declares feature dependencies only
+  llm-provider-imports-defer-to-runtime-import-errors: `reasons/llm.py` catches provider SDK import failures at lines 23/30/44 and rais
+  pg-and-mcp-client-use-lazy-require-guards: `reasons/pg.py` and `reasons/mcp_client.py` allow module import without optional
+  mcp-server-converts-missing-mcp-to-import-time-import-error: `reasons/mcp_server.py` catches `ImportError` at line 17 and immediately raises 
+  langfuse-is-a-soft-optional-dependency: `reasons/llm.py` disables Langfuse tracing via `_HAS_LANGFUSE` / `_get_langfuse_
+Entry: summaries/2026/12/13/topic-pytest-raises-match-coverage.md
+Queued 5 new topic(s) (1415 pending)
+Surfaced 5 belief(s):
+  pytest-raises-has-zero-observed-matches: The provided search found 0 occurrences of `pytest.raises` in the observed scope
+  pytest-raises-with-match-has-zero-observed-matches: The provided search found 0 occurrences of `pytest.raises(... match=...)`.
+  match-keyword-has-zero-observed-matches: The provided search found 0 occurrences of `match=` in tests.
+  exception-message-assertion-patterns-have-zero-observed-matches: The provided searches found 0 occurrences of `str(...value)`, `excinfo`/`exc_inf
+  message-assertion-style-is-undetermined: No file-, function-, or line-level evidence was supplied to establish the expect
+Entry: summaries/2026/12/13/topic-optional-dependency-error-contract.md
+Queued 1 new topic(s) (1416 pending)
+Surfaced 5 belief(s):
+  optional-dependency-failures-use-ImportError: Optional dependency modules explicitly raise `ImportError` with install instruct
+  no-explicit-ModuleNotFoundError-usage: The searched codebase contains no explicit `ModuleNotFoundError` references.
+  no-custom-dependency-exception-class: No custom dependency or optional-import exception class is defined in the observ
+  ImportError-guards-catch-ModuleNotFoundError: `except ImportError` guards also catch raw `ModuleNotFoundError` because it is a
+  pyproject-defines-optional-extras: `pyproject.toml` declares optional extras such as `pg`, `cluster`, `mcp`, `api`,
+Entry: summaries/2026/12/13/topic-exception-message-regression-strategy.md
+Queued 2 new topic(s) (1418 pending)
+Surfaced 5 belief(s):
+  message-text-assertion-patterns-have-zero-matches: All seven supplied message/exception/snapshot/intentional-note regexes returned 
+  tests-conftest-defines-fixtures-not-message-assertions: `tests/conftest.py` is 71 lines and defines pytest hooks and the `pg_api` fixtur
+  pg-api-fixture-skips-without-database-url: `pg_api` and `skip_no_pg` skip when `DATABASE_URL` is not set.
+  pytest-sessionfinish-fails-on-new-repo-root-entries: `pytest_sessionfinish` marks the test session failed if new non-tool entries app
+  intentional-untested-documentation-is-absent: The observations contain no matches for `intentionally`, `not tested`, or `untes
+Entry: summaries/2026/12/13/topic-codebase-wide-ResourceRef-search.md
+Queued 2 new topic(s) (1420 pending)
+Surfaced 5 belief(s):
+  resource-ref-not-exported-by-reasons: `reasons/__init__.py` defines and exports `Justification`, `Node`, and `Nogood`,
+  reasons-lib-is-star-shim: `reasons_lib/__init__.py` line 2 re-exports names from `reasons` via `from reaso
+  pyproject-packages-only-reasons-and-reasons-lib: `pyproject.toml` configures setuptools to package only `reasons` and `reasons_li
+  zero-search-results-indicate-absence-in-searched-scope: The supplied grep and symbol searches found zero case-insensitive matches for `R
+  resource-ref-scope-gap-cannot-be-confirmed-without-file-list: The observations do not include the search root, ignore rules, or file inventory
+Entry: summaries/2026/12/13/topic-content-parts-module-discovery.md
+Queued 1 new topic(s) (1421 pending)
+Surfaced 6 belief(s):
+  llm-py-has-no-relative-imports: `reasons/llm.py` imports only `json`, `os`, `shutil`, `subprocess`, and `threadi
+  content-types-not-in-llm-py: `Text`, `Image`, and `ResourceRef` are neither defined nor top-level-imported in
+  content-type-definitions-unlocated: A repo-wide search for `class (Text|Image|ResourceRef)` or `X =` assignments ret
+  api-py-top-imports-exclude-content-types: The first 300 lines of `reasons/api.py` import only `copy`, `json`, `logging`, `
+  api-py-uses-function-local-imports: `_pg_dispatch` imports `PgApi` from `.pg` inside the function body, so static to
+
+========================================
+[21-30/100] (1411 remaining in queue)
+========================================
+  [general] normalizer-call-sites
+  [general] normalizer-tests
+  [function] reasons/ask.py:build_ask_prompt
+  [general] mcp-isError-semantics
+  [general] installed-mcp-client-session
+  [function] mcp/client/session.py:ClientSession.call_tool
+  [function] mcp/client/session.py:ClientSession.send_request
+  [general] mcp-concurrency-tests
+  [general] mcp-installed-version
+  [general] mcp-error-code-enum
+Explaining [general] normalizer-call-sites with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] normalizer-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/ask.py:build_ask_prompt with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-isError-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] installed-mcp-client-session with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] mcp/client/session.py:ClientSession.call_tool with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/client/session.py (skipping)
+Explaining [function] mcp/client/session.py:ClientSession.send_request with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/client/session.py (skipping)
+Explaining [general] mcp-concurrency-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-installed-version with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-error-code-enum with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-normalizer-call-sites.md
+Surfaced 5 belief(s):
+  normalizer-returns-list: `_normalize_markdown` returns `normalized` at `reasons/import_agent.py:128`, and
+  normalizer-is-consumed-by-import-sync: Visible calls at `reasons/import_agent.py:542-543`, `559-560`, `580-581`, and `5
+  api-consumes-json-normalizer: `reasons/api.py` imports the normalizers at lines 2021-2022 and calls `_normaliz
+  build-wiki-has-text-block-formatter: `reasons/build_wiki.py:307` documents formatting beliefs into a structured text 
+  export-modules-are-reexport-wrappers: `reasons_lib/export_markdown.py`, `reasons_lib/build_wiki.py`, and `reasons_lib/
+Entry: summaries/2026/12/13/topic-normalizer-tests.md
+Queued 2 new topic(s) (1413 pending)
+Surfaced 5 belief(s):
+  mutation-functions-return-changed-list: `retract_node`, `assert_node`, and `propagate` all return a dict with a `"change
+  get-status-returns-dict-with-nodes-list: `get_status` returns a dict containing `"nodes"` (list of node dicts, each with 
+  get-belief-set-returns-bare-id-list: `get_belief_set` returns a bare `list[str]` of IN node IDs, not a dict envelope.
+  list-nodes-returns-dict-envelope: `list_nodes` returns a dict with `"nodes"` (list of dicts) and `"count"`, distin
+  empty-case-tests-pin-return-type: The empty-path tests (`test_empty`, `test_retract_already_out`, `test_assert_alr
+Entry: summaries/2026/12/13/reasons-ask-build_ask_prompt.md
+Queued 1 new topic(s) (1414 pending)
+Surfaced 5 belief(s):
+  build-ask-prompt-requires-tool-history-entries-with-tool-label-and-result: Each truthy entry in `tool_history` is subscripted as `entry['tool_label']` and 
+  build-ask-prompt-selects-cite-rule-by-natural-flag: `_CITE_RULE_NATURAL` is used when `natural=True`, `_CITE_RULE` otherwise.
+  build-ask-prompt-defaults-tools-section-when-falsy: `tools_section or _DEFAULT_TOOLS_SECTION` means both `None` and `""` fall back t
+  build-ask-prompt-formats-ask-prompt-template-exactly-six-times: The returned string is always the result of `ASK_PROMPT.format(...)` with the si
+  build-ask-prompt-has-no-side-effects: The function performs no I/O, no global mutation, and no in-place modification o
+Entry: summaries/2026/12/13/topic-mcp-isError-semantics.md
+Queued 1 new topic(s) (1415 pending)
+Surfaced 5 belief(s):
+  no-code-references-calltoolresult-iserror: Neither `reasons/` nor `tests/` contains any reference to `isError`, `is_error`,
+  mcp-client-drops-iserror: `McpBridge._call_tool_async` iterates only `result.content` and returns a joined
+  mcp-server-returns-errors-as-json-content: Domain error paths in `reasons/mcp_server.py` (e.g., `show`, `retract`, `assert_
+  test-ask-mcp-covers-transport-errors-not-iserror: `tests/test_ask_mcp.py:195` asserts that a Python `RuntimeError` from the bridge
+  ask-catches-bridge-exceptions-enables-recovery: `reasons.ask.ask` catches exceptions from `bridge.call_tool` and appends them to
+Entry: summaries/2026/12/13/topic-installed-mcp-client-session.md
+Queued 1 new topic(s) (1416 pending)
+Surfaced 6 belief(s):
+  mcp-is-optional-dependency: `mcp>=1.0` is declared only under `[project.optional-dependencies].mcp` in `pypr
+  mcp-bridge-requires-mcp-import: `McpBridge.__init__` calls `_require_mcp()` (`reasons/mcp_client.py:42-43`), whi
+  clientsession-is-not-defined-in-repo: `find_clientsession_symbol` reports 0 definitions; `ClientSession` appears only 
+  clientsession-is-an-async-context-manager: It is used exclusively via `async with ClientSession(read, write) as session` at
+  mcp-file-is-not-referenced-by-code: No source or test file accesses `mcp.__file__`; the only `__file__` reference in
+Entry: summaries/2026/12/13/topic-mcp-concurrency-tests.md
+Queued 4 new topic(s) (1420 pending)
+Surfaced 5 belief(s):
+  call-tool-tests-are-synchronous: `tests/test_ask_mcp.py` exercises `call_tool` only through a synchronous `FakeBr
+  send-request-has-no-observed-test-references: `send_request` has zero reported matches in the observed tests and source usage 
+  concurrency-regex-has-zero-test-matches: The specific concurrency regex reported zero test matches.
+  test-mcp-server-observation-is-partial: Only the first 400 of 641 lines of `tests/test_mcp_server.py` were provided.
+  call-tool-occurrence-count-conflicts-with-file-content: The reported `tests_call_tool_occurrences.total_count == 0` conflicts with visib
+Entry: summaries/2026/12/13/topic-mcp-installed-version.md
+Queued 2 new topic(s) (1422 pending)
+Surfaced 5 belief(s):
+  mcp-dependency-allows-version-drift: `pyproject.toml` line 17 declares the extra as `mcp = ["mcp>=1.0"]`, so any inst
+  mcp-server-requires-fastmcp: `reasons/mcp_server.py` line 16 imports `FastMCP` from `mcp.server.fastmcp` and 
+  mcp-client-requires-stdio-and-session: `reasons/mcp_client.py` lines 14–15 import `ClientSession`, `StdioServerParamete
+  mcp-client-reads-types-content-duck-typed: `reasons/mcp_client.py:_call_tool_async` (lines 104–112) inspects `result.conten
+  mcp-import-is-guarded: `reasons/mcp_client.py` wraps the `mcp` imports in `try/except ImportError` and 
+Entry: summaries/2026/12/13/topic-mcp-error-code-enum.md
+Queued 2 new topic(s) (1424 pending)
+Surfaced 5 belief(s):
+  mcp-is-optional-extra: `pyproject.toml` declares MCP only under `[project.optional-dependencies].mcp` a
+  repo-has-no-errorcode-or-mcperror-definitions: Both `find_errorcode_symbol` and `find_mcperror_symbol` returned zero definition
+  mcp-imports-are-limited: Existing MCP imports are limited to `ClientSession`, `StdioServerParameters`, `s
+  local-venv-absent: `.venv` is not present in the workspace, so installed-package inspection must ta
+  errorcode-enumeration-requires-installed-package: The provided observations do not include the installed `mcp/types.py` contents o
+
+========================================
+[31-40/100] (1414 remaining in queue)
+========================================
+  [function] reasons/mcp_client.py:70
+  [general] fastmcp-error-code-map
+  [general] mcp-sdk-version-pinning
+  [general] mcp-tool-error-contract
+  [general] thread-join-timeout-handling
+  [general] event-loop-close-safety
+  [file] mcp/client/stdio.py
+  [function] mcp/client/session.py:ClientSession.__aexit__
+  [general] close-before-shutdown-race
+  [general] FastMCP exception handling
+Explaining [function] reasons/mcp_client.py:70 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] fastmcp-error-code-map with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-sdk-version-pinning with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-tool-error-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] thread-join-timeout-handling with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] event-loop-close-safety with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [file] mcp/client/stdio.py with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/client/stdio.py (skipping)
+Explaining [function] mcp/client/session.py:ClientSession.__aexit__ with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/client/session.py (skipping)
+Explaining [general] close-before-shutdown-race with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] FastMCP exception handling with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/reasons-mcp_client-L70.md
+Queued 2 new topic(s) (1416 pending)
+Surfaced 5 belief(s):
+  clientsession-context-manages-protocol-session: The `async with ClientSession(read, write) as session` statement keeps the MCP p
+  session-context-is-nested-inside-stdio-transport: The `ClientSession` context is entered only while the `stdio_client` transport s
+  session-enter-errors-bypass-inner-try: Exceptions from `ClientSession.__aenter__()` are not caught by the inner `try/ex
+  session-is-bound-to-background-event-loop: The session is intended to be used only on the background loop running `_session
+  shutdown-event-keeps-session-open: The session context remains open until `close()` sets `self._shutdown`, allowing
+Entry: summaries/2026/12/13/topic-fastmcp-error-code-map.md
+Queued 2 new topic(s) (1418 pending)
+Surfaced 5 belief(s):
+  mcp-dependency-has-no-upper-bound: `pyproject.toml` declares `mcp = ["mcp>=1.0"]` with no upper cap, so the FastMCP
+  no-explicit-jsonrpc-error-handling: `reasons/mcp_server.py` contains zero references to `-32700`, `-32601`, `-32602`
+  tool-errors-return-json-not-raise: Every `@mcp.tool()` in the first 300 lines of `reasons/mcp_server.py` catches `K
+  uncaught-exceptions-become-internal-errors: Tool bodies catch only `KeyError`/`ValueError`; other exceptions (e.g. `sqlite3.
+  fastmcp-is-imported-from-mcp-package: `FastMCP` is imported as `from mcp.server.fastmcp import FastMCP` (`reasons/mcp_
+Entry: summaries/2026/12/13/topic-mcp-sdk-version-pinning.md
+Surfaced 6 belief(s):
+  mcp-dependency-is-unbounded: `pyproject.toml`'s `mcp` extra declares `mcp>=1.0` with no upper bound or `~=` p
+  mcp-server-emits-tools-via-fastmcp: `reasons/mcp_server.py` instantiates `FastMCP("reasons")` and registers each too
+  mcp-tests-gated-by-presence-not-version: `tests/test_mcp_server.py:9` uses `pytest.importorskip("mcp")`, which skips only
+  emission-range-tests-absent: The observation `locate_emission_range_tests` returned zero matches, so no exist
+  pubsub-emission-is-unrelated: The sole literal `emission` match, `tests/test_pubsub.py:342`, refers to pubsub 
+Entry: summaries/2026/12/13/topic-mcp-tool-error-contract.md
+Queued 1 new topic(s) (1419 pending)
+Surfaced 6 belief(s):
+  mcp-bridge-ignores-iserror: `McpBridge._call_tool_async` returns `result.content` text without reading `resu
+  mcp-server-returns-domain-errors-as-content: Handlers such as `show`, `retract`, and `propose_retract` catch `KeyError`/`Valu
+  mcp-protocol-errors-surface-as-exceptions: `_call_tool_async` does not catch `McpError`, so JSON-RPC-level failures propaga
+  ask-prevents-protocol-error-crash: Per `tests/test_ask_mcp.py:195`, `ask()` captures exceptions from `bridge.call_t
+  mcp-server-tools-without-try-except: `search`, `list_beliefs`, `list_proposals`, and `compact` have no exception hand
+Entry: summaries/2026/12/13/topic-thread-join-timeout-handling.md
+Queued 2 new topic(s) (1421 pending)
+Surfaced 5 belief(s):
+  mcp-client-thread-join-uses-timeout-keyword: The only observed actual thread join with a timeout is `self._thread.join(timeou
+  mcp-client-thread-is-daemon: The thread joined at `reasons/mcp_client.py:120` is created at line 50 with `dae
+  mcp-client-thread-requires-start: The `self._thread` object is started by `self._thread.start()` at `reasons/mcp_c
+  join-timeout-is-keyword-only: No `.join(<numeric>)` positional timeout match exists; the only timeout argument
+  llm-threading-import-does-not-imply-thread-join: `reasons/llm.py:18` imports `threading`, but no `Thread(...)` or timeout join is
+Entry: summaries/2026/12/13/topic-event-loop-close-safety.md
+Queued 2 new topic(s) (1423 pending)
+Surfaced 5 belief(s):
+  mcp-client-close-lacks-loop-is-running-check: No `is_running()` check exists in the observed codebase, and `reasons/mcp_client
+  mcp-client-join-precedes-loop-close: In `reasons/mcp_client.py`, `self._thread.join(timeout=5)` at line 120 is observ
+  mcp-client-join-timeout-unverified: The shutdown path uses a timed thread join but shows no subsequent `self._thread
+  mcp-client-shutdown-signaled-via-call-soon-threadsafe: Shutdown is requested through `self._loop.call_soon_threadsafe(self._shutdown.se
+  thread-join-search-is-noisy: The broad `.join(` search returns 231 matches, but only `reasons/mcp_client.py:1
+Entry: summaries/2026/12/13/topic-close-before-shutdown-race.md
+Queued 2 new topic(s) (1425 pending)
+Surfaced 5 belief(s):
+  mcp_client-close-drops-shutdown-if-event-none: `close()` only schedules `_shutdown.set` when `_shutdown` is non-`None`, so a cl
+  mcp_client-run-requires-shutdown-event-set-to-exit: The run path waits at line 89 on `self._shutdown.wait()` until the event is set.
+  mcp_client-shutdown-event-reassignment-widens-race: Line 87 assigns a new `asyncio.Event`, so any earlier shutdown signal must be re
+  mcp_client-close-is-thread-sensitive: `call_soon_threadsafe` at line 118 implies `close()` may be called from outside 
+  mcp_client-shutdown-tests-absent: The supplied test search found no `_shutdown` or `.close(` matches.
+Entry: summaries/2026/12/13/topic-FastMCP exception handling.md
+Queued 3 new topic(s) (1428 pending)
+Surfaced 5 belief(s):
+  show-catches-only-keyerror: `show` in `reasons/mcp_server.py:75` wraps `api.show_node` in a `try/except KeyE
+  show-returns-in-band-error-dict-for-missing-node: A missing `node_id` produces the JSON string `{"error": "Node '<id>' not found"}
+  show-delegates-to-api-show-node: `show` performs no DB access itself; it delegates to `api.show_node(node_id, db_
+  show-error-handling-is-narrower-than-siblings: `show`'s handler scope (`KeyError` only) is narrower than `add`, `propose_update
+  mcp-tool-decorator-is-error-boundary: The `@mcp.tool()` decorator (from `mcp.server.fastmcp.FastMCP`) is the sole laye
+
+========================================
+[41-50/100] (1418 remaining in queue)
+========================================
+  [general] reasons-vs-reasons-lib-package-split
+  [general] sqlite-wal-and-busy-timeout
+  [general] mcp-sdk-schema-dialect-history
+  [file] mcp/server/fastmcp/tools/base.py
+  [file] mcp/server/fastmcp/utilities/func_metadata.py
+  [function] mcp/server/fastmcp/utilities/func_metadata.py:func_metadata
+  [general] mcp-sdk-version-pin
+  [general] mcp-tool-inputschema
+  [general] anthropic-tool-format
+  [function] reasons/mcp_server.py:list_beliefs
+Explaining [general] reasons-vs-reasons-lib-package-split with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sqlite-wal-and-busy-timeout with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-sdk-schema-dialect-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [file] mcp/server/fastmcp/tools/base.py with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/server/fastmcp/tools/base.py (skipping)
+Explaining [file] mcp/server/fastmcp/utilities/func_metadata.py with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/server/fastmcp/utilities/func_metadata.py (skipping)
+Explaining [function] mcp/server/fastmcp/utilities/func_metadata.py:func_metadata with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+File not found: mcp/server/fastmcp/utilities/func_metadata.py (skipping)
+Explaining [general] mcp-sdk-version-pin with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mcp-tool-inputschema with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] anthropic-tool-format with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/mcp_server.py:list_beliefs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-reasons-vs-reasons-lib-package-split.md
+Queued 1 new topic(s) (1419 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-a-compatibility-shim: `reasons_lib/__init__.py` is documented as a backwards-compatibility shim and re
+  reasons-lib-package-is-shipped-by-setuptools: `pyproject.toml` explicitly lists both `reasons` and `reasons_lib` in the setupt
+  reasons-lib-depends-on-reasons: Both observed `reasons_lib` files re-export from `reasons` or `reasons.cli` rath
+  reasons-is-canonical-package: Core dataclasses are defined in `reasons/__init__.py`, and console scripts targe
+  current-python-code-does-not-import-reasons-lib: A search for `reasons_lib` across Python files returned zero matches.
+Entry: summaries/2026/12/13/topic-sqlite-wal-and-busy-timeout.md
+Queued 1 new topic(s) (1420 pending)
+Surfaced 6 belief(s):
+  storage-enables-wal-on-open: `Storage.__init__` executes `PRAGMA journal_mode=WAL` on every connection, makin
+  sqlite-backend-has-no-explicit-busy-timeout: No `PRAGMA busy_timeout` appears anywhere; the only busy-wait is the implicit 5 
+  wal-enables-reads-during-writes: WAL mode lets MCP read tools (`search`, `show`, `list_beliefs`) proceed against 
+  storage-save-rewrites-entire-database: `Storage.save()` drops and recreates `nodes_fts` and deletes/re-inserts every ta
+  mcp-server-has-no-concurrency-controls: `reasons/mcp_server.py` registers 27 tools with zero locks, semaphores, or threa
+Entry: summaries/2026/12/13/topic-mcp-sdk-schema-dialect-history.md
+Queued 3 new topic(s) (1423 pending)
+Surfaced 5 belief(s):
+  mcp-dependency-has-no-upper-bound: `pyproject.toml` declares `mcp = ["mcp>=1.0"]`, so any 1.x FastMCP behavior can 
+  fastmcp-is-instantiated-as-reasons: `reasons/mcp_server.py:25` constructs the single `FastMCP("reasons")` registry w
+  client-exposes-only-inputSchema: `reasons/mcp_client.py:82` copies only `t.inputSchema` into the internal `"input
+  ask-consumes-input-schema-via-bridge: `reasons/ask.py:357` reads `tool.get("input_schema", {})` from bridge-returned t
+  optional-list-params-border-schema-drift: Tools like `propose_update`, `propose_retract`, and `propose_supersede` use `lis
+Entry: summaries/2026/12/13/topic-mcp-sdk-version-pin.md
+Queued 1 new topic(s) (1424 pending)
+Surfaced 5 belief(s):
+  mcp-dependency-is-lower-bound-only: `pyproject.toml` line 19 declares the optional `mcp` extra as `mcp>=1.0` with no
+  mcp-server-requires-fastmcp: `reasons/mcp_server.py` line 16 imports `FastMCP` from `mcp.server.fastmcp`, and
+  mcp-client-reads-inputSchema: `reasons/mcp_client.py` line 82 reads the MCP tool attribute `t.inputSchema`.
+  ask-reads-input-schema-key: `reasons/ask.py` line 357 reads the dict key `"input_schema"` from a tool schema
+  repo-does-not-parse-mcp-docstrings: The only docstring-parsing search hit is unrelated to MCP, at `reasons/check_quo
+Entry: summaries/2026/12/13/topic-mcp-tool-inputschema.md
+Queued 1 new topic(s) (1425 pending)
+Surfaced 5 belief(s):
+  mcp-client-reads-input-schema: `reasons/mcp_client.py:82` reads the `inputSchema` attribute off each MCP `Tool`
+  server-relies-on-fastmcp-for-input-schema: `reasons/mcp_server.py` never constructs `Tool(...)` directly; `inputSchema` is 
+  input-schema-is-a-json-schema-object: Downstream consumers and tests expect `input_schema` to be a JSON-Schema-shaped 
+  input-schema-maps-mcp-to-llm-tool-format: Line 82 bridges the MCP `Tool.inputSchema` (camelCase) to the LLM tool-definitio
+  mcp-schema-requirement-is-implicit: The repository contains no documentation of the MCP/JSON-Schema requirement (`se
+Entry: summaries/2026/12/13/topic-anthropic-tool-format.md
+Queued 1 new topic(s) (1426 pending)
+Surfaced 5 belief(s):
+  mcp-client-renames-inputSchema-to-input_schema: `reasons/mcp_client.py:82` is the sole site converting MCP's camelCase `Tool.inp
+  ask-tolerates-missing-input-schema: `reasons/ask.py:357` uses `tool.get("input_schema", {})`, so a tool dict lacking
+  tool-dict-contains-name-description-input-schema: Test fixtures at `tests/test_ask_mcp.py:63,66,74,165` assert every normalized to
+  input-schema-is-json-schema-subset: The `input_schema` values in tests range from minimal `{"properties": {}}` to ty
+  anthropic-schema-shape-is-not-documented-in-repo: A grep for "mirrors" returns zero matches, so the correspondence to Anthropic's 
+Entry: summaries/2026/12/13/reasons-mcp_server-list_beliefs.md
+Queued 1 new topic(s) (1427 pending)
+Surfaced 5 belief(s):
+  list-beliefs-delegates-to-api-list-nodes: `list_beliefs` performs no query logic of its own; all filtering, ordering, and 
+  list-beliefs-uses-lazy-db-resolution: The DB path comes from `_get_db()`, which memoizes the first discovery in the mo
+  empty-status-and-namespace-coerce-to-none: `status=""` and `namespace=""` are converted to `None` via `or None`, as is `lim
+  output-format-only-branches-on-names-only: Only the exact string `"names-only"` changes the output shape; any other value s
+  list-beliefs-has-no-local-error-handling: Unlike most sibling tools, this function has no `try/except`, so exceptions from
+
+========================================
+[51-60/100] (1417 remaining in queue)
+========================================
+  [general] inputSchema-snapshot-testing
+  [general] $defs-appearance-trigger
+  [general] cycle-hash-canonicalization
+  [general] supporting-justification-selection
+  [general] forward-vs-reverse-edge-semantics
+  [function] reasons/cli.py:cmd_check_integrity
+  [general] merkle-hash-integrity-model
+  [general] full-dynamic-pattern-grep
+  [general] doyle-tms-fixpoints
+  [general] reasons-verify-verdict-semantics
+Explaining [general] inputSchema-snapshot-testing with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] $defs-appearance-trigger with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cycle-hash-canonicalization with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] supporting-justification-selection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] forward-vs-reverse-edge-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_check_integrity with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] merkle-hash-integrity-model with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] full-dynamic-pattern-grep with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] doyle-tms-fixpoints with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] reasons-verify-verdict-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-inputSchema-snapshot-testing.md
+Queued 1 new topic(s) (1418 pending)
+Surfaced 5 belief(s):
+  mcp-tests-bypass-schema-layer: `tests/test_mcp_server.py` calls tool functions directly and never exercises Fas
+  mcp-version-unpinned-upper-bound: `pyproject.toml:19` declares `mcp>=1.0` with no upper bound, so an SDK bump can 
+  input-schema-flows-through-mcp-client: `reasons/mcp_client.py:82` copies `t.inputSchema` verbatim into the `input_schem
+  ask-tests-use-fake-schemas: `tests/test_ask_mcp.py` uses a `FakeBridge` with hand-written `input_schema` dic
+  fastmcp-derives-schema-from-signature: Each `@mcp.tool()` function's annotations and defaults (e.g. `list[str] | None =
+Entry: summaries/2026/12/13/topic-$defs-appearance-trigger.md
+Queued 1 new topic(s) (1419 pending)
+Surfaced 5 belief(s):
+  mcp-server-uses-only-primitive-hints: Every `@mcp.tool()` parameter in `reasons/mcp_server.py` is typed `str`, `int`, 
+  codebase-has-zero-defs-and-zero-enums: The repository contains zero occurrences of `Enum`, `BaseModel`, or `$defs`, con
+  output-format-value-sets-diverge-across-tools: `search` admits `markdown|json|minimal|names-only` (`mcp_server.py:64`), `list_b
+  what-if-action-is-a-closed-three-value-set: `what_if` (`mcp_server.py:176`) declares `action: str = "retract"` with document
+  input-schema-consumers-enumerate-properties: `reasons/ask.py:357` and `reasons/mcp_client.py:82` consume MCP `inputSchema`/`i
+Entry: summaries/2026/12/13/topic-cycle-hash-canonicalization.md
+Queued 1 new topic(s) (1420 pending)
+Surfaced 5 belief(s):
+  merkle-cycle-guard-returns-empty-text-hash: `_fresh_merkle_hash` returns `compute_text_hash("")`, equivalent to SHA-256 of t
+  compute-content-hash-does-not-mark-root-visiting: `compute_content_hash` calls `_fresh_content_hash` with a fresh `set()`, so the 
+  verify-all-shares-one-cache: `verify_all` passes a single cache across all node and justification checks, so 
+  cycle-safety-test-checks-termination-only: `tests/test_merkle.py:193` verifies that an artificial cycle does not infinite-l
+  storage-schema-does-not-forbid-empty-node-text: The `nodes.text` column is `TEXT NOT NULL` without a non-empty check, so `sha256
+Entry: summaries/2026/12/13/topic-supporting-justification-selection.md
+Queued 1 new topic(s) (1421 pending)
+Surfaced 5 belief(s):
+  supporting-justification-is-persisted-integer-index: `nodes.supporting_justification` stores a nullable integer index into a node’s j
+  justification-load-order-is-rowid-insertion-order: `Storage.load` selects justifications with `ORDER BY rowid` and appends them per
+  storage-save-reassigns-justification-rowids: `Storage.save` deletes all justifications and re-inserts them, so absolute `rowi
+  derive-depth-uses-supporting-justification: `_get_depth` uses only `justifications[supporting_justification]` when the index
+  justifications-have-no-validation-timestamp: The justifications schema has no `validated_at` or `last_validated` column, so o
+Entry: summaries/2026/12/13/topic-forward-vs-reverse-edge-semantics.md
+Queued 1 new topic(s) (1422 pending)
+Surfaced 6 belief(s):
+  dangling-dependent-propagation-logs-warning: `Network._propagate` emits a `warn` log with target equal to the missing depende
+  dangling-dependent-propagation-skips-invalid-ids: Tests assert dangling dependent IDs are excluded from the returned `changed` lis
+  dangling-dependents-have-dedicated-regression-suite: `tests/test_dangling_dependents.py` is dedicated to issue #22 and covers retract
+  dangling-antecedents-have-integrity-test-only: The observed test named `test_dangling_antecedent_reference` is located at `test
+  derive-pipeline-skips-missing-antecedents: `reasons/derive.py:627-630` records proposals with missing antecedent or `unless
+Entry: summaries/2026/12/13/reasons-cli-cmd_check_integrity.md
+Surfaced 5 belief(s):
+  check-integrity-exits-nonzero-only-on-mutations: `cmd_check_integrity` calls `sys.exit(1)` iff `len(text_mutations) + len(chain_m
+  cmd-check-integrity-requires-sqlite: The command is rejected under PostgreSQL via `_require_sqlite(args, "check-integ
+  missing-hashes-are-advisory: A nonzero `missing_hashes` is printed with a pointer to `reasons backfill-hashes
+  cmd-check-integrity-does-not-catch-api-errors: Unlike `cmd_check_quotes` and `cmd_check_stale`, `cmd_check_integrity` has no `t
+  cmd-check-integrity-output-omits-hash-values: The report prints only `node_id` (text mutations) and `node_id` + `justification
+Entry: summaries/2026/12/13/topic-merkle-hash-integrity-model.md
+Surfaced 5 belief(s):
+  merkle-verification-ignores-stored-hashes: `_fresh_merkle_hash` and `_fresh_content_hash` recompute from current text only;
+  empty-hash-disables-verification: Both `verify_node` and `verify_justification` return `None` when the stored hash
+  backfill-is-required-because-schema-migration-adds-empty-columns: `Storage._init_schema` adds `text_hash` and `content_hash` with `DEFAULT ''` but
+  backfill-hashes-is-idempotent: `backfill_hashes` only writes when a hash slot is empty, so re-running on alread
+  content-hash-covers-transitive-antecedents: `content_hash` incorporates sorted recursive antecedent Merkle hashes, so a muta
+Entry: summaries/2026/12/13/topic-full-dynamic-pattern-grep.md
+Queued 1 new topic(s) (1423 pending)
+Surfaced 5 belief(s):
+  search-is-implemented-in-three-backends: Search exists independently in `reasons/api.py:3236`, `reasons/pg.py:736`, and `
+  search-source-chunks-defaults-to-top-10: `search_source_chunks` in `reasons/ask.py:219` defaults `top_k=10`; no visible s
+  search-pagination-is-tested: `tests/test_api.py:2134` defines `TestSearchPagination`, alongside `TestFtsSearc
+  mcp-search-exposes-depth-and-format: The MCP `search` tool at `reasons/mcp_server.py:58` accepts `output_format` (def
+  derive-header-slice-is-not-a-search-limit: The only literal `[:30]`-style slice in the visible matches is `reasons/derive.p
+Entry: summaries/2026/12/13/topic-doyle-tms-fixpoints.md
+Queued 1 new topic(s) (1424 pending)
+Surfaced 5 belief(s):
+  sl-rule-documented-as-iff-all-antecedents-in: `reasons/__init__.py:11` documents SL as “node is IN iff ALL antecedents (inlist
+  sl-justifications-have-inlist-and-outlist: `tests/test_outlist.py:3` says SL justifications have both an inlist that must b
+  recompute-all-uses-fixpoint-iteration-with-cap: `CHANGELOG.md:54` states that `recompute_all` uses fixpoint iteration with an it
+  network-fixpoint-iteration-propagates-cascades: `reasons/network.py:907` says fixpoint iteration lets cascading changes propagat
+  pg-recompute-truth-values-to-fixpoint: `reasons/pg.py:1593` recomputes truth values for all derived nodes to a fixpoint
+Entry: summaries/2026/12/13/topic-reasons-verify-verdict-semantics.md
+Queued 1 new topic(s) (1425 pending)
+Surfaced 5 belief(s):
+  verify-prompt-defines-stale-as-semantic-contradiction: In `reasons/verify.py`, `STALE` means the source does not support or contradicts
+  verify-prompt-requires-inconclusive-for-missing-source: `reasons/verify.py:44` requires `INCONCLUSIVE` when the source is unavailable.
+  confirmed-verdict-produces-verified-at-stamp: `reasons/api.py:4616` and `4692` stamp `verified_at` on `CONFIRMED` beliefs.
+  stale-verdict-maps-to-retraction: `reasons/api.py:4616-4617` and `4694` retract `STALE` beliefs when `retract=True
+  import-beliefs-maps-stale-to-out: `reasons/import_beliefs.py:9` and `270-271` convert imported `STALE` claims into
+
+========================================
+[61-70/100] (1415 remaining in queue)
+========================================
+  [general] reasons-cli-error-handling-conventions
+  [general] exception-taxonomy
+  [general] setuptools editable_wheel
+  [general] PEP 660 build_editable
+  [general] dist-info-contents
+  [general] editable-vs-wheel-metadata
+  [general] importlib-metadata-search-path
+  [general] downstream-pyz-build
+  [general] pyz-archive-inspection
+  [general] distribution-version-0-58-0
+Explaining [general] reasons-cli-error-handling-conventions with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] exception-taxonomy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] setuptools editable_wheel with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] PEP 660 build_editable with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dist-info-contents with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] editable-vs-wheel-metadata with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] importlib-metadata-search-path with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] downstream-pyz-build with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pyz-archive-inspection with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] distribution-version-0-58-0 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-reasons-cli-error-handling-conventions.md
+Queued 1 new topic(s) (1416 pending)
+Surfaced 5 belief(s):
+  cli-command-boundary-translates-domain-errors: `cmd_add`, `cmd_retract`, and `cmd_show` catch expected API errors such as `Valu
+  derive-delegates-workflow-failures-to-return-status: `cmd_derive` relies on `_derive_one_round` returning negative values for load/mo
+  derive-helper-catches-broad-exceptions: `_derive_one_round` catches broad `Exception` around `api.export_network` and `i
+  verify-review-handlers-are-not-in-observation: The provided `reasons/cli.py` content covers only lines 1–2000, so the implement
+  exception-pattern-search-is-invalid: The reported zero matches for the exception-pattern search contradicts the visib
+Entry: summaries/2026/12/13/topic-exception-taxonomy.md
+Queued 4 new topic(s) (1420 pending)
+Surfaced 5 belief(s):
+  reasons-defines-no-custom-exceptions: No class in `reasons/` inherits from `Exception`, `Error`, or `BaseException`.
+  reasons-contains-no-raise-or-except: Neither the `raise` nor `except` keyword appears anywhere in `reasons/`.
+  reasons-init-exports-dataclasses: `reasons/__init__.py` defines only `Justification`, `Node`, and `Nogood` as `@da
+  reasons-models-truth-values-as-strings: `Node.truth_value` defaults to the string `"IN"` (alternative `"OUT"`), so truth
+  nogood-is-a-data-model: Contradictions are represented as `Nogood` records with `discovered`/`resolution
+Entry: summaries/2026/12/13/topic-setuptools editable_wheel.md
+Queued 5 new topic(s) (1425 pending)
+Surfaced 5 belief(s):
+  editable-wheel-is-pep-660-implementation: The command builds an editable install as a PEP 660 wheel, not via `setup.py dev
+  editable-mode-default-is-lenient: The `editable_mode` config defaults to lenient, which is why a plain `pip instal
+  lenient-mode-produces-top-level-finder: Lenient editable installs emit `__editable__.<name>-<version>.pth` plus `__edita
+  top-level-finder-installs-meta-path-finder: The generated `install()` function appends a `MetaPathFinder` to `sys.meta_path`
+  strict-mode-restricts-exposed-file-set: Strict mode exposes only files that a regular (non-editable) wheel would contain
+Entry: summaries/2026/12/13/topic-PEP 660 build_editable.md
+Queued 2 new topic(s) (1427 pending)
+Surfaced 6 belief(s):
+  build-backend-declaration-selects-setuptools-build-meta: `pyproject.toml:3` naming `setuptools.build_meta` is what makes any PEP 517 fron
+  setuptools-68-requirement-enables-pep-660-editable-builds: The `requires = ["setuptools>=68.0"]` pin at `pyproject.toml:2` guarantees `buil
+  project-table-produces-dist-info-metadata: The `[project]` table at `pyproject.toml:5–18` is the sole source for `METADATA`
+  project-scripts-produce-entry-points-txt: `[project.scripts]` at `pyproject.toml:25–27` generates `entry_points.txt` in `.
+  setuptools-packages-list-restricts-editable-mapping: `[tool.setuptools] packages = ["reasons", "reasons_lib"]` at `pyproject.toml:31`
+Entry: summaries/2026/12/13/topic-dist-info-contents.md
+Surfaced 5 belief(s):
+  distribution-name-maps-to-ftl-reasons-dist-info: The `ftl-reasons` distribution at version `0.59.0` is expected to install as `ft
+  ftl-reasons-provides-reasons-and-reasons-lib-top-levels: `top_level.txt` should list `reasons` and `reasons_lib` because both are explici
+  reasons-script-maps-to-reasons-cli-main: `entry_points.txt` should map the `reasons` console script to `reasons.cli:main`
+  reasons-mcp-script-maps-to-reasons-mcp-server-main: `entry_points.txt` should map `reasons-mcp` to `reasons.mcp_server:main` from `p
+  core-install-has-no-mandatory-dependencies: `METADATA` should contain no unconditional `Requires-Dist` entries because `pypr
+Entry: summaries/2026/12/13/topic-editable-vs-wheel-metadata.md
+Queued 2 new topic(s) (1429 pending)
+Surfaced 5 belief(s):
+  pyproject-is-build-metadata-source-of-truth: The `[project]` table in `pyproject.toml` defines the distribution name `ftl-rea
+  runtime-version-lookup-uses-importlib-metadata: `reasons/metadata.py:_get_generator` calls `importlib.metadata.version("ftl-reas
+  editable-install-keeps-code-in-source-tree: A PEP 660 editable install leaves `reasons` and `reasons_lib` in the project che
+  wheel-install-copies-code-to-site-packages: A normal wheel install copies `reasons` and `reasons_lib` into `site-packages` a
+  missing-distribution-metadata-falls-back-to-unknown: If `importlib.metadata.version("ftl-reasons")` raises, `_get_generator` returns 
+Entry: summaries/2026/12/13/topic-importlib-metadata-search-path.md
+Queued 2 new topic(s) (1431 pending)
+Surfaced 6 belief(s):
+  ftl-reasons-version-reads-installed-metadata: `version("ftl-reasons")` reads `Version:` from an installed `.dist-info/METADATA
+  pyproject-version-requires-install-to-be-visible: Editing `version = "0.59.0"` in `pyproject.toml` has no effect on `version("ftl-
+  metadata-lookup-depends-on-sys-path-order: If multiple `ftl_reasons-*.dist-info`/`.egg-info` directories exist on different
+  package-name-lookup-normalizes-underscores: `importlib.metadata` matches the distribution name after PEP 503-style normaliza
+  missing-distribution-metadata-causes-package-not-found-error: If no matching metadata directory is on `sys.path`, `version("ftl-reasons")` rai
+Entry: summaries/2026/12/13/topic-downstream-pyz-build.md
+Queued 2 new topic(s) (1433 pending)
+Surfaced 5 belief(s):
+  packaging-tools-absent-from-all-file-search: The all-files search for `zipapp|shiv|pex|PyInstaller|pyinstaller` returned zero
+  github-workflow-search-finds-no-packaging-tools: The same packaging-tool pattern returned zero matches under `.github/workflows`.
+  repo-has-one-github-workflow: `.github/workflows` contains only `tests.yml`.
+  pyproject-uses-setuptools-build-backend: `pyproject.toml` specifies `setuptools.build_meta` and requires `setuptools>=68.
+  pyproject-defines-console-scripts: `[project.scripts]` maps `reasons` and `reasons-mcp` to module entry points `rea
+Entry: summaries/2026/12/13/topic-pyz-archive-inspection.md
+Queued 3 new topic(s) (1436 pending)
+Surfaced 5 belief(s):
+  pyproject-uses-setuptools-backend: `pyproject.toml` line 2 sets `build-backend = "setuptools.build_meta"`, so the p
+  no-pyz-tooling-in-dependencies: `pyproject.toml` `[project.optional-dependencies]` (lines 8–17) contains no `zip
+  no-pyz-or-dist-info-references-in-source: Codebase searches for `\.pyz\|pyz`, `dist-info`, `zipinfo\|unzip -l`, and `zipap
+  reasons-cli-is-a-console-script: `pyproject.toml` `[project.scripts]` (lines ~28–30) declares `reasons = "reasons
+  pyz-is-a-zip-archive: A `.pyz` produced by `python -m zipapp` is a ZIP archive, so `zipinfo -1 <file>.
+Entry: summaries/2026/12/13/topic-distribution-version-0-58-0.md
+Queued 1 new topic(s) (1437 pending)
+Surfaced 5 belief(s):
+  project-version-is-0-59-0: `pyproject.toml` line 6 sets the package version to `0.59.0`.
+  changelog-highest-documented-version-is-0-18-0: `CHANGELOG.md` line 6 begins the first documented release at `0.18.0`, and no `0
+  exact-0-58-0-search-is-empty: The `0\.58\.0` regex search returned zero matches across the searched codebase.
+  archive-artifact-search-is-empty: The `archive|archived|artifact|historical release` search returned zero matches.
+  ci-workflow-is-test-only: `.github/workflows` contains only `tests.yml`, and its searched content has no `
+
+========================================
+[71-80/100] (1427 remaining in queue)
+========================================
+  [general] justification-types
+  [general] packaging-version-drift
+  [general] editable-vs-wheel-install
+  [general] pep-660-editable-installs
+  [general] importlib-metadata-resolution
+  [general] transaction-boundaries
+  [general] repo-registration-lifecycle
+  [general] file-vs-db-staleness-parity
+  [general] grep-tooling-sanity-check
+  [general] output-path-leakage-rule
+Explaining [general] justification-types with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] packaging-version-drift with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] editable-vs-wheel-install with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-660-editable-installs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] importlib-metadata-resolution with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] transaction-boundaries with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] repo-registration-lifecycle with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] file-vs-db-staleness-parity with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] grep-tooling-sanity-check with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] output-path-leakage-rule with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-justification-types.md
+Queued 1 new topic(s) (1428 pending)
+Surfaced 5 belief(s):
+  sl-justification-requires-all-antecedents-in: An SL justification is valid only when every antecedent is IN and every outlist 
+  outlist-enables-non-monotonic-retraction: Asserting an outlist node flips its dependent OUT and retracting it flips the de
+  derive-produces-outlist-gated-justifications: `parse_proposals` in reasons/derive.py converts `### GATE` responses with an `Un
+  nogood-requires-two-claims: `parse_contradiction_response` drops any NOGOOD with fewer than two claim IDs af
+  verify-stale-retract-cascades: A STALE verdict with `retract=True` retracts the belief and lets the SL dependen
+Entry: summaries/2026/12/13/topic-packaging-version-drift.md
+Queued 2 new topic(s) (1430 pending)
+Surfaced 5 belief(s):
+  generator-version-comes-from-installed-metadata: `reasons/metadata.py:_get_generator` reads the version via `importlib.metadata.v
+  metadata-package-name-must-match-installed-distribution: The literal string `"ftl-reasons"` in `reasons/metadata.py:18` must match the in
+  missing-metadata-degrades-to-unknown: `_get_generator` catches `Exception` (line 19) and returns `"ftl-reasons/unknown
+  generator-tests-do-not-pin-version: `tests/test_metadata_extended.py::TestBuildMetaEdgeCases::test_generator_format`
+  no-version-dunder-fallback: `reasons/__init__.py` does not define `__version__`, and the only two `importlib
+Entry: summaries/2026/12/13/topic-editable-vs-wheel-install.md
+Queued 2 new topic(s) (1432 pending)
+Surfaced 5 belief(s):
+  pip-show-reads-installed-dist-info-not-pyproject: `pip show` reports the installed distribution’s `dist-info` metadata, not `pypro
+  pyproject-version-is-0-59-0: The conventional 1-based line 7 of `pyproject.toml` is `version = "0.59.0"`; wit
+  runtime-version-uses-importlib-metadata: `reasons/metadata.py:17` and `reasons/cli.py:13` import `importlib.metadata.vers
+  editable-install-requires-reinstall-to-refresh-metadata: Changing `pyproject.toml` after an editable install does not update `pip show` u
+  observations-do-not-identify-active-install-mode: No `pip show`, `direct_url.json`, or wheel/dist-info path is present, so the act
+Entry: summaries/2026/12/13/topic-pep-660-editable-installs.md
+Queued 2 new topic(s) (1434 pending)
+Surfaced 6 belief(s):
+  editable-artifacts-are-generated-not-committed: The repository contains zero matches for `editable`, `__editable__`, `.pth`, `di
+  build-backend-is-setuptools-build-meta: `pyproject.toml:2-3` declares `requires = ["setuptools>=68.0"]` and `build-backe
+  explicit-package-list-drives-finder-mapping: `pyproject.toml:31` names exactly `reasons` and `reasons_lib`, so any generated 
+  project-scripts-produce-entry-points-txt: `pyproject.toml:25-27` generates `entry_points.txt` inside `ftl_reasons-0.59.0.d
+  dist-info-record-enables-uninstall: The `.dist-info/RECORD` enumerates the generated `.pth` and `__editable__*_finde
+Entry: summaries/2026/12/13/topic-importlib-metadata-resolution.md
+Queued 1 new topic(s) (1435 pending)
+Surfaced 5 belief(s):
+  generator-depends-on-importlib-metadata: `_get_generator()` obtains its version from `importlib.metadata.version("ftl-rea
+  missing-distribution-falls-back-to-unknown: Any exception from `version()` is swallowed, producing the literal value `"unkno
+  distribution-name-is-normalized-to-pep-503: Resolution of `"ftl-reasons"` against the installed `ftl_reasons-0.59.0.dist-inf
+  generator-is-a-two-part-name-slash-version-string: Tests require `generator.split("/")` to yield exactly two parts with a non-empty
+  reasons-lib-metadata-is-a-pure-reexport: `reasons_lib/metadata.py` contains only `from reasons.metadata import *` and con
+Entry: summaries/2026/12/13/topic-transaction-boundaries.md
+Queued 1 new topic(s) (1436 pending)
+Surfaced 5 belief(s):
+  pg-backend-disables-autocommit: `reasons/pg.py:107` connects with `autocommit=False`, so statements require expl
+  api-hash-sources-dispatches-to-pg: `reasons/api.py:2933` dispatches `hash_sources` through `_pg_dispatch` when a Po
+  pg-has-explicit-commit-and-rollback-sites: `reasons/pg.py` contains explicit `commit()` calls at lines such as 162, 282, 34
+  hash-sources-pg-body-is-not-fully-observed: The observation list identifies `reasons/pg.py:798` `hash_sources`, but does not
+  zero-result-dispatch-tests-do-not-assert-transaction-state: `tests/test_pg_dispatch.py:369-374` mocks a zero-result `hash_sources` call and 
+Entry: summaries/2026/12/13/topic-repo-registration-lifecycle.md
+Queued 1 new topic(s) (1437 pending)
+Surfaced 5 belief(s):
+  api-add-repo-dispatches-with-domain-id: `add_repo` passes `domain_id` to `_pg_dispatch` alongside the `"add_repo"` opera
+  api-list-repos-dispatches-with-domain-id: `list_repos` passes `domain_id` to `_pg_dispatch` under the `"list_repos"` opera
+  pg-add-repo-writes-rms-network-meta: The PG `add_repo` method at `reasons/pg.py:1047` writes repo metadata via an `IN
+  pg-list-repos-reads-rms-network-meta: The PG `list_repos` method at `reasons/pg.py:1061` reads metadata via `SELECT ke
+  backend-repo-methods-do-not-receive-domain-id: Dispatch tests assert `add_repo` is called with only `name` and `path`, and `lis
+Entry: summaries/2026/12/13/topic-file-vs-db-staleness-parity.md
+Queued 2 new topic(s) (1439 pending)
+Surfaced 5 belief(s):
+  check-stale-core-returns-tuple: `reasons/check_stale.py:check_stale` returns `(results, upgraded, sha_bumped)`, 
+  pg-check-stale-ignores-pinned-lines: The PG method compares only full-file hashes and never reads `pinned_lines`, `pi
+  core-check-stale-mutates-network: Core `check_stale` mutates `Network` nodes for hash upgrades, pinned-line hash b
+  pg-check-stale-persists-only-truncated-upgrades: The PG method commits only `source_hash` updates for 16-character truncated pref
+  pg-check-stale-has-no-observed-tests: The supplied test observations exercise core/API stale behavior but contain no d
+Entry: summaries/2026/12/13/topic-grep-tooling-sanity-check.md
+Queued 4 new topic(s) (1443 pending)
+Surfaced 5 belief(s):
+  locate-read-pg-head-symbol-empty: `locate_read_pg_head_symbol` reports no definitions and count `0` for symbol `re
+  grep-read-pg-head-all-files-zero: `grep_read_pg_head_all_files` reports zero matches for pattern `read_pg_head`.
+  grep-read-pg-head-py-files-zero: `grep_read_pg_head_py_files` reports zero matches for pattern `read_pg_head`.
+  claude-skills-listing-is-reasons-only: The `.claude/skills` listing contains only `reasons/` and `reasons/SKILL.md`.
+  read-pg-head-token-evidence-missing: No observation provides a path, content, or line number proving that `read_pg_he
+Entry: summaries/2026/12/13/topic-output-path-leakage-rule.md
+Queued 1 new topic(s) (1444 pending)
+Surfaced 5 belief(s):
+  storage-state-is-single-sqlite-file: All reasoner state (nodes, justifications, nogoods, propagation_log, node_tags, 
+  db-path-resolution-precedence: The database path resolves as `REASONS_DB` env var first, then the explicit `db_
+  no-dot-reasons-directory-exists: No `.reasons/` path appears in any observed file; the `\.reasons` search alterna
+  wal-mode-produces-sidecar-files: `Storage.__init__` sets `PRAGMA journal_mode=WAL`, so `-wal` and `-shm` files ar
+  db-files-ignored-by-extension-not-name: `.gitignore` ignores `*.db`, so any database filename is untracked, not just the
+
+========================================
+[81-90/100] (1434 remaining in queue)
+========================================
+  [general] gitignore-anchoring-semantics
+  [general] search-tool-scope
+  [general] database-url-ci-secret-policy
+  [general] entrenchment-scoring-implementation
+  [general] support-graph-explanations
+  [function] reasons/network.py:check_justification
+  [general] nogood-enforcement-semantics
+  [general] Doyle TMS justification taxonomy
+  [general] transaction-boundary-policy
+  [general] explanation-tree-pruning
+Explaining [general] gitignore-anchoring-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] search-tool-scope with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] database-url-ci-secret-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] entrenchment-scoring-implementation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] support-graph-explanations with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:check_justification with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'check_justification' not found in reasons/network.py (skipping)
+Explaining [general] nogood-enforcement-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] Doyle TMS justification taxonomy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] transaction-boundary-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] explanation-tree-pruning with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-gitignore-anchoring-semantics.md
+Queued 2 new topic(s) (1436 pending)
+Surfaced 5 belief(s):
+  gitignore-reviews-pattern-is-bare: `.gitignore` contains a bare `reviews` pattern at about line 10, which ignores a
+  gitignore-leading-slash-anchors-to-gitignore-dir: In `.gitignore`, a leading `/` anchors a pattern to the directory containing the
+  gitignore-trailing-slash-matches-directories-only: In `.gitignore`, a trailing `/` makes a pattern directory-only; `reviews/` would
+  negation-cannot-reinclude-under-ignored-parent: Git cannot re-include `reviews/summary.json` with `!reviews/summary.json` if the
+  cli-report-dir-defaults-vary: `reasons/cli.py` defines `--report-dir` defaults as both `"reviews/"` at lines 3
+Entry: summaries/2026/12/13/topic-search-tool-scope.md
+Queued 1 new topic(s) (1437 pending)
+Surfaced 6 belief(s):
+  search-sources-symbol-absent: No definition named exactly `search_sources` exists; the implemented symbols are
+  search-source-chunks-is-fts5-backed: `search_source_chunks` queries SQLite FTS5 (`chunks` / `chunks_fts`) rather than
+  empty-query-returns-empty-list: `search_source_chunks("", db)` returns `[]` per `tests/test_search_sources.py::t
+  top-k-defaults-to-ten: `search_source_chunks` defaults `top_k=10` (`reasons/ask.py:219`).
+  bad-db-raises-operational-error: Passing a nonexistent DB path raises `sqlite3.OperationalError` rather than retu
+Entry: summaries/2026/12/13/topic-database-url-ci-secret-policy.md
+Queued 1 new topic(s) (1438 pending)
+Surfaced 5 belief(s):
+  ci-workflow-has-no-postgres-or-pytest-configuration: The only observed workflow, `.github/workflows/tests.yml`, has zero matches for 
+  pg-integration-tests-skip-without-database-url: `tests/conftest.py:44-45` defines `skip_no_pg` from `DATABASE_URL`, and `tests/t
+  pg-api-fixture-requires-database-url: `tests/conftest.py:52` skips `pg_api` when `DATABASE_URL` is unset, and line 56 
+  pg-tests-require-psycopg-extra: `reasons/pg.py` `_require_psycopg()` raises `ImportError` when `psycopg` is abse
+  database-url-is-used-only-by-tests-in-observed-code: Application CLI code reads `REASONS_PG_CONNINFO`/`REASONS_PROJECT_ID`, while `DA
+Entry: summaries/2026/12/13/topic-entrenchment-scoring-implementation.md
+Surfaced 5 belief(s):
+  entrenchment-is-private-method: The scoring routine is implemented as `_entrenchment` in `reasons/network.py` an
+  find-culprits-sorts-by-entrenchment-ascending: `find_culprits` computes `entrenchment` for each premise and sorts candidates by
+  add-nogood-retracts-first-culprit: `add_nogood` uses dependency-directed backtracking and the API reports `culprits
+  entrenchment-protects-evidence-over-speculation: Tests assert that source-backed evidence, observations, and popular premises sco
+  pg-duplicates-network-entrenchment-path: `reasons/pg.py` contains a SQLite-backed duplicate of the entrenchment/culprit s
+Entry: summaries/2026/12/13/topic-support-graph-explanations.md
+Surfaced 6 belief(s):
+  justification-is-a-hyperedge: Each `Justification` (defined at `reasons/__init__.py:7`) models one AND-hypered
+  node-justifications-list-encodes-alternatives: A node's `justifications` list is semantically an OR-of-ANDs: any single justifi
+  supporting-justification-selects-one-chain: `derive.py:_get_depth` replaces `node.justifications` with `[all_justifications[
+  export-markdown-flattens-hyperedges: `reasons/export_markdown.py:export_markdown` merges antecendants across all just
+  no-renderer-module-exists: The repository currently has zero `render`/`renderer` symbols; the new renderer 
+Entry: summaries/2026/12/13/topic-nogood-enforcement-semantics.md
+Queued 1 new topic(s) (1439 pending)
+Surfaced 5 belief(s):
+  add-nogood-produces-changed-nodes: `api.add_nogood` captures a `changed` list returned by `Network.add_nogood`, so 
+  nogoods-are-persisted-in-network: Nogoods are stored as a persistent collection `Network.nogoods` consumed by expo
+  nogood-ids-are-content-derived: A nogood's ID is the sorted concatenation of its node IDs (e.g., `["b","a"]` → `
+  propose-nogood-defers-enforcement-to-add-nogood: `propose_nogood` only records a candidate; the "dependency-directed" retraction 
+  nogood-add-triggers-dependency-directed-retraction: The documented behavior at `reasons/api.py:6277` states that `add_nogood` "trigg
+Entry: summaries/2026/12/13/topic-Doyle TMS justification taxonomy.md
+Queued 1 new topic(s) (1440 pending)
+Surfaced 5 belief(s):
+  gf-appears-only-in-test-comment: The token `GF` occurs exactly once in Python, at `tests/test_summarize.py:3`, an
+  sum-grep-hits-are-sql-not-doyle: The `SUM` matches in `reasons/api.py:889-890` are SQL aggregate functions counti
+  docs-contain-no-sum-gf-definition: The docs search for `\bGF\b|\bSUM\b|validity` returned zero matches; the rules a
+  derive-implements-all-any-and-outlist: `reasons/derive.py` implements ALL/ANY modes and outlist-gated (`GATE`) justific
+  truth-value-policy-is-any-justification-valid: `reasons/__init__.py:30` states a node is IN if any of its justifications is val
+Entry: summaries/2026/12/13/topic-transaction-boundary-policy.md
+Queued 1 new topic(s) (1441 pending)
+Surfaced 6 belief(s):
+  pgapi-connections-use-autocommit-false: `PgApi.__init__` calls `psycopg.connect(conninfo, autocommit=False)` (`reasons/p
+  pgapi-read-methods-leave-autobegun-transaction-open: Read methods (`show_node`, `get_status`, `list_nodes`, `search`) execute `SELECT
+  pgapi-mutators-commit-and-clear-open-transactions: `init_db`, `add_node`, `add_justification`, `retract_node`, and `assert_node` en
+  pgapi-assert-node-already-in-skips-commit: The `assert_node` early return when `old_value == "IN"` bypasses the commit at `
+  pgapi-what-if-methods-rollback-in-finally: `what_if_retract` (`reasons/pg.py:474`) and `what_if_assert` (`reasons/pg.py:519
+Entry: summaries/2026/12/13/topic-explanation-tree-pruning.md
+Queued 1 new topic(s) (1442 pending)
+Surfaced 5 belief(s):
+  out-hidden-collector-excludes-invisible-nodes: `api.search` and `api.lookup` expose `out_hidden`, and tests require ACL-invisib
+  out-nodes-hidden-by-default: `api.search`, `api.lookup`, and `api.compact` exclude OUT nodes unless `include_
+  visibility-filtering-precedes-out-hint: The hidden-OUT hint is computed from visible query results, so access-hidden OUT
+  derive-truncation-emits-omitted-summary: `reasons/derive.py:358` appends a “… more derived conclusions omitted” line inst
+  report-belief-falls-back-on-missing-premises: `_build_structured_report` emits “No justification chain available.” and “No roo
+
+========================================
+[91-100/100] (1432 remaining in queue)
+========================================
+  [general] CP-consistency-tests
+  [function] reasons/pg.py:justify
+  [general] jsonb-check-constraints
+  [function] reasons/pg.py:init_db
+  [general] jsonb-gin-opclass
+  [function] reasons/pg.py:_parse_justifications
+  [general] jsonb-containment-type-safety
+  [general] gin-bitmapor-plan-shape
+  [general] jsonb-gin-statistics
+  [general] pg-stat-user-indexes-vs-explain-analyze
+Explaining [general] CP-consistency-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:justify with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'justify' not found in reasons/pg.py (skipping)
+Explaining [general] jsonb-check-constraints with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:init_db with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] jsonb-gin-opclass with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/pg.py:_parse_justifications with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] jsonb-containment-type-safety with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] gin-bitmapor-plan-shape with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] jsonb-gin-statistics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pg-stat-user-indexes-vs-explain-analyze with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/13/topic-CP-consistency-tests.md
+Queued 1 new topic(s) (1433 pending)
+Surfaced 5 belief(s):
+  cp-conditional-proof-tests-absent: The provided searches for `conditional proof`, `conditional_proof`, and `\bCP\b`
+  assumption-set-test-searches-absent: The provided searches for `assumption_set`, `assumption-set`, and `assumption se
+  trace-assumptions-is-dependency-closure: `Network.trace_assumptions` tests validate backward traversal to premise IDs, no
+  review-justifications-validates-antecedent-classification: `tests/test_review_justifications.py` tests `ANY` / `ALL` / `MIXED` justificatio
+  dialectical-tests-use-global-truth-values: `tests/test_dialectical.py` challenge/defend tests assert global `truth_value` t
+Entry: summaries/2026/12/13/topic-jsonb-check-constraints.md
+Queued 2 new topic(s) (1435 pending)
+Surfaced 5 belief(s):
+  pg-init-db-does-not-migrate-justification-constraints: `PgApi.init_db` only adds missing `rms_nodes` columns and never alters `rms_just
+  create-table-if-not-exists-skips-new-checks-on-existing-tables: Adding a `CHECK` to the `SCHEMA` string affects new databases only because `CREA
+  add-constraint-validates-existing-rows-by-default: A plain `ALTER TABLE ... ADD CONSTRAINT ... CHECK` scans existing rows and fails
+  not-valid-enables-constraint-without-backfill: `ADD CONSTRAINT ... NOT VALID` adds a constraint without validating existing row
+  postgres-check-constraints-cannot-contain-subqueries: A per-element string check cannot use `EXISTS (SELECT ...)` inside `CHECK`; it n
+Entry: summaries/2026/12/13/reasons-pg-init_db.md
+Surfaced 5 belief(s):
+  init-db-is-idempotent: All DDL uses `IF NOT EXISTS` and metadata inserts use `ON CONFLICT (key, domain_
+  init-db-returns-created-true-regardless: The returned `created` field is hardcoded to `True` and cannot distinguish first
+  init-db-commits-shared-connection: The function ends with `self.conn.commit()`, flushing any previously uncommitted
+  init-db-migrates-only-five-columns: Beyond initial table creation, only `source_url` and `updated_at`/`reviewed_at`/
+  init-db-scopes-column-checks-by-table-name-only: The migration probes query `information_schema.columns` by `table_name = 'rms_no
+Entry: summaries/2026/12/13/topic-jsonb-gin-opclass.md
+Queued 3 new topic(s) (1438 pending)
+Surfaced 5 belief(s):
+  jsonb-default-gin-opclass-is-jsonb-ops: `INDEXES` in `reasons/pg.py` creates `USING gin(antecedents)` and `USING gin(out
+  jsonb-containment-queries-hit-antecedents-and-outlist: `reasons/pg.py:1676` and `reasons/pg.py:3272` use `@>` against the `antecedents`
+  jsonb-path-ops-is-not-configured: The observed codebase contains no explicit `jsonb_path_ops` index definition or 
+  btree-cannot-serve-jsonb-containment: The `@>` predicates require a GIN-style index because btree does not provide an 
+  init-db-creates-jsonb-gin-indexes: `PgApi.init_db` executes the `INDEXES` DDL, which creates `idx_rms_justification
+Entry: summaries/2026/12/13/reasons-pg-_parse_justifications.md
+Surfaced 5 belief(s):
+  parser-returns-empty-list-when-sl-and-cp-are-falsey: `_parse_justifications` returns `[]` if both `sl` and `cp` are falsey, even when
+  parser-shares-outlist-between-generated-justifications: When both `sl` and `cp` are provided, the returned SL and CP dicts reference the
+  parser-preserves-token-order-and-duplicates: Parsed antecedent and outlist tokens preserve input order and duplicates while s
+  parser-does-not-validate-node-references: `_parse_justifications` performs no existence check; callers validate references
+  parser-propagates-label-unchanged: The `label` value is copied into every generated justification unchanged, includ
+Entry: summaries/2026/12/13/topic-jsonb-containment-type-safety.md
+Queued 2 new topic(s) (1440 pending)
+Surfaced 5 belief(s):
+  jsonb-containment-is-type-strict: `'["1"]'::jsonb @> '[1]'::jsonb` evaluates to `false` in PostgreSQL, and `@>` ne
+  antecedents-and-outlist-are-jsonb-arrays: `rms_justifications.antecedents` and `outlist` are declared as `JSONB NOT NULL D
+  containment-predicates-are-index-eligible: `INDEXES` in `reasons/pg.py` declares GIN indexes on `antecedents` and `outlist`
+  parameter-serialization-determines-match: At `reasons/pg.py:3272`, the passed-in `%s::jsonb` must serialize to an array wh
+  no-psql-harness-exists: `find_psql_usage` found zero references to `psql` in the repository, so the mixi
+Entry: summaries/2026/12/13/topic-gin-bitmapor-plan-shape.md
+Queued 2 new topic(s) (1442 pending)
+Surfaced 5 belief(s):
+  rms-nodes-fts-uses-gin: `idx_rms_nodes_fts` is defined in `INDEXES` in `reasons/pg.py` as `GIN(to_tsvect
+  rms-justifications-jsonb-uses-two-gin-indexes: `rms_justifications` has a GIN index on `antecedents` and another on `outlist`, 
+  init-db-creates-gin-indexes: `PgApi.init_db` executes the `INDEXES` DDL in the same commit as `SCHEMA`, so fr
+  search-implementation-not-observed: The body of `PgApi.search` is not among the 500 lines returned from `reasons/pg.
+  no-explain-buffers-usage-observed: No `EXPLAIN`, `ANALYZE`, `BUFFERS`, `BitmapOr`, or `BitmapAnd` string appears in
+Entry: summaries/2026/12/13/topic-jsonb-gin-statistics.md
+Queued 3 new topic(s) (1445 pending)
+Surfaced 5 belief(s):
+  jsonb-gin-indexes-can-serve-containment: The GIN indexes at `reasons/pg.py:85-86` are usable by the `@>` predicates at `r
+  app-never-runs-analyze-or-explain: Neither `pg.py` nor any other file in the observations issues `ANALYZE` or `EXPL
+  init-db-does-not-produce-statistics: `init_db` (`reasons/pg.py:110`) creates tables and indexes but leaves `pg_statis
+  default-statistics-target-is-a-column-guc: `default_statistics_target` controls MCV/histogram sample size per column and is
+  jsonb-columns-default-to-jsonb-ops: The GIN indexes use the default `jsonb_ops` opclass (no `USING gin(... jsonb_pat
+Entry: summaries/2026/12/13/topic-pg-stat-user-indexes-vs-explain-analyze.md
+Queued 3 new topic(s) (1448 pending)
+Surfaced 6 belief(s):
+  gin-indexes-default-to-fastupdate-on: The three GIN indexes created at `reasons/pg.py` (fts, antecedents, outlist) hav
+  pg-backend-has-no-stat-counter-reads: `reasons/pg.py` contains zero references to `pg_stat_*`, `n_tup_*`, `n_live_tup`
+  pg-backend-has-no-explain-analyze: No `EXPLAIN`, `ANALYZE`, or `BUFFERS` SQL is issued anywhere in `PgApi`; the gre
+  pg-backend-has-no-track-counts-toggling: Neither the schema nor any `PgApi` method sets `track_counts`; whether catalog c
+  fastupdate-can-cause-search-scan-lag: Because `idx_rms_nodes_fts` is a `fastupdate` GIN index, `PgApi.search` (exercis
+
+Explored 100 topic(s). 1448 remaining in queue.
+  Round 1: Explore (up to 100 topics) took 13m 60s
