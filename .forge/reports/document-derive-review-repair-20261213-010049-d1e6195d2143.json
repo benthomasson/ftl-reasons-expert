@@ -1,0 +1,170 @@
+{
+  "pipeline": "document-derive-review-repair",
+  "job_id": "d1e6195d2143",
+  "started_at": "2026-12-13T01:00:49+00:00",
+  "updated_at": "2026-12-13T07:09:05+00:00",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "derive",
+      "status": "pending"
+    },
+    {
+      "name": "review",
+      "status": "pending"
+    },
+    {
+      "name": "repair",
+      "status": "pending"
+    },
+    {
+      "name": "deduplicate",
+      "status": "pending"
+    },
+    {
+      "name": "c1-derive",
+      "status": "completed",
+      "started_at": "2026-12-13T01:00:49+00:00",
+      "completed_at": "2026-12-13T01:11:01+00:00",
+      "detail": "added 48, 10m 11s",
+      "counts": {
+        "added": 48
+      },
+      "duration_seconds": 611.35
+    },
+    {
+      "name": "c1-review",
+      "status": "completed",
+      "started_at": "2026-12-13T01:11:01+00:00",
+      "completed_at": "2026-12-13T01:15:06+00:00",
+      "detail": "reviewed 27, invalid 8, 4m 5s",
+      "counts": {
+        "reviewed": 27,
+        "invalid": 8
+      },
+      "duration_seconds": 245.38
+    },
+    {
+      "name": "c1-repair",
+      "status": "completed",
+      "started_at": "2026-12-13T01:15:06+00:00",
+      "completed_at": "2026-12-13T01:19:16+00:00",
+      "detail": "4m 10s",
+      "counts": {
+        "linked": 0,
+        "softened": 5,
+        "abandoned": 0
+      },
+      "duration_seconds": 250.36
+    },
+    {
+      "name": "c1-deduplicate",
+      "status": "completed",
+      "started_at": "2026-12-13T01:19:16+00:00",
+      "completed_at": "2026-12-13T03:17:53+00:00",
+      "detail": "1h 58m 36s",
+      "duration_seconds": 7116.25
+    },
+    {
+      "name": "c2-derive",
+      "status": "completed",
+      "started_at": "2026-12-13T03:23:37+00:00",
+      "completed_at": "2026-12-13T03:35:10+00:00",
+      "detail": "added 44, 11m 33s",
+      "counts": {
+        "added": 44
+      },
+      "duration_seconds": 693.23
+    },
+    {
+      "name": "c2-review",
+      "status": "completed",
+      "started_at": "2026-12-13T03:35:10+00:00",
+      "completed_at": "2026-12-13T03:40:23+00:00",
+      "detail": "reviewed 28, invalid 7, 5m 12s",
+      "counts": {
+        "reviewed": 28,
+        "invalid": 7
+      },
+      "duration_seconds": 312.34
+    },
+    {
+      "name": "c2-repair",
+      "status": "completed",
+      "started_at": "2026-12-13T03:40:23+00:00",
+      "completed_at": "2026-12-13T03:43:22+00:00",
+      "detail": "2m 59s",
+      "counts": {
+        "linked": 0,
+        "softened": 4,
+        "abandoned": 0
+      },
+      "duration_seconds": 179.41
+    },
+    {
+      "name": "c2-deduplicate",
+      "status": "completed",
+      "started_at": "2026-12-13T03:43:22+00:00",
+      "completed_at": "2026-12-13T05:12:18+00:00",
+      "detail": "1h 28m 56s",
+      "duration_seconds": 5335.71
+    },
+    {
+      "name": "c3-derive",
+      "status": "completed",
+      "started_at": "2026-12-13T05:17:40+00:00",
+      "completed_at": "2026-12-13T05:31:17+00:00",
+      "detail": "added 61, 13m 37s",
+      "counts": {
+        "added": 61
+      },
+      "duration_seconds": 816.8
+    },
+    {
+      "name": "c3-review",
+      "status": "completed",
+      "started_at": "2026-12-13T05:31:17+00:00",
+      "completed_at": "2026-12-13T05:38:21+00:00",
+      "detail": "reviewed 45, invalid 14, 7m 4s",
+      "counts": {
+        "reviewed": 45,
+        "invalid": 14
+      },
+      "duration_seconds": 424.45
+    },
+    {
+      "name": "c3-repair",
+      "status": "completed",
+      "started_at": "2026-12-13T05:38:21+00:00",
+      "completed_at": "2026-12-13T05:42:59+00:00",
+      "detail": "4m 38s",
+      "counts": {
+        "linked": 0,
+        "softened": 5,
+        "abandoned": 0
+      },
+      "duration_seconds": 278.05
+    },
+    {
+      "name": "c3-deduplicate",
+      "status": "completed",
+      "started_at": "2026-12-13T05:42:59+00:00",
+      "completed_at": "2026-12-13T07:07:44+00:00",
+      "detail": "1h 24m 45s",
+      "duration_seconds": 5084.75
+    }
+  ],
+  "completed_at": "2026-12-13T07:09:05+00:00",
+  "summary": {
+    "cycles": 3,
+    "total_derived": 153,
+    "total_reviewed": 100,
+    "total_invalid": 29,
+    "total_linked": 0,
+    "total_softened": 14,
+    "total_abandoned": 0,
+    "converged": false,
+    "total_rederived": 51,
+    "duration_seconds": 22095.7
+  }
+}
