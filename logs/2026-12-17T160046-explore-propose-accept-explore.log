@@ -1,0 +1,999 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-17T16:00:46 ===
+
+=== Round 1: Explore (up to 100 topics) ===
+
+
+========================================
+[1-10/100] (1595 remaining in queue)
+========================================
+  [general] built-wheel-contents
+  [general] pytest-config-precedence
+  [general] ci-warning-search-coverage
+  [general] conftest-warning-overrides
+  [general] cli-entrypoint-discovery
+  [general] dynamic-path-search
+  [general] pickletools-static-scan
+  [general] shelve-dbm-raw-values
+  [function] tests/test_storage.py:TestRoundTrip
+  [general] entry-point-enumeration-implementation
+Explaining [general] built-wheel-contents with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pytest-config-precedence with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] ci-warning-search-coverage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] conftest-warning-overrides with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cli-entrypoint-discovery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dynamic-path-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pickletools-static-scan with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] shelve-dbm-raw-values with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] tests/test_storage.py:TestRoundTrip with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] entry-point-enumeration-implementation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-built-wheel-contents.md
+Queued 1 new topic(s) (1596 pending)
+Surfaced 5 belief(s):
+  pyproject-packages-include-reasons-lib: `pyproject.toml:31` explicitly lists `reasons_lib` in `[tool.setuptools] package
+  build-backend-is-setuptools: `pyproject.toml:2` sets the build backend to `setuptools.build_meta`.
+  reasons-lib-is-backwards-compat-shim: `CLAUDE.md:35` describes `reasons_lib/` as a backwards-compat shim that re-expor
+  ci-workflow-lacks-observed-build-commands: The provided grep for build, wheel, sdist, twine, and dist patterns returned zer
+  artifact-contents-are-not-confirmed: No wheel or sdist file listing was provided, so shipped artifact contents remain
+Entry: summaries/2026/12/17/topic-pytest-config-precedence.md
+Queued 3 new topic(s) (1599 pending)
+Surfaced 5 belief(s):
+  root-pyproject-wins-pytest-config: The root `pyproject.toml` is the only observed file with `[tool.pytest.ini_optio
+  root-pyproject-sets-testpaths: The root `pyproject.toml` sets `testpaths = ["tests"]` near line 34.
+  no-pytest-ini-or-setup-cfg-pytest-section: Searches found no `[pytest]` in pytest ini files and no `[tool:pytest]`/`[pytest
+  tests-conftest-is-not-pytest-config: `tests/conftest.py` defines hooks and fixtures but does not define pytest config
+  no-nested-pytest-config-observed: The observed repo listing contains no nested `pyproject.toml`, `pytest.ini`, or 
+Entry: summaries/2026/12/17/topic-ci-warning-search-coverage.md
+Queued 3 new topic(s) (1602 pending)
+Surfaced 5 belief(s):
+  tests-yml-is-only-workflow: `.github/workflows` contains exactly one entry, `.github/workflows/tests.yml`, a
+  tests-yml-read-fully: `read_tests_workflow` returned all 83 lines of `.github/workflows/tests.yml`.
+  tests-yml-contains-folded-run-blocks: `.github/workflows/tests.yml` uses `run: >-` for the cluster test command and `o
+  ci-search-implementation-not-found: The provided search for CI search/scan workflow implementation returned zero mat
+  yaml-safe-load-observed-only-in-test-export-card: The only observed `yaml.safe_load` call is in `tests/test_export_card.py:15`.
+Entry: summaries/2026/12/17/topic-conftest-warning-overrides.md
+Queued 2 new topic(s) (1604 pending)
+Surfaced 5 belief(s):
+  conftest-registers-pg-marker: `tests/conftest.py:pytest_configure` adds only the `pg` marker via `config.addin
+  conftest-defines-skip-no-pg: `tests/conftest.py:skip_no_pg` is a `pytest.mark.skipif` marker gated on `DATABA
+  conftest-has-no-warnings-usage: Grep for `warnings|filterwarnings|pytestmark` in `tests/conftest.py` returns zer
+  tests-have-no-filterwarnings: Grep for `filterwarnings` in test files returns zero matches.
+  python-files-have-no-filterwarnings: Grep for `filterwarnings` across Python files returns zero matches.
+Entry: summaries/2026/12/17/topic-cli-entrypoint-discovery.md
+Queued 1 new topic(s) (1605 pending)
+Surfaced 5 belief(s):
+  propose-update-handler-is-in-cli-py: The `propose-update` command handler is `cmd_propose_update` in `reasons/cli.py`
+  propose-update-cli-dispatches-to-cmd-propose-update: The argparse subparser is registered at `reasons/cli.py:4247` and mapped to `cmd
+  propose-update-writer-belongs-to-cli-caller: `cmd_propose_update` constructs `report_path` at `reasons/cli.py:3131`, indicati
+  propose-update-module-has-no-file-writer: `reasons/propose_update.py` imports only `json`, `sys`, and `invoke_model`, and 
+  propose-update-api-is-shared-by-cli-and-mcp: `reasons/api.py:propose_update` is called by both `reasons/cli.py:3142` and `rea
+Entry: summaries/2026/12/17/topic-dynamic-path-search.md
+Queued 1 new topic(s) (1606 pending)
+Surfaced 5 belief(s):
+  proposed-entries-literal-absent: Neither `"forge"` nor `"proposed-entries"` appears in the codebase; both grep pa
+  write-text-dominant-in-cli: `write_text(` appears 219 times, with the visible production call sites clustere
+  json-dump-avoids-propose-update: None of the 20 `json.dump(` hits are in `reasons/propose_update.py`; 18 are in t
+  propose-updates-tail-uncaptured: `format_proposals_file` and `propose_updates` are imported by `tests/test_propos
+  output-file-runtime-supplied: The only variable-target writes are `Path(output_file).write_text(...)` at `reas
+Entry: summaries/2026/12/17/topic-pickletools-static-scan.md
+Queued 2 new topic(s) (1608 pending)
+Surfaced 5 belief(s):
+  pickletools-not-imported: No `pickle`, `pickletools`, `genops`, `Unpickler`, or `find_class` reference exi
+  pickle-opcode-handling-absent: No `GLOBAL`, `STACK_GLOBAL`, `REDUCE`, `BUILD`, `INST`, `OBJ`, or `EXT1/2/4` han
+  import-agent-parses-json-and-markdown-not-pickle: `reasons/import_agent.py` normalizes inputs through `_normalize_markdown` (regex
+  storage-serializes-via-sqlite: `reasons/storage.py:Storage.save` and `Storage.load` persist and restore the net
+  safe-deserialization-precedent-is-yaml-safe-load: The only safe-loader call in the observations is `yaml.safe_load` at `tests/test
+Entry: summaries/2026/12/17/topic-shelve-dbm-raw-values.md
+Queued 1 new topic(s) (1609 pending)
+Surfaced 6 belief(s):
+  reasons-storage-is-sqlite: `reasons.storage.Storage` persists state via `sqlite3.connect(...)` and SQL DDL/
+  reasons-lib-storage-is-a-shim: `reasons_lib/storage.py` re-exports `reasons.storage` and contains no independen
+  storage-serializes-with-json-not-pickle: `Storage.save`/`Storage.load` use `json.dumps`/`json.loads` for structured field
+  no-shelf-or-dbm-in-codebase: Searches for `Shelf`, `shelve`, `dbm`, and `whichdb` return zero source matches;
+  node-embeddings-vector-is-the-only-blob-column: The schema declares `node_embeddings.vector BLOB` as the sole binary column, and
+Entry: summaries/2026/12/17/tests-test_storage-TestRoundTrip.md
+Queued 1 new topic(s) (1610 pending)
+Surfaced 5 belief(s):
+  storage-roundtrip-rebuilds-dependent-index: `Storage.load` regenerates each `Node.dependents` set from persisted `Justificat
+  storage-save-replaces-state: Calling `Storage.save` twice on the same `db_path` yields a loaded network refle
+  storage-persists-log-as-dict-list: `Network.log` is persisted and reloaded as a list of dicts whose entries carry a
+  storage-preserves-nogood-order: A nogood added as `["a", "d"]` round-trips as the ordered list `["a", "d"]`, not
+  loaded-network-is-live: A `Network` returned by `Storage.load` supports `retract` / `assert_node` with t
+Entry: summaries/2026/12/17/topic-entry-point-enumeration-implementation.md
+Queued 2 new topic(s) (1612 pending)
+Surfaced 5 belief(s):
+  no-distributions-calls: The searched repository contains zero `distributions(` calls.
+  no-entry-points-calls: The searched repository contains zero `entry_points(` calls.
+  importlib-metadata-usage-is-version-only: The only `importlib.metadata` usage is `version` in `reasons/metadata.py:17` and
+  pyproject-declares-console-scripts: `pyproject.toml` declares `reasons` and `reasons-mcp` console scripts under `[pr
+  declared-scripts-not-read-via-entry-points-api: Observed code does not use `importlib.metadata.entry_points()` to consume the de
+
+========================================
+[11-20/100] (1602 remaining in queue)
+========================================
+  [general] reasons_lib-import-graph
+  [general] semgrep-dynamic-import-policy
+  [general] setuptools-packages-vs-find
+  [general] pep-562-module-getattr
+  [general] wheel-import-smoke-test
+  [general] sys-modules-aliasing-tradeoffs
+  [general] sys-modules-registration-consumer
+  [general] dynamic-imports
+  [general] pep-562-vs-submodule-alias
+  [general] pypi-publishing-status
+Explaining [general] reasons_lib-import-graph with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] semgrep-dynamic-import-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] setuptools-packages-vs-find with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-562-module-getattr with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] wheel-import-smoke-test with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sys-modules-aliasing-tradeoffs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sys-modules-registration-consumer with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] dynamic-imports with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-562-vs-submodule-alias with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-publishing-status with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-reasons_lib-import-graph.md
+Queued 1 new topic(s) (1603 pending)
+Surfaced 5 belief(s):
+  no-python-modules-import-reasons_lib-directly: The Python import search for `reasons_lib` returned zero matches across the scan
+  reasons_lib-reexports-reasons: `reasons_lib/__init__.py:2` imports `*` from `reasons`, making `reasons_lib` a b
+  reasons-is-canonical-import-path: `CLAUDE.md:24` documents `reasons` as the importable package and `reasons_lib` a
+  no-plugin-contract-observed: The only plugin-related Python reference is pytest’s `pluginmanager` in `tests/c
+  packaging-includes-both-reasons-and-reasons_lib: `pyproject.toml:31` lists both `reasons` and `reasons_lib` as setuptools package
+Entry: summaries/2026/12/17/topic-semgrep-dynamic-import-policy.md
+Queued 3 new topic(s) (1606 pending)
+Surfaced 5 belief(s):
+  dynamic-import-pattern-absent: The regex `getattr\(importlib,\s*["']import_module["']\)` has zero matches in th
+  importlib-usage-is-static-metadata-only: The only observed `importlib` references are `from importlib.metadata import ver
+  ruff-vulture-pyright-references-are-incidental: All observed Ruff/Vulture/Pyright matches are copyright text in `.git/hooks/pre-
+  residual-pattern-rule-not-observed: Searches for `pattern rule`, `residual`, `dynamic import`, or `import_module` re
+  dynamic-import-ban-needs-custom-check: No observed Ruff/Vulture/Pyright configuration encodes the `getattr(importlib, "
+Entry: summaries/2026/12/17/topic-setuptools-packages-vs-find.md
+Queued 1 new topic(s) (1607 pending)
+Surfaced 5 belief(s):
+  pyproject-uses-explicit-packages: `pyproject.toml:31` declares exactly `reasons` and `reasons_lib`, and no `[tool.
+  explicit-packages-omits-unlisted-subpackages: Any future subpackage under `reasons` or `reasons_lib` that is not added to line
+  reasons-lib-imports-reasons: `reasons_lib/__init__.py:1` re-exports from `reasons`, so `reasons` must be inst
+  observed-packages-have-no-subdirectories: The provided top-level listings for `reasons` and `reasons_lib` contain only fil
+  packages-find-replaces-explicit-packages: `[tool.setuptools.packages.find]` is an alternative configuration to `packages =
+Entry: summaries/2026/12/17/topic-pep-562-module-getattr.md
+Queued 2 new topic(s) (1609 pending)
+Surfaced 5 belief(s):
+  reasons-init-has-no-lazy-hook: `reasons/__init__.py` eagerly defines its public dataclasses and the observation
+  reasons-lib-reexports-via-star-import: `reasons_lib/__init__.py:2` runs `from reasons import *`, so its behavior depend
+  setuptools-packages-list-is-explicit: `pyproject.toml:31` explicitly packages only `reasons` and `reasons_lib`, so laz
+  console-script-targets-are-declared-as-strings: `pyproject.toml:27-28` declares `reasons.cli:main` and `reasons.mcp_server:main`
+  optional-dependencies-are-metadata-not-runtime-imports: `pyproject.toml:14-24` defines extras as installation metadata; missing optional
+Entry: summaries/2026/12/17/topic-wheel-import-smoke-test.md
+Queued 2 new topic(s) (1611 pending)
+Surfaced 5 belief(s):
+  reasons-lib-api-requires-reasons-api: `reasons_lib/api.py:2` re-exports `from reasons.api import *`.
+  reasons-lib-api-has-no-direct-test-imports: Search for `import reasons_lib.api` returns zero matches; `tests/test_api.py:7` 
+  pyproject-packages-has-explicit-package-list: `pyproject.toml` declares `packages = ["reasons", "reasons_lib"]` under `[tool.s
+  clean-wheel-import-requires-isolation: Importing from the repo root can load local source and hide missing wheel files;
+  import-smoke-test-does-not-check-symbol-parity: Bare `import reasons_lib.api` can pass even if lazy `from reasons.api import *` 
+Entry: summaries/2026/12/17/topic-sys-modules-aliasing-tradeoffs.md
+Queued 1 new topic(s) (1612 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-a-star-import-shim: `reasons_lib/__init__.py` and `reasons_lib/cli.py` re-export names from `reasons
+  reasons-lib-does-not-register-submodules: No `sys.modules`, `ModuleSpec`, or `__spec__` aliasing exists; only `reasons_lib
+  entry-points-target-reasons-only: The `[project.scripts]` entries point to `reasons.cli:main` and `reasons.mcp_ser
+  star-imports-preserve-object-identity: `reasons_lib.Node` and `reasons_lib.cli.cmd_add` are the same objects as their `
+  explicit-packages-list-includes-direct-modules: Under `[tool.setuptools] packages = ["reasons", "reasons_lib"]`, direct modules 
+Entry: summaries/2026/12/17/topic-sys-modules-registration-consumer.md
+Queued 1 new topic(s) (1613 pending)
+Surfaced 5 belief(s):
+  sys-modules-is-not-referenced: No file in the repository contains the literal `sys.modules` or the identifier `
+  no-module-reload-capability: The `reload` and `ModuleType` tokens returned zero matches in the broadened sear
+  reasons-package-import-has-no-registry-side-effects: `reasons/__init__.py` imports only `dataclasses`, so importing `reasons` does no
+  reasons-lib-shim-depends-on-reasons-import: `reasons_lib/__init__.py` uses `from reasons import *`, so importing `reasons_li
+  importlib-metadata-usage-is-version-only: Both `importlib.metadata` imports (`reasons/metadata.py:17`, `reasons/cli.py:13`
+Entry: summaries/2026/12/17/topic-dynamic-imports.md
+Queued 1 new topic(s) (1614 pending)
+Surfaced 5 belief(s):
+  production-code-has-no-dynamic-module-loading: The only `importlib` usage in `reasons/` is `importlib.metadata.version` (`reaso
+  dunder-import-calls-are-test-only: The three `__import__("os")` calls in `tests/test_pg_dispatch.py` (lines 43, 59,
+  mcp-tools-register-via-import-time-decorators: Every MCP tool in `reasons/mcp_server.py` is registered by an `@mcp.tool()` deco
+  cli-subcommands-are-registered-by-explicit-add-parser: CLI subcommands are wired with literal `sub.add_parser(...)` calls (e.g. line 36
+  reasons-lib-shims-use-star-import: `reasons_lib/__init__.py`, `reasons_lib/cli.py`, and `reasons_lib/mcp_server.py`
+Entry: summaries/2026/12/17/topic-pep-562-vs-submodule-alias.md
+Queued 2 new topic(s) (1616 pending)
+Surfaced 5 belief(s):
+  reasons-init-has-no-module-getattr: `reasons/__init__.py` lines 1-58 contain no `__getattr__` definition.
+  reasons-init-defines-justification-node-nogood: `reasons/__init__.py` defines the dataclasses `Justification`, `Node`, and `Nogo
+  reasons-lib-reexports-reasons-names: `reasons_lib/__init__.py` line 1 performs `from reasons import *`.
+  pyproject-declares-only-two-packages: `pyproject.toml` declares `packages = ["reasons", "reasons_lib"]`.
+  module-getattr-search-found-none: The `__getattr__` search across the observed codebase returned zero matches.
+Entry: summaries/2026/12/17/topic-pypi-publishing-status.md
+Queued 2 new topic(s) (1618 pending)
+Surfaced 5 belief(s):
+  pyproject-declares-ftl-reasons-package: `pyproject.toml` `[project]` names the distribution `ftl-reasons` at version `0.
+  repo-lacks-publishing-pipeline: The repository contains zero references to PyPI/twine/publish/trusted-publishing
+  readme-claims-pypi-installability: `README.md` documents `pip install ftl-reasons`, `uv tool install ftl-reasons`, 
+  libraries-io-consumers-require-published-release: Libraries.io and deps.dev can only return consumers for packages that have publi
+  pypi-presence-requires-direct-index-check: Whether `ftl-reasons` is on PyPI must be confirmed via the PyPI JSON/simple API 
+
+========================================
+[21-30/100] (1608 remaining in queue)
+========================================
+  [general] reverse-dependency-query
+  [general] manifest-grep-patterns
+  [general] ast-import-audit
+  [general] sourcegraph-patternType-regexp
+  [general] pypi-reverse-dependency-sources
+  [general] git-object-storage
+  [general] pep-0387
+  [general] warning-filter-configuration
+  [general] importlib.util.resolve_name
+  [general] module-resolution-call-sites
+Explaining [general] reverse-dependency-query with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] manifest-grep-patterns with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] ast-import-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] sourcegraph-patternType-regexp with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-reverse-dependency-sources with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-object-storage with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-0387 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] warning-filter-configuration with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] importlib.util.resolve_name with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] module-resolution-call-sites with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-reverse-dependency-query.md
+Queued 2 new topic(s) (1610 pending)
+Surfaced 5 belief(s):
+  dependents-is-a-reverse-index-of-node-ids: `Node.dependents` is a `set[str]` of node IDs that reference the node via a just
+  rebuild-dependents-recomputes-from-justifications: `_rebuild_dependents()` clears all sets and repopulates them by iterating justif
+  verify-dependents-is-read-only: `verify_dependents()` returns a list of error strings without mutating state, as
+  dangling-dependents-produce-warning-logs: Propagation emits a `warn` log entry (with `target` = the ghost ID) instead of r
+  no-external-registry-integration: Neither `deps.dev` nor `libraries.io` is referenced anywhere in the observed cod
+Entry: summaries/2026/12/17/topic-manifest-grep-patterns.md
+Queued 3 new topic(s) (1613 pending)
+Surfaced 5 belief(s):
+  ftl-reasons-has-zero-observed-references: The literal string `ftl-reasons` produced no matches in the observed codebase.
+  reasons-skill-contains-single-observed-file: `.claude/skills/reasons` contains a single observed file, `SKILL.md`.
+  github-workflows-contains-tests-yml: The observed `.github/workflows` directory contains exactly one file, `tests.yml
+  packaging-file-name-search-produces-no-matches: The regex for `requirements.txt`, `uv.lock`, `poetry.lock`, and `Dockerfile` ret
+  search-pattern-builder-search-produces-no-matches: The regex for search-pattern construction and `ftl` returned zero matches.
+Entry: summaries/2026/12/17/topic-ast-import-audit.md
+Queued 1 new topic(s) (1614 pending)
+Surfaced 5 belief(s):
+  no-ast-usage-in-codebase: `ast.parse`, `ast.walk`, `ImportFrom`, and `ast.Import` produce zero matches acr
+  no-regex-import-classifier-exists: No regex scanning of `import` statements is present; the `find_regex_usage_aroun
+  import-beliefs-uses-regex-for-markdown: `reasons/import_beliefs.py:parse_beliefs` and `parse_nogoods` use `re.match` on 
+  import-agent-parses-markdown-json-to-network: `reasons/import_agent.py` converts markdown/JSON claims into `Network` nodes wit
+  reasons-lib-is-reexport-shim: `reasons_lib/import_agent.py` contains only `from reasons.import_agent import * 
+Entry: summaries/2026/12/17/topic-sourcegraph-patternType-regexp.md
+Queued 2 new topic(s) (1616 pending)
+Surfaced 5 belief(s):
+  repo-prefix-is-a-source-ref-contract: Observed API and CLI contracts represent source references as strings beginning 
+  pg-repo-filter-uses-prefix-like-query: `reasons/pg.py:1067` filters domain keys with `LIKE 'repo:%%'`, matching only `r
+  file-colon-matches-are-not-filter-evidence: The observed `file:` matches are identifiers or messages such as `review_file`, 
+  practice-identifier-is-absent: No `practice` concept appears in the searched observations.
+  multi-repo-identifier-is-absent: No `multi_repo` or `multi-repo` identifier appears in the searched observations.
+Entry: summaries/2026/12/17/topic-pypi-reverse-dependency-sources.md
+Queued 3 new topic(s) (1619 pending)
+Surfaced 5 belief(s):
+  ftl-reasons-publishes-on-pypi: `pyproject.toml` declares `name = "ftl-reasons"`, and `CHANGELOG.md:110` records
+  ftl-reasons-has-zero-runtime-dependencies: `pyproject.toml` sets `dependencies = []`; all third‑party imports are behind ex
+  ftl-reasons-ships-two-console-scripts: `[project.scripts]` in `pyproject.toml` exposes `reasons = "reasons.cli:main"` a
+  ftl-reasons-exposes-reasons-and-reasons_lib: `[tool.setuptools].packages = ["reasons", "reasons_lib"]` and `CLAUDE.md` descri
+  pypi-reverse-dep-apis-miss-cli-installs: libraries.io and BigQuery `pypi.distribution_metadata` only capture projects tha
+Entry: summaries/2026/12/17/topic-git-object-storage.md
+Queued 2 new topic(s) (1621 pending)
+Surfaced 5 belief(s):
+  git-objects-are-content-addressed: An object's path under `.git/objects` is the hash of its type/size/content, not 
+  merkle-py-implements-content-address-verification: `reasons/merkle.py` recomputes SHA-256 hashes from current node text and compare
+  verification-never-trusts-stored-hashes: `_fresh_merkle_hash` is documented and implemented as "computed from current tex
+  justification-hash-requires-antecedent-hashes: A justification's content hash is `sha256(text_hash | sorted(antecedent_merkle_h
+  storage-uses-fts-index-for-text-search: `reasons/storage.py` maintains a `nodes_fts` FTS5 table with a `porter unicode61
+Entry: summaries/2026/12/17/topic-pep-0387.md
+Queued 2 new topic(s) (1623 pending)
+Surfaced 7 belief(s):
+  no-deprecation-text-in-markdown: Searching `.md` files for "Deprecation" yields zero matches (`total_count: 0`), 
+  no-making-incompatible-changes-heading: Searching for "Making Incompatible Changes" yields zero matches; the PEP 387 sec
+  repo-lacks-two-release-minimum-policy: Searching for "two[- ]release|two releases|2 releases" yields zero matches, indi
+  repo-lacks-pep-387-references: Searching markdown for "PEP ?387|PEP|Backwards Compatibility" yields zero matche
+  contributing-md-has-no-backward-compat-policy: `CONTRIBUTING.md` (45 lines) covers setup, testing, PR submission, and bug repor
+Entry: summaries/2026/12/17/topic-warning-filter-configuration.md
+Queued 2 new topic(s) (1625 pending)
+Surfaced 5 belief(s):
+  no-warning-emitters-exist: `find_warnings_warn_calls` returned zero matches, so no code path currently emit
+  filterwarnings-config-is-absent: `pyproject.toml` `[tool.pytest.ini_options]` (lines 33-34) contains only `testpa
+  conftest-has-no-warning-hooks: `tests/conftest.py` defines `pytest_configure` (line 8), `pytest_sessionstart` (
+  opt-in-filtering-requires-custom-category: Because `find_warning_categories` returned zero matches, no project-specific war
+  notice-testing-requires-emitter-and-filter: The snapshot contains neither the emission primitive (`warnings.warn`) nor any f
+Entry: summaries/2026/12/17/topic-importlib.util.md
+Queued 3 new topic(s) (1628 pending)
+Surfaced 6 belief(s):
+  reasons-api-has-resolve-namespace-not-resolve-name: `reasons/api.py` defines `_resolve_namespace` at line 105, not a stdlib-style `r
+  resolve-name-definition-absent: The observed codebase contains zero definitions of `resolve_name` (grep count 0)
+  qualified-name-helper-absent: No symbol matching `fully[_ ]?qualified|qualified_name` exists in the observatio
+  name-package-signature-absent: No function signature matching `def .*(name, package` exists in the observed fil
+  importlib-util-unused: Both observed `importlib` imports (`reasons/metadata.py:17`, `reasons/cli.py:13`
+Entry: summaries/2026/12/17/topic-module-resolution-call-sites.md
+Queued 1 new topic(s) (1629 pending)
+Surfaced 5 belief(s):
+  __import__-calls-do-not-pass-level: All three observed `__import__` calls in `tests/test_pg_dispatch.py` import `"os
+  importlib-usage-limited-to-metadata-version: Observed `importlib` usage is limited to `importlib.metadata.version` imports in
+  no-level-kwarg-in-project-search: The observed search for `level\s*=` returned zero matches.
+  no-import-module-calls: The observed search for `import_module` returned zero matches.
+  level-identifiers-are-test-names: The only `def .*level` matches are test method names, not import-level parameter
+
+========================================
+[31-40/100] (1619 remaining in queue)
+========================================
+  [general] relative-import-level-semantics
+  [general] pep-328-full-text
+  [general] cpython-ast-ImportFrom
+  [general] reasons-vs-reasons-lib-split
+  [general] access-tags-semantics
+  [function] reasons/network.py:Network.__init__
+  [general] full-serialized-field-grep
+  [general] deserialization-and-loader-search
+  [general] data-contains-network-key
+  [general] mutation-entrypoints
+Explaining [general] relative-import-level-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-328-full-text with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cpython-ast-ImportFrom with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] reasons-vs-reasons-lib-split with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] access-tags-semantics with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:Network.__init__ with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'Network.__init__' not found in reasons/network.py (skipping)
+Explaining [general] full-serialized-field-grep with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] deserialization-and-loader-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] data-contains-network-key with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] mutation-entrypoints with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-relative-import-level-semantics.md
+Queued 4 new topic(s) (1623 pending)
+Surfaced 5 belief(s):
+  level-search-returns-zero-library-matches: The `find_level_usage_in_library` search for `level` returned 0 matches.
+  dot-handling-search-returns-zero-matches: The `find_dot_handling_code` search for `dot` returned 0 matches, and `find_lead
+  parse-function-search-returns-zero-matches: The `find_parse_functions` search for `def parse` returned 0 matches.
+  observed-level-doc-matches-are-unrelated-to-dot-syntax: The only observed `level` doc matches are `.claude/skills/reasons/SKILL.md:39`, 
+  level-required-rationale-not-observed: No source, test, or syntax documentation in the observations states why `level` 
+Entry: summaries/2026/12/17/topic-pep-328-full-text.md
+Queued 2 new topic(s) (1625 pending)
+Surfaced 6 belief(s):
+  relative-imports-use-from-dot-form-only: All 147 relative-import matches in `reasons/` use `from .` or `from .<module> im
+  reasons-package-exposes-core-types: Sibling modules (`reasons/network.py:14`, `reasons/import_beliefs.py:17`, `reaso
+  reasons-lib-replaces-reasons: `reasons_lib/__init__.py` re-exports everything from `reasons` via `from reasons
+  python-3-10-default-absolute-imports: `requires-python = ">=3.10"` in `pyproject.toml` guarantees PEP 328's absolute-i
+  pep328-text-is-absent-from-repo: A repo-wide search for `PEP ?328`, `relative import`, or `Rationale for Relative
+Entry: summaries/2026/12/17/topic-cpython-ast-ImportFrom.md
+Queued 4 new topic(s) (1629 pending)
+Surfaced 5 belief(s):
+  no-importfrom-usages-observed: The `ImportFrom` search returned zero matches in the observed codebase.
+  no-ast-import-parsing-observed: Searches for `import ast` and `from ast import` returned zero matches.
+  names-regex-matches-are-namespace-false-positives: The only `.names` matches are `args.namespace` references in `reasons/cli.py` li
+  no-level-usage-observed: The `.level` search returned zero matches.
+  no-module-none-pairing-observed: The `module is None` search returned zero matches.
+Entry: summaries/2026/12/17/topic-reasons-vs-reasons-lib-split.md
+Queued 1 new topic(s) (1630 pending)
+Surfaced 5 belief(s):
+  reasons-lib-reexports-reasons: `reasons_lib` modules contain only wildcard re-exports from corresponding `reaso
+  reasons-lib-has-no-internal-consumers: No repository code imports `reasons_lib`; the observed usage count is zero.
+  setuptools-includes-reasons-lib-in-distribution: `pyproject.toml:30` explicitly packages both `reasons` and `reasons_lib`.
+  reasons-lib-api-predates-reasons-package-rename: The `0.1.0` changelog identifies the Python API layer as `reasons_lib.api`; `0.3
+  console-scripts-bypass-reasons-lib: The `reasons` and `reasons-mcp` entry points target `reasons.cli:main` and `reas
+Entry: summaries/2026/12/17/topic-access-tags-semantics.md
+Surfaced 5 belief(s):
+  access-tags-are-sorted-unique-string-lists: When stored, `node.metadata["access_tags"]` is a sorted, de-duplicated `list[str
+  derived-nodes-inherit-union-of-antecedent-tags: A node with justifications receives the union of its own explicit tags and all a
+  access-tags-enforce-subset-visibility: A node is visible only when every tag in its `access_tags` is present in `visibl
+  access-tag-inheritance-prevents-restricted-antecedent-leakage: Derived nodes inherit parent tags so explain/trace APIs cannot bypass antecedent
+  access-tags-are-node-metadata-not-export-meta: `access_tags` lives in each node’s `metadata`; `reasons/metadata.py:build_meta` 
+Entry: summaries/2026/12/17/topic-full-serialized-field-grep.md
+Queued 1 new topic(s) (1631 pending)
+Surfaced 6 belief(s):
+  grep-total-is-54-not-538: The recorded `grep_serialization_keywords` run has `total_count: 54` with only 3
+  module-pattern-causes-false-positives: The unbounded `module` alternative matches the `llm_module` alias and docstring 
+  no-serialize-definitions-exist: `find_serialize_symbol` and `find_deserialize_symbol` both return `count: 0`, so
+  storage-uses-json-not-qualname: `reasons/storage.py` persists objects via `json` into `*_json` columns rather th
+  metadata-module-owns-serialized-field-names: `reasons/metadata.py` defines `SCHEMA_VERSION` and `build_meta`, making it the s
+Entry: summaries/2026/12/17/topic-deserialization-and-loader-search.md
+Queued 3 new topic(s) (1634 pending)
+Surfaced 6 belief(s):
+  no-serialization-import-gadgets: The codebase contains zero references to `pickle`, `cloudpickle`, or `dill`.
+  no-plugin-entry-point-consumption: No Python code calls `entry_points`, `pkgutil.iter_modules`, or `runpy`; plugins
+  importlib-used-only-for-version-strings: The only `importlib` usage is `from importlib.metadata import version` in `reaso
+  getattr-dominated-by-argparse-namespace: The overwhelming majority of `getattr` calls read attributes off `argparse.Names
+  api-py-188-is-object-dispatch: `getattr(pg, method_name)(**kwargs)` in `reasons/api.py:188` dispatches methods 
+Entry: summaries/2026/12/17/topic-data-contains-network-key.md
+Queued 1 new topic(s) (1635 pending)
+Surfaced 5 belief(s):
+  json-yaml-workflow-search-finds-no-quoted-network-key: Searches for the exact double-quoted string `"network"` returned zero matches in
+  yaml-quoted-search-does-not-prove-no-unquoted-network-key: The YAML search used the quoted pattern `"network"`, so an unquoted YAML key suc
+  python-network-matches-are-mostly-domain-terminology: The visible `network` Python matches are primarily docstrings, prompts, and mess
+  compact-imports-network-module: `reasons/compact.py:10` contains `from .network import Network`, which is a Pyth
+  postgres-schema-uses-rms-network-meta-table: `reasons/pg.py` defines the SQL table `rms_network_meta`, which contains “networ
+Entry: summaries/2026/12/17/topic-mutation-entrypoints.md
+Queued 1 new topic(s) (1636 pending)
+Surfaced 5 belief(s):
+  api-add-node-defers-sqlite-write-to-storage-save: `reasons/api.py:add_node` calls `net.add_node` inside `_with_network(..., write=
+  storage-save-is-full-snapshot-replace: `Storage.save` clears and rewrites `nodes`, `justifications`, `nogoods`, `repos`
+  postgres-path-bypasses-local-storage-save: When `pg_conninfo` is supplied, `add_node` dispatches to `PgApi.add_node` before
+  add-justification-mutation-body-not-observed: Only the definition lines for `add_justification` are visible at `reasons/api.py
+  update-node-and-supersede-bodies-not-observed: `update_node` has zero definitions in the search, and `supersede_with_text` show
+
+========================================
+[41-50/100] (1626 remaining in queue)
+========================================
+  [general] reasons-lib-compatibility-tests
+  [general] module-tree-discovery
+  [general] hidden-generated-native-ignore-rules
+  [general] find_all_init_files
+  [general] code-search-tooling-config
+  [function] reasons/cli.py:cmd_add_source
+  [general] chunks-writer-search
+  [general] missing-modules
+  [general] pypi-dependent-packages
+  [general] github-code-search-queries
+Explaining [general] reasons-lib-compatibility-tests with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] module-tree-discovery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] hidden-generated-native-ignore-rules with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] find_all_init_files with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] code-search-tooling-config with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/cli.py:cmd_add_source with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] chunks-writer-search with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] missing-modules with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-dependent-packages with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] github-code-search-queries with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-reasons-lib-compatibility-tests.md
+Queued 1 new topic(s) (1627 pending)
+Surfaced 5 belief(s):
+  tests-do-not-import-reasons-lib: The observed test search for `reasons_lib` imports returns zero matches.
+  tests-use-new-reasons-namespace: `tests/conftest.py:54` imports `PgApi` via `from reasons.pg import PgApi`, not v
+  reasons-lib-is-packaged-but-untested: `pyproject.toml:31` includes `reasons_lib` in the package list, while no observe
+  reasons-lib-init-reexports-reasons: `reasons_lib/__init__.py:2` executes `from reasons import *`.
+  reasons-lib-api-reexports-reasons-api: `reasons_lib/api.py:2` executes `from reasons.api import *`.
+Entry: summaries/2026/12/17/topic-module-tree-discovery.md
+Queued 5 new topic(s) (1632 pending)
+Surfaced 5 belief(s):
+  exact-walker-pattern-has-zero-matches: The regex `os\.walk|rglob|scandir` returned `matches: []` and `total_count: 0` i
+  other-directory-enumeration-pattern-has-zero-matches: The regex `os\.listdir|iterdir|glob\.glob|iglob|\.glob\(` returned `matches: []`
+  recursive-helper-pattern-has-zero-matches: The regex `recurse|recursive|walk_dir|scan_dir|find_files|list_files` returned `
+  walker-search-results-have-no-location-metadata: The JSON provides only aggregate counts and empty match arrays; it contains no f
+  walker-search-is-limited-to-listed-patterns: The zero-match result establishes absence only for the listed regex patterns in 
+Entry: summaries/2026/12/17/topic-hidden-generated-native-ignore-rules.md
+Queued 2 new topic(s) (1634 pending)
+Surfaced 7 belief(s):
+  no-gitignore-parsing-in-codebase: No module in `reasons/` reads `.gitignore`; the only mention is a docstring at `
+  no-pathspec-or-fnmatch-dependency-in-code: The `gitignore|pathspec|fnmatch|ignore_pattern` search returned zero code matche
+  gitignore-is-for-git-only: The 21-line root `.gitignore` lists `__pycache__/`, `*.pyc`, `.venv/`, `dist/`, 
+  filesystem-traversal-limited-to-output-directories: All `os.listdir`/`glob(` hits target the wiki `output_dir` (`reasons/build_wiki.
+  build-wiki-scans-output-dir-not-repo: `reasons/build_wiki.py:506` reads only `output_dir` contents, so no hidden/nativ
+Entry: summaries/2026/12/17/topic-find_all_init_files.md
+Queued 1 new topic(s) (1635 pending)
+Surfaced 5 belief(s):
+  three-init-files-observed: The observed repo contains exactly three Python `__init__.py` files: `reasons/__
+  no-all-assignments-observed: No `__all__` assignment is present in the observed repository search results.
+  reasons-has-no-subpackages: `reasons/` contains only module files and no subdirectories, so `reasons.cli` an
+  reasons-lib-wildcard-requires-reasons-api: `reasons_lib/__init__.py` re-exports via `from reasons import *`, so any future 
+  cli-and-mcp-server-are-entrypoint-modules: `pyproject.toml` wires the `reasons` and `reasons-mcp` scripts to `reasons.cli:m
+Entry: summaries/2026/12/17/topic-code-search-tooling-config.md
+Surfaced 5 belief(s):
+  reasons-search-is-belief-db-search: `reasons/api.py:3236 search()` and its `_fts/_substring/_or/_regex` backends ope
+  reasons-has-no-filesystem-search-config: No TOML, YAML, or `.claude/` file observed contains any `search|scope|path|impor
+  search-source-chunks-requires-ingested-db: `reasons/ask.py:219 search_source_chunks(query, sources_db, top_k=10)` takes a `
+  no-python-import-resolution-in-search: Grep for `resolve_import|search_tool|search_config|path_scope` returned zero mat
+  mcp-exposes-belief-search-tool: `pyproject.toml` registers `reasons-mcp = "reasons.mcp_server:main"` and `reason
+Entry: summaries/2026/12/17/reasons-cli-cmd_add_source.md
+Queued 2 new topic(s) (1637 pending)
+Surfaced 5 belief(s):
+  cmd-add-source-catches-only-keyerror: The handler catches `KeyError` from `api.add_source` but lets `ValueError` propa
+  cmd-add-source-result-keys-not-in-try: `result["source_id"]` and `result["node_id"]` are read outside the `try`, so a m
+  cmd-add-source-type-unvalidated: The `add-source --type` flag has no `choices=` constraint, while `add --source-t
+  cmd-add-source-pg-requires-domain-id: PG mode requires `--domain-id` (or `REASONS_DOMAIN_ID`); `_backend_kwargs` exits
+  cmd-add-source-node-id-is-positional: Both `node_id` and `source_ref` are required positionals enforced by argparse, s
+Entry: summaries/2026/12/17/topic-chunks-writer-search.md
+Queued 2 new topic(s) (1639 pending)
+Surfaced 5 belief(s):
+  all-chunks-writers-are-in-tests: Every `INSERT INTO chunks` / `INSERT INTO chunks_fts` match found repo-wide is i
+  reasons-ask-is-read-only-on-chunks: `reasons/ask.py:240-243` uses `chunks_fts` and `chunks` only in a `SELECT ... JO
+  chunks-not-in-production-schema: Neither the SQLite `SCHEMA` in `reasons/storage.py` nor the PostgreSQL `SCHEMA` 
+  reasons-lib-is-reexport-only: `reasons_lib/storage.py` and `reasons_lib/pg.py` are single-line `from reasons.<
+  chunks-fts-is-external-content: Tests declare `chunks_fts` as `fts5(text, content=chunks, content_rowid=id)`, so
+Entry: summaries/2026/12/17/topic-missing-modules.md
+Queued 1 new topic(s) (1640 pending)
+Surfaced 5 belief(s):
+  reasons-contains-no-db-source-ingest-modules: The observed `reasons/` directory has 36 entries and none is named `db.py`, `sou
+  reasons-lib-contains-no-db-source-ingest-modules: The observed `reasons_lib/` directory has 33 entries and none is named `db.py`, 
+  reasons-db-is-a-database-filename: `reasons/api.py:31` defines `DEFAULT_DB = "reasons.db"`, and search hits such as
+  storage-py-imports-sqlite3: `reasons/storage.py` imports `sqlite3`, `json`, `metadata`, and `network`, indic
+  module-reference-search-finds-no-db-sources-ingest-imports: The explicit module-reference search found only `reasons.db` path strings and no
+Entry: summaries/2026/12/17/topic-pypi-dependent-packages.md
+Queued 3 new topic(s) (1643 pending)
+Surfaced 4 belief(s):
+  reasons-lib-replaces-reasons-import-path: `reasons_lib/__init__.py:1` is exactly `from reasons import *`, making `reasons_
+  reasons-lib-requires-ftl-reasons: Because both packages ship from the same distribution, any project importing `re
+  deps-dev-tracks-manifests-not-imports: deps.dev and `deps_dev_v1.Dependencies` record declared package-version requirem
+  ftl-reasons-has-zero-runtime-deps: `pyproject.toml:12` sets `dependencies = []`, so `ftl-reasons` consumers are all
+Entry: summaries/2026/12/17/topic-github-code-search-queries.md
+Queued 1 new topic(s) (1644 pending)
+Surfaced 5 belief(s):
+  reasons-lib-ships-as-package: `pyproject.toml` lists `reasons_lib` in `[tool.setuptools] packages`, so every d
+  reasons-lib-is-backwards-compat-shim: `CLAUDE.md` states `reasons_lib/` re-exports from `reasons/` for backwards compa
+  repo-has-no-internal-reasons-lib-imports: Scans of local Python and markdown files for the string `reasons_lib` returned `
+  repo-has-no-existing-github-search-tooling: Searching for `gh search code`, `search/code`, `GITHUB_TOKEN`, `gh auth`, and `g
+  github-code-search-requires-auth: The task specifies authenticated search because GitHub's code search API rejects
+
+========================================
+[51-60/100] (1634 remaining in queue)
+========================================
+  [general] reasons-lib-deprecation-plan
+  [general] github-issues-and-prs
+  [general] migration-guide
+  [general] shim-verification-ci
+  [general] package-mapping-audit
+  [general] git-rename-history-for-reasons-lib
+  [general] git-pickaxe-vs-pathspec
+  [diff] 0.3.0
+  [general] external-reasons_lib-consumers
+  [general] pep-503-project-name-normalization
+Explaining [general] reasons-lib-deprecation-plan with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] github-issues-and-prs with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] migration-guide with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] shim-verification-ci with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] package-mapping-audit with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-rename-history-for-reasons-lib with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-pickaxe-vs-pathspec with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [diff] 0.3.0 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...0.3.0': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Explaining [general] external-reasons_lib-consumers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-503-project-name-normalization with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-reasons-lib-deprecation-plan.md
+Queued 2 new topic(s) (1636 pending)
+Surfaced 5 belief(s):
+  reasons-lib-shim-re-exports-reasons: `reasons_lib/__init__.py` uses `from reasons import *` to re-export the new pack
+  reasons-lib-has-no-deprecation-warning: The observed shim files contain docstrings and re-exports but no `DeprecationWar
+  pyproject-includes-both-packages: `pyproject.toml` packages both `reasons` and `reasons_lib`.
+  entry-points-target-new-package: The `reasons` and `reasons-mcp` console scripts point to `reasons.cli:main` and 
+  requires-python-does-not-specify-shim-removal-window: `requires-python = ">=3.10"` constrains Python runtime support but does not defi
+Entry: summaries/2026/12/17/topic-github-issues-and-prs.md
+Queued 2 new topic(s) (1638 pending)
+Surfaced 5 belief(s):
+  changelog-documents-rms-to-reasons-rename: `CHANGELOG.md:109` records the rename from `rms` to `reasons` in version 0.3.0.
+  reasons-lib-shim-reexports-reasons: `reasons_lib/__init__.py:2` and `reasons_lib/api.py:2` re-export APIs from the `
+  optional-dependency-guards-raise-importerror: `reasons/cluster.py:28` and `reasons/llm.py:208,215,252` raise `ImportError` wit
+  migrate-defeaters-migrates-retraction-reasons: `migrate_retract_to_defeaters` converts string-based `retract_reason` data into 
+  no-explicit-modulenotfounderror-literal: The observed search found only `ImportError` matches and no literal `ModuleNotFo
+Entry: summaries/2026/12/17/topic-migration-guide.md
+Queued 1 new topic(s) (1639 pending)
+Surfaced 5 belief(s):
+  no-rms-to-reasons-migration-doc: Markdown docs contain no section on migrating from `rms` to `reasons`/`reasons_l
+  reasons-lib-is-a-backwards-compat-shim: `reasons_lib/` re-exports from `reasons/`, so `import reasons_lib` (and `reasons
+  import-beliefs-documents-a-beliefs-to-reasons-migration-not-rms-to-reasons: The only `migrat*` match in markdown (`SKILL.md:127`) covers migrating `beliefs`
+  readme-has-zero-rms-or-reasons-lib-mentions: All 244 lines of `README.md` were returned and contain no reference to `rms` or 
+  rms-rename-rationale-is-5pp-llm-accuracy: Both `CHANGELOG.md:109` and `CLAUDE.md:98` attribute the `rms` → `reasons` renam
+Entry: summaries/2026/12/17/topic-shim-verification-ci.md
+Queued 1 new topic(s) (1640 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-a-backwards-compat-shim: `reasons_lib/` exists only to re-export from `reasons/` for old import paths, pe
+  pyproject-declares-both-packages: `pyproject.toml:31` ships both `reasons` and `reasons_lib` in `[tool.setuptools]
+  no-shim-parity-test-exists: None of the test files listed in `CLAUDE.md:37-57` covers `reasons`/`reasons_lib
+  pytest-testpaths-scoped-to-tests: `pyproject.toml` sets `testpaths = ["tests"]`, so a new test file in `tests/` ru
+  single-ci-workflow: `.github/workflows/tests.yml` is the only CI workflow present, so pytest-based g
+Entry: summaries/2026/12/17/topic-package-mapping-audit.md
+Queued 3 new topic(s) (1643 pending)
+Surfaced 5 belief(s):
+  basename-comparison-exists-in-test-build-wiki: The only `basename` match in the codebase is `tests/test_build_wiki.py:908`, whi
+  no-content-diff-infrastructure: A search for `difflib|unified_diff|filecmp|content diff` returns 0 matches, so n
+  reasons-lib-is-a-shim: `reasons_lib/__init__.py` re-exports everything from `reasons` via `from reasons
+  reasons-lib-search-returns-no-usages: A `reasons_lib` search returns 0 matches despite the shim existing and being lis
+  parity-semantics-are-undocumented: A search for `filename parity|implementation parity|basename set|content diff` r
+Entry: summaries/2026/12/17/topic-git-rename-history-for-reasons-lib.md
+Queued 2 new topic(s) (1645 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-backwards-compat-shim: `reasons_lib/` re-exports from `reasons/` and exists solely for backwards compat
+  reasons-package-was-renamed-from-rms: `CHANGELOG.md` 0.3.0 records the rename from `rms` to `reasons` across CLI, libr
+  reasons-lib-ships-in-package-config: `pyproject.toml` line 31 declares `packages = ["reasons", "reasons_lib"]`, so bo
+  reasons-lib-api-is-python-api-layer: `CHANGELOG.md` line 136 identifies `reasons_lib.api` as the dict-returning Pytho
+  find-renames-not-yet-used-in-repo: `find-renames` and `git log` each have zero occurrences in tracked source files;
+Entry: summaries/2026/12/17/topic-git-pickaxe-vs-pathspec.md
+Queued 2 new topic(s) (1647 pending)
+Surfaced 5 belief(s):
+  reasons-lib-shim-content-lacks-literal: `reasons_lib/__init__.py` re-exports `reasons` but does not contain the literal 
+  pyproject-declares-reasons-lib-package: `pyproject.toml:31` includes `reasons_lib` in `[tool.setuptools] packages`.
+  current-grep-finds-reasons-lib-only-in-toml-and-markdown: Current grep finds `reasons_lib` in `pyproject.toml` and Markdown docs, with zer
+  path-log-does-not-search-content: `git log -- reasons_lib` is path-limited and would not by itself show commits th
+  pickaxe-misses-shim-only-commits: A commit that only edits `reasons_lib/__init__.py` is not detected by `git log -
+Entry: summaries/2026/12/17/topic-external-reasons_lib-consumers.md
+Surfaced 5 belief(s):
+  reasons-lib-import-statements-are-absent-from-repo: The repository-wide search for `from reasons_lib|import reasons_lib` returned ze
+  reasons-lib-is-packaged-as-backwards-compat-shim: `pyproject.toml` line 31 packages `reasons_lib`, and `reasons_lib/__init__.py` l
+  reasons-lib-references-are-docs-and-packaging-only: The four `reasons_lib` references are `CHANGELOG.md` line 136, `CLAUDE.md` lines
+  reasons-lib-doc-reference-includes-api-path: `CHANGELOG.md` line 136 still mentions `reasons_lib.api` as a Python API path.
+  external-consumer-count-is-not-measured: The observations contain no search results from downstream projects outside the 
+Entry: summaries/2026/12/17/topic-pep-503-project-name-normalization.md
+Queued 2 new topic(s) (1649 pending)
+Surfaced 5 belief(s):
+  generator-string-hardcodes-hyphenated-name: `_get_generator` in `reasons/metadata.py:13-21` always returns a string beginnin
+  version-lookup-uses-canonical-form: `reasons/metadata.py:18` calls `importlib.metadata.version("ftl-reasons")` with 
+  no-requires-dist-handling-exists: The codebase snapshot contains zero references to `requires_dist` (search return
+  no-in-repo-pep-503-normalizer: There is no call to `canonicalize_name` and no `re.sub` collapsing `[-_.]` to `-
+  tests-assert-only-hyphenated-form: All generator-string assertions (`tests/test_metadata.py:22,45,115`, `tests/test
+
+========================================
+[61-70/100] (1639 remaining in queue)
+========================================
+  [general] package-metadata-vs-import-graph
+  [general] package-name-canonicalization
+  [general] requirements-file-discovery
+  [general] pep-621-dependency-sections
+  [function] reasons/metadata.py:generator
+  [general] readme-badges
+  [general] pypi-metadata-vs-git-remote
+  [general] pypi-json-ftl-reasons
+  [general] pypi-alias-scan
+  [general] pep-541-renames
+Explaining [general] package-metadata-vs-import-graph with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] package-name-canonicalization with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] requirements-file-discovery with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-621-dependency-sections with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/metadata.py:generator with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'generator' not found in reasons/metadata.py (skipping)
+Explaining [general] readme-badges with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-metadata-vs-git-remote with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-json-ftl-reasons with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-alias-scan with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pep-541-renames with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-package-metadata-vs-import-graph.md
+Queued 1 new topic(s) (1640 pending)
+Surfaced 5 belief(s):
+  build-config-declares-shipped-directories: `[tool.setuptools] packages` at `pyproject.toml:31` lists directories bundled in
+  reasons-lib-requires-reasons: Every `reasons_lib/*.py` file present in the search results (e.g. `reasons_lib/a
+  base-dependencies-are-empty: `[project.dependencies]` at `pyproject.toml:12` is `[]`, so a base `pip install 
+  optional-dependencies-gate-feature-modules: Every third-party capability in this project is exposed as a named extra in `[pr
+  reasons-lib-is-not-tested: The `reasons_lib` namespace appears in zero test-file matches, so the shim layer
+Entry: summaries/2026/12/17/topic-package-name-canonicalization.md
+Queued 3 new topic(s) (1643 pending)
+Surfaced 5 belief(s):
+  no-pep503-references-in-searched-code: Searches for `(?i)pep[ _-]?503` returned zero matches in the observed codebase.
+  import-agent-normalizers-handle-belief-import-formats: `reasons/import_agent.py` defines `_normalize_markdown`, `_normalize_json`, `_no
+  embeddings-normalize-is-vector-normalization: `reasons/embeddings.py:normalize` is a numeric vector normalization function, no
+  canonical-id-refers-to-node-deduplication: `canonical_id` in `reasons/api.py` and deduplication tests refers to duplicate R
+  import-beliefs-is-parser-importer-not-normalizer: `reasons/import_beliefs.py` exposes `parse_beliefs`, `parse_nogoods`, and `impor
+Entry: summaries/2026/12/17/topic-requirements-file-discovery.md
+Queued 4 new topic(s) (1647 pending)
+Surfaced 5 belief(s):
+  no-requirements-string-in-python: No Python file in the repo contains the substring `requirements`.
+  no-requirements-string-in-workflows: The only workflow file, `.github/workflows/tests.yml`, contains no `requirements
+  no-requirements-string-in-skills: The only skill file, `.claude/skills/reasons/SKILL.md`, contains no `requirement
+  no-literal-requirements-glob: The literal string `requirements*.txt` does not appear in any searched location.
+  tests-workflow-has-no-grep: `.github/workflows/tests.yml` contains no `grep` invocation.
+Entry: summaries/2026/12/17/topic-pep-621-dependency-sections.md
+Queued 2 new topic(s) (1649 pending)
+Surfaced 5 belief(s):
+  project-name-is-distribution-metadata: `project.name = "ftl-reasons"` in `pyproject.toml` line 6 names the installable 
+  runtime-dependencies-are-empty: `pyproject.toml` line 12 declares `dependencies = []`, so the base install has n
+  optional-extras-require-explicit-selection: Extras under `pyproject.toml` lines 14–24 are installed only when requested via 
+  test-extra-contains-pytest: The `test` extra includes `pytest`, `pytest-cov`, and `pyyaml` in `pyproject.tom
+  build-system-requires-setuptools: `pyproject.toml` lines 1–2 declare `setuptools>=68.0` as a build requirement, se
+Entry: summaries/2026/12/17/topic-readme-badges.md
+Queued 3 new topic(s) (1652 pending)
+Surfaced 5 belief(s):
+  readme-has-no-badges: `README.md` (244 lines) contains no badge markup and no `pepy`, `PyPI`, or `down
+  pyproject-readme-is-pypi-description: `pyproject.toml` sets `readme = "README.md"`, so README content renders on the P
+  no-scheduled-ci-workflow-exists: `.github/workflows/` contains only `tests.yml`, and no `schedule:`, `cron:`, or 
+  package-is-published-to-pypi: `CHANGELOG.md` lines 110 and 115 record publishing to PyPI as `ftl-reasons`.
+  no-code-references-download-metrics: No source or config file references `pepy`, `badge`, or download logic; the only
+Entry: summaries/2026/12/17/topic-pypi-metadata-vs-git-remote.md
+Queued 2 new topic(s) (1654 pending)
+Surfaced 5 belief(s):
+  pyproject-toml-lacks-project-urls: `pyproject.toml` contains no `[project.urls]` table, so built wheel/sdist metada
+  git-config-holds-real-repo-url: The only place the canonical repo URL (`git@github.com:benthomasson/ftl-reasons.
+  no-code-reads-git-remote: A search for `remote.origin|git config|git remote|origin.url` across `reasons/` 
+  build-meta-produces-no-repository-field: `reasons/metadata.py:build_meta` returns a dict with `schema_version`, `project_
+  no-publish-workflow-exists: A search for `publish|twine|pypi|release|upload` returns zero matches, so there 
+Entry: summaries/2026/12/17/topic-pypi-json-ftl-reasons.md
+Queued 2 new topic(s) (1656 pending)
+Surfaced 5 belief(s):
+  ftl-reasons-is-pypi-project-name: `pyproject.toml:7` sets `name = "ftl-reasons"`, and CHANGELOG.md:130 states "Pub
+  changelog-has-single-0-2-x-heading: The only `0.2.x` heading in `CHANGELOG.md` is `## [0.2.0]` at line 112; `grep_ve
+  pyproject-version-diverges-from-changelog: `pyproject.toml:8` reports `0.59.0` while the highest changelog heading is `0.18
+  no-pypi-fetch-code-exists: `grep_pypi_usage` matches only comments in `reasons/storage.py:174` and `tests/t
+  no-version-symbol-in-package: `find_version_symbol` for `__version__` returns zero definitions.
+Entry: summaries/2026/12/17/topic-pypi-alias-scan.md
+Queued 1 new topic(s) (1657 pending)
+Surfaced 5 belief(s):
+  ftl-reasons-has-no-declared-authors: `pyproject.toml`'s `[project]` section (lines 4–11) omits `authors` and `maintai
+  changelog-documents-rms-to-reasons-rename: `CHANGELOG.md` under `[0.3.0] - 2026-03-23` (line ~109–110) records the rename f
+  pyproject-distribution-name-is-ftl-reasons: `pyproject.toml` line 5 sets `name = "ftl-reasons"` while `tool.setuptools` list
+  reasons-lib-module-is-a-compat-shim: `reasons_lib/metadata.py` consists solely of `from reasons.metadata import *`, r
+  get-generator-hardcodes-distribution-name: `reasons/metadata.py:_get_generator` resolves the version via `importlib.metadat
+Entry: summaries/2026/12/17/topic-pep-541-renames.md
+Queued 3 new topic(s) (1660 pending)
+Surfaced 6 belief(s):
+  no-pep541-code: Searching for `541|PyPI|pypi|yank|yanked` across the codebase returns zero match
+  no-redirect-marker-handling: Searching for `redirect|delete.?marker|pre.?rename|renam` returns zero matches.
+  storage-releases-refers-to-package-versions: `reasons/storage.py:174` uses "releases" about the ftl-reasons index migration u
+  metadata-schema-version-is-format-version: `reasons/metadata.py` defines `SCHEMA_VERSION = "1.0"` as the belief-network exp
+  filename-in-matches-means-chunk-filename: Every `filename` match (e.g., `reasons/ask.py:222`, `tests/test_ask.py:358`) ref
+
+========================================
+[71-80/100] (1650 remaining in queue)
+========================================
+  [general] git-history-pyproject
+  [general] pypi-published-entrypoints
+  [general] import-agent-reconciliation
+  [general] change-event-consumers
+  [diff] git log -- reasons_lib/api.py
+  [general] star-import-pitfalls
+  [general] deprecation-warning-pattern
+  [general] ftl-reasons-pypi-history
+  [diff] git log --oneline -- reasons_lib/__init__.py
+  [function] reasons/cli.py:3263
+Explaining [general] git-history-pyproject with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-published-entrypoints with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] import-agent-reconciliation with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] change-event-consumers with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [diff] git log -- reasons_lib/api.py with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...git log -- reasons_lib/api.py': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Explaining [general] star-import-pitfalls with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] deprecation-warning-pattern with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] ftl-reasons-pypi-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [diff] git log --oneline -- reasons_lib/__init__.py with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...git log --oneline -- reasons_lib/__init__.py': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Explaining [function] reasons/cli.py:3263 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-git-history-pyproject.md
+Queued 2 new topic(s) (1652 pending)
+Surfaced 5 belief(s):
+  project-scripts-contains-reasons-mcp: `pyproject.toml` line 28 declares `reasons-mcp = "reasons.mcp_server:main"` insi
+  rms-mcp-absent-from-current-tree: A repo-wide search for `rms-mcp` returns 0 matches, so any occurrence must be re
+  project-renamed-from-rms-to-reasons: `CHANGELOG.md` records under `[0.3.0]` that the project was "Renamed from `rms` 
+  mcp-optional-dependency-required: `pyproject.toml` line 19 declares `mcp = ["mcp>=1.0"]` as an optional dependency
+  pyproject-scripts-is-the-only-entry-point-format: Searching for `console_scripts|entry_points|project.scripts` returns only `pypro
+Entry: summaries/2026/12/17/topic-pypi-published-entrypoints.md
+Queued 2 new topic(s) (1654 pending)
+Surfaced 5 belief(s):
+  pyproject-defines-reasons-and-reasons-mcp-console-scripts: `pyproject.toml` lines 26–28 declare `reasons` and `reasons-mcp` as console scri
+  repository-omits-wheel-entry-points: The observed root and wheel-reference searches contain no `.whl` files or `entry
+  changelog-records-rms-to-reasons-rename-at-0-3-0: `CHANGELOG.md` line 109 states that version `0.3.0` renamed the CLI from `rms` t
+  changelog-is-incomplete-for-current-version: `CHANGELOG.md` top entry is `0.18.0`, while `pyproject.toml` declares version `0
+  only-observed-workflow-is-tests-yml: `.github/workflows` contains only `tests.yml`, so no build/publish workflow is o
+Entry: summaries/2026/12/17/topic-import-agent-reconciliation.md
+Queued 1 new topic(s) (1655 pending)
+Surfaced 6 belief(s):
+  agent-beliefs-gate-on-inactive-outlist: Imported beliefs from agent X always have `X:inactive` in outlist and never `X:a
+  retracting-agent-active-cascades-beliefs: `agent:inactive` is `SL(antecedents=[], outlist=[active])` (`reasons/import_agen
+  _retracted-prevents-recompute-resurrection: `_propagate` skips nodes with `_retracted` (`reasons/network.py:915`) and depend
+  sync-in-clears-retracted-and-defers-assert: In `_sync_claims`, remote IN pops `_retracted` (`reasons/import_agent.py:425-426
+  sync-out-preserves-justifications: Remote OUT with justifications rebuilds them in place and sets `_retracted`/`OUT
+Entry: summaries/2026/12/17/topic-change-event-consumers.md
+Queued 1 new topic(s) (1656 pending)
+Surfaced 5 belief(s):
+  grep-pubsub-code-is-not-a-symbol: The `grep_pubsub_code` locate result has zero definitions and count 0.
+  subscribe-definition-is-in-reasons-pubsub: The only observed `subscribe` definition is `reasons/pubsub.py:38`.
+  subscribe-callers-are-only-tests: All 26 non-definition `subscribe(` call sites in the observation are in `tests/t
+  api-write-path-checks-has-subscribers: `reasons/api.py:139` gates write-side pubsub behavior with `pubsub.has_subscribe
+  pubsub-treats-db-path-as-opaque-key: `reasons/pubsub.py` stores `db_path` in `_subscribers` and contains no SQLite im
+Entry: summaries/2026/12/17/topic-star-import-pitfalls.md
+Queued 1 new topic(s) (1657 pending)
+Surfaced 5 belief(s):
+  reasons-lib-shims-use-star-imports: Every listed `reasons_lib/*.py` shim contains a line-2 star import with `# noqa:
+  no-module-declares-all: A repository scan for `__all__` found zero declarations, so star imports export 
+  reasons-init-exports-dataclass-and-field: Because `reasons/__init__.py` has no `__all__` and imports `dataclass` and `fiel
+  reasons-lib-api-re-exports-imported-modules: `reasons_lib/api.py` line 2 star-imports `reasons.api`, whose top-level imports 
+  F403-suppression-does-not-restore-static-analysis: The inline `noqa` suppresses the linter signal but does not make star-imported n
+Entry: summaries/2026/12/17/topic-deprecation-warning-pattern.md
+Queued 1 new topic(s) (1658 pending)
+Surfaced 5 belief(s):
+  reasons-lib-is-a-deprecated-shim: `reasons_lib/__init__.py` is a 3-line backwards-compat module whose only runtime
+  reasons-lib-has-no-built-in-warning: The repository currently contains zero `DeprecationWarning` call sites and zero 
+  reasons-lib-ships-as-a-real-package: `pyproject.toml` lists both `reasons` and `reasons_lib` under `[tool.setuptools]
+  pytest-config-hides-deprecation-warnings: `[tool.pytest.ini_options]` in `pyproject.toml` sets only `testpaths`, so `Depre
+  no-tests-import-reasons-lib: There are zero test references to `reasons_lib`, so the current deprecation shim
+Entry: summaries/2026/12/17/topic-ftl-reasons-pypi-history.md
+Queued 2 new topic(s) (1660 pending)
+Surfaced 5 belief(s):
+  pypi-package-name-is-ftl-reasons: `pyproject.toml` declares `name = "ftl-reasons"`, so the release-timeline endpoi
+  reasons-lib-is-a-compat-shim: `reasons_lib/network.py` and `reasons_lib/metadata.py` are 3-line shims that wil
+  changelog-version-lags-pyproject-version: `CHANGELOG.md` ends at `0.18.0` while `pyproject.toml` declares `0.59.0`, so the
+  tokenizer-migration-uses-0-59-0-boundary: `reasons/storage.py:174` and `tests/test_api.py:353` both treat `0.59.0` as the 
+  pypi-json-api-is-not-implemented: The regex sweep found zero matches for `PyPI|pypi`, `blast radius|predat|unanswe
+Entry: summaries/2026/12/17/reasons-cli-L3263.md
+Queued 2 new topic(s) (1662 pending)
+Surfaced 5 belief(s):
+  repair-normalizes-empty-ids-to-none: `cmd_repair` converts an empty positional `args.ids` list to `None` before passi
+  repair-requires-review-file-or-ids: `cmd_repair` exits with code 1 if both `--review-file` and the positional IDs ar
+  ids-positional-is-always-a-list: The `repair` (and `research`) subparser declares `ids` with `nargs="*"`, so `arg
+  empty-list-and-none-are-equivalent-to-the-guard: The check `if not review_file and not belief_ids` on line 3265 treats `[]` and `
+  research-alias-shares-cmd-repair-contract: The `research` subcommand dispatches to `cmd_repair` and declares the same `ids`
+
+========================================
+[81-90/100] (1652 remaining in queue)
+========================================
+  [function] reasons/repair.py:extract_gap
+  [general] import-pattern-scoping
+  [repo] origin
+  [general] release-tagging-policy
+  [general] pypi-release-history
+  [general] release-history
+  [general] git-log-v0.11.0-v0.12.0
+  [general] pr-history-referenced-in-changelog
+  [general] deprecation-policy-and-issues
+  [general] gh-label-list-output
+Explaining [function] reasons/repair.py:extract_gap with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'extract_gap' not found in reasons/repair.py (skipping)
+Explaining [general] import-pattern-scoping with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [repo] origin with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] release-tagging-policy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pypi-release-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] release-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] git-log-v0.11.0-v0.12.0 with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] pr-history-referenced-in-changelog with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] deprecation-policy-and-issues with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] gh-label-list-output with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-import-pattern-scoping.md
+Queued 1 new topic(s) (1653 pending)
+Surfaced 6 belief(s):
+  import-patterns-is-absent: The string `import_patterns` has zero matches across the entire codebase, confir
+  import-agent-requires-import-beliefs: `import_agent.py:23` imports `parse_beliefs` and `parse_nogoods` from `.import_b
+  import-agent-uses-inactive-outlist-not-active-antecedent: Imported beliefs place `{agent}:inactive` in the justification outlist and never
+  import-features-require-api-pg-cli-wiring: Each importer has an `api.py` function with `_pg_dispatch`, a matching `pg.py` m
+  import-idempotency-produces-claims-skipped: Re-importing an unchanged source returns `claims_imported == 0` with every claim
+Entry: summaries/2026/12/17/repo-overview.md
+Surfaced 6 belief(s):
+  zero-required-runtime-dependencies: `pyproject.toml` declares `dependencies = []`; every non-stdlib feature is gated
+  reasons-package-has-two-more-modules-than-reasons-lib: `reasons/` ships `check_quotes.py` and `merkle.py`; `reasons_lib/` does not. Eve
+  cli-and-mcp-are-the-only-declared-entry-points: `pyproject.toml` `[project.scripts]` defines exactly `reasons = "reasons.cli:mai
+  sqlite-is-default-backend-with-postgres-optional: `storage.py` targets SQLite by default; `pg.py` is gated by the `pg` extra and `
+  embeddings-use-openai-compatible-http-without-openai-sdk: README states `reasons embed` needs "no extra dependency" and POSTs to `{url}/v1
+Entry: summaries/2026/12/17/topic-release-tagging-policy.md
+Queued 1 new topic(s) (1654 pending)
+Surfaced 5 belief(s):
+  release-automation-is-absent: The repo has only `.github/workflows/tests.yml`, and grep for publish/release/ta
+  version-is-static-in-pyproject: `pyproject.toml` line 7 sets `version = "0.59.0"`, with no dynamic versioning co
+  changelog-headings-do-not-match-package-version: `CHANGELOG.md:7` tops out at `0.18.0`, while `pyproject.toml:7` declares `0.59.0
+  cli-version-reads-package-metadata: `reasons/cli.py:3395` implements `--version` using `_pkg_version('ftl-reasons')`
+  tag-status-cannot-be-proven-from-observations: No git tag listing or PyPI release history is present, so exact every-vs-some ta
+Entry: summaries/2026/12/17/topic-pypi-release-history.md
+Queued 1 new topic(s) (1655 pending)
+Surfaced 5 belief(s):
+  pyproject-version-is-0-59-0: `pyproject.toml` declares the project version as `0.59.0`.
+  runtime-version-requires-installed-metadata: `reasons/metadata.py` and `reasons/cli.py` use `importlib.metadata.version("ftl-
+  changelog-lags-pyproject: `CHANGELOG.md`’s latest documented version is `0.18.0`, while `pyproject.toml` s
+  no-release-workflow-observed: The only observed workflow is `.github/workflows/tests.yml`, and the workflow se
+  pypi-release-is-documented: `CHANGELOG.md:110` records that version `0.3.0` was published to PyPI as `ftl-re
+Entry: summaries/2026/12/17/topic-release-history.md
+Queued 1 new topic(s) (1656 pending)
+Surfaced 5 belief(s):
+  changelog-documents-consolidation-of-0.8.0-and-0.9.0-into-0.10.0: The `## [0.10.0]` entry at `CHANGELOG.md:74-77` explicitly tags features with `(
+  version-0.11.0-is-absent-with-no-consolidation-note: No `## [0.11.0]` heading exists and no parenthetical in `CHANGELOG.md:67-71` ref
+  pyproject-version-is-0.59.0-while-changelog-tops-out-at-0.18.0: `pyproject.toml` line 6 declares `version = "0.59.0"`, while the newest `CHANGEL
+  repo-has-no-publish-workflow: `.github/workflows` contains only `tests.yml`; there is no CI publish job, so Py
+  pypi-package-name-is-ftl-reasons: `CHANGELOG.md:110` and `README.md:20` establish the published distribution name 
+Entry: summaries/2026/12/17/topic-git-log-v0.11.0-v0.12.md
+Queued 3 new topic(s) (1659 pending)
+Surfaced 5 belief(s):
+  changelog-has-no-0-11-0-header: The only match for `0.11.0|0.12.0` in `CHANGELOG.md` is line 67, `## [0.12.0] - 
+  changelog-0-12-0-section-lists-only-deduplicate: The `0.12.0` section under line 67 contains a single Added bullet for the `dedup
+  changelog-skips-0-11-0-between-0-12-0-and-0-10-0: `CHANGELOG.md` goes from the `0.12.0` header at line 67 to the `0.10.0` header a
+  pyproject-version-is-0-59-0: `pyproject.toml` line 7 declares `version = "0.59.0"`, not the historical `0.11`
+  git-reflog-is-not-commit-history: `.git/logs/HEAD` contains 16 reflog entries for reset/pull operations and does n
+Entry: summaries/2026/12/17/topic-pr-history-referenced-in-changelog.md
+Queued 2 new topic(s) (1661 pending)
+Surfaced 5 belief(s):
+  changelog-has-no-deprecated-or-removed-sections: `CHANGELOG.md` follows Keep a Changelog (line 3) but across the 0.1.0–0.18.0 ent
+  pr-42-is-referenced-in-test-report-gated: `tests/test_report_gated.py:83` and `:89` use `"Fixed in PR #42"` as a literal `
+  remove-tags-rejects-postgres-with-not-implemented: `reasons/api.py:1038` raises `NotImplementedError("remove_tags is not supported 
+  pr-17-moved-active-premise-to-outlist: `CHANGELOG.md:33` records that PR #17 (issue #16) moved the active premise from 
+  import-agent-tracks-removals-via-beliefs-removed-counter: `reasons/import_agent.py:470–510` computes `removed_ids = local_agent_ids - remo
+Entry: summaries/2026/12/17/topic-deprecation-policy-and-issues.md
+Queued 2 new topic(s) (1663 pending)
+Surfaced 6 belief(s):
+  no-deprecation-policy-is-documented: A case-insensitive grep of all Markdown for `deprecat|removal|removed|breaking|s
+  changelog-implements-keep-a-changelog: `CHANGELOG.md` line 5 declares the format is based on Keep a Changelog 1.1.0, an
+  changelog-contains-no-removed-or-deprecated-sections: Every release entry in `CHANGELOG.md` uses only `### Added`, `### Changed`, and 
+  version-0-3-0-renames-rms-to-reasons-without-deprecation-window: The `[0.3.0]` entry records a simultaneous CLI, library, and package rename from
+  changelog-has-missing-release-headings: `CHANGELOG.md` references versions `0.8.0` and `0.9.0` only parenthetically insi
+Entry: summaries/2026/12/17/topic-gh-label-list-output.md
+Queued 2 new topic(s) (1665 pending)
+Surfaced 5 belief(s):
+  stale-term-maps-to-belief-staleness: In this repo "stale" refers to a node's source-file hash drift (check_stale.py l
+  github-config-contains-only-workflows: `.github` holds exactly two entries: `workflows/` and `workflows/tests.yml`; no 
+  workflows-have-no-label-automation: Searches for `stale`, `removal|remove`, and `labels?` in `.github/workflows` ret
+  label-inventory-requires-live-query: Because no label definition file exists in `.github`, a live inventory must come
+  no-stale-status-is-a-design-decision: `CLAUDE.md` records "No STALE status — uses IN/OUT only; staleness triggers retr
+
+========================================
+[91-100/100] (1655 remaining in queue)
+========================================
+  [general] gh-issue-search-output
+  [general] compatibility-import-test
+  [general] reasons-lib-backcompat-history
+  [general] stale-reason-persistence
+  [general] accept-reject-withdraw-state
+  [function] reasons/network.py:Network.add_tags
+  [general] schema-migration-strategy
+  [general] optional-dependency-feature-gating
+  [general] cli-exit-code-contract
+  [repo] git log --diff-filter=R --summary -- reasons reasons_lib
+Explaining [general] gh-issue-search-output with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] compatibility-import-test with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] reasons-lib-backcompat-history with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] stale-reason-persistence with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] accept-reject-withdraw-state with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [function] reasons/network.py:Network.add_tags with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Symbol 'Network.add_tags' not found in reasons/network.py (skipping)
+Explaining [general] schema-migration-strategy with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] optional-dependency-feature-gating with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [general] cli-exit-code-contract with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Explaining [repo] git log --diff-filter=R --summary -- reasons reasons_lib with openai:rits/deepseek-ai/DeepSeek-V4.1-Flash-1017...
+Entry: summaries/2026/12/17/topic-gh-issue-search-output.md
+Queued 2 new topic(s) (1657 pending)
+Surfaced 5 belief(s):
+  local-workflows-contain-no-label-mentions: `.github/workflows` contains only `tests.yml`, and the workflow label search ret
+  python-label-removal-hits-map-to-justification-removal: The Python matches in `reasons/network.py`, `reasons/cli.py`, `reasons/pg.py`, a
+  markdown-label-mentions-map-to-reasons-cli-label-option: `README.md:46` and `.claude/skills/reasons/SKILL.md:61` document the `reasons ad
+  check-stale-does-not-implement-label-removal: `reasons/check_stale.py` implements source file hash/staleness checks and contai
+  remote-pr-and-discussion-search-results-are-absent: The observations contain no GitHub issue, PR, or discussion search results, so t
+Entry: summaries/2026/12/17/topic-compatibility-import-test.md
+Queued 1 new topic(s) (1658 pending)
+Surfaced 5 belief(s):
+  reasons-lib-api-reexports-reasons-api: `reasons_lib/api.py` is a one-line `from reasons.api import *` that re-exports `
+  reasons-lib-api-shim-is-untested: A repo-wide search for `from reasons_lib.api import` / `import reasons_lib.api` 
+  add-node-is-exported-via-shim: `add_node` is defined publicly at `reasons/api.py:277` and therefore becomes acc
+  reasons-lib-api-excludes-underscore-names: Because the shim uses `import *` with no visible `__all__`, private helpers such
+  pytest-discovers-tests-in-tests-dir: `pyproject.toml` sets `testpaths = ["tests"]`, so any new test file must live un
+Entry: summaries/2026/12/17/topic-reasons-lib-backcompat-history.md
+Surfaced 5 belief(s):
+  reasons-lib-init-reexports-reasons: `reasons_lib/__init__.py:1` uses `from reasons import *`, making top-level `reas
+  reasons-lib-api-reexports-reasons-api: `reasons_lib/api.py:1` uses `from reasons.api import *`, forwarding the `reasons
+  changelog-only-mentions-reasons-lib-api: The changelog search for `reasons_lib|shim|compat` has exactly one hit, `CHANGEL
+  readme-does-not-document-reasons-lib: `README.md` has no `reasons_lib` or `shim` matches; only unrelated `-compatible`
+  reasons-lib-files-have-no-compat-markers: Search for `compat|backward|shim|deprecated|alias` inside `reasons_lib` returns 
+Entry: summaries/2026/12/17/topic-stale-reason-persistence.md
+Queued 1 new topic(s) (1659 pending)
+Surfaced 5 belief(s):
+  check-stale-returns-reason-in-result-dicts: `reasons/check_stale.py:check_stale` returns result dictionaries containing a `"
+  observed-stale-reason-assignments-are-import-only: The observed writes to `metadata["stale_reason"]` occur in `reasons/import_belie
+  check-stale-callers-do-not-show-persistence-in-observations: The observed `cmd_check_stale`, `api.check_stale`, and `pg.check_stale` location
+  metadata-stale-reason-is-read-downstream: `reasons/compact.py`, `reasons/export_markdown.py`, `reasons/propose_update.py`,
+  stale-reason-tests-use-fixtures-or-imports: Observed tests construct `metadata.stale_reason` directly or assert import behav
+Entry: summaries/2026/12/17/topic-accept-reject-withdraw-state.md
+Queued 2 new topic(s) (1661 pending)
+Surfaced 5 belief(s):
+  proposals-status-enum-is-pending-accepted-rejected-withdrawn-stale: The `proposals` table uses these five statuses, enumerated in `mcp_server.py:454
+  proposals-inserted-with-pending-status: Every proposal insert uses a literal `'pending'` for the status column (`api.py:
+  older-pending-proposals-auto-stale: `_stale_older_pending` (`api.py:6015-6016`) marks prior pending proposals for th
+  accept-proposal-is-the-only-truth-mutating-transition: Reject leaves truth values unchanged (`mcp_server.py:507`) and withdraw is a pro
+  propose-update-module-does-not-persist: `reasons/propose_update.py` only parses, formats to markdown, and returns dicts;
+Entry: summaries/2026/12/17/topic-schema-migration-strategy.md
+Queued 1 new topic(s) (1662 pending)
+Surfaced 5 belief(s):
+  pre-tables-snapshot-at-storage-160: `reasons/storage.py:160` builds `pre_tables` from a query over existing table na
+  node-tags-requires-pre-tables: `reasons/storage.py:191` creates `node_tags` only when `"node_tags"` is absent f
+  node-sources-requires-pre-tables: `reasons/storage.py:202` creates `node_sources` only when `"node_sources"` is ab
+  add-column-pattern-is-additive: The observed `ALTER TABLE ... ADD COLUMN` calls at `reasons/storage.py:168`, `:1
+  postgres-dynamic-columns-use-timestamptz: `reasons/pg.py:147` adds dynamic `rms_nodes` columns as `TIMESTAMPTZ`, whereas `
+Entry: summaries/2026/12/17/topic-optional-dependency-feature-gating.md
+Surfaced 5 belief(s):
+  base-install-has-no-runtime-dependencies: `pyproject.toml` declares `dependencies = []`, so the base package installs with
+  optional-extras-are-declared-in-pyproject: Optional capabilities such as `pg`, `cluster`, `mcp`, and `llm` are declared und
+  reasons-init-does-not-import-optional-modules: `reasons/__init__.py` only defines core dataclasses and does not eagerly import 
+  pg-module-guards-psycopg-import: `reasons/pg.py` catches `ImportError` for `psycopg` and raises an actionable err
+  embeddings-use-stdlib-http: `reasons/embeddings.py` implements embedding requests with `urllib.request` rath
+Entry: summaries/2026/12/17/topic-cli-exit-code-contract.md
+Queued 1 new topic(s) (1663 pending)
+Surfaced 6 belief(s):
+  run-cli-is-the-only-exit-code-harness: In the observed code, all CLI exit-code assertions come from the `(out, err, cod
+  conftest-does-not-assert-cli-exit-codes: `tests/conftest.py` contains no CLI exit-code assertions; its only exit-status i
+  subprocess-run-is-absent-from-observed-tests: Neither `tests/conftest.py`, the read slice of `tests/test_cli.py`, nor the read
+  skip-no-pg-is-a-skip-condition-not-an-exit-code-check: `skip_no_pg` (defined in `tests/conftest.py`) and the `pytestmark = [pytest.mark
+  run-cli-requires-main-not-sys-exit-on-success: `run_cli` returns `0` when `main()` returns without raising `SystemExit`, so `re
+Entry: summaries/2026/12/17/repo-overview-2.md
+Surfaced 5 belief(s):
+  core-runtime-requires-no-third-party-dependencies: `pyproject.toml` declares `dependencies = []`; every external library is gated b
+  reasons-lib-mirrors-reasons: `reasons_lib/` duplicates the `reasons/` module tree but omits exactly `check_qu
+  challenge-is-a-graph-node: `reasons challenge <ID>` creates a node named `challenge-<ID>` and `reasons defe
+  justifications-support-non-monotonic-outlist: An SL justification may carry an outlist (`--unless`), making it valid only when
+  sqlite-is-the-only-embedding-store: The README states embedding vectors are stored per node and model in the databas
+
+Explored 100 topic(s). 1663 remaining in queue.
+  Round 1: Explore (up to 100 topics) took 15m 18s
