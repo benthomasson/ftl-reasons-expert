@@ -1,0 +1,40 @@
+{
+  "pipeline": "diary-update",
+  "job_id": "fe29819ac3e1",
+  "started_at": "2026-12-20T01:00:10+00:00",
+  "updated_at": "2026-12-20T01:00:13+00:00",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "propose-beliefs",
+      "status": "completed",
+      "started_at": "2026-12-20T01:00:10+00:00",
+      "completed_at": "2026-12-20T01:00:11+00:00",
+      "detail": "proposed 25681 from 150 entries",
+      "counts": {
+        "entries": 150,
+        "proposed": 25681
+      },
+      "duration_seconds": 0.6
+    },
+    {
+      "name": "accept-beliefs",
+      "status": "completed",
+      "started_at": "2026-12-20T01:00:11+00:00",
+      "completed_at": "2026-12-20T01:00:12+00:00",
+      "detail": "accepted 0 beliefs",
+      "counts": {
+        "accepted": 0,
+        "total_beliefs": 23817
+      },
+      "duration_seconds": 0.06
+    }
+  ],
+  "completed_at": "2026-12-20T01:00:13+00:00",
+  "summary": {
+    "entries": 150,
+    "proposed": 25681,
+    "accepted": 0,
+    "total_beliefs": 23817
+  }
+}
