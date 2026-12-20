@@ -1,0 +1,69 @@
+{
+  "pipeline": "document-derive-review-repair",
+  "job_id": "6647ce50abc2",
+  "started_at": "2026-12-20T01:00:52+00:00",
+  "updated_at": "2026-12-20T01:08:04+00:00",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "derive",
+      "status": "pending"
+    },
+    {
+      "name": "review",
+      "status": "pending"
+    },
+    {
+      "name": "repair",
+      "status": "pending"
+    },
+    {
+      "name": "deduplicate",
+      "status": "pending"
+    },
+    {
+      "name": "c1-derive",
+      "status": "completed",
+      "started_at": "2026-12-20T01:00:52+00:00",
+      "completed_at": "2026-12-20T01:00:53+00:00",
+      "detail": "added 0, 1.1s",
+      "counts": {
+        "added": 0
+      },
+      "duration_seconds": 1.13
+    },
+    {
+      "name": "c1-review",
+      "status": "completed",
+      "started_at": "2026-12-20T01:00:53+00:00",
+      "completed_at": "2026-12-20T01:00:57+00:00",
+      "detail": "reviewed 1022, invalid 0, 4.3s",
+      "counts": {
+        "reviewed": 1022,
+        "invalid": 0
+      },
+      "duration_seconds": 4.26
+    },
+    {
+      "name": "c1-deduplicate",
+      "status": "completed",
+      "started_at": "2026-12-20T01:00:57+00:00",
+      "completed_at": "2026-12-20T01:08:04+00:00",
+      "detail": "7m 7s",
+      "duration_seconds": 426.66
+    }
+  ],
+  "completed_at": "2026-12-20T01:08:04+00:00",
+  "summary": {
+    "cycles": 1,
+    "total_derived": 0,
+    "total_reviewed": 1022,
+    "total_invalid": 0,
+    "total_linked": 0,
+    "total_softened": 0,
+    "total_abandoned": 0,
+    "converged": true,
+    "total_rederived": 0,
+    "duration_seconds": 432.53
+  }
+}
