@@ -1138,5 +1138,131 @@
     "gated_beliefs": [
       "source-traceable-guided-recovery-is-end-to-end-actionable-and-verifiable-with-auditable-non-durable-record-not-full-replay-boundary"
     ]
+  },
+  {
+    "belief_id": "dialectical-governance-is-unified-deterministic-and-dual",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/393",
+    "type": "gate",
+    "state": "open",
+    "title": "[dialectical-governance-is-unified-deterministic-and-dual] The unified governance delivered by dialectical assurance (dimensional completen",
+    "description": "The unified governance delivered by dialectical assurance (dimensional completeness: topology + source + traceability) rests on the same dual independent grounding chains (evaluation purity + uniform semantics) that make the source-governance loop deterministic \u2014 governance is one dually-grounded deterministic whole, not two independent systems.",
+    "filed_at": "2026-12-21T01:16:15+00:00",
+    "gated_beliefs": [
+      "dialectical-governance-is-unified-deterministic-and-dual-by-revision"
+    ]
+  },
+  {
+    "belief_id": "fully-characterized-equilibria-require-resource-efficient-governance-bounds",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/394",
+    "type": "gate",
+    "state": "open",
+    "title": "[fully-characterized-equilibria-require-resource-efficient-governance-bounds] Fully characterized correction-convergent knowledge equilibria require both reso",
+    "description": "Fully characterized correction-convergent knowledge equilibria require both resource-efficient permanent operational bounds and self-reinforcing universal governance.",
+    "filed_at": "2026-12-21T01:16:16+00:00",
+    "gated_beliefs": [
+      "supported-correction-equilibria-require-resource-efficient-governance-bounds"
+    ]
+  },
+  {
+    "belief_id": "governance-determinism-is-fully-unified-across-dimensions",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/395",
+    "type": "gate",
+    "state": "open",
+    "title": "[governance-determinism-is-fully-unified-across-dimensions] Governance determinism is not merely backend-portable but is unified across all ",
+    "description": "Governance determinism is not merely backend-portable but is unified across all three completeness dimensions (topology, source, traceability): the same minimality-generated, exception-safe determinism that governs revision semantics also governs source integrity verification and traceable state transitions, forming a single coherent determinism property spanning the full governance stack.",
+    "filed_at": "2026-12-21T01:16:17+00:00",
+    "gated_beliefs": [
+      "governance-determinism-is-unified-across-supported-dimensions"
+    ]
+  },
+  {
+    "belief_id": "pg-unsupported-params-raise-not-implemented",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/396",
+    "type": "gate",
+    "state": "open",
+    "title": "[pg-unsupported-params-raise-not-implemented] When PgApi-routed commands receive unsupported parameters (e.g., search with `de",
+    "description": "When PgApi-routed commands receive unsupported parameters (e.g., search with `depth != 1`, list with `challenged`/`min_depth`, add with `namespace`), the dispatch raises `NotImplementedError` with a clear message rather than silently ignoring the parameter.",
+    "filed_at": "2026-12-21T01:16:19+00:00",
+    "gated_beliefs": [
+      "cross-backend-uniformity-is-verifiable",
+      "pg-backend-achieves-functional-parity"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-exported-backend-traceability-inherits-shim-coupling",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/397",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-exported-backend-traceability-inherits-shim-coupling] API-exported backend-spanning traceability is delivered through a gateway that s",
+    "description": "API-exported backend-spanning traceability is delivered through a gateway that still routes through reasons_lib, so that traceability inherits legacy-shim coupling.",
+    "filed_at": "2026-12-21T01:16:20+00:00",
+    "gated_beliefs": [
+      "api-exported-guided-recovery-actionability-is-audit-bound-unless-gaps-and-shim-out",
+      "api-traceability-upgrades-become-durable-replay-only-without-non-durable-and-shim-bounds"
+    ]
+  },
+  {
+    "belief_id": "reasons-api-imports-through-reasons-lib-shim",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/398",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-api-imports-through-reasons-lib-shim] `reasons/api.py` (inside the canonical package) imports pubsub, repair, repair_p",
+    "description": "`reasons/api.py` (inside the canonical package) imports pubsub, repair, repair_premises, report_belief, and report_gated symbols via the `reasons_lib` namespace rather than directly from `reasons.*`, creating a dependency from the canonical package to its own compatibility layer.",
+    "filed_at": "2026-12-21T01:16:21+00:00",
+    "gated_beliefs": [
+      "reasons-api-user-facing-capabilities-are-shim-independent",
+      "reasons-canonical-console-entrypoint-exposes-shim-free-runtime-surface",
+      "reasons-lib-is-safe-to-retire-only-when-canonical-internal-shim-routes-are-migrated",
+      "reasons-lib-submodule-compatibility-imports-are-safe",
+      "reasons-lib-submodule-compatibility-imports-are-safe"
+    ]
+  },
+  {
+    "belief_id": "reasons-has-duplicate-reasons-lib",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/399",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-has-duplicate-reasons-lib] Both `reasons/` and `reasons_lib/` are shipped as packages, and `reasons_lib/` i",
+    "description": "Both `reasons/` and `reasons_lib/` are shipped as packages, and `reasons_lib/` is missing exactly `merkle.py` relative to `reasons/`.",
+    "filed_at": "2026-12-21T01:16:22+00:00",
+    "gated_beliefs": [
+      "reasons-dual-package-layout-preserves-legacy-imports-while-duplication-and-export-gaps-out"
+    ]
+  },
+  {
+    "belief_id": "reasons-lib-api-import-needs-explicit-alias-or-file",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/400",
+    "type": "gate",
+    "state": "open",
+    "title": "[reasons-lib-api-import-needs-explicit-alias-or-file] Importing `reasons_lib.api` requires a `reasons_lib/api.py` file or an explicit ",
+    "description": "Importing `reasons_lib.api` requires a `reasons_lib/api.py` file or an explicit `sys.modules` alias, neither observed.",
+    "filed_at": "2026-12-21T01:16:22+00:00",
+    "gated_beliefs": [
+      "reasons-lib-api-and-cli-are-non-authoritative-star-import-shims"
+    ]
+  },
+  {
+    "belief_id": "universal-lifecycle-guided-recovery-traceability-retains-non-durable-replay-boundary",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/401",
+    "type": "gate",
+    "state": "open",
+    "title": "[universal-lifecycle-guided-recovery-traceability-retains-non-durable-replay-boundary] Universal self-reinforcing lifecycle traceability of governance and guided recov",
+    "description": "Universal self-reinforcing lifecycle traceability of governance and guided recovery retains the non-durable in-memory replay boundary only while propagation, dependents-index, reference-validation, and PG backend gaps are OUT.",
+    "filed_at": "2026-12-21T01:16:23+00:00",
+    "gated_beliefs": [
+      "universal-lifecycle-guided-recovery-traceability-retains-auditable-non-durable-record-not-fully-established-replay-boundary"
+    ]
+  },
+  {
+    "belief_id": "universal-permanent-verifiability-does-not-entail-durable-guided-recovery-replay",
+    "url": "https://github.com/benthomasson/ftl-reasons/issues/402",
+    "type": "gate",
+    "state": "open",
+    "title": "[universal-permanent-verifiability-does-not-entail-durable-guided-recovery-replay] Universal/permanent verifiability does not upgrade source-traceable guided recov",
+    "description": "Universal/permanent verifiability does not upgrade source-traceable guided recovery into durable replay; replay remains bounded by the in-memory `Network.log` audit trail.",
+    "filed_at": "2026-12-21T01:16:25+00:00",
+    "gated_beliefs": [
+      "universal-permanent-verifiability-does-not-upgrade-auditable-non-durable-guided-recovery-to-durable-replay"
+    ]
   }
 ]
