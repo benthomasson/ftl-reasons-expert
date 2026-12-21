@@ -1,0 +1,246 @@
+=== explore-propose-accept / review-proposals (round 1) — 2026-12-20T18:47:31 ===
+
+=== Round 1: Review proposals ===
+
+Reviewing 630 proposals (8 already rejected)...
+  Batch 1/126 done (1 completed)
+  Batch 6/126 done (2 completed)
+  Batch 4/126 done (3 completed)
+  REJECT interim-manifest-prevents-orphaned-pages: duplicate: Same claim as write-pages-writes-manifest-before-pages — manifest written before pages with merged old-and-new hashes so an interrupted build leaves no written page unrecorded; trivial rewording.
+  Batch 5/126 done (4 completed)
+  Batch 3/126 done (5 completed)
+  Batch 2/126 done (6 completed)
+  Batch 8/126 done (7 completed)
+  Batch 7/126 done (8 completed)
+  REJECT inherit-is-union-only: duplicate: This restates existing beliefs `access-tag-inheritance-is-additive`, `access-tag-inheritance-is-additive-not-recomputed`, and `access-tags-are-monotonically-inherited`, which already establish that `_inherit_access_tags` unions without ever removing tags and that tag deletions never propagate.
+  Batch 9/126 done (9 completed)
+  REJECT outlist-edges-donate-no-tags: duplicate: Core claim that tags are inherited exclusively from justification antecedents (not outlist) is already covered by `access-tag-inheritance-ignores-outlist`, `access-tags-inherit-only-direct-antecedents`, and `access-tag-inheritance-uses-antecedents-only`; the added note about BFS traversing outlist-derived dependents edges follows from existing propagation and dependents-edge beliefs.
+  Batch 10/126 done (10 completed)
+  REJECT propagation-machinery-is-direction-agnostic: speculative: The claim is a counterfactual ("would propagate tag removals if _inherit_access_tags were changed to recompute"), a hypothetical cascade analysis rather than an observed code invariant; the concrete propagation behavior is already covered by existing BFS/forward-only beliefs.
+  REJECT tag-inheritance-prevents-antecedent-leakage: duplicate: Restates the existing `access-tag-inheritance-prevents-restricted-antecedent-leakage` belief (derived nodes inherit parent tags so explain/trace cannot bypass antecedent restrictions).
+  Batch 15/126 done (11 completed)
+  REJECT point-reads-raise-permissionerror: duplicate: Already covered by existing beliefs `access-tag-violations-raise-permissionerror-in-inspection-apis` (show/explain/trace raise PermissionError), `access-denied-prefix-used-for-standalone-permission-handlers`, and `access-tags-gate-all-query-commands` (status does not leak restricted content); the composite adds nothing new.
+  REJECT inherit-access-tags-merges-never-removes: duplicate: Covered by existing beliefs `access-tag-inheritance-is-additive-not-recomputed` (seeds union with current tags, so stale tags persist) and `access-tags-are-monotonically-inherited` (tags are never removed); this is a trivial rewording of both.
+  Batch 14/126 done (12 completed)
+  Batch 12/126 done (13 completed)
+  REJECT node-visible-requires-access-tags-subset: duplicate: This restates the access-tag subset-visibility rule already covered by multiple existing beliefs (e.g., `access-tags-require-subset-for-visibility`, `access-tags-subset-gate`, `access-tags-use-all-semantics`, `access-tag-visibility-requires-all-tags-present`).
+  Batch 13/126 done (14 completed)
+  Batch 11/126 done (15 completed)
+  Batch 17/126 done (16 completed)
+  REJECT cli-visible-to-maps-to-api-visible-to: trivial: The CLI flag-to-API-parameter pass-through is mechanical wiring visible directly in each command handler, and the per-function line-number list is an unstable snapshot that changes with any edit.
+  REJECT node-visibility-requires-subset-of-visible-to: duplicate: The subset-visibility rule is already held in many existing beliefs (`access-tags-require-subset-for-visibility`, `access-tags-subset-visibility`, `access-tags-subset-gate`, `access-tags-enforce-subset-visibility`); the `visible_to=None` bypass is the flip side of the already-accepted `_is-visible-requires-non-none-visible-to` and `_parse-visible-to-returns-none-or-list`.
+  Batch 18/126 done (17 completed)
+  REJECT pg-column-guards-query-information-schema: trivial: mechanical inventory of specific lines (two existence checks, one hardcoded vs. one parameterized) that any developer sees directly when reading pg.py; it describes code contents rather than stating a durable rule, contract, or invariant.
+  REJECT pg-guards-require-postgres: trivial: the guards live in the PostgreSQL backend (pg.py), so requiring a PostgreSQL connection is inherent to the module's role and obvious from its naming and structure; it adds no non-obvious constraint.
+  Batch 20/126 done (18 completed)
+  Batch 23/126 done (19 completed)
+  REJECT add-justification-propagates-tags-to-transitive-dependents: duplicate: Restates existing `add-justification-propagates-tags-downstream` (recomputes `access_tags` for the target and all its dependents) combined with the antecedent-union inheritance beliefs; transitivity is already covered by `access-tag-propagation-is-single-bfs-pass`.
+  Batch 16/126 done (20 completed)
+  REJECT compact-output-is-for-context-injection: speculative: The prompt-overflow "risk" framing is a cascade/impact analysis about consequences rather than an observed code invariant; the docstring purpose alone is trivial.
+  Batch 25/126 done (21 completed)
+  Batch 26/126 done (22 completed)
+  REJECT tool-naming-ablation-requires-external-harness: speculative: This is an inference from absence ("cannot have been produced by any code in this repository") to an unverifiable conclusion about external tooling; the external-harness dependency is not an observable code fact.
+  Batch 22/126 done (23 completed)
+  Batch 28/126 done (24 completed)
+  REJECT chars-4-underestimates-cjk-tokens: speculative: The 3–6× ratio is an external estimate about BPE tokenizer behavior rather than an observable code fact, and the budget-exceedance consequence is a risk prediction; the underlying chars/4 usage is already covered by existing beliefs.
+  Batch 24/126 done (25 completed)
+  REJECT agent-import-gates-beliefs-via-outlist: duplicate: This restates the kill-switch gating mechanism already covered by existing beliefs (`kill-switch-uses-outlist-not-antecedent`, `active-not-in-antecedents`, `active-not-an-antecedent-enables-per-belief-retraction`, `active-node-retraction-revokes-agent-or-namespace`); near-identical variants like `active-premise-is-not-an-antecedent` were already defeated as duplicates.
+  REJECT subscribe-pattern-matches-unsubscribe: trivial: This is a grep-artifact note about the exploration's search regex, not a codebase invariant; the only code content (an `unsubscribe` function at pubsub.py:50 called in tests) is a substring/naming observation visible at a glance.
+  REJECT relative-import-evades-import-regex: trivial: Reduces to "reasons/api.py uses `from . import pubsub`" — a single import statement visible directly in the file; the regex-coverage commentary describes the exploration's search strategy, not a property of the codebase.
+  Batch 19/126 done (26 completed)
+  REJECT api-4245-is-with-network-entry: ephemeral: the claim is anchored entirely to exact line numbers (4245, 4205) that shift with any edit, and it merely corrects observation provenance rather than stating a durable codebase invariant.
+  Batch 29/126 done (27 completed)
+  REJECT repo-grep-finds-no-explicit-quota-or-per-agent-identifiers: speculative: The conclusion that per-agent quota logic "lives under different names in files not yet observed" is a prediction about unexamined code, and the repo-wide grep match counts are point-in-time search snapshots rather than a durable codebase invariant.
+  Batch 31/126 done (28 completed)
+  REJECT derive-shim-reexports-reasons-derive: trivial: A file whose entire content is a single re-export is exactly the "module X imports Y" case — fully visible from file structure at a glance, and the "3-line" count is an unstable detail.
+  REJECT tests-yml-is-sole-workflow: trivial: The sole-workflow claim is a one-command directory listing (pure file structure), and the "no benchmark job" conclusion is directly entailed by the repo-wide absence claim with no non-obvious content of its own.
+  REJECT pytest-collects-only-tests-directory: trivial: It restates the boilerplate `testpaths = ["tests"]` pytest configuration verbatim; the benchmark-suite inference is derivative and the config line carries no non-obvious invariant.
+  Batch 21/126 done (29 completed)
+  Batch 35/126 done (30 completed)
+  Batch 33/126 done (31 completed)
+  Batch 36/126 done (32 completed)
+  Batch 34/126 done (33 completed)
+  Batch 30/126 done (34 completed)
+  REJECT created_at-is-a-timestamp: trivial: A field named `created_at` being an ISO timestamp that defaults to the current time is naming-obvious boilerplate visible at a glance; the only substantive part (carries no rationale) is already established by creation-reason-field-absent, leaving no durable, non-obvious content.
+  Batch 27/126 done (35 completed)
+  REJECT api-exposes-ask-to-langgraph: speculative: The conclusion that LangGraph is a downstream consumer of ask output is an inference from import statements plus a CLAUDE.md designation; no LangGraph code path consuming ask was actually observed, and the directly observable code content reduces to trivial "module X imports Y" facts.
+  Batch 32/126 done (36 completed)
+  Batch 42/126 done (37 completed)
+  REJECT git-diff-search-hit-is-docstring-false-positive: trivial: The claim restates what is plainly visible from reading the docstring in check_stale.py (the phrase refers to the module's `--git` option, not a git command invocation); it is a search-artifact footnote pinned to one line, not a durable invariant or contract.
+  Batch 37/126 done (38 completed)
+  REJECT git-900-matches-are-sha-substrings: ephemeral: Contents of `.git/packed-refs` and `FETCH_HEAD` are transient local git state rewritten on every fetch/repack; "900" appearing inside commit hashes is happenstance, not a durable repository fact.
+  REJECT mcp-server-absent-from-claude-md-and-changelog: ephemeral: Documentation-absence is a point-in-time snapshot explicitly bounded by "through v0.18.0"; CLAUDE.md and CHANGELOG.md change with every release or doc edit, and the "so... undocumented" conclusion is an editorial judgment rather than a code invariant.
+  REJECT compression-metric-undefined-in-tree: duplicate: Restates the existing `900x-is-a-character-ratio-defined-in-compact` finding that the code defines only the `chars/4` approximation with no 900x measurement; the "unreproducible without external history" tail is also editorial speculation.
+  REJECT pyproject-version-exceeds-last-changelog-entry: ephemeral: Specific version values (0.59.0, changelog stopping at 0.18.0) and the derived "41 version bumps" count change with every release; existing beliefs already show the declared version churning (0.58.0/0.60.0 observations), confirming this is an unstable snapshot.
+  Batch 39/126 done (39 completed)
+  Batch 44/126 done (40 completed)
+  REJECT repo-contains-no-benchmark-artifacts: ephemeral: a zero-match whole-tree search is a point-in-time snapshot (a specific count invalidated by any edit adding a benchmark), and the "substantiates the 900x figure" framing is evidence-assessment commentary rather than a durable codebase behavior, contract, or invariant.
+  Batch 38/126 done (41 completed)
+  REJECT invoke-model-returns-str: duplicate: Same raw-string-return claim about the LLM layer already exists as `llm-layer-returns-raw-text`, and the specific `response.content`/`_parse_cli_json` unwrapping paths are already covered by that belief and related LLM-layer beliefs.
+  Batch 43/126 done (42 completed)
+  REJECT pg-layer-aliases-metadata-as-meta: trivial: the durable claim is that a local variable is named `meta`, which is visible directly from naming; the "search probe returned zero hits" portion is a session-specific observation, not a codebase invariant.
+  REJECT access-tags-stored-in-node-metadata: duplicate: a belief with this exact ID already exists, and the normalization and antecedent-inheritance claims are covered by `access-tags-are-normalized-in-api-add-node` and `access-tags-inherit-from-antecedents`.
+  Batch 47/126 done (43 completed)
+  Batch 46/126 done (44 completed)
+  REJECT import-json-suite-lacks-access-tags-test: duplicate: Core claim that tests/test_import_json.py lacks access_tags round-trip coverage is already held as access-tags-lack-json-roundtrip-test and access-tags-have-no-json-roundtrip-test; the "nine tests" count is also ephemeral.
+  REJECT access-tags-gate-visibility: duplicate: Subset-visibility gating, untagged-node passthrough, and PermissionError from inspection APIs like show_node are already covered by access-tags-require-subset-for-visibility, access-tags-enforce-subset-visibility, and access-tag-violations-raise-permissionerror-in-inspection-apis.
+  REJECT access-tag-loss-causes-silent-visibility-leak: speculative: This is a hypothetical failure-mode analysis ("if the round trip dropped tags... would be visible") rather than an observed codebase behavior; it is a cascade/risk inference, not a grounded fact.
+  REJECT premise-tags-require-serialization-derived-tags-are-re-derivable: speculative: The claim is hedged in conditionals ("can be recomputed if import_json replays justifications", "survive only if export_network serializes") and was not verified against the actual import/export code paths, making it an unconfirmed inference rather than an observed invariant.
+  Batch 48/126 done (45 completed)
+  Batch 49/126 done (46 completed)
+  Batch 41/126 done (47 completed)
+  REJECT stats-json-envelope-tested-in-process-only: meta: The claim centers on what the exploration search failed to enumerate ("all other JSON emission points unenumerated"), an observation-session provenance limitation rather than a stable codebase invariant.
+  REJECT invoke-api-forwards-content-attribute-unvalidated: duplicate: Same claim as existing `_invoke_api-returns-content-unchecked` / `llm-layer-returns-raw-text` — `_invoke_api` returns content without validation; the `None`/`""` propagation is a trivial restatement of that unchecked-return semantics.
+  Batch 51/126 done (48 completed)
+  Batch 52/126 done (49 completed)
+  Batch 54/126 done (50 completed)
+  REJECT rawdecode-scan-dominates-llm-json-parsing: ephemeral: exact counts ("nine parsers across seven files", "two regex sites") are a point-in-time census that changes with any edit; the dominant-parsing-pattern claim behind it is not stated as an invariant.
+  REJECT repair-reinstantiates-decoder-per-parser: trivial: surface-level detail visible directly in the code with no behavioral consequence (a fresh JSONDecoder is stateless); the "instead of sharing" framing is an editorial style judgment, not a codebase invariant.
+  Batch 53/126 done (51 completed)
+  REJECT registry-term-scoped-to-beliefs: trivial: This is a lexical observation about where the word "registry" appears, verifiable with a single grep; it records naming/terminology usage rather than any architecture invariant, API contract, or behavioral rule.
+  Batch 57/126 done (52 completed)
+  REJECT resolve-model-cmd-annotated-as-mutable-list: trivial: the return annotation `list[str]` is directly visible in the function signature, and the claim that it "signals permissible mutation" is an interpretive gloss rather than a durable architectural or behavioral fact.
+  Batch 56/126 done (53 completed)
+  REJECT natural-strip-computes-strip-twice: speculative: the "assigning history_result instead would be equivalent" clause is an editorial refactoring recommendation/prediction about hypothetical code, not an observable codebase invariant.
+  Batch 58/126 done (54 completed)
+  REJECT derived-node-inherits-union-of-antecedent-tags: duplicate: Union-of-antecedent inheritance is already covered by `access-tags-inherit-through-antecedents`, `access-tag-inheritance-unions-across-all-justifications`, and `access-tags-are-monotonically-inherited`, and the propagation half duplicates `add-justification-propagates-tags-downstream` and `access-tag-propagation-is-forward-only`.
+  Batch 59/126 done (55 completed)
+  REJECT changelog-lags-pyproject-version: ephemeral: The version-number comparison (0.18.0 vs 0.59.0) is a point-in-time snapshot that expires with the next release — existing beliefs already reference 0.58.0/0.60.0, so the figures are already drifting — and it largely restates existing version-gap beliefs.
+  REJECT repo-contains-no-release-automation: trivial: The entire claim is visible from a single directory listing (`.github/workflows` holds only `tests.yml`) plus a filename grep — a file-structure snapshot any developer sees instantly; the "release notes must live outside the repo" conclusion is speculative extrapolation.
+  REJECT pyproject-extras-postdate-changelog: speculative: "They shipped during the undocumented 0.19.0–0.59.0 range" is an ungrounded timing inference — changelog silence does not date the extras (the changelog demonstrably omits released versions), so this is a prediction, not an observed code fact.
+  REJECT changelog-omits-released-versions: duplicate: The 0.11.0 omission is already covered by the existing `0-11-0-has-no-documentation` belief and the changelog-coverage family; the remaining 0.8.0/0.9.0-folding detail is trivially visible in CHANGELOG.md.
+  REJECT repo-docs-contain-zero-deprecation-notices: speculative: The zero-match claim rests on a search the proposal itself admits was case-sensitive and would miss capitalized `Deprecation`, so "no deprecation notices exist / they must live outside the repo" is an unverified inference rather than a grounded codebase fact.
+  Batch 40/126 done (56 completed)
+  Batch 61/126 done (57 completed)
+  REJECT require-sqlite-gates-22-commands: ephemeral: the exact count of 22 handlers changes with any command addition/removal, and the fails-fast behavior is already covered by existing _require_sqlite beliefs.
+  Batch 62/126 done (58 completed)
+  REJECT llm-tests-assert-argv-literals: speculative: editorial test-adequacy judgment from a gap analysis ("verifying only string construction, not that the binary works"); the observable core — a unit test asserting hardcoded argv literals pinned to specific line numbers — is trivial, rot-prone test detail rather than a durable codebase invariant.
+  Batch 50/126 done (59 completed)
+  Batch 55/126 done (60 completed)
+  REJECT stem-equals-name-when-suffixless: trivial: Restates standard Python `Path` semantics (stem equals name for suffixless paths) and the "never produces a worse result" comparison is an editorial design rationale, not an observable codebase invariant.
+  Batch 60/126 done (61 completed)
+  REJECT surveyed-modules-lack-module-level-list-constants: ephemeral: A zero-match scan result bounded to "the surveyed scope" is a point-in-time snapshot that expires with any edit, and the prompt-duplication conclusion drawn from it is an unverified inference rather than a codebase invariant.
+  REJECT derive-imports-subprocess-and-relative-api: trivial: The claim is an import listing ("derive.py imports subprocess, re, and api") visible at a glance from the import block; the external-process/regex characterization is an unverified inference from those imports.
+  REJECT import-agent-requires-import-beliefs-parsers: trivial: This is module-import structure any developer can see from the import block; the "ingestion pipeline with no direct LLM-client import" framing adds no non-obvious architectural invariant.
+  REJECT enumeration-phrase-grep-covers-only-five-phrases: meta: This describes the exploration probe's search terms and its inferential limitations (what a zero-match result cannot exclude), not a property or behavior of the codebase.
+  REJECT distribution-name-is-ftl-reasons: duplicate: The core distribution-name claim is already covered by the existing `0-3-0-published-as-ftl-reasons` belief; the added download-stats detail is ephemeral external PyPI state.
+  Batch 64/126 done (62 completed)
+  REJECT reasons-lib-contains-only-backcompat-shims: trivial: the entire substance is visible at a glance from file structure/imports — two files whose only content is a star-import from the `reasons` package (the "module X imports Y" paradigm case), and the "3-line" count is an unstable point-in-time detail; the "contains only backcompat shims" generalization also extrapolates beyond the two observed files.
+  Batch 63/126 done (63 completed)
+  REJECT tests-tree-has-no-nested-conftests: ephemeral: This is a point-in-time directory snapshot ("all 71 entries", "as currently laid out") — the count and the absence of subdirectories change with any edit, matching the "currently N items" pattern rather than a durable test-structure invariant.
+  Batch 66/126 done (64 completed)
+  Batch 70/126 done (65 completed)
+  Batch 69/126 done (66 completed)
+  Batch 71/126 done (67 completed)
+  REJECT llm-parser-has-isinstance-dict-guard: meta: The belief is framed around exploration provenance ("only runtime type check visible in the excerpts," "contradicting the zero-match isinstance search result"), which is commentary about the observation session and unstable search results rather than a stable codebase invariant; the raw-output fallback portion is also already covered by the existing llm-layer-returns-raw-text belief.
+  Batch 68/126 done (68 completed)
+  Batch 74/126 done (69 completed)
+  REJECT pytest-configure-precedes-collection: speculative: This predicts the conftest's `pytest_configure` always fires pre-collection, but the conftest-loading-order findings establish that this conftest is first registered at collection time and never receives `pytest_configure`; the pg-marker-registration guarantee is an unobserved behavioral assumption contradicted by the codebase's actual loading order.
+  REJECT pytest-sessionstart-precedes-collection: speculative: Assumes `pytest_sessionstart` runs for this conftest, contradicting the late-registration finding that it never receives sessionstart (which is exactly why the sessionfinish getattr guard exists); the claim that the `_root_entries_before` snapshot predates all writes is a prediction, not observed behavior.
+  Batch 67/126 done (70 completed)
+  Batch 45/126 done (71 completed)
+  Batch 76/126 done (72 completed)
+  REJECT no-cover-requires-test-extra: duplicate: This is the contrapositive of `no-cover-maps-to-pytest-cov` in the same batch, which already establishes that `no_cover` depends on pytest-cov installed via the `test` extra; restating it as the marker disappearing when pytest-cov is missing (bare `pytest` vs `uv run --extra test pytest`) adds no new codebase fact.
+  Batch 65/126 done (73 completed)
+  Batch 77/126 done (74 completed)
+  Batch 79/126 done (75 completed)
+  REJECT dual-string-appears-in-exactly-five-files: ephemeral: an exact grep-match enumeration (10/2/8 matches across files) is a point-in-time search snapshot that changes with any edit and is not an architectural invariant.
+  Batch 80/126 done (76 completed)
+  REJECT frontier-matches-are-substring-false-positives: ephemeral: A point-in-time grep snapshot (exact match count and line range) that changes with any edit; it documents search-result artifacts rather than a durable codebase behavior or invariant.
+  Batch 78/126 done (77 completed)
+  REJECT cluster-module-lacks-silhouette-and-sampling-helpers: speculative: "must be built from scratch" is a planning/editorial conclusion from in-flight feature work, and the grep-absence snapshot expires the moment subsampling is implemented; it is not a durable codebase invariant.
+  Batch 73/126 done (78 completed)
+  REJECT git-diff-grep-hit-is-docstring-prose: trivial: The fact that a specific substring is docstring prose rather than executable code is directly visible to anyone reading the line, and "the repo's single git diff match" is a point-in-time search snapshot; its substantive content (no executable git diff in check_stale) is already carried by the SHA-256 staleness belief.
+  REJECT bare-git-grep-result-is-falsified-by-reads: meta: This is a claim about the quality of an exploration-session grep observation (mis-scoped or failed silently), not a durable codebase invariant or behavior.
+  Batch 82/126 done (79 completed)
+  REJECT pytest-approx-is-only-float-tolerance-mechanism: ephemeral: the claim hinges on point-in-time counts ("12 usages", "zero occurrences") that change with any edit, and the repo-wide absence assertions (e.g., no abs() calls anywhere) are fragile grep snapshots rather than a durable architecture invariant or behavioral rule.
+  Batch 84/126 done (80 completed)
+  REJECT no-code-composes-compact-with-invoke-model: speculative: the core absence observation is bundled with the editorial conclusion that "the harness must be built new" and is framed around a single session's grep results, making it a planning judgment about future work rather than a durable codebase invariant.
+  Batch 81/126 done (81 completed)
+  REJECT ask-depends-on-reasons-llm: trivial: the core claim is a plain import fact ("ask.py imports reasons/llm.py") visible from the file's imports, and the README/CLAUDE.md omission claims are unstable documentation observations rather than durable code invariants.
+  Batch 87/126 done (82 completed)
+  REJECT float-sensitive-tests-are-undocumented-in-claude-md: ephemeral: The specific count ("all 12 assertions") and the claim about CLAUDE.md's current project-structure listing are point-in-time snapshots that change with any test or doc edit; this is a documentation-gap observation, not a durable codebase invariant.
+  Batch 85/126 done (83 completed)
+  Batch 88/126 done (84 completed)
+  REJECT type_scores-is-function-local: trivial: A variable's scope (function-local vs module-level) is immediately visible when reading the function, and "reconstructed on every call" is an obvious consequence; the symbol-index-vs-raw-text reasoning is exploration methodology, not a durable behavioral claim.
+  REJECT type_scores-contains-numeric-weights: trivial: Restates that a scoring dict maps types to numbers, which is obvious from the consuming `.get(btype, 20)` accumulation; the belief itself concedes the actual keys and values were never observed, leaving no substantive content beyond the cited line numbers.
+  REJECT type-scores-block-likely-duplicated: speculative: The copy-paste provenance is an inference hedged with "likely"/"consistent with" rather than an observed fact, and the "same 7-line offset" evidence is line-number trivia that shifts with any edit; the durable core (the default-20 scoring logic exists in both backends) is already captured by the accepted default-20 belief.
+  Batch 86/126 done (85 completed)
+  Batch 89/126 done (86 completed)
+  Batch 90/126 done (87 completed)
+  Batch 92/126 done (88 completed)
+  REJECT read-and-grep-line-numbers-disagree-by-one: meta: Describes a discrepancy between observation tools (grep vs read window offsets) in the exploration notes themselves, not a codebase property; the ±1 line-reference caveat is about the recording process, not a durable invariant.
+  REJECT count-tokens-has-no-definition: ephemeral: A pre-change negative-existence snapshot ("count_tokens appears nowhere") explicitly tied to a pending change; it expires the moment the change lands, and the "introduced together by this change" clause describes the proposal, not a codebase invariant.
+  REJECT estimate-tokens-implements-chars-div-4-heuristic: duplicate: The existing belief `900x-is-a-character-ratio-defined-in-compact` already records that compact.py defines only the chars/4 token approximation with no real tokenizer; this restates the same claim, differing only by naming the function and the max(1,...) floor detail.
+  Batch 83/126 done (89 completed)
+  Batch 91/126 done (90 completed)
+  Batch 94/126 done (91 completed)
+  Batch 93/126 done (92 completed)
+  Batch 95/126 done (93 completed)
+  Batch 97/126 done (94 completed)
+  Batch 96/126 done (95 completed)
+  REJECT unregistered-marks-warn-only-today: ephemeral: a "currently/today" snapshot of the pytest config's warning settings (no addopts, filterwarnings, or -W error) that the pending --strict-markers change would immediately invalidate; the typo-warns-only behavior is just default pytest semantics visible from the config file.
+  REJECT strict-markers-satisfied-by-conftest-registration: speculative: predicts the effect of enabling --strict-markers, an option not present in the config; this is decision-support analysis for a proposed change rather than an observed codebase invariant.
+  REJECT no-pgg-typo-exists: speculative: the zero-match search over a hypothetical typo string is a point-in-time snapshot, and the conclusion that adding strict markers is "preventive hardening rather than a fix" is an editorial judgment about a proposed change, not a durable code fact.
+  Batch 75/126 done (96 completed)
+  Batch 99/126 done (97 completed)
+  Batch 101/126 done (98 completed)
+  Batch 102/126 done (99 completed)
+  Batch 100/126 done (100 completed)
+  Batch 72/126 done (101 completed)
+  REJECT created-at-defaults-to-now: trivial: A timestamp field named `created_at` defaulting to the current time is self-evident from the field name and definition; the "records when, not why" clarification merely restates naming semantics.
+  Batch 107/126 done (102 completed)
+  REJECT tag-inheritance-has-dual-backend-implementations: duplicate: Existing belief `access-tag-inheritance-has-two-backend-implementations` already states that inheritance has separate implementations in the in-memory network and PostgreSQL backend; this is a rewording with added signature detail.
+  REJECT storage-persists-tags-as-opaque-metadata: duplicate: Tags living in `metadata["access_tags"]` and round-tripping through SQLite are already covered by `access-tags-are-node-metadata-not-separate-table`, `access-tags-survive-sqlite-roundtrip`, and `access-tags-sqlite-persistence-is-covered` (citing the same test), and application-layer-only enforcement is covered by `access-control-enforced-at-read-not-write`.
+  Batch 104/126 done (103 completed)
+  REJECT chars-4-underestimates-cjk-and-code-tokens: speculative: The quantified underestimation ratios (3–6× for CJK, 15–60% for code) are external estimates about BPE tokenizer behavior rather than observable code facts, and the token-budget-exceedance claim is a predictive consequence analysis; the underlying chars/4 heuristic itself is already covered by existing beliefs.
+  Batch 106/126 done (104 completed)
+  REJECT visible-to-none-guard-is-decentralized: duplicate: Already covered by existing belief `_is-visible-requires-non-none-visible-to`, which encodes that `_is_visible` immediately calls `set(visible_to)` and therefore callers must guard against None themselves; the "decentralized per-call-site" framing is a trivial rewording of that caller-responsibility claim.
+  Batch 105/126 done (105 completed)
+  REJECT access-tag-propagation-is-union-only: duplicate: Monotone/union tag accumulation is already covered by existing beliefs such as `access-tags-are-monotonically-inherited`, `access-tag-inheritance-is-additive-not-recomputed`, and `access-tag-propagation-is-forward-only`; this is a rewording of the same never-shrink semantics.
+  REJECT outlist-edges-donate-no-access-tags: duplicate: The core claim that `_inherit_access_tags` reads only antecedents and ignores outlist edges is already covered by `access-tag-inheritance-ignores-outlist`, `access-tags-inherit-only-direct-antecedents`, and `access-tag-inheritance-uses-antecedents-only`, with dependents-index outlist membership covered by `add-justification-mirrors-new-edges`.
+  Batch 98/126 done (106 completed)
+  REJECT changelog-skips-0.8.0-0.9.0-and-0.11.0: duplicate: Overlaps existing changelog-version beliefs (e.g., `0-11-0-has-no-documentation` already covers the 0.11.0 omission), and exact version-specific changelog-omission details are point-in-time trivia rather than a stable codebase invariant.
+  Batch 109/126 done (107 completed)
+  Batch 108/126 done (108 completed)
+  REJECT readme-is-pypi-long-description: trivial: The `readme = "README.md"` setting is directly visible in pyproject.toml and PyPI long-description rendering is standard packaging behavior; the trailing claim about PyPI release history as a record is editorial research commentary, not a codebase invariant.
+  REJECT git-remote-is-github-benthomasson-ftl-reasons: trivial: The remote URL is directly observable from git config, and the reasoning about GitHub Releases being the only candidates for release notes is speculative research strategy, not an architectural fact.
+  REJECT db-discovery-walks-up-from-cwd-matching-cli: duplicate: The walk-up-from-cwd DB discovery behavior and DEFAULT_DB precedence are already covered by existing MCP DB discovery and precedence beliefs (as noted in `_get-db-provides-lazy-db-resolution`), with only the bundled .gitignore negative observation being new.
+  Batch 110/126 done (109 completed)
+  Batch 113/126 done (110 completed)
+  Batch 112/126 done (111 completed)
+  Batch 116/126 done (112 completed)
+  REJECT pytest-config-has-no-addopts-or-strict-markers: speculative: the claim bundles a directly-visible config snapshot with an editorial prediction that strict markers would be "safe to enable later" — a forward-looking judgment about a hypothetical change, not an observable code invariant.
+  Batch 117/126 done (113 completed)
+  Batch 118/126 done (114 completed)
+  REJECT inherit-access-tags-is-merge-only: duplicate: Restates existing beliefs `access-tag-inheritance-is-additive-not-recomputed` and the monotonic-union family (`access-tags-are-monotonically-inherited`, `access-tag-inheritance-is-monotonic-union`) — seeding from current tags and unioning antecedent tags without removal is already established.
+  REJECT stale-access-tags-fail-closed: speculative: This is a derived cascade/impact analysis (predictions about false denials, permanently hidden nodes, and trace over-reporting) layered on already-accepted monotonicity, PermissionError, and SQLite-persistence beliefs, rather than a distinct directly observed code invariant.
+  Batch 103/126 done (115 completed)
+  Batch 121/126 done (116 completed)
+  Batch 119/126 done (117 completed)
+  Batch 123/126 done (118 completed)
+  REJECT outlist-tag-inheritance-is-untested: speculative: the "open, untested inference channel" claim is an unverified security-risk hypothesis layered on top of a test-gap observation, not a grounded codebase fact or invariant.
+  REJECT premises-do-not-inherit-access-tags: duplicate: fully entailed by existing antecedent-only inheritance beliefs (`access-tag-inheritance-uses-antecedents-only`, `access-tags-inherit-only-direct-antecedents`, `access-tags-inherit-through-antecedents`); premises have no justifications, so "premises never inherit" is a trivial corollary.
+  Batch 115/126 done (119 completed)
+  Batch 122/126 done (120 completed)
+  REJECT type-scores-duplicated-across-network-and-pg: duplicate: restates the two-definitions duplication fact already accepted above; the added "can drift independently" is a speculative cascade-risk prediction, not a new code fact.
+  REJECT ask-depends-on-llm-module: trivial: the core claim is a module-level import ("ask.py imports invoke_model from reasons/llm"), directly visible in the import block; the extras-availability framing adds no non-obvious invariant.
+  Batch 125/126 done (121 completed)
+  Batch 126/126 done (122 completed)
+  REJECT silhouette-machinery-does-not-exist: speculative: The "greenfield work" conclusion is a planning judgment about future implementation effort, not a durable codebase invariant; the absence-of-a-planned-feature observation is task-scoped work-scope info tied to the silhouette enhancement being explored.
+  Batch 120/126 done (123 completed)
+  REJECT estimate-tokens-is-length-div-four: duplicate: The existing belief `900x-is-a-character-ratio-defined-in-compact` already records that compact.py defines only the chars/4 token approximation; this is a rewording of that same fact plus an obvious corollary.
+  REJECT benchmark-infrastructure-is-absent: ephemeral: A "zero timeit/perf_counter/pytest-benchmark usage anywhere" search snapshot that any single edit invalidates; the "must build the harness from scratch" tail is also speculative task-planning advice rather than a codebase invariant.
+  Batch 124/126 done (124 completed)
+  REJECT mcp-server-has-no-observed-tests: ephemeral: Test-coverage absence is a point-in-time snapshot of repo state that expires as soon as any test is written, and the "observed test suite" phrasing scopes it to the exploration session rather than establishing a durable codebase invariant, API contract, or error semantic.
+  Batch 114/126 done (125 completed)
+  Batch 111/126 done (126 completed)
+
+Reviewed 630 proposals: 524 kept, 106 rejected
+Rejections by category:
+  duplicate: 32
+  trivial: 27
+  speculative: 24
+  ephemeral: 18
+  meta: 5
+  Round 1: Review proposals took 20m 32s
