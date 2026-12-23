@@ -1,0 +1,982 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-22T16:02:03+00:00 ===
+[2026-12-22T16:02:03.740+00:00] 
+[2026-12-22T16:02:03.740+00:00] === Round 1: Explore (up to 100 topics) ===
+[2026-12-22T16:02:03.740+00:00] 
+[2026-12-22T16:02:05.493+00:00] 
+[2026-12-22T16:02:05.493+00:00] ========================================
+[2026-12-22T16:02:05.493+00:00] [1-10/100] (1783 remaining in queue)
+[2026-12-22T16:02:05.493+00:00] ========================================
+[2026-12-22T16:02:05.493+00:00]   [general] test-count-assertion
+[2026-12-22T16:02:05.493+00:00]   [general] test-discovery-pattern
+[2026-12-22T16:02:05.493+00:00]   [general] distribution-vs-import-name
+[2026-12-22T16:02:05.493+00:00]   [general] beliefs-md-registry
+[2026-12-22T16:02:05.493+00:00]   [function] reasons/network.py:Network.defend
+[2026-12-22T16:02:05.493+00:00]   [general] grep-tool-invocation
+[2026-12-22T16:02:05.493+00:00]   [general] file-read-truncation
+[2026-12-22T16:02:05.493+00:00]   [general] search-result-provenance
+[2026-12-22T16:02:05.493+00:00]   [general] git-ls-files-scope
+[2026-12-22T16:02:05.493+00:00]   [function] reasons/pg.py:challenge
+[2026-12-22T16:02:05.494+00:00] Explaining [general] test-count-assertion with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.504+00:00] Explaining [general] test-discovery-pattern with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.614+00:00] Explaining [general] distribution-vs-import-name with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.648+00:00] Explaining [general] beliefs-md-registry with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.682+00:00] Explaining [function] reasons/network.py:Network.defend with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.695+00:00] Symbol 'Network.defend' not found in reasons/network.py (skipping)
+[2026-12-22T16:02:05.776+00:00] Explaining [general] grep-tool-invocation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.826+00:00] Explaining [general] file-read-truncation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.834+00:00] Explaining [general] search-result-provenance with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.847+00:00] Explaining [general] git-ls-files-scope with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:02:05.855+00:00] Explaining [function] reasons/pg.py:challenge with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:28.428+00:00] Entry: summaries/2026/12/22/topic-test-count-assertion.md
+[2026-12-22T16:07:28.518+00:00] Queued 3 new topic(s) (1786 pending)
+[2026-12-22T16:07:28.519+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:28.519+00:00]   declared-test-count-is-prose-only: The 211 figure appears in exactly one tracked location (`CLAUDE.md:89`); no work
+[2026-12-22T16:07:28.519+00:00]   repo-budget-term-means-token-budget: All "budget" references in `reasons/` (e.g., `reasons/compact.py:20`, `reasons/c
+[2026-12-22T16:07:28.519+00:00]   testpaths-pins-collection-to-tests-dir: `pyproject.toml`'s `[tool.pytest.ini_options] testpaths = ["tests"]` makes a bar
+[2026-12-22T16:07:28.519+00:00]   budget-branch-unreachable-when-budget-gte-baseline: With a hard equality gate at 211, the "exceeds budget" failure branch can only f
+[2026-12-22T16:07:28.519+00:00]   collection-error-exits-nonzero-with-partial-count: On a collection error, pytest exits non-zero while still printing a partial "N t
+[2026-12-22T16:07:28.519+00:00] Entry: summaries/2026/12/22/topic-test-discovery-pattern.md
+[2026-12-22T16:07:28.609+00:00] Queued 1 new topic(s) (1787 pending)
+[2026-12-22T16:07:28.609+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:28.609+00:00]   class-based-tests-cause-zero-function-count: All tests live as methods inside 482 `Test*` classes (e.g., `tests/test_access_t
+[2026-12-22T16:07:28.609+00:00]   count-test-functions-is-not-a-repo-symbol: `count_test_functions` has 0 definitions and 0 references in the codebase; it na
+[2026-12-22T16:07:28.609+00:00]   tests-contain-no-async-defs: `tests/` contains zero `async def test_` definitions, and the pytest test extras
+[2026-12-22T16:07:28.609+00:00]   pyproject-declares-only-testpaths: `[tool.pytest.ini_options]` sets `testpaths = ["tests"]` and overrides nothing e
+[2026-12-22T16:07:28.609+00:00]   collect-only-produces-authoritative-count: `pytest --collect-only -q` from the repo root yields the true test count (~2,332
+[2026-12-22T16:07:28.610+00:00] Entry: summaries/2026/12/22/topic-distribution-vs-import-name.md
+[2026-12-22T16:07:28.692+00:00] Queued 3 new topic(s) (1790 pending)
+[2026-12-22T16:07:28.692+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:28.692+00:00]   ftl-reasons-is-distribution-name-only: `ftl-reasons` appears only as the `[project]` distribution name (pyproject.toml:
+[2026-12-22T16:07:28.692+00:00]   ftl-reasons-contains-two-import-packages: Per `[tool.setuptools] packages` (pyproject.toml:31), installing `ftl-reasons` p
+[2026-12-22T16:07:28.692+00:00]   reasons-replaces-reasons-lib-as-import-name: The canonical import package was renamed from `reasons_lib` to `reasons`; reason
+[2026-12-22T16:07:28.692+00:00]   reasons-lib-shim-omits-submodule-paths: `from reasons import *` re-exports only the public names from reasons/__init__.p
+[2026-12-22T16:07:28.692+00:00]   console-script-names-permit-hyphens: `[project.scripts]` registers the hyphenated command `reasons-mcp` pointing at t
+[2026-12-22T16:07:28.693+00:00] Entry: summaries/2026/12/22/topic-beliefs-md-registry.md
+[2026-12-22T16:07:28.770+00:00] Queued 1 new topic(s) (1791 pending)
+[2026-12-22T16:07:28.771+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:28.771+00:00]   belief-registry-labels-external-format: The string "# Belief Registry" is the document heading of the external `beliefs`
+[2026-12-22T16:07:28.771+00:00]   import-beliefs-drops-external-deps-from-justifications: In `import_into_network`, only `depends_on` IDs present in the imported file (`c
+[2026-12-22T16:07:28.771+00:00]   import-toposort-treats-external-deps-as-nonblocking: The topological sort in `import_beliefs.py:209–211` only waits on dependencies p
+[2026-12-22T16:07:28.771+00:00]   pg-import-duplicates-import-beliefs-toposort: `reasons/pg.py` around line 2423 re-implements the same `deps_in_registry` topol
+[2026-12-22T16:07:28.771+00:00]   stale-out-claims-import-then-retract: STALE and OUT claims are added as nodes and then immediately retracted via `netw
+[2026-12-22T16:07:28.772+00:00] Entry: summaries/2026/12/22/topic-grep-tool-invocation.md
+[2026-12-22T16:07:29.001+00:00] Queued 3 new topic(s) (1794 pending)
+[2026-12-22T16:07:29.002+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:29.002+00:00]   repo-references-neither-grep-nor-ls-files: Pattern searches for "grep" and "ls-files" returned zero matches across both cod
+[2026-12-22T16:07:29.002+00:00]   grep-invocation-not-recoverable-from-repo: The exact grep command, arguments, working directory, and pathspecs can only be 
+[2026-12-22T16:07:29.002+00:00]   check-stale-scopes-git-via-cwd: `reasons/check_stale.py` scopes its git subprocesses by setting `cwd=str(filepat
+[2026-12-22T16:07:29.002+00:00]   observations-imply-repo-root-cwd: All match paths in the observations are repo-root-relative (`reasons/...`, `test
+[2026-12-22T16:07:29.002+00:00]   skill-md-scope-ambiguity: `.claude/skills/reasons/SKILL.md` exists on disk but its git-tracked status is u
+[2026-12-22T16:07:29.004+00:00] Entry: summaries/2026/12/22/topic-file-read-truncation.md
+[2026-12-22T16:07:29.113+00:00] Queued 1 new topic(s) (1795 pending)
+[2026-12-22T16:07:29.114+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:29.114+00:00]   search-source-chunks-queries-fts5-not-files: `search_source_chunks` runs against an SQLite FTS5 virtual table (`chunks_fts`) 
+[2026-12-22T16:07:29.114+00:00]   top-k-caps-result-count-not-bytes: `top_k` in `search_source_chunks` limits the number of chunks returned (verified
+[2026-12-22T16:07:29.114+00:00]   mcp-search-limit-zero-means-unlimited: The MCP `search` tool maps `limit=0` to `None` via `limit or None`, so its defau
+[2026-12-22T16:07:29.114+00:00]   mcp-search-hides-retracted-by-default: The MCP `search` tool defaults `include_out=False`, excluding OUT (retracted) be
+[2026-12-22T16:07:29.114+00:00]   api-search-accepts-visibility-filter: `api.search` (`reasons/api.py:3236`) takes a `visible_to` parameter that can fil
+[2026-12-22T16:07:29.116+00:00] Entry: summaries/2026/12/22/topic-search-result-provenance.md
+[2026-12-22T16:07:29.218+00:00] Queued 3 new topic(s) (1798 pending)
+[2026-12-22T16:07:29.218+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:29.218+00:00]   find-grep-mentions-in-code-is-sole-zero-count-grep: In this batch, `find_grep_mentions_in_code` (pattern "grep") is the only observa
+[2026-12-22T16:07:29.218+00:00]   grep-observations-lack-invocation-metadata: Grep observations record only pattern, matches, and total_count — no command, fl
+[2026-12-22T16:07:29.218+00:00]   code-scope-greps-exclude-docs: The "in_code" searches matched only files under `reasons/` and `tests/`, while t
+[2026-12-22T16:07:29.218+00:00]   sibling-search-hits-rule-out-tool-wide-failure: The "observation" and "negative" searches returned matches from the same `reason
+[2026-12-22T16:07:29.218+00:00]   negative-matches-are-tms-beliefs-not-search-semantics: All listed matches for pattern "negative" concern TMS negative beliefs (e.g., `r
+[2026-12-22T16:07:29.220+00:00] Entry: summaries/2026/12/22/topic-git-ls-files-scope.md
+[2026-12-22T16:07:29.338+00:00] Queued 1 new topic(s) (1799 pending)
+[2026-12-22T16:07:29.338+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:29.338+00:00]   search-source-chunks-queries-fts-db-only: `search_source_chunks(query, db, top_k)` reads matching rows from the FTS5 datab
+[2026-12-22T16:07:29.338+00:00]   search-visibility-decided-at-index-time: Whether `.claude/skills/reasons/SKILL.md` is reachable through `search-sources` 
+[2026-12-22T16:07:29.338+00:00]   chunks-fts-requires-manual-mirroring: `chunks_fts` is an FTS5 external-content table (`content=chunks, content_rowid=i
+[2026-12-22T16:07:29.338+00:00]   no-app-code-invokes-git-ls-files: The only `ls-files` occurrence in the observed scope is git's stock comment at `
+[2026-12-22T16:07:29.338+00:00]   search-tests-bypass-the-ingestion-pipeline: All 12 tests in `tests/test_search_sources.py` build their corpus via `_create_f
+[2026-12-22T16:07:29.339+00:00] Entry: summaries/2026/12/22/reasons-pg-challenge.md
+[2026-12-22T16:07:29.442+00:00] Queued 2 new topic(s) (1801 pending)
+[2026-12-22T16:07:29.443+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:07:29.443+00:00]   challenge-causes-target-out: Because the challenge node is inserted as IN and appended to the outlist of ever
+[2026-12-22T16:07:29.443+00:00]   challenge-converts-premise-to-derived: Challenging a node with no justifications inserts a new SL justification (antece
+[2026-12-22T16:07:29.443+00:00]   defend-reuses-challenge-internal: `defend` is implemented by calling `_challenge_internal` against the challenge n
+[2026-12-22T16:07:29.443+00:00]   challenge-has-no-rollback-on-error: The wrapper commits on success but performs no rollback when `_challenge_interna
+[2026-12-22T16:07:29.443+00:00]   challenge-node-lacks-access-tags: The created challenge node skips `_inherit_access_tags` and carries no access ta
+[2026-12-22T16:07:29.542+00:00] 
+[2026-12-22T16:07:29.542+00:00] ========================================
+[2026-12-22T16:07:29.542+00:00] [11-20/100] (1791 remaining in queue)
+[2026-12-22T16:07:29.542+00:00] ========================================
+[2026-12-22T16:07:29.542+00:00]   [general] partial-vs-complete-report-invariants
+[2026-12-22T16:07:29.542+00:00]   [general] search-exclusions-in-observations
+[2026-12-22T16:07:29.542+00:00]   [diff] review-to-defeat-bridge
+[2026-12-22T16:07:29.542+00:00]   [general] grep-tool-scope-and-globs
+[2026-12-22T16:07:29.542+00:00]   [general] ripgrep-ignore-precedence
+[2026-12-22T16:07:29.542+00:00]   [function] reasons/cli.py:cmd_defeat_with_scope
+[2026-12-22T16:07:29.542+00:00]   [general] pg-backend-parity
+[2026-12-22T16:07:29.542+00:00]   [general] beliefs-markdown-format
+[2026-12-22T16:07:29.542+00:00]   [general] backend-parity-tests
+[2026-12-22T16:07:29.542+00:00]   [general] truth-value-vs-claim-status
+[2026-12-22T16:07:29.543+00:00] Explaining [general] partial-vs-complete-report-invariants with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.550+00:00] Explaining [general] search-exclusions-in-observations with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.561+00:00] Explaining [diff] review-to-defeat-bridge with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.581+00:00] Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...review-to-defeat-bridge': unknown revision or path not in the working tree.
+[2026-12-22T16:07:29.581+00:00] Use '--' to separate paths from revisions, like this:
+[2026-12-22T16:07:29.581+00:00] 'git <command> [<revision>...] -- [<file>...]'
+[2026-12-22T16:07:29.581+00:00] 
+[2026-12-22T16:07:29.671+00:00] Explaining [general] grep-tool-scope-and-globs with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.682+00:00] Explaining [general] ripgrep-ignore-precedence with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.691+00:00] Explaining [function] reasons/cli.py:cmd_defeat_with_scope with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.725+00:00] Explaining [general] pg-backend-parity with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.738+00:00] Explaining [general] beliefs-markdown-format with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.751+00:00] Explaining [general] backend-parity-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:07:29.761+00:00] Explaining [general] truth-value-vs-claim-status with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:09.507+00:00] Entry: summaries/2026/12/22/topic-partial-vs-complete-report-invariants.md
+[2026-12-22T16:13:09.601+00:00] Queued 1 new topic(s) (1792 pending)
+[2026-12-22T16:13:09.602+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.602+00:00]   partial-report-has-null-total-derived: Every report written via the `on_batch` callback has `"status": "partial"` and `
+[2026-12-22T16:13:09.602+00:00]   api-crash-prevents-final-report-write: An exception raised during a review batch leaves the JSON report frozen at the l
+[2026-12-22T16:13:09.602+00:00]   total-derived-counts-scope-not-progress: In the review report, `total_derived` is the number of derived beliefs in scope 
+[2026-12-22T16:13:09.602+00:00]   on_batch-receives-accumulated-results: The `on_batch` callback receives the accumulated `all_results` snapshot rather t
+[2026-12-22T16:13:09.602+00:00]   on_batch-early-return-coverage-varies-by-module: `review_justifications.py` and `review_premises.py` invoke `on_batch` at two poi
+[2026-12-22T16:13:09.602+00:00] Entry: summaries/2026/12/22/topic-search-exclusions-in-observations.md
+[2026-12-22T16:13:09.687+00:00] Queued 2 new topic(s) (1794 pending)
+[2026-12-22T16:13:09.687+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.687+00:00]   usage-query-definitions-not-in-repo: A repo-wide content search for "usages" returns zero matches, so the `find_*_usa
+[2026-12-22T16:13:09.687+00:00]   exclud-matches-are-app-semantics-only: All 23 "exclud" matches implement application behavior (e.g., `include_out` docs
+[2026-12-22T16:13:09.687+00:00]   probe-and-search-path-bases-differ: File probes passed "repo/"-prefixed paths that resolved against /home/forge/repo
+[2026-12-22T16:13:09.687+00:00]   from-reasons-string-has-zero-matches: No searched file contains the string "from reasons" even though reasons/api.py i
+[2026-12-22T16:13:09.687+00:00]   content-search-reaches-tests-directory: The "exclud" search matched ten distinct files under tests/ (e.g., tests/test_ap
+[2026-12-22T16:13:09.688+00:00] Entry: summaries/2026/12/22/topic-grep-tool-scope-and-globs.md
+[2026-12-22T16:13:09.704+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.704+00:00]   search-source-chunks-implements-fts5-query: `search_source_chunks` queries a prebuilt SQLite FTS5 index (`chunks` + `chunks_
+[2026-12-22T16:13:09.704+00:00]   missing-db-causes-sqlite-operationalerror: Calling `search_source_chunks` with a nonexistent db path raises `sqlite3.Operat
+[2026-12-22T16:13:09.704+00:00]   reasons-lib-mcp-server-is-reexport-shim: `reasons_lib/mcp_server.py` line 1 is only `from reasons.mcp_server import *`; e
+[2026-12-22T16:13:09.704+00:00]   search-result-contains-text-filename-section: Every search result is a dict containing at least `text`, `filename`, and `secti
+[2026-12-22T16:13:09.704+00:00]   relative-db-path-maps-to-process-cwd: The observed search code contains no explicit path-resolution logic, so a relati
+[2026-12-22T16:13:09.705+00:00] Entry: summaries/2026/12/22/topic-ripgrep-ignore-precedence.md
+[2026-12-22T16:13:09.784+00:00] Queued 2 new topic(s) (1796 pending)
+[2026-12-22T16:13:09.784+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.784+00:00]   gitignore-excludes-app-data-plane: Root `.gitignore` lines 5, 9, and 14–20 ignore the app's entire data plane (`*.d
+[2026-12-22T16:13:09.785+00:00]   app-has-no-traversal-or-ignore-logic: Greps for `rglob|os\.walk|iterdir|glob\(` and `hidden|exclude|ignore` return zer
+[2026-12-22T16:13:09.785+00:00]   root-listing-omits-all-dotfiles: The root listing's shown entries run lexicographically from `reasons/` to `tests
+[2026-12-22T16:13:09.785+00:00]   dot-prefix-causes-search-invisibility: `.claude/skills/reasons/SKILL.md` matches no `.gitignore` pattern (lines 1–20) y
+[2026-12-22T16:13:09.785+00:00]   ignore-rules-cause-grep-blind-spots: The three zero-match greps only covered non-ignored files, so any matches inside
+[2026-12-22T16:13:09.785+00:00] Entry: summaries/2026/12/22/reasons-cli-cmd_defeat_with_scope.md
+[2026-12-22T16:13:09.864+00:00] Queued 2 new topic(s) (1798 pending)
+[2026-12-22T16:13:09.865+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.865+00:00]   defeat-with-scope-requires-sqlite-backend: The command exits 1 before any file I/O when `--pg` or `REASONS_PG_CONNINFO` is 
+[2026-12-22T16:13:09.865+00:00]   cli-reason-type-overrides-scope-file-reason-type: A `--reason-type` value on the command line takes precedence over the scope file
+[2026-12-22T16:13:09.865+00:00]   scope-file-json-parse-errors-are-uncaught: Malformed JSON in the scope file raises an uncaught `json.JSONDecodeError` trace
+[2026-12-22T16:13:09.865+00:00]   defeat-with-scope-passes-db-path-directly: Unlike commands using `_backend_kwargs(args)`, this handler passes only `db_path
+[2026-12-22T16:13:09.865+00:00]   defeat-result-requires-scope-belief-ids: The rendering code requires `scope_belief_ids` and `changed` keys in the api res
+[2026-12-22T16:13:09.865+00:00] Entry: summaries/2026/12/22/topic-pg-backend-parity.md
+[2026-12-22T16:13:09.939+00:00] Queued 1 new topic(s) (1799 pending)
+[2026-12-22T16:13:09.939+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:09.939+00:00]   challenge-exists-on-both-backends: A `challenge` method is defined on both the in-memory `Network` class (`reasons/
+[2026-12-22T16:13:09.939+00:00]   pg-challenge-mirrors-network-signature: `PgApi.challenge(self, target_id, reason, challenge_id=None)` matches `Network.c
+[2026-12-22T16:13:09.939+00:00]   pg-dispatch-enables-any-pgapi-method: `_pg_dispatch` in `reasons/api.py` forwards calls to `PgApi` via `getattr(pg, me
+[2026-12-22T16:13:09.939+00:00]   challenge-lacks-test-coverage: A search for "challenge" in the tests returned zero matches, and `tests/test_pg_
+[2026-12-22T16:13:09.939+00:00]   any-mode-not-supported-on-postgresql: `add_node` raises `NotImplementedError` when `any_mode=True` and `pg_conninfo` i
+[2026-12-22T16:13:09.940+00:00] Entry: summaries/2026/12/22/topic-beliefs-markdown-format.md
+[2026-12-22T16:13:10.033+00:00] Queued 1 new topic(s) (1800 pending)
+[2026-12-22T16:13:10.033+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:10.033+00:00]   repos-heading-match-is-exact: The import parser at `reasons/import_beliefs.py:56` recognizes the section only 
+[2026-12-22T16:13:10.033+00:00]   repos-format-is-undocumented: No documentation file (including CLAUDE.md) mentions `## Repos`; the format is e
+[2026-12-22T16:13:10.033+00:00]   repos-name-matches-source-first-component: `resolve_source_path()` splits a node's `source` on its first `/` and uses the l
+[2026-12-22T16:13:10.033+00:00]   agent-source-resolves-against-repo-root: For nodes with agent metadata whose agent name is a repos key, `resolve_source_p
+[2026-12-22T16:13:10.034+00:00]   agent-import-normalization-drops-repos: `_normalize_markdown()` in `reasons/import_agent.py` produces claim dicts contai
+[2026-12-22T16:13:10.035+00:00] Entry: summaries/2026/12/22/topic-backend-parity-tests.md
+[2026-12-22T16:13:10.149+00:00] Queued 1 new topic(s) (1801 pending)
+[2026-12-22T16:13:10.149+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:10.149+00:00]   conftest-has-single-backend-fixture: `tests/conftest.py:47–69` defines exactly one backend fixture (`pg_api`); no Net
+[2026-12-22T16:13:10.149+00:00]   test-pg-requires-database-url: Every test in `tests/test_pg.py` carries `pytestmark = [pytest.mark.pg, skip_no_
+[2026-12-22T16:13:10.149+00:00]   test-pg-dispatch-mocks-pgapi: All `PgApi` references in `tests/test_pg_dispatch.py` are `patch("reasons.pg.PgA
+[2026-12-22T16:13:10.149+00:00]   reasons-lib-pg-reexports-reasons-pg: `reasons_lib/pg.py` is a 3-line backwards-compatibility shim whose only statemen
+[2026-12-22T16:13:10.149+00:00]   rms-cleanup-tables-mirror-export-schema: The five `rms_*` tables cleaned by the `pg_api` fixture (`conftest.py:65–67`) co
+[2026-12-22T16:13:10.150+00:00] Entry: summaries/2026/12/22/topic-truth-value-vs-claim-status.md
+[2026-12-22T16:13:10.228+00:00] Queued 1 new topic(s) (1802 pending)
+[2026-12-22T16:13:10.228+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:13:10.228+00:00]   stale-is-interop-status-not-truth-value: "STALE" exists only in the beliefs.md interchange format; the engine's `truth_va
+[2026-12-22T16:13:10.228+00:00]   import-agent-maps-stale-to-out: `reasons/import_agent.py:_normalize_markdown` maps statuses "STALE" and "OUT" bo
+[2026-12-22T16:13:10.228+00:00]   export-markdown-derives-stale-from-reason-metadata: `reasons/export_markdown.py:export_markdown` relabels a node's status as "STALE"
+[2026-12-22T16:13:10.228+00:00]   out-claim-import-drops-justifications: `_normalize_markdown` sets `raw_justifications = []` for any claim whose status 
+[2026-12-22T16:13:10.228+00:00]   stale-status-conflates-retraction-provenance: Because the STALE relabel accepts either `stale_reason` (source-hash staleness) 
+[2026-12-22T16:13:10.302+00:00] 
+[2026-12-22T16:13:10.302+00:00] ========================================
+[2026-12-22T16:13:10.302+00:00] [21-30/100] (1792 remaining in queue)
+[2026-12-22T16:13:10.302+00:00] ========================================
+[2026-12-22T16:13:10.302+00:00]   [function] reasons/report_belief.py:_format_data_for_prompt
+[2026-12-22T16:13:10.302+00:00]   [general] truth-maintenance-explain-steps-shape
+[2026-12-22T16:13:10.302+00:00]   [general] status-enum-definition
+[2026-12-22T16:13:10.302+00:00]   [general] status-error-policy
+[2026-12-22T16:13:10.302+00:00]   [general] rms-network-meta-namespacing
+[2026-12-22T16:13:10.302+00:00]   [general] psycopg3-placeholder-escaping
+[2026-12-22T16:13:10.302+00:00]   [general] parameterized-like-pattern
+[2026-12-22T16:13:10.302+00:00]   [general] gemini-cli-version-pinning
+[2026-12-22T16:13:10.302+00:00]   [diff] tests/test_llm.py:377
+[2026-12-22T16:13:10.302+00:00]   [general] gemini-cli-version-detection
+[2026-12-22T16:13:10.306+00:00] Explaining [function] reasons/report_belief.py:_format_data_for_prompt with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.318+00:00] Explaining [general] truth-maintenance-explain-steps-shape with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.327+00:00] Explaining [general] status-enum-definition with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.337+00:00] Explaining [general] status-error-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.347+00:00] Explaining [general] rms-network-meta-namespacing with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.358+00:00] Explaining [general] psycopg3-placeholder-escaping with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.375+00:00] Explaining [general] parameterized-like-pattern with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.384+00:00] Explaining [general] gemini-cli-version-pinning with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.391+00:00] Explaining [diff] tests/test_llm.py:377 with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:13:10.401+00:00] Error getting diff: Git diff failed: fatal: invalid object name 'origin/main...tests/test_llm.py'.
+[2026-12-22T16:13:10.401+00:00] 
+[2026-12-22T16:13:10.463+00:00] Explaining [general] gemini-cli-version-detection with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:02.067+00:00] Entry: summaries/2026/12/22/reasons-report_belief-_format_data_for_prompt.md
+[2026-12-22T16:19:02.187+00:00] Queued 1 new topic(s) (1793 pending)
+[2026-12-22T16:19:02.188+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.188+00:00]   premise-id-key-is-mandatory: `pd["id"]` is the only bracket-accessed key; a premise dict without `"id"` raise
+[2026-12-22T16:19:02.188+00:00]   format-data-for-prompt-drops-outlist: Step `outlist` data is rendered by `_build_structured_report` but silently omitt
+[2026-12-22T16:19:02.188+00:00]   format-data-for-prompt-requires-source-chunks-mapping: Passing `None` as `source_chunks` raises `AttributeError` here, even though `_bu
+[2026-12-22T16:19:02.188+00:00]   llm-report-path-requires-format-data-for-prompt: This function is the sole data channel into the LLM prompt; any input field it d
+[2026-12-22T16:19:02.188+00:00]   step-truth-value-defaults-to-empty-string: Missing step `truth_value` renders as empty parens, while missing node and premi
+[2026-12-22T16:19:02.190+00:00] Entry: summaries/2026/12/22/topic-truth-maintenance-explain-steps-shape.md
+[2026-12-22T16:19:02.295+00:00] Queued 1 new topic(s) (1794 pending)
+[2026-12-22T16:19:02.295+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.295+00:00]   network-explain-produces-explain-steps: `explain_steps` originates from `Network.explain()` in `reasons/network.py`; `re
+[2026-12-22T16:19:02.295+00:00]   justification-contains-antecedents-outlist-label: The `Justification` dataclass in `reasons/__init__.py` defines `antecedents` (li
+[2026-12-22T16:19:02.295+00:00]   explain-step-has-truth-value-and-outlist-keys: Each step returned by `Network.explain()` is a dict containing at least `truth_v
+[2026-12-22T16:19:02.295+00:00]   violated-outlist-is-explain-computed: `violated_outlist` appears on explain steps when an outlist node is IN, but it i
+[2026-12-22T16:19:02.295+00:00]   serialized-justifications-accessed-defensively: The codebase convention for reading justification dicts is `j.get("antecedents",
+[2026-12-22T16:19:02.296+00:00] Entry: summaries/2026/12/22/topic-status-enum-definition.md
+[2026-12-22T16:19:02.372+00:00] Queued 1 new topic(s) (1795 pending)
+[2026-12-22T16:19:02.372+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.372+00:00]   codebase-has-no-enum-precedent: Greps for `import enum`, `Enum`, and `Literal[` return zero matches across the p
+[2026-12-22T16:19:02.372+00:00]   node-has-binary-truth-value: Every node's truth value is exactly IN or OUT; CLAUDE.md records an explicit des
+[2026-12-22T16:19:02.372+00:00]   staleness-causes-retraction: Detected staleness triggers retraction cascades rather than being persisted as a
+[2026-12-22T16:19:02.372+00:00]   reasons-lib-contains-only-shims: The `reasons_lib/` layer (e.g., `propose_update.py`, `repair.py`) consists of 3-
+[2026-12-22T16:19:02.372+00:00]   propose-update-requires-llm: `reasons/propose_update.py` imports `invoke_model` from `llm`, so proposal gener
+[2026-12-22T16:19:02.373+00:00] Entry: summaries/2026/12/22/topic-status-error-policy.md
+[2026-12-22T16:19:02.449+00:00] Queued 1 new topic(s) (1796 pending)
+[2026-12-22T16:19:02.449+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.449+00:00]   node-status-domain-is-in-out-only: The reasons system models node truth status exclusively as IN or OUT; a STALE st
+[2026-12-22T16:19:02.449+00:00]   premise-defaults-to-in: A node with no justifications is a premise and is IN by default, which is the sy
+[2026-12-22T16:19:02.449+00:00]   api-returns-dicts: `reasons/api.py` is a functional API that returns dicts and backs both the CLI a
+[2026-12-22T16:19:02.449+00:00]   status-grep-zero-matches-contradicts-cli-docs: Greps for "status" returned zero matches in library and tests even though CLAUDE
+[2026-12-22T16:19:02.449+00:00]   verify-shim-targets-unlisted-module: `reasons_lib/verify.py` re-exports `reasons.verify`, a module that does not appe
+[2026-12-22T16:19:02.450+00:00] Entry: summaries/2026/12/22/topic-rms-network-meta-namespacing.md
+[2026-12-22T16:19:02.528+00:00] Queued 1 new topic(s) (1797 pending)
+[2026-12-22T16:19:02.528+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.528+00:00]   pg-network-meta-contains-repo-keys: The PostgreSQL backend persists repos as `repo:{name}` rows in the `rms_network_
+[2026-12-22T16:19:02.528+00:00]   sqlite-repos-table-prevents-kv-collisions: In the SQLite backend, repos live in a dedicated `repos` table (`storage.py:60`)
+[2026-12-22T16:19:02.528+00:00]   network-meta-has-key-primary-key: Both kv tables declare `key TEXT PRIMARY KEY` (`storage.py:73`), making duplicat
+[2026-12-22T16:19:02.528+00:00]   metadata-keys-disjoint-from-repo-prefix: The fixed metadata keys (`schema_version`, `project_name`, `created_at`, `update
+[2026-12-22T16:19:02.528+00:00]   repo-prefix-has-two-meanings: `repo:` is both a kv key namespace (`pg.py:1050`) and a provenance scheme in sou
+[2026-12-22T16:19:02.529+00:00] Entry: summaries/2026/12/22/topic-psycopg3-placeholder-escaping.md
+[2026-12-22T16:19:02.608+00:00] Queued 2 new topic(s) (1799 pending)
+[2026-12-22T16:19:02.609+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.609+00:00]   pg-extra-requires-psycopg-3-1-floor: Both the `pg` and `test-pg` extras in `pyproject.toml` pin `psycopg[binary]>=3.1
+[2026-12-22T16:19:02.609+00:00]   parametrized-like-patterns-require-escaped-percent: `reasons/pg.py` escapes literal `%` as `%%` at exactly two sites (lines 1067 and
+[2026-12-22T16:19:02.609+00:00]   placeholder-errors-propagate-uncaught: No code in the repo catches or documents psycopg's placeholder exceptions (the e
+[2026-12-22T16:19:02.609+00:00]   psycopg-check-happens-only-at-import: `_require_psycopg()` (`reasons/pg.py:90–95`) verifies only that `import psycopg`
+[2026-12-22T16:19:02.609+00:00]   percent-escaping-lacks-test-coverage: The repo-wide `%%` search matched only `reasons/pg.py:1067` and `:2208`, so no t
+[2026-12-22T16:19:02.610+00:00] Entry: summaries/2026/12/22/topic-parameterized-like-pattern.md
+[2026-12-22T16:19:02.688+00:00] Queued 3 new topic(s) (1802 pending)
+[2026-12-22T16:19:02.689+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.689+00:00]   psycopg-template-parsing-spans-sql-literals: psycopg3 scans the entire query template for `%` placeholders, including inside 
+[2026-12-22T16:19:02.689+00:00]   pg-parameterizes-five-of-seven-like-patterns: Five of the seven `LIKE`/`ILIKE` sites in `reasons/pg.py` bind their pattern via
+[2026-12-22T16:19:02.689+00:00]   bound-repo-percent-yields-identical-matches: `key LIKE %s` with the value `"repo:%"` returns exactly the same rows as the cur
+[2026-12-22T16:19:02.689+00:00]   pg-encodes-repos-as-meta-rows: `reasons/pg.py:1067` filters `rms_network_meta` (the only table in the module wi
+[2026-12-22T16:19:02.689+00:00]   pg-contains-exactly-two-double-percent-sites: `reasons/pg.py` contains exactly two `%%` sequences (lines 1067 and 2208); conve
+[2026-12-22T16:19:02.689+00:00] Entry: summaries/2026/12/22/topic-gemini-cli-version-pinning.md
+[2026-12-22T16:19:02.767+00:00] Queued 1 new topic(s) (1803 pending)
+[2026-12-22T16:19:02.768+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.768+00:00]   gemini-token-accounting-requires-stats-models-schema: Gemini token counts are read exclusively from `stats.models[*].tokens.input` and
+[2026-12-22T16:19:02.768+00:00]   permissive-parsing-causes-silent-schema-drift: `_parse_cli_json` never raises on unrecognized JSON shapes: a missing `response`
+[2026-12-22T16:19:02.768+00:00]   gemini-cost-hardcoded-zero: All Gemini calls record `cost_usd` as 0.0 (reasons/llm.py:144), so token counts 
+[2026-12-22T16:19:02.768+00:00]   gemini-cli-version-unpinned: `pyproject.toml` declares `dependencies = []` with no Gemini CLI entry; the bina
+[2026-12-22T16:19:02.768+00:00]   gemini-parser-tests-freeze-schema-snapshot: `tests/test_llm.py:371-396` validates `_parse_cli_json` against hand-written JSO
+[2026-12-22T16:19:02.769+00:00] Entry: summaries/2026/12/22/topic-gemini-cli-version-detection.md
+[2026-12-22T16:19:02.853+00:00] Queued 1 new topic(s) (1804 pending)
+[2026-12-22T16:19:02.853+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:19:02.853+00:00]   no-gemini-version-invocation-exists: No code path constructs a `gemini --version` command; all gemini argv come from 
+[2026-12-22T16:19:02.853+00:00]   cli-version-flag-reports-package-version-only: The `--version` argument at `reasons/cli.py:3395` prints the `ftl-reasons` distr
+[2026-12-22T16:19:02.853+00:00]   cost-summary-print-goes-to-stderr: Every cost-summary call site in `reasons/cli.py` (lines 1962, 2499, 2534, 2606, 
+[2026-12-22T16:19:02.853+00:00]   cost-tracker-contains-per-model-aggregates: `_record_cost(model, input_tokens, output_tokens, cost)` accumulates per-model s
+[2026-12-22T16:19:02.853+00:00]   api-prefixed-models-bypass-subprocess: Models beginning with `api:` or `vertex:` route to `_invoke_api` (LangChain) rat
+[2026-12-22T16:19:02.929+00:00] 
+[2026-12-22T16:19:02.929+00:00] ========================================
+[2026-12-22T16:19:02.929+00:00] [31-40/100] (1794 remaining in queue)
+[2026-12-22T16:19:02.929+00:00] ========================================
+[2026-12-22T16:19:02.929+00:00]   [general] usage-metadata-vs-stats-models
+[2026-12-22T16:19:02.929+00:00]   [diff] gemini-token-schema-diff
+[2026-12-22T16:19:02.929+00:00]   [general] repository-wide-gemini-search
+[2026-12-22T16:19:02.929+00:00]   [general] external-cli-version-policy
+[2026-12-22T16:19:02.929+00:00]   [general] cli-contract-version-probing
+[2026-12-22T16:19:02.929+00:00]   [function] reasons/storage.py:229
+[2026-12-22T16:19:02.929+00:00]   [general] costs-artifact-origin
+[2026-12-22T16:19:02.929+00:00]   [diff] llm-cost-tracker-history
+[2026-12-22T16:19:02.929+00:00]   [general] cost-summary-consumers
+[2026-12-22T16:19:02.929+00:00]   [general] pricing-table-lookup
+[2026-12-22T16:19:02.930+00:00] Explaining [general] usage-metadata-vs-stats-models with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:02.935+00:00] Explaining [diff] gemini-token-schema-diff with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:02.946+00:00] Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...gemini-token-schema-diff': unknown revision or path not in the working tree.
+[2026-12-22T16:19:02.946+00:00] Use '--' to separate paths from revisions, like this:
+[2026-12-22T16:19:02.946+00:00] 'git <command> [<revision>...] -- [<file>...]'
+[2026-12-22T16:19:02.946+00:00] 
+[2026-12-22T16:19:03.013+00:00] Explaining [general] repository-wide-gemini-search with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.019+00:00] Explaining [general] external-cli-version-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.028+00:00] Explaining [general] cli-contract-version-probing with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.039+00:00] Explaining [function] reasons/storage.py:229 with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.042+00:00] Explaining [general] costs-artifact-origin with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.059+00:00] Explaining [diff] llm-cost-tracker-history with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.072+00:00] Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...llm-cost-tracker-history': unknown revision or path not in the working tree.
+[2026-12-22T16:19:03.072+00:00] Use '--' to separate paths from revisions, like this:
+[2026-12-22T16:19:03.072+00:00] 'git <command> [<revision>...] -- [<file>...]'
+[2026-12-22T16:19:03.072+00:00] 
+[2026-12-22T16:19:03.146+00:00] Explaining [general] cost-summary-consumers with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:19:03.151+00:00] Explaining [general] pricing-table-lookup with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:28.671+00:00] Entry: summaries/2026/12/22/topic-usage-metadata-vs-stats-models.md
+[2026-12-22T16:24:28.690+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:28.690+00:00]   gemini-parse-reads-stats-models-tokens: The only token fields the repo consumes from Gemini output are `stats.models.<mo
+[2026-12-22T16:24:28.690+00:00]   repo-never-parses-usage-metadata: No code path in the repo references `usageMetadata`, `promptTokenCount`, `candid
+[2026-12-22T16:24:28.690+00:00]   gemini-binary-emits-cli-envelope: A real `gemini` binary invoked by this repo (gemini-cli with `-o json`) emits th
+[2026-12-22T16:24:28.690+00:00]   gemini-cost-always-zero: `_parse_cli_json` records `cost_usd=0.0` for every Gemini call, so `format_cost_
+[2026-12-22T16:24:28.690+00:00]   shape-drift-causes-silent-misparse: If the emitted JSON ever drifted to the native GenAI shape, `_parse_cli_json` wo
+[2026-12-22T16:24:28.691+00:00] Entry: summaries/2026/12/22/topic-repository-wide-gemini-search.md
+[2026-12-22T16:24:28.774+00:00] Queued 1 new topic(s) (1795 pending)
+[2026-12-22T16:24:28.774+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:28.774+00:00]   case-insensitive-gemini-search-returns-zero: The pattern `[gG][eE][mM][iI][nN][iI]` yields zero matches, and the three files 
+[2026-12-22T16:24:28.774+00:00]   gitignore-excludes-uv-lock: `.gitignore` line 9 ignores `uv.lock`, so the repo tracks no lockfile and lockfi
+[2026-12-22T16:24:28.774+00:00]   workflows-dir-contains-single-file: `.github/workflows/` contains exactly one entry, `tests.yml`, so all CI-side Gem
+[2026-12-22T16:24:28.774+00:00]   vertex-extra-enables-gemini-access: `pyproject.toml` line 21 (`vertex = ["langchain-google-vertexai>=2.0"]`, repeate
+[2026-12-22T16:24:28.774+00:00]   repo-root-listing-omits-hidden-entries: The 11-entry root listing excludes `.gitignore`, `.github/`, and `.claude/` even
+[2026-12-22T16:24:28.775+00:00] Entry: summaries/2026/12/22/topic-external-cli-version-policy.md
+[2026-12-22T16:24:28.851+00:00] Queued 2 new topic(s) (1797 pending)
+[2026-12-22T16:24:28.851+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:28.851+00:00]   ftl-reasons-has-zero-runtime-dependencies: pyproject.toml line 12 declares `dependencies = []`, so the installed package ru
+[2026-12-22T16:24:28.851+00:00]   optional-extras-contain-only-pypi-packages: All ten extras in pyproject.toml lines 15–24 are PyPI packages constrained only 
+[2026-12-22T16:24:28.851+00:00]   project-pins-no-external-cli-tools: No observed file installs, versions, or programmatically invokes an external CLI
+[2026-12-22T16:24:28.851+00:00]   semantic-search-depends-on-external-embeddings-endpoint: `reasons embed`/`similar` require a user-run OpenAI-compatible embeddings server
+[2026-12-22T16:24:28.851+00:00]   check-stale-git-flag-implies-unpinned-git-dependency: README documents `reasons check-stale --git` as reading text from a pinned git c
+[2026-12-22T16:24:28.852+00:00] Entry: summaries/2026/12/22/topic-cli-contract-version-probing.md
+[2026-12-22T16:24:28.926+00:00] Queued 1 new topic(s) (1798 pending)
+[2026-12-22T16:24:28.926+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:28.926+00:00]   searched-scope-has-no-subprocess-callsites: No file in the searched scope matches `subprocess`, `os.system`, `shutil.which`,
+[2026-12-22T16:24:28.926+00:00]   core-declares-zero-runtime-dependencies: pyproject.toml:11 sets `dependencies = []`, so the core CLI has no third-party t
+[2026-12-22T16:24:28.926+00:00]   cli-commands-format-api-dicts: Every `cmd_*` handler in reasons/cli.py calls a `reasons.api` function that retu
+[2026-12-22T16:24:28.926+00:00]   mcp-bridge-implements-structured-handshake: McpBridge replaces `--version`/`--help` probing with the MCP protocol: an initia
+[2026-12-22T16:24:28.926+00:00]   cli-imports-version-metadata-despite-no-version-flag: reasons/cli.py:12 imports `importlib.metadata.version` although no `--version` s
+[2026-12-22T16:24:28.927+00:00] Entry: summaries/2026/12/22/reasons-storage-L229.md
+[2026-12-22T16:24:29.009+00:00] Queued 1 new topic(s) (1799 pending)
+[2026-12-22T16:24:29.009+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:29.009+00:00]   schema-version-seeded-only-when-file-absent: The four `network_meta` rows are written only if `db_path` did not exist at `Sto
+[2026-12-22T16:24:29.009+00:00]   is-new-computed-before-connect: `_is_new` is captured before `sqlite3.connect`, which would otherwise create the
+[2026-12-22T16:24:29.009+00:00]   created-at-equals-updated-at-at-creation: On a new DB, `created_at` and `updated_at` are identical because both bind the s
+[2026-12-22T16:24:29.009+00:00]   save-preserves-loaded-schema-version: `save()` uses `meta.setdefault("schema_version", SCHEMA_VERSION)`, so a value lo
+[2026-12-22T16:24:29.009+00:00]   migrations-ignore-schema-version: `_init_schema` decides migrations from `PRAGMA table_info` and `pre_tables`, nev
+[2026-12-22T16:24:29.010+00:00] Entry: summaries/2026/12/22/topic-costs-artifact-origin.md
+[2026-12-22T16:24:29.182+00:00] Queued 1 new topic(s) (1800 pending)
+[2026-12-22T16:24:29.183+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:29.183+00:00]   repo-contains-no-costs-path-literal: The substring "costs" occurs exactly twice in the codebase, both in `reasons/llm
+[2026-12-22T16:24:29.183+00:00]   llm-py-costs-are-in-memory: `reasons/llm.py` tracks costs only via `get_cost_summary()` and by parsing a CLI
+[2026-12-22T16:24:29.183+00:00]   cli-py-is-sole-json-file-writer: All observed JSON file writes occur in `reasons/cli.py` via `write_text(json.dum
+[2026-12-22T16:24:29.183+00:00]   mcp-server-serializes-only: Every `json.dumps` call in `reasons/mcp_server.py` (lines 82–443) returns a stri
+[2026-12-22T16:24:29.183+00:00]   ci-touches-no-json-files: `.github/workflows/tests.yml` is the only workflow and contains zero matches for
+[2026-12-22T16:24:29.184+00:00] Entry: summaries/2026/12/22/topic-cost-summary-consumers.md
+[2026-12-22T16:24:29.257+00:00] Queued 1 new topic(s) (1801 pending)
+[2026-12-22T16:24:29.257+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:29.257+00:00]   unpriced-has-zero-references: Neither source code nor documentation contains the string "unpriced" (0 matches 
+[2026-12-22T16:24:29.257+00:00]   total-cost-usd-literal-confined-to-llm-and-tests: All 18 literal references live in `reasons/llm.py` (8) and `tests/test_llm.py` (
+[2026-12-22T16:24:29.257+00:00]   cli-consumes-cost-via-format-cost-summary: Every observed CLI cost touchpoint is `reset_cost_tracker()` before LLM work and
+[2026-12-22T16:24:29.257+00:00]   absent-total-cost-usd-maps-to-zero-cost: The `.get("total_cost_usd", 0.0)` at `reasons/llm.py:152` silently converts a mi
+[2026-12-22T16:24:29.257+00:00]   zero-total-cost-usd-suppresses-dollar-display: The `if s["total_cost_usd"] > 0` gate at `reasons/llm.py:94` makes an unpriced (
+[2026-12-22T16:24:29.258+00:00] Entry: summaries/2026/12/22/topic-pricing-table-lookup.md
+[2026-12-22T16:24:29.329+00:00] Queued 1 new topic(s) (1802 pending)
+[2026-12-22T16:24:29.329+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:24:29.329+00:00]   cost-provenance-is-per-provider: In `reasons/llm.py`, claude CLI costs come from the CLI's own `total_cost_usd` J
+[2026-12-22T16:24:29.329+00:00]   observed-greps-are-false-negatives: The zero-match search results contradict directly visible content (e.g., `MODEL_
+[2026-12-22T16:24:29.329+00:00]   api-models-bypass-resolve-model-cmd: `invoke_model` routes `api:`/`vertex:` models straight to `_invoke_api` (default
+[2026-12-22T16:24:29.329+00:00]   llm-py-lines-200-332-are-unobserved: The unread tail of `reasons/llm.py` contains `invoke_model` and `_invoke_api`, t
+[2026-12-22T16:24:29.329+00:00]   record-cost-lacks-provenance-field: `_record_cost(model, input_tokens, output_tokens, cost_usd)` has no slot for a p
+[2026-12-22T16:24:29.403+00:00] 
+[2026-12-22T16:24:29.403+00:00] ========================================
+[2026-12-22T16:24:29.403+00:00] [41-50/100] (1792 remaining in queue)
+[2026-12-22T16:24:29.403+00:00] ========================================
+[2026-12-22T16:24:29.403+00:00]   [general] grep-scope-discipline
+[2026-12-22T16:24:29.403+00:00]   [general] observation-tool-agreement
+[2026-12-22T16:24:29.403+00:00]   [general] installed-langfuse-source
+[2026-12-22T16:24:29.403+00:00]   [general] langfuse-sampling-env-vars
+[2026-12-22T16:24:29.403+00:00]   [general] langfuse-upstream-changelog
+[2026-12-22T16:24:29.403+00:00]   [general] dependency-lockfile
+[2026-12-22T16:24:29.403+00:00]   [diff] reasons/llm.py:35
+[2026-12-22T16:24:29.403+00:00]   [general] lockfile-inventory
+[2026-12-22T16:24:29.403+00:00]   [general] langfuse-v2-v3-import-migration
+[2026-12-22T16:24:29.403+00:00]   [general] installed-mcp-version
+[2026-12-22T16:24:29.404+00:00] Explaining [general] grep-scope-discipline with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.416+00:00] Explaining [general] observation-tool-agreement with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.432+00:00] Explaining [general] installed-langfuse-source with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.447+00:00] Explaining [general] langfuse-sampling-env-vars with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.467+00:00] Explaining [general] langfuse-upstream-changelog with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.495+00:00] Explaining [general] dependency-lockfile with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.524+00:00] Explaining [diff] reasons/llm.py:35 with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.541+00:00] Error getting diff: Git diff failed: fatal: invalid object name 'origin/main...reasons/llm.py'.
+[2026-12-22T16:24:29.541+00:00] 
+[2026-12-22T16:24:29.608+00:00] Explaining [general] lockfile-inventory with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.613+00:00] Explaining [general] langfuse-v2-v3-import-migration with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:24:29.617+00:00] Explaining [general] installed-mcp-version with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:55.111+00:00] Entry: summaries/2026/12/22/topic-grep-scope-discipline.md
+[2026-12-22T16:28:55.209+00:00] Queued 2 new topic(s) (1794 pending)
+[2026-12-22T16:28:55.209+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.209+00:00]   grep-reasons-lib-zero-is-false-negative: The grep for `reasons_lib` returned `total_count: 0` even though the string appe
+[2026-12-22T16:28:55.209+00:00]   grep-observations-omit-root-and-glob: All four grep observations record only `pattern`, `matches`, and `total_count` w
+[2026-12-22T16:28:55.209+00:00]   grep-coverage-varies-between-invocations: The "observation" grep reached the dot-directory `.claude/skills/reasons/SKILL.m
+[2026-12-22T16:28:55.209+00:00]   observation-matches-are-belief-node-ids: All five "observation" matches in `.claude/skills/reasons/SKILL.md` (lines 173–1
+[2026-12-22T16:28:55.209+00:00]   reasons-lib-is-backwards-compat-shim: `reasons_lib/` exists solely as a backwards-compatibility shim re-exporting from
+[2026-12-22T16:28:55.211+00:00] Entry: summaries/2026/12/22/topic-observation-tool-agreement.md
+[2026-12-22T16:28:55.288+00:00] Queued 2 new topic(s) (1796 pending)
+[2026-12-22T16:28:55.288+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.288+00:00]   reasons-lib-ask-reexports-reasons-ask: `reasons_lib/ask.py` consists solely of `from reasons.ask import *`, so it re-ex
+[2026-12-22T16:28:55.288+00:00]   pyproject-ships-reasons-lib: `pyproject.toml:30` declares `packages = ["reasons", "reasons_lib"]`, so the zer
+[2026-12-22T16:28:55.288+00:00]   ask-has-single-declaration-site: `grep "def ask"` and `find_symbol "ask"` converge on exactly one declaration, `r
+[2026-12-22T16:28:55.288+00:00]   ask-signature-continues-past-line-398: The matched definition line ends with `format=None,` (a trailing comma), so `ask
+[2026-12-22T16:28:55.288+00:00]   claude-md-lags-code-at-v0-59: CLAUDE.md's project structure omits `ask.py`, `llm.py`, and `mcp_server.py`, all
+[2026-12-22T16:28:55.289+00:00] Entry: summaries/2026/12/22/topic-installed-langfuse-source.md
+[2026-12-22T16:28:55.362+00:00] Queued 1 new topic(s) (1797 pending)
+[2026-12-22T16:28:55.362+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.362+00:00]   langfuse-tracing-requires-langfuse-extra: Tracing is inert unless the optional `langfuse` extra is installed; the guarded 
+[2026-12-22T16:28:55.362+00:00]   langfuse-handler-requires-public-key-env: `_get_langfuse_handler()` returns `None` unless `LANGFUSE_PUBLIC_KEY` is set (`r
+[2026-12-22T16:28:55.362+00:00]   langfuse-handler-is-memoized-per-process: Environment variables are read at most once per process; `_langfuse_checked` sho
+[2026-12-22T16:28:55.362+00:00]   callback-handler-receives-no-arguments: `LangfuseCallbackHandler()` at `reasons/llm.py:166` is constructed with zero arg
+[2026-12-22T16:28:55.362+00:00]   tests-never-exercise-real-sdk: Every Langfuse test patches `LangfuseCallbackHandler` with a mock and injects fa
+[2026-12-22T16:28:55.363+00:00] Entry: summaries/2026/12/22/topic-langfuse-sampling-env-vars.md
+[2026-12-22T16:28:55.446+00:00] Queued 2 new topic(s) (1799 pending)
+[2026-12-22T16:28:55.447+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.447+00:00]   repo-contains-no-sampling-configuration: No occurrence of `LANGFUSE_SAMPLE_RATE`, any OTEL sampler type, or any string ma
+[2026-12-22T16:28:55.447+00:00]   langfuse-handler-is-cached-singleton: `reasons/llm.py:_get_langfuse_handler` memoizes a single `LangfuseCallbackHandle
+[2026-12-22T16:28:55.447+00:00]   langfuse-handler-constructed-without-sampler: `reasons/llm.py:166` instantiates `LangfuseCallbackHandler()` with no arguments,
+[2026-12-22T16:28:55.447+00:00]   langfuse-import-fallback-disables-tracing: When the `langfuse.langchain` import fails, `reasons/llm.py:38` sets `LangfuseCa
+[2026-12-22T16:28:55.447+00:00]   tests-disable-langfuse-via-global-patching: `tests/test_llm.py` suppresses Langfuse by patching `_langfuse_checked=True` and
+[2026-12-22T16:28:55.448+00:00] Entry: summaries/2026/12/22/topic-langfuse-upstream-changelog.md
+[2026-12-22T16:28:55.526+00:00] Queued 2 new topic(s) (1801 pending)
+[2026-12-22T16:28:55.526+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.527+00:00]   rename-is-upstream-langfuse-v3: The `callback` → `langchain` module rename happened upstream in the Langfuse Pyt
+[2026-12-22T16:28:55.527+00:00]   langfuse-import-uses-post-rename-path: `reasons/llm.py:35` imports `CallbackHandler` from `langfuse.langchain`, and the
+[2026-12-22T16:28:55.527+00:00]   pyproject-langfuse-pin-admits-pre-rename-versions: `pyproject.toml` pins `langfuse>=2.0` (in both the `langfuse` and `llm` extras) 
+[2026-12-22T16:28:55.527+00:00]   changelog-has-version-gap: `pyproject.toml` declares version 0.59.0 while `CHANGELOG.md`'s newest entry is 
+[2026-12-22T16:28:55.527+00:00]   langfuse-handler-injects-callbacks-config: When a handler resolves, `reasons/llm.py:236` injects it into LangChain invocati
+[2026-12-22T16:28:55.527+00:00] Entry: summaries/2026/12/22/topic-dependency-lockfile.md
+[2026-12-22T16:28:55.604+00:00] Queued 1 new topic(s) (1802 pending)
+[2026-12-22T16:28:55.604+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.604+00:00]   langfuse-import-is-guarded: `reasons/llm.py` imports `CallbackHandler` at line 35 with a fallback `LangfuseC
+[2026-12-22T16:28:55.604+00:00]   no-langfuse-version-pin-in-source: No file in the searched scope contains `langfuse` followed by a version operator
+[2026-12-22T16:28:55.604+00:00]   langfuse-handler-is-process-wide-singleton: `_get_langfuse_handler()` (reasons/llm.py:157–167) constructs `LangfuseCallbackH
+[2026-12-22T16:28:55.604+00:00]   tests-bypass-real-langfuse: tests/test_llm.py forces `_langfuse_checked = True` and `_langfuse_handler = Non
+[2026-12-22T16:28:55.604+00:00]   failed-probes-used-phantom-root: Every "File not found" error carries a `repo/` path prefix while successful grep
+[2026-12-22T16:28:55.605+00:00] Entry: summaries/2026/12/22/topic-lockfile-inventory.md
+[2026-12-22T16:28:55.681+00:00] Queued 2 new topic(s) (1804 pending)
+[2026-12-22T16:28:55.681+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.681+00:00]   uv-lock-is-gitignored: `.gitignore` line 9 excludes `uv.lock` from version control, so no fresh checkou
+[2026-12-22T16:28:55.681+00:00]   repo-has-no-deploy-workflow: `.github/workflows` contains only `tests.yml`; no deploy, release, or publish au
+[2026-12-22T16:28:55.681+00:00]   absent-lock-causes-fresh-resolution: Without a committed lock, any install resolves extras from `pyproject.toml`'s fl
+[2026-12-22T16:28:55.681+00:00]   lock-grep-hits-are-substring-noise: Of the visible `lock` matches, only `.gitignore:9` refers to a lock file; the re
+[2026-12-22T16:28:55.681+00:00]   deploy-grep-hits-are-domain-content: All 9 `deploy` matches are git sample-hook comments, a feature docstring (`reaso
+[2026-12-22T16:28:55.682+00:00] Entry: summaries/2026/12/22/topic-langfuse-v2-v3-import-migration.md
+[2026-12-22T16:28:55.759+00:00] Queued 2 new topic(s) (1806 pending)
+[2026-12-22T16:28:55.759+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.759+00:00]   langfuse-langchain-path-maps-to-sdk-2x: `from langfuse.langchain import CallbackHandler` at `reasons/llm.py:35` resolves
+[2026-12-22T16:28:55.759+00:00]   unbounded-langfuse-pin-permits-sdk-3: `langfuse>=2.0` (`pyproject.toml:22,24`) has no upper bound, so a fresh install 
+[2026-12-22T16:28:55.759+00:00]   import-failure-degrades-tracing-to-noop: When the langfuse import fails, `LangfuseCallbackHandler` becomes `None` (`reaso
+[2026-12-22T16:28:55.759+00:00]   get-langfuse-handler-is-lazy-singleton: `_get_langfuse_handler()` (`reasons/llm.py:157–167`) attempts handler constructi
+[2026-12-22T16:28:55.759+00:00]   test-mocking-prevents-sdk-breakage-detection: `tests/test_llm.py` patches `LangfuseCallbackHandler` and the caching globals (l
+[2026-12-22T16:28:55.760+00:00] Entry: summaries/2026/12/22/topic-installed-mcp-version.md
+[2026-12-22T16:28:55.837+00:00] Queued 2 new topic(s) (1808 pending)
+[2026-12-22T16:28:55.837+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:28:55.837+00:00]   mcp-pin-is-floor-only: `pyproject.toml` declares the MCP dependency as `mcp = ["mcp>=1.0"]` with no upp
+[2026-12-22T16:28:55.837+00:00]   mcp-extra-is-optional: `mcp` appears only under `[project.optional-dependencies]` (core `dependencies =
+[2026-12-22T16:28:55.837+00:00]   fastmcp-import-is-sole-coupling-point: `reasons/mcp_server.py:16` (`from mcp.server.fastmcp import FastMCP`) is the cod
+[2026-12-22T16:28:55.837+00:00]   version-probing-has-repo-precedent: `reasons/metadata.py:17` and `reasons/cli.py:13` both import `from importlib.met
+[2026-12-22T16:28:55.837+00:00]   mcp-tests-skip-without-extra: `tests/test_mcp_server.py` guards the whole module with `pytest.importorskip("mc
+[2026-12-22T16:28:55.913+00:00] 
+[2026-12-22T16:28:55.913+00:00] ========================================
+[2026-12-22T16:28:55.913+00:00] [51-60/100] (1798 remaining in queue)
+[2026-12-22T16:28:55.913+00:00] ========================================
+[2026-12-22T16:28:55.913+00:00]   [general] fastmcp-schema-pipeline
+[2026-12-22T16:28:55.913+00:00]   [function] reasons/mcp_client.py:McpBridge.list_tools
+[2026-12-22T16:28:55.913+00:00]   [function] reasons/propose_update.py:invoke_model
+[2026-12-22T16:28:55.913+00:00]   [general] dry-run-vs-persisted-proposal-semantics
+[2026-12-22T16:28:55.913+00:00]   [general] llm-response-json-contract
+[2026-12-22T16:28:55.913+00:00]   [general] keyword-search-tooling
+[2026-12-22T16:28:55.913+00:00]   [function] reasons/mcp_server.py:list_proposals
+[2026-12-22T16:28:55.913+00:00]   [general] mcp-tool-default-sentinel-pattern
+[2026-12-22T16:28:55.913+00:00]   [general] forge-proposed-entries-manifest
+[2026-12-22T16:28:55.913+00:00]   [general] hash-trust-boundary
+[2026-12-22T16:28:55.914+00:00] Explaining [general] fastmcp-schema-pipeline with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:55.919+00:00] Explaining [function] reasons/mcp_client.py:McpBridge.list_tools with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:55.920+00:00] Symbol 'McpBridge.list_tools' not found in reasons/mcp_client.py (skipping)
+[2026-12-22T16:28:55.987+00:00] Explaining [function] reasons/propose_update.py:invoke_model with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:55.988+00:00] Symbol 'invoke_model' not found in reasons/propose_update.py (skipping)
+[2026-12-22T16:28:56.058+00:00] Explaining [general] dry-run-vs-persisted-proposal-semantics with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.064+00:00] Explaining [general] llm-response-json-contract with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.076+00:00] Explaining [general] keyword-search-tooling with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.086+00:00] Explaining [function] reasons/mcp_server.py:list_proposals with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.110+00:00] Explaining [general] mcp-tool-default-sentinel-pattern with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.121+00:00] Explaining [general] forge-proposed-entries-manifest with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:28:56.134+00:00] Explaining [general] hash-trust-boundary with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:51.188+00:00] Entry: summaries/2026/12/22/topic-fastmcp-schema-pipeline.md
+[2026-12-22T16:33:51.282+00:00] Queued 4 new topic(s) (1802 pending)
+[2026-12-22T16:33:51.282+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.282+00:00]   schema-chain-lives-in-site-packages: `create_model` and `model_json_schema` occur zero times in the `reasons` reposit
+[2026-12-22T16:33:51.282+00:00]   inputschema-single-read-site: `inputSchema` is referenced exactly once in the repo, at `reasons/mcp_client.py:
+[2026-12-22T16:33:51.282+00:00]   tool-schemas-derive-from-signatures: Every tool served by `reasons-mcp` is registered via `@mcp.tool()` on an annotat
+[2026-12-22T16:33:51.282+00:00]   bridge-snapshots-tools-at-connect: `McpBridge` populates `self._tools` exactly once, during `_session_lifecycle()` 
+[2026-12-22T16:33:51.282+00:00]   mcp-import-guards-differ: `reasons/mcp_server.py` fails at import time when `mcp` is missing, while `reaso
+[2026-12-22T16:33:51.283+00:00] Entry: summaries/2026/12/22/topic-dry-run-vs-persisted-proposal-semantics.md
+[2026-12-22T16:33:51.309+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.309+00:00]   store-false-returns-proposals-inline: Calling `propose_update` with `store=False` still runs the LLM review via `api.p
+[2026-12-22T16:33:51.309+00:00]   store-true-hides-proposal-payloads: When `store=True` and proposals exist, the response contains only summary counts
+[2026-12-22T16:33:51.309+00:00]   store-decision-lives-in-mcp-wrapper: The `store` flag is never passed to the api layer; persistence is a separate `ap
+[2026-12-22T16:33:51.309+00:00]   propose-update-is-sole-store-flag-tool: Among the proposal-tier tools, only `propose_update` exposes `store`; `propose_r
+[2026-12-22T16:33:51.309+00:00]   storing-a-proposal-preserves-network: Recording a proposal never changes belief truth values; network mutation happens
+[2026-12-22T16:33:51.310+00:00] Entry: summaries/2026/12/22/topic-llm-response-json-contract.md
+[2026-12-22T16:33:51.483+00:00] Queued 2 new topic(s) (1804 pending)
+[2026-12-22T16:33:51.484+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.484+00:00]   proposals-action-check-excludes-update: The proposals table CHECK constraint admits only retract/supersede/add/nogood, s
+[2026-12-22T16:33:51.484+00:00]   parse-update-proposals-blanks-invalid-failure-mode: parse_update_proposals silently coerces any failure_mode outside FAILURE_MODES t
+[2026-12-22T16:33:51.484+00:00]   proposals-table-does-not-constrain-failure-mode: failure_mode and basis have no CHECK constraint in the proposals table; the taxo
+[2026-12-22T16:33:51.484+00:00]   update-without-proposed-text-is-rejected-at-apply-time: api.py refuses to apply an update proposal lacking proposed_text, recording the 
+[2026-12-22T16:33:51.484+00:00]   llm-proposal-id-maps-to-target-id: The LLM schema's id field becomes target_id in the proposals table; the table's 
+[2026-12-22T16:33:51.485+00:00] Entry: summaries/2026/12/22/topic-keyword-search-tooling.md
+[2026-12-22T16:33:51.615+00:00] Queued 1 new topic(s) (1805 pending)
+[2026-12-22T16:33:51.616+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.616+00:00]   stale-occurrences-symbol-absent-from-codebase: Neither `stale_occurrences_in_propose_update` nor the substring `stale_occurrenc
+[2026-12-22T16:33:51.616+00:00]   propose-update-never-reads-source-files: `reasons/propose_update.py` imports only `json`, `sys`, and `reasons.llm.invoke_
+[2026-12-22T16:33:51.616+00:00]   reasons-lib-propose-update-is-a-shim: `reasons_lib/propose_update.py` is a three-line star-import re-export of `reason
+[2026-12-22T16:33:51.616+00:00]   source-hash-mismatch-defines-stale: `check_stale` classifies a node as stale exactly when the stored `source_hash` (
+[2026-12-22T16:33:51.616+00:00]   resolve-source-path-order-maps-source-to-different-files: `resolve_source_path` resolves a source string via agent repo → `db_dir` → `repo
+[2026-12-22T16:33:51.617+00:00] Entry: summaries/2026/12/22/reasons-mcp_server-list_proposals.md
+[2026-12-22T16:33:51.697+00:00] Queued 1 new topic(s) (1806 pending)
+[2026-12-22T16:33:51.698+00:00] Surfaced 6 belief(s):
+[2026-12-22T16:33:51.698+00:00]   list-proposals-is-read-only: `list_proposals` never writes to the database; it mutates no proposal state and 
+[2026-12-22T16:33:51.698+00:00]   list-proposals-defaults-to-pending: With no arguments, the tool lists only `pending` proposals; listing all statuses
+[2026-12-22T16:33:51.698+00:00]   empty-filter-string-maps-to-none: All four filter parameters are converted from `""` to `None` via the `or None` i
+[2026-12-22T16:33:51.698+00:00]   list-proposals-propagates-exceptions: Unlike entity-addressed tools in this module, `list_proposals` has no try/except
+[2026-12-22T16:33:51.698+00:00]   proposal-status-maps-to-status: The MCP-facing parameter `proposal_status` is renamed to `status` when delegated
+[2026-12-22T16:33:51.699+00:00] Entry: summaries/2026/12/22/topic-mcp-tool-default-sentinel-pattern.md
+[2026-12-22T16:33:51.716+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.717+00:00]   mcp-scalar-unset-defaults-are-falsy-sentinels: In `reasons/mcp_server.py`, every scalar "unset" parameter (`status`, `namespace
+[2026-12-22T16:33:51.717+00:00]   mcp-sentinels-map-to-api-none: Every MCP tool in `reasons/mcp_server.py` converts its falsy sentinels to `None`
+[2026-12-22T16:33:51.717+00:00]   mcp-server-depends-on-mcp-package: The MCP server instantiates `FastMCP` from the external `mcp` package (imported 
+[2026-12-22T16:33:51.717+00:00]   mcp-bridge-enables-schema-inspection: `McpBridge.list_tools()` in `reasons/mcp_client.py` returns each tool's `inputSc
+[2026-12-22T16:33:51.717+00:00]   reasons-lib-shim-reexports-mcp-server: `reasons_lib/mcp_server.py` is a 3-line backwards-compatibility shim that only r
+[2026-12-22T16:33:51.718+00:00] Entry: summaries/2026/12/22/topic-forge-proposed-entries-manifest.md
+[2026-12-22T16:33:51.796+00:00] Queued 1 new topic(s) (1807 pending)
+[2026-12-22T16:33:51.796+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.796+00:00]   proposed-entries-absent-and-unreferenced: Full-codebase searches for `proposed-entries`, `proposed_entries`, and `\.forge`
+[2026-12-22T16:33:51.796+00:00]   propose-update-entries-join-on-node-id: `parse_update_proposals` silently drops any JSON item that is not a dict or lack
+[2026-12-22T16:33:51.796+00:00]   propose-update-uses-closed-taxonomies: Unknown `failure_mode` values are blanked unless in `FAILURE_MODES` (propose_upd
+[2026-12-22T16:33:51.796+00:00]   import-beliefs-maps-claims-to-nodes: `import_beliefs.py` maps IN claims without `depends_on` to premises, IN claims w
+[2026-12-22T16:33:51.796+00:00]   claude-md-structure-omits-modules: CLAUDE.md's project-structure section omits `reasons/propose_update.py` and `rea
+[2026-12-22T16:33:51.797+00:00] Entry: summaries/2026/12/22/topic-hash-trust-boundary.md
+[2026-12-22T16:33:51.876+00:00] Queued 1 new topic(s) (1808 pending)
+[2026-12-22T16:33:51.876+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:33:51.876+00:00]   check-integrity-accepts-only-db-path: `check_integrity` (reasons/api.py:2898) declares a single parameter `db_path: st
+[2026-12-22T16:33:51.876+00:00]   repo-lacks-signing-primitives: A repo-wide search for `hmac|HMAC|sign|signature` returns zero matches, so the c
+[2026-12-22T16:33:51.876+00:00]   repo-lacks-operator-writer-role-distinction: The terms "operator" and "writer" appear nowhere in the code, so the trust-role 
+[2026-12-22T16:33:51.876+00:00]   check-integrity-call-shape-is-db-path-only: Every observed call site (reasons/cli.py:1251 and all 11 sites in tests/test_mer
+[2026-12-22T16:33:51.876+00:00]   reasons-lib-maps-to-reasons: `reasons_lib/storage.py` consists solely of `from reasons.storage import *` and 
+[2026-12-22T16:33:51.954+00:00] 
+[2026-12-22T16:33:51.954+00:00] ========================================
+[2026-12-22T16:33:51.954+00:00] [61-70/100] (1798 remaining in queue)
+[2026-12-22T16:33:51.954+00:00] ========================================
+[2026-12-22T16:33:51.954+00:00]   [general] api-vs-cli-cost-instrumentation
+[2026-12-22T16:33:51.954+00:00]   [general] frontmatter-parsing-contract
+[2026-12-22T16:33:51.954+00:00]   [general] search-tool-invocation-flags
+[2026-12-22T16:33:51.954+00:00]   [function] tests/test_build_wiki.py:test_case_variant_of_a_page_is_ignored
+[2026-12-22T16:33:51.954+00:00]   [general] node-tags-and-sources-external-writes
+[2026-12-22T16:33:51.954+00:00]   [function] reasons/api.py:ReasonsApi
+[2026-12-22T16:33:51.954+00:00]   [general] semver-policy
+[2026-12-22T16:33:51.954+00:00]   [general] markdown-format-contract
+[2026-12-22T16:33:51.954+00:00]   [function] reasons/storage.py:add_source
+[2026-12-22T16:33:51.954+00:00]   [general] source-of-truth-reconciliation
+[2026-12-22T16:33:51.955+00:00] Explaining [general] api-vs-cli-cost-instrumentation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:51.961+00:00] Explaining [general] frontmatter-parsing-contract with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:51.969+00:00] Explaining [general] search-tool-invocation-flags with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:51.981+00:00] Explaining [function] tests/test_build_wiki.py:test_case_variant_of_a_page_is_ignored with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.002+00:00] Explaining [general] node-tags-and-sources-external-writes with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.023+00:00] Explaining [function] reasons/api.py:ReasonsApi with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.030+00:00] Symbol 'ReasonsApi' not found in reasons/api.py (skipping)
+[2026-12-22T16:33:52.111+00:00] Explaining [general] semver-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.117+00:00] Explaining [general] markdown-format-contract with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.124+00:00] Explaining [function] reasons/storage.py:add_source with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:33:52.125+00:00] Symbol 'add_source' not found in reasons/storage.py (skipping)
+[2026-12-22T16:33:52.192+00:00] Explaining [general] source-of-truth-reconciliation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:44.100+00:00] Entry: summaries/2026/12/22/topic-api-vs-cli-cost-instrumentation.md
+[2026-12-22T16:38:44.206+00:00] Queued 2 new topic(s) (1800 pending)
+[2026-12-22T16:38:44.206+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.206+00:00]   invoke-api-skips-record-cost: `_invoke_api` (`reasons/llm.py:202`) contains no call to `_record_cost`, and no 
+[2026-12-22T16:38:44.206+00:00]   invoke-openai-records-zero-cost: `_invoke_openai` calls `_record_cost` with `cost_usd` hard-coded to `0.0` (`reas
+[2026-12-22T16:38:44.206+00:00]   cli-path-computes-real-dollar-cost: The only production call site passing a computed `cost_usd` is `reasons/llm.py:1
+[2026-12-22T16:38:44.206+00:00]   model-prefix-maps-to-backend: The dispatcher routes `openai:`-prefixed models to `_invoke_openai` and `api:`/`
+[2026-12-22T16:38:44.206+00:00]   reasons-lib-llm-re-exports-reasons-llm: `reasons_lib/llm.py` is a two-line shim whose only statement is `from reasons.ll
+[2026-12-22T16:38:44.207+00:00] Entry: summaries/2026/12/22/topic-frontmatter-parsing-contract.md
+[2026-12-22T16:38:44.362+00:00] Queued 2 new topic(s) (1802 pending)
+[2026-12-22T16:38:44.363+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.363+00:00]   importer-lacks-bom-crlf-frontmatter-handling: Pattern searches for frontmatter, BOM (`utf-8-sig`/`ufeff`), `splitlines`/CRLF/y
+[2026-12-22T16:38:44.363+00:00]   re-import-agent-is-idempotent-and-reports-skips: A second `api.import_agent` call with the same agent and file returns `claims_im
+[2026-12-22T16:38:44.363+00:00]   metadata-multivalue-is-comma-separated: SAMPLE_NOGOODS encodes multiple values on a single line (`- Affects: alpha-fact,
+[2026-12-22T16:38:44.363+00:00]   test-fixture-write-text-omits-encoding: The `beliefs_file` fixture writes fixtures via `Path.write_text` with no `encodi
+[2026-12-22T16:38:44.364+00:00]   reasons-lib-import-modules-are-shims: `reasons_lib/import_agent.py` and `reasons_lib/import_beliefs.py` contain no log
+[2026-12-22T16:38:44.365+00:00] Entry: summaries/2026/12/22/topic-search-tool-invocation-flags.md
+[2026-12-22T16:38:44.519+00:00] Queued 2 new topic(s) (1804 pending)
+[2026-12-22T16:38:44.519+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.519+00:00]   rerun-invocation-undocumented: The strings "ripgrep", "--hidden", "case-sensitive", and "rerun" return 0 matche
+[2026-12-22T16:38:44.520+00:00]   no-ignore-hits-are-non-literal: All 11 hits reported for the pattern `--no-ignore` (e.g., `beliefs.md:49672`, `b
+[2026-12-22T16:38:44.520+00:00]   unescaped-dash-pattern-becomes-flag: A pattern beginning with `--` passed to grep/ripgrep without `-e` or a `--` sepa
+[2026-12-22T16:38:44.520+00:00]   skill-md-exists-unread: `.claude/skills/reasons/SKILL.md` is confirmed to exist by the directory listing
+[2026-12-22T16:38:44.520+00:00]   reasons-search-failures-trigger-unlogged-fallbacks: Five summary reports (e.g., `summaries/2026/11/22/diff-fffc77d9-.forge-report.md
+[2026-12-22T16:38:44.521+00:00] Entry: summaries/2026/12/22/tests-test_build_wiki-test_case_variant_of_a_page_is_ignored.md
+[2026-12-22T16:38:44.637+00:00] Queued 3 new topic(s) (1807 pending)
+[2026-12-22T16:38:44.637+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.637+00:00]   manifest-entry-requires-exact-name-match: A manifest entry can trigger removal only of a file whose directory-entry name e
+[2026-12-22T16:38:44.637+00:00]   build-wiki-manifest-maps-names-to-sha256: `.build-wiki-manifest` stores `{"files": {filename: sha256-hexdigest}}` for ever
+[2026-12-22T16:38:44.637+00:00]   case-variant-test-runs-on-every-filesystem: Unlike `test_page_written_under_another_case_is_not_removed`, this test has no `
+[2026-12-22T16:38:44.637+00:00]   build-wiki-writes-pages-before-cleanup: Stale-page cleanup runs after the current build writes its pages, so the final `
+[2026-12-22T16:38:44.637+00:00]   unusable-manifest-entries-are-ignored-silently: Manifest entries failing any containment check (nonexistent file, case mismatch,
+[2026-12-22T16:38:44.638+00:00] Entry: summaries/2026/12/22/topic-node-tags-and-sources-external-writes.md
+[2026-12-22T16:38:44.732+00:00] Queued 2 new topic(s) (1809 pending)
+[2026-12-22T16:38:44.733+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.733+00:00]   no-save-delete-remove-definitions: In the indexed corpus, no function or method definition begins with `save`, `del
+[2026-12-22T16:38:44.733+00:00]   proposals-table-contains-snapshot-json: `snapshot_json` is a column on the proposals table (`reasons/storage.py:132`), a
+[2026-12-22T16:38:44.733+00:00]   snapshot-drift-check-prevents-apply: Proposal application compares the snapshot's recorded `truth_value`/`text_hash` 
+[2026-12-22T16:38:44.733+00:00]   reasons-lib-storage-re-exports-reasons-storage: `reasons_lib/storage.py` is a three-line shim (`from reasons.storage import *`);
+[2026-12-22T16:38:44.733+00:00]   searched-tests-and-docs-omit-delete-semantics: The test scope contains zero matches for `add_tags|add_source|delete|snapshot` a
+[2026-12-22T16:38:44.734+00:00] Entry: summaries/2026/12/22/topic-semver-policy.md
+[2026-12-22T16:38:44.832+00:00] Queued 2 new topic(s) (1811 pending)
+[2026-12-22T16:38:44.833+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.833+00:00]   storage-open-upgrades-old-dbs-in-place: `Storage.__init__` always calls `_init_schema`, which detects missing columns vi
+[2026-12-22T16:38:44.833+00:00]   schema-ddl-is-idempotent: Every `CREATE TABLE`/`CREATE INDEX` in `SCHEMA`, `EMBEDDINGS_SCHEMA`, and `PROPO
+[2026-12-22T16:38:44.833+00:00]   migrations-run-on-structure-not-version: `_init_schema` decides what to migrate from `sqlite_master` and `PRAGMA table_in
+[2026-12-22T16:38:44.833+00:00]   migrate-defeaters-preserves-pre-migration-readability: `api.migrate_retract_to_defeaters` is opt-in with `dry_run` and `node_ids` filte
+[2026-12-22T16:38:44.833+00:00]   version-regex-sweeps-undercount: The `VERSION`-pattern search reported zero matches despite `reasons/storage.py` 
+[2026-12-22T16:38:44.834+00:00] Entry: summaries/2026/12/22/topic-markdown-format-contract.md
+[2026-12-22T16:38:44.856+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.856+00:00]   export-nogoods-header-mismatches-parse-nogoods-regex: `export_markdown.py:117`'s block emits bare `### {ng.id}` headers, but `parse_no
+[2026-12-22T16:38:44.856+00:00]   frontmatter-created-at-never-round-trips: `import_into_network` copies `created_at` from frontmatter while `export_markdow
+[2026-12-22T16:38:44.856+00:00]   parse-beliefs-drops-defeated-by-and-duplicate-of: `export_markdown` emits `- Defeated by:` and `- Duplicate of:` lines for which `
+[2026-12-22T16:38:44.856+00:00]   stale-status-is-synthesized-only-at-export: `export_markdown` maps OUT nodes carrying `stale_reason`/`retract_reason` to sta
+[2026-12-22T16:38:44.856+00:00]   cli-delegates-markdown-emission-to-library-modules: `reasons/cli.py` contains no markdown format strings and imports only `api`; all
+[2026-12-22T16:38:44.857+00:00] Entry: summaries/2026/12/22/topic-source-of-truth-reconciliation.md
+[2026-12-22T16:38:44.946+00:00] Queued 1 new topic(s) (1812 pending)
+[2026-12-22T16:38:44.946+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:38:44.946+00:00]   network-cache-validates-mtime: `_network_cache` maps db_path to `(mtime, Network)` tuples, and read contexts re
+[2026-12-22T16:38:44.946+00:00]   write-context-requires-fresh-load: `_with_network(db, write=True)` always builds a new Network from persisted state
+[2026-12-22T16:38:44.946+00:00]   write-failure-prevents-cache-poisoning: An exception inside a write context discards the mutated Network, so neither `_n
+[2026-12-22T16:38:44.946+00:00]   direct-sqlite-writes-invalidate-cache: Writes through standalone `sqlite3.connect(db_path)` connections (e.g., `reasons
+[2026-12-22T16:38:44.946+00:00]   migrate-retract-to-defeaters-replaces-legacy-metadata: `migrate_retract_to_defeaters` converts `retract_reason`/`_retracted` metadata o
+[2026-12-22T16:38:45.030+00:00] 
+[2026-12-22T16:38:45.030+00:00] ========================================
+[2026-12-22T16:38:45.030+00:00] [71-80/100] (1802 remaining in queue)
+[2026-12-22T16:38:45.030+00:00] ========================================
+[2026-12-22T16:38:45.030+00:00]   [general] _retracted-vs-retracted_at-consistency
+[2026-12-22T16:38:45.030+00:00]   [general] what-if-vs-real-propagation
+[2026-12-22T16:38:45.030+00:00]   [general] server-entrypoint-search
+[2026-12-22T16:38:45.030+00:00]   [repo] deploy/docker-compose.yml
+[2026-12-22T16:38:45.030+00:00]   [general] path-encoding-contract
+[2026-12-22T16:38:45.030+00:00]   [general] http-entrypoint-search
+[2026-12-22T16:38:45.030+00:00]   [general] encoded-path-route-tests
+[2026-12-22T16:38:45.030+00:00]   [general] url-encoding-policy
+[2026-12-22T16:38:45.030+00:00]   [general] reasons-vs-reasons_lib-drift
+[2026-12-22T16:38:45.030+00:00]   [general] invoke-model-call-site-bodies
+[2026-12-22T16:38:45.031+00:00] Explaining [general] _retracted-vs-retracted_at-consistency with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.038+00:00] Explaining [general] what-if-vs-real-propagation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.045+00:00] Explaining [general] server-entrypoint-search with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.058+00:00] Explaining [repo] deploy/docker-compose.yml with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.068+00:00] Explaining [general] path-encoding-contract with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.080+00:00] Explaining [general] http-entrypoint-search with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.094+00:00] Explaining [general] encoded-path-route-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.107+00:00] Explaining [general] url-encoding-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.114+00:00] Explaining [general] reasons-vs-reasons_lib-drift with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:38:45.120+00:00] Explaining [general] invoke-model-call-site-bodies with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:36.094+00:00] Entry: summaries/2026/12/22/topic-_retracted-vs-retracted_at-consistency.md
+[2026-12-22T16:46:36.405+00:00] Queued 1 new topic(s) (1803 pending)
+[2026-12-22T16:46:36.406+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.406+00:00]   storage-save-persists-both-retraction-channels-independently: `Storage.save()` writes `json.dumps(node.metadata)` into `metadata_json` and `no
+[2026-12-22T16:46:36.406+00:00]   retracted-at-migration-lacks-backfill: `_init_schema()` adds `retracted_at TEXT DEFAULT ''` to legacy databases via ALT
+[2026-12-22T16:46:36.406+00:00]   build-meta-omits-retraction-fields: `build_meta()` in `reasons/metadata.py` returns exactly six keys (`schema_versio
+[2026-12-22T16:46:36.406+00:00]   init-schema-skips-proposals-schema: `_init_schema()` executes only `SCHEMA` and `EMBEDDINGS_SCHEMA`; the module-leve
+[2026-12-22T16:46:36.406+00:00]   storage-save-uses-clear-and-rewrite: `Storage.save()` deletes every row from `nodes`, `justifications`, `nogoods`, `r
+[2026-12-22T16:46:36.407+00:00] Entry: summaries/2026/12/22/topic-what-if-vs-real-propagation.md
+[2026-12-22T16:46:36.504+00:00] Queued 1 new topic(s) (1804 pending)
+[2026-12-22T16:46:36.504+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.504+00:00]   what-if-and-retract-share-propagate: Both `PgApi.retract_node` and `PgApi.what_if_retract` compute their cascade via 
+[2026-12-22T16:46:36.504+00:00]   retracted-at-never-feeds-propagation: All 44 observed `retracted_at` usages across the repo are schema definitions, wr
+[2026-12-22T16:46:36.504+00:00]   what-if-rollback-reverts-simulation: `what_if_retract` rolls back in a `finally` block (pg.py:473–474), and because `
+[2026-12-22T16:46:36.504+00:00]   what-if-report-omits-source-node: The `retracted` list from `what_if_retract` excludes the retracted node itself b
+[2026-12-22T16:46:36.504+00:00]   retracted-flag-gates-derivation-in-memory-engine: The in-memory engine re-derives a justified node's truth value only when `metada
+[2026-12-22T16:46:36.506+00:00] Entry: summaries/2026/12/22/topic-server-entrypoint-search.md
+[2026-12-22T16:46:36.614+00:00] Queued 2 new topic(s) (1806 pending)
+[2026-12-22T16:46:36.614+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.614+00:00]   agents-endpoints-have-no-in-tree-handler: A full-tree grep returns zero matches for `uvicorn.run`, `gunicorn`, `FastAPI(`,
+[2026-12-22T16:46:36.614+00:00]   mind-service-is-client-not-server: `reasons/mind_service.py:34` and `:56` only construct outbound request URLs agai
+[2026-12-22T16:46:36.614+00:00]   agents-endpoint-tests-pass-without-server: `tests/test_mind_service.py:84` and `:122` assert `req.full_url` on intercepted 
+[2026-12-22T16:46:36.614+00:00]   reasons-api-is-library-not-transport: `reasons/api.py` exposes standalone, JSON-dict-returning functions for in-proces
+[2026-12-22T16:46:36.614+00:00]   reasons-lib-contains-only-shims: `reasons_lib/api.py` and `reasons_lib/mind_service.py` are 3-line `from reasons.
+[2026-12-22T16:46:36.615+00:00] Entry: summaries/2026/12/22/repo-overview.md
+[2026-12-22T16:46:36.639+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.639+00:00]   sl-justification-requires-inlist-in-and-outlist-out: An SL justification is valid exactly when every inlist node is IN and every outl
+[2026-12-22T16:46:36.639+00:00]   retraction-cascades-through-dependents: Retracting a node marks every dependent whose justifications break as OUT, and r
+[2026-12-22T16:46:36.639+00:00]   nogood-detection-triggers-premise-targeted-backtracking: Recording a nogood makes the system trace backward through the justification gra
+[2026-12-22T16:46:36.639+00:00]   core-has-zero-required-runtime-dependencies: `pyproject.toml` declares `dependencies = []`; storage defaults to stdlib sqlite
+[2026-12-22T16:46:36.639+00:00]   reasons-has-three-modules-absent-from-reasons-lib: `check_quotes.py`, `embeddings.py`, and `merkle.py` exist only under `reasons/`;
+[2026-12-22T16:46:36.640+00:00] Entry: summaries/2026/12/22/topic-path-encoding-contract.md
+[2026-12-22T16:46:36.743+00:00] Queued 3 new topic(s) (1809 pending)
+[2026-12-22T16:46:36.743+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.743+00:00]   agent_id-appears-nowhere-in-searched-scope: The token `agent_id` has zero occurrences across all five scopes searched (API h
+[2026-12-22T16:46:36.743+00:00]   searched-code-has-no-url-decoding: No `unquote`, `quote(`, `urlparse`, `unquote_plus`, or literal `%2F`/`%2f` occur
+[2026-12-22T16:46:36.743+00:00]   project-declares-no-web-framework: `pyproject.toml:12` shows `dependencies = []`, and no optional extra (`pyproject
+[2026-12-22T16:46:36.743+00:00]   mcp-entrypoint-replaces-http-router: The only server-style entry point is the MCP console script `reasons-mcp = "reas
+[2026-12-22T16:46:36.743+00:00]   question-vocabulary-mismatches-codebase: The expected modules ("mind service", "import agent") and parameter (`agent_id`)
+[2026-12-22T16:46:36.744+00:00] Entry: summaries/2026/12/22/topic-http-entrypoint-search.md
+[2026-12-22T16:46:36.845+00:00] Queued 2 new topic(s) (1811 pending)
+[2026-12-22T16:46:36.845+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.845+00:00]   repo-contains-no-web-server: No ASGI/WSGI app object, no uvicorn/gunicorn configuration, and no HTTP route de
+[2026-12-22T16:46:36.845+00:00]   mcp-server-runs-over-stdio: reasons/mcp_server.py exposes its tools via FastMCP over stdio, launched as a su
+[2026-12-22T16:46:36.845+00:00]   mcp-tools-wrap-functional-api: Every `@mcp.tool()` function in reasons/mcp_server.py is a thin wrapper that cal
+[2026-12-22T16:46:36.845+00:00]   reasons-mcp-requires-mcp-extra: Importing reasons/mcp_server.py raises ImportError at module load unless the opt
+[2026-12-22T16:46:36.845+00:00]   mind-service-is-client-only: reasons/mind_service.py uses stdlib urllib to call the external agentic-mind-ser
+[2026-12-22T16:46:36.847+00:00] Entry: summaries/2026/12/22/topic-encoded-path-route-tests.md
+[2026-12-22T16:46:36.950+00:00] Queued 2 new topic(s) (1813 pending)
+[2026-12-22T16:46:36.950+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:36.950+00:00]   reasons-api-has-no-http-surface: `reasons/api.py` (lines 0–249 observed) exposes only in-process functions taking
+[2026-12-22T16:46:36.950+00:00]   ensure-namespace-produces-colon-delimited-ids: `ensure_namespace` (~line 219) creates node ID `f"{namespace}:active"`, and `_re
+[2026-12-22T16:46:36.950+00:00]   with-network-implements-load-operate-save: Every write path flows through `_with_network` (~line 115): load the Network (or
+[2026-12-22T16:46:36.950+00:00]   api-functions-produce-json-serializable-dicts: Per the module docstring (lines 0–8), all `reasons/api.py` functions return dict
+[2026-12-22T16:46:36.950+00:00]   pg-conninfo-enables-postgres-dispatch: Functions like `init_db` (~line 196) dispatch to `_pg_dispatch` (~line 189), whi
+[2026-12-22T16:46:36.952+00:00] Entry: summaries/2026/12/22/topic-url-encoding-policy.md
+[2026-12-22T16:46:37.058+00:00] Queued 1 new topic(s) (1814 pending)
+[2026-12-22T16:46:37.059+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:37.059+00:00]   agent-id-enters-via-cli-api-and-env-var: agent_id reaches the network through three paths — CLI args (cli.py:1046/1064), 
+[2026-12-22T16:46:37.059+00:00]   mind-service-owns-agent-endpoint-construction: The only places agent_id is interpolated into URLs are mind_service.py:34 (GET `
+[2026-12-22T16:46:37.059+00:00]   agent-id-is-interpolated-into-urls-unencoded: `fetch_export` and the push-belief function build endpoints via raw f-strings wi
+[2026-12-22T16:46:37.059+00:00]   mind-service-rejects-missing-agent-id: `_resolve_config` raises when agent_id is empty after the env fallback (mind_ser
+[2026-12-22T16:46:37.059+00:00]   claude-md-omits-agent-sync-surface: CLAUDE.md's file and command lists exclude mind_service.py, import_agent.py, pg.
+[2026-12-22T16:46:37.060+00:00] Entry: summaries/2026/12/22/topic-reasons-vs-reasons_lib-drift.md
+[2026-12-22T16:46:37.168+00:00] Queued 1 new topic(s) (1815 pending)
+[2026-12-22T16:46:37.169+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:37.169+00:00]   reasons-lib-is-pure-reexport-shim: Every `reasons_lib` module is at most three lines: a docstring plus `from reason
+[2026-12-22T16:46:37.169+00:00]   reasons-lib-has-no-internal-callers: No Python file in the repo imports `reasons_lib` (grep: zero matches), and both 
+[2026-12-22T16:46:37.169+00:00]   canonical-edits-propagate-to-shims: Because each shim star-imports at import time, a change to `reasons/check_stale.
+[2026-12-22T16:46:37.169+00:00]   check-quotes-lacks-shim: `reasons_lib.check_quotes` does not exist — it is absent from the alphabetically
+[2026-12-22T16:46:37.169+00:00]   merkle-scheme-change-falsifies-integrity: Changing `compute_text_hash` or the antecedent-hash composition in `_fresh_conte
+[2026-12-22T16:46:37.170+00:00] Entry: summaries/2026/12/22/topic-invoke-model-call-site-bodies.md
+[2026-12-22T16:46:37.269+00:00] Queued 1 new topic(s) (1816 pending)
+[2026-12-22T16:46:37.269+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:46:37.269+00:00]   invoke-model-raises-on-cli-failure: `invoke_model` is fail-fast for CLI models: a missing binary raises `FileNotFoun
+[2026-12-22T16:46:37.269+00:00]   invoke-model-forwards-timeout-to-subprocess-run: The `timeout` parameter is passed straight through to `subprocess.run` (asserted
+[2026-12-22T16:46:37.269+00:00]   parse-cli-json-falls-back-to-raw-output: `_parse_cli_json` catches `(json.JSONDecodeError, ValueError)` and returns raw s
+[2026-12-22T16:46:37.269+00:00]   invoke-model-dispatches-api-prefixes-to-invoke-api: Model names prefixed `api:` or `vertex:` bypass the subprocess path entirely: `i
+[2026-12-22T16:46:37.269+00:00]   report-wrappers-tail-call-invoke-model: `report_belief.py:176`, `report_gated.py:158`, and `build_wiki.py:342` return `i
+[2026-12-22T16:46:37.390+00:00] 
+[2026-12-22T16:46:37.390+00:00] ========================================
+[2026-12-22T16:46:37.390+00:00] [81-90/100] (1806 remaining in queue)
+[2026-12-22T16:46:37.390+00:00] ========================================
+[2026-12-22T16:46:37.390+00:00]   [general] retry-decorators
+[2026-12-22T16:46:37.390+00:00]   [general] deployment-artifacts
+[2026-12-22T16:46:37.390+00:00]   [general] running-deployment-introspection
+[2026-12-22T16:46:37.390+00:00]   [general] ci-vs-deploy-pipeline
+[2026-12-22T16:46:37.390+00:00]   [general] do-open-contract
+[2026-12-22T16:46:37.390+00:00]   [general] urllib-exception-semantics
+[2026-12-22T16:46:37.391+00:00]   [general] agent-api-server-location
+[2026-12-22T16:46:37.391+00:00]   [general] http-framework-search
+[2026-12-22T16:46:37.391+00:00]   [general] http-server-entrypoints
+[2026-12-22T16:46:37.391+00:00]   [general] path-decoding-validation
+[2026-12-22T16:46:37.392+00:00] Explaining [general] retry-decorators with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.399+00:00] Explaining [general] deployment-artifacts with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.412+00:00] Explaining [general] running-deployment-introspection with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.426+00:00] Explaining [general] ci-vs-deploy-pipeline with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.441+00:00] Explaining [general] do-open-contract with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.453+00:00] Explaining [general] urllib-exception-semantics with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.474+00:00] Explaining [general] agent-api-server-location with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.485+00:00] Explaining [general] http-framework-search with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.496+00:00] Explaining [general] http-server-entrypoints with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:46:37.500+00:00] Explaining [general] path-decoding-validation with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:36.028+00:00] Entry: summaries/2026/12/22/topic-retry-decorators.md
+[2026-12-22T16:50:36.138+00:00] Queued 2 new topic(s) (1808 pending)
+[2026-12-22T16:50:36.139+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.139+00:00]   llm-mcp-calls-lack-retry-backoff: Repo-wide greps for retry keywords (`retry|backoff|tenacity|max_attempts|attempt
+[2026-12-22T16:50:36.139+00:00]   pyproject-declares-no-retry-dependency: `pyproject.toml` has an empty core `dependencies` list and no optional extra inc
+[2026-12-22T16:50:36.139+00:00]   reasons-lib-shims-re-export-reasons-package: `reasons_lib/llm.py` and `reasons_lib/mcp_client.py` contain only a docstring an
+[2026-12-22T16:50:36.139+00:00]   llm-module-invokes-models-via-subprocess: `reasons/llm.py` runs the `claude` and `gemini` models as CLI subprocesses defin
+[2026-12-22T16:50:36.139+00:00]   cost-tracker-guarded-by-thread-lock: `reasons/llm.py` guards its module-level `_cost_tracker` with `_cost_lock = thre
+[2026-12-22T16:50:36.140+00:00] Entry: summaries/2026/12/22/topic-deployment-artifacts.md
+[2026-12-22T16:50:36.219+00:00] Queued 4 new topic(s) (1812 pending)
+[2026-12-22T16:50:36.219+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.219+00:00]   repo-directory-missing: The observation environment reported `Directory not found: repo/`, so no file un
+[2026-12-22T16:50:36.219+00:00]   missing-repo-causes-vacuous-greps: The missing `repo/` directory causes all three greps to return zero matches that
+[2026-12-22T16:50:36.219+00:00]   deployment-config-presence-undetermined: No observation in this set establishes whether the project contains a Dockerfile
+[2026-12-22T16:50:36.219+00:00]   dependency-manager-unknown: Because `repo/pyproject.toml` could not be read, the project's dependency manage
+[2026-12-22T16:50:36.219+00:00]   ci-pipeline-unobserved: Since `repo/.github/workflows` was not found at the searched path, no CI/CD pipe
+[2026-12-22T16:50:36.220+00:00] Entry: summaries/2026/12/22/topic-running-deployment-introspection.md
+[2026-12-22T16:50:36.304+00:00] Queued 2 new topic(s) (1814 pending)
+[2026-12-22T16:50:36.304+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.305+00:00]   package-requires-python-gte-310: `pyproject.toml:11` declares `requires-python = ">=3.10"` with no upper bound, s
+[2026-12-22T16:50:36.305+00:00]   codebase-lacks-deployment-references: Repo-wide searches for `python -V`, `container|pod|image tag|digest|docker`, and
+[2026-12-22T16:50:36.305+00:00]   reasons-mcp-enables-server-deployment: `pyproject.toml:28` declares a second entry point, `reasons-mcp = "reasons.mcp_s
+[2026-12-22T16:50:36.305+00:00]   uv-commands-manage-interpreter-selection: Every command documented in CLAUDE.md's `## Commands` section runs via `uv run`,
+[2026-12-22T16:50:36.305+00:00]   pg-extra-enables-postgres-storage: The `pg` optional dependency (`pyproject.toml:16`, `psycopg[binary]>=3.1`) provi
+[2026-12-22T16:50:36.307+00:00] Entry: summaries/2026/12/22/topic-ci-vs-deploy-pipeline.md
+[2026-12-22T16:50:36.391+00:00] Queued 1 new topic(s) (1815 pending)
+[2026-12-22T16:50:36.391+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.391+00:00]   repo-lacks-deploy-pipeline: `.github/workflows/` contains only `tests.yml`, and searches for deploy/docker/r
+[2026-12-22T16:50:36.391+00:00]   tests-workflow-unverified: No `jobs:`, `runs-on:`, `uses:`, or `name:` token was found in the workflows dir
+[2026-12-22T16:50:36.391+00:00]   hf-publishing-is-runtime-data-sharing: The only publish functionality in the repo is `reasons/hf.py` pushing belief-net
+[2026-12-22T16:50:36.391+00:00]   hf-module-avoids-huggingface-hub-sdk: `reasons/hf.py` implements HuggingFace access with raw `urllib.request` and cont
+[2026-12-22T16:50:36.391+00:00]   version-bump-requires-manual-edit: Version 0.59.0 is a static literal at `pyproject.toml` line 7 with no automation
+[2026-12-22T16:50:36.392+00:00] Entry: summaries/2026/12/22/topic-do-open-contract.md
+[2026-12-22T16:50:36.472+00:00] Queued 5 new topic(s) (1820 pending)
+[2026-12-22T16:50:36.472+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.472+00:00]   do-open-absent-from-every-searched-scope: The string `do_open` produced zero matches in all five searches (all-Python grep
+[2026-12-22T16:50:36.472+00:00]   searched-corpus-contains-no-custom-exceptions: The regex `class \w*(Error|Exception)` returned zero matches, so no custom excep
+[2026-12-22T16:50:36.472+00:00]   absent-definition-prevents-exception-confirmation: With no `do_open` definition, call sites, tests, or docs found, its raised excep
+[2026-12-22T16:50:36.472+00:00]   uniform-zero-hits-indicate-corpus-problem: Because even the broad exception-class regex matched nothing, the searched corpu
+[2026-12-22T16:50:36.472+00:00]   class-definition-grep-cannot-reveal-builtin-raises: The exception-class grep only finds custom class definitions; confirming built-i
+[2026-12-22T16:50:36.473+00:00] Entry: summaries/2026/12/22/topic-urllib-exception-semantics.md
+[2026-12-22T16:50:36.554+00:00] Queued 2 new topic(s) (1822 pending)
+[2026-12-22T16:50:36.554+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.554+00:00]   httperror-extends-urlerror: On every Python ≥ 3.10, `urllib.error.HTTPError` is a subclass of `urllib.error.
+[2026-12-22T16:50:36.554+00:00]   urlerror-extends-oserror: `urllib.error.URLError` subclasses `OSError` (via the Python 3.3 PEP 3151 unific
+[2026-12-22T16:50:36.554+00:00]   embeddings-catches-httperror-before-urlerror: `reasons/embeddings.py` handles `urllib.error.HTTPError` (line 127) before `urll
+[2026-12-22T16:50:36.554+00:00]   urlerror-wraps-connect-errors-not-read-errors: `urlopen` wraps connection-phase `OSError`s in `URLError` (original exception pr
+[2026-12-22T16:50:36.555+00:00]   tests-pin-httperror-constructor: `tests/test_embeddings.py:215` builds `HTTPError(url, code, msg, hdrs, fp)` with
+[2026-12-22T16:50:36.556+00:00] Entry: summaries/2026/12/22/topic-agent-api-server-location.md
+[2026-12-22T16:50:36.745+00:00] Queued 2 new topic(s) (1824 pending)
+[2026-12-22T16:50:36.746+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.746+00:00]   reasons-repo-contains-no-deployment-manifests: A repo-wide search for `docker|compose|deploy|systemd|Dockerfile` returns zero m
+[2026-12-22T16:50:36.746+00:00]   api-agents-routes-served-externally: The endpoints `GET /api/agents/{agent_id}/export` and `POST /api/agents/{agent_i
+[2026-12-22T16:50:36.746+00:00]   mind-service-builds-outbound-urls: `reasons/mind_service.py:34` and `:56` construct request URLs via f-strings (`f"
+[2026-12-22T16:50:36.746+00:00]   mind-service-tests-require-no-live-server: `tests/test_mind_service.py:84` and `:122` assert on captured request objects ag
+[2026-12-22T16:50:36.746+00:00]   claude-md-omits-mind-service: CLAUDE.md's documented project structure lists neither `reasons/mind_service.py`
+[2026-12-22T16:50:36.747+00:00] Entry: summaries/2026/12/22/topic-http-framework-search.md
+[2026-12-22T16:50:36.855+00:00] Queued 2 new topic(s) (1826 pending)
+[2026-12-22T16:50:36.856+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.856+00:00]   repo-has-no-in-repo-web-server-code: Repo-wide greps for FastAPI/Flask/Starlette, for 15 alternative frameworks/serve
+[2026-12-22T16:50:36.856+00:00]   ftl-reasons-has-zero-base-dependencies: `pyproject.toml` declares `dependencies = []`, so no web framework or HTTP serve
+[2026-12-22T16:50:36.856+00:00]   reasons-mcp-entry-requires-mcp-extra: The `reasons-mcp` console script (`reasons.mcp_server:main`) is runnable only wh
+[2026-12-22T16:50:36.856+00:00]   reasons-lib-reexports-reasons-modules: `reasons_lib/api.py`, `reasons_lib/mcp_server.py`, and `reasons_lib/mind_service
+[2026-12-22T16:50:36.856+00:00]   reasons-api-is-sqlite-backed-library-api: `reasons/api.py` imports only stdlib modules (including `sqlite3`) plus intra-pa
+[2026-12-22T16:50:36.857+00:00] Entry: summaries/2026/12/22/topic-http-server-entrypoints.md
+[2026-12-22T16:50:36.934+00:00] Queued 1 new topic(s) (1827 pending)
+[2026-12-22T16:50:36.935+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:36.935+00:00]   package-has-zero-runtime-dependencies: `pyproject.toml` declares `dependencies = []`, so no web framework can be a requ
+[2026-12-22T16:50:36.935+00:00]   mcp-extra-enables-asgi-serving: Installing the `mcp` extra (`mcp>=1.0`) transitively provides Starlette and uvic
+[2026-12-22T16:50:36.935+00:00]   entrypoints-are-cli-and-mcp-only: `[project.scripts]` defines exactly two entrypoints: `reasons` → `reasons.cli:ma
+[2026-12-22T16:50:36.935+00:00]   mind-service-client-externalizes-server: `reasons/mind_service.py` is a urllib HTTP client for an external `agentic-mind-
+[2026-12-22T16:50:36.935+00:00]   claude-md-structure-omits-modules: CLAUDE.md's project-structure listing omits at least `pubsub.py`, `metadata.py`,
+[2026-12-22T16:50:36.936+00:00] Entry: summaries/2026/12/22/topic-path-decoding-validation.md
+[2026-12-22T16:50:37.027+00:00] Queued 2 new topic(s) (1829 pending)
+[2026-12-22T16:50:37.027+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:50:37.027+00:00]   reasons-lib-api-is-a-shim-for-reasons-api: `reasons_lib/api.py` is 3 lines whose only functional statement (line 2) is `fro
+[2026-12-22T16:50:37.027+00:00]   reasons-lib-shims-parallel-reasons-package: `reasons_lib/mcp_server.py` and `reasons_lib/mind_service.py` follow the identic
+[2026-12-22T16:50:37.027+00:00]   searched-scope-lacks-raw-path-handling: The `raw_path` pattern returned 0 matches, so no code in the searched scope read
+[2026-12-22T16:50:37.027+00:00]   searched-scope-lacks-explicit-url-decoding: The `unquote|urlparse|parse_qs|urllib` patterns returned 0 matches, so no explic
+[2026-12-22T16:50:37.027+00:00]   http-server-excludes-reasons-lib: Any HTTP server implementation must reside in the `reasons` package or a third-p
+[2026-12-22T16:50:37.110+00:00] 
+[2026-12-22T16:50:37.110+00:00] ========================================
+[2026-12-22T16:50:37.110+00:00] [91-100/100] (1819 remaining in queue)
+[2026-12-22T16:50:37.110+00:00] ========================================
+[2026-12-22T16:50:37.110+00:00]   [general] server-routing-stack
+[2026-12-22T16:50:37.110+00:00]   [general] percent-encoding-tests
+[2026-12-22T16:50:37.110+00:00]   [general] recursive-filename-and-import-search
+[2026-12-22T16:50:37.110+00:00]   [general] Doyle-1979-TMS-SL-vs-CP
+[2026-12-22T16:50:37.110+00:00]   [general] derive-ALL-ANY-proposal-flow
+[2026-12-22T16:50:37.110+00:00]   [general] compatibility-import-tests
+[2026-12-22T16:50:37.110+00:00]   [general] reasons-lib-consumers
+[2026-12-22T16:50:37.110+00:00]   [general] outlist-vs-multiple-justifications
+[2026-12-22T16:50:37.110+00:00]   [general] outbound-http-clients
+[2026-12-22T16:50:37.110+00:00]   [general] schema-version-chain-design
+[2026-12-22T16:50:37.110+00:00] Explaining [general] server-routing-stack with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.118+00:00] Explaining [general] percent-encoding-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.125+00:00] Explaining [general] recursive-filename-and-import-search with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.135+00:00] Explaining [general] Doyle-1979-TMS-SL-vs-CP with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.143+00:00] Explaining [general] derive-ALL-ANY-proposal-flow with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.155+00:00] Explaining [general] compatibility-import-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.168+00:00] Explaining [general] reasons-lib-consumers with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.179+00:00] Explaining [general] outlist-vs-multiple-justifications with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.187+00:00] Explaining [general] outbound-http-clients with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:50:37.193+00:00] Explaining [general] schema-version-chain-design with openai:rits/zai-org/glm-5-3...
+[2026-12-22T16:55:36.682+00:00] Entry: summaries/2026/12/22/topic-server-routing-stack.md
+[2026-12-22T16:55:36.785+00:00] Queued 3 new topic(s) (1822 pending)
+[2026-12-22T16:55:36.785+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:36.785+00:00]   mind-service-is-http-client-not-server: `reasons/mind_service.py:34` and `:56` build outbound request URLs of the form `
+[2026-12-22T16:55:36.785+00:00]   repo-declares-no-web-framework: `pyproject.toml` has `dependencies = []` with no web framework among any optiona
+[2026-12-22T16:55:36.785+00:00]   reasons-api-is-library-not-http-api: `reasons/api.py` implements a functional Python API over SQLite where each funct
+[2026-12-22T16:55:36.785+00:00]   client-omits-percent-encoding: `agent_id` is interpolated into endpoint URLs without `urllib.parse.quote`, so a
+[2026-12-22T16:55:36.785+00:00]   tests-never-exercise-a-real-server: `tests/test_mind_service.py:84` and `:122` assert on a mocked request object's `
+[2026-12-22T16:55:36.786+00:00] Entry: summaries/2026/12/22/topic-percent-encoding-tests.md
+[2026-12-22T16:55:36.868+00:00] Queued 1 new topic(s) (1823 pending)
+[2026-12-22T16:55:36.868+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:36.868+00:00]   test-mind-service-is-sole-direct-tester: `tests/test_mind_service.py` is the only test file that imports `fetch_export` a
+[2026-12-22T16:55:36.868+00:00]   direct-test-agent-ids-contain-no-slash: All ten direct test invocations of `fetch_export`/`push_belief` pass `agent_id` 
+[2026-12-22T16:55:36.868+00:00]   codebase-contains-no-percent-2f: A repo-wide regex search for `%2F` (any case) returns zero matches, so no test o
+[2026-12-22T16:55:36.868+00:00]   api-delegates-to-mind-service: `reasons/api.py` calls `fetch_export` (line 2491) and `push_belief` (line 2540) 
+[2026-12-22T16:55:36.868+00:00]   slash-agent-id-handling-untested: Because no observed test passes an `agent_id` containing `/` or `%2F`, any URL-p
+[2026-12-22T16:55:36.869+00:00] Entry: summaries/2026/12/22/topic-recursive-filename-and-import-search.md
+[2026-12-22T16:55:36.947+00:00] Queued 2 new topic(s) (1825 pending)
+[2026-12-22T16:55:36.947+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:36.947+00:00]   missing-repo-prefix-causes-observation-errors: The three "not found" errors stem from a nonexistent `repo/` path prefix, not fr
+[2026-12-22T16:55:36.947+00:00]   content-searches-report-zero-matches: All five case-insensitive regex searches returned `total_count: 0` within whatev
+[2026-12-22T16:55:36.947+00:00]   content-search-lacks-filename-coverage: The `(?i)docker|procfile` pattern inspects file contents only, so a Dockerfile o
+[2026-12-22T16:55:36.947+00:00]   search-scope-is-unrecorded: No observation records the root directory or file list the five regex searches t
+[2026-12-22T16:55:36.947+00:00]   route-regex-has-coverage-gaps: The route-decorator pattern covers only decorator-style and constructor-style re
+[2026-12-22T16:55:36.948+00:00] Entry: summaries/2026/12/22/topic-doyle-1979-tms-sl-vs-cp.md
+[2026-12-22T16:55:37.041+00:00] Queued 1 new topic(s) (1826 pending)
+[2026-12-22T16:55:37.042+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.042+00:00]   readme-cites-doyle-1979: README.md:243 contains the full citation "Doyle, J. (1979). A Truth Maintenance 
+[2026-12-22T16:55:37.042+00:00]   sl-validity-requires-inlist-in-and-outlist-out: The documented SL rule is: a justification is valid iff every inlist antecedent 
+[2026-12-22T16:55:37.042+00:00]   cp-semantics-documented-only-as-cli-table-row: CP justification semantics appear in the repo solely as the README *Commands*-ta
+[2026-12-22T16:55:37.042+00:00]   backtracking-retracts-premise-via-entrenchment: On nogood detection, backtracking retracts a responsible premise ranked by entre
+[2026-12-22T16:55:37.042+00:00]   retracted-nodes-persist-for-restoration: Retracted nodes remain in the SQLite database so dependents can be restored with
+[2026-12-22T16:55:37.043+00:00] Entry: summaries/2026/12/22/topic-derive-all-any-proposal-flow.md
+[2026-12-22T16:55:37.135+00:00] Queued 1 new topic(s) (1827 pending)
+[2026-12-22T16:55:37.135+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.135+00:00]   proposal-mode-any-maps-to-any-mode-true: `apply_proposals` at derive.py:664 passes `any_mode=p.get("mode") == "any"` to `
+[2026-12-22T16:55:37.135+00:00]   any-mode-expands-sl-into-single-premise-justifications: When `any_mode=True` and there is more than one antecedent, `api.add_node` creat
+[2026-12-22T16:55:37.135+00:00]   any-mode-unsupported-on-postgresql: `api.add_node` and `api.add_justification` raise `NotImplementedError` when call
+[2026-12-22T16:55:37.135+00:00]   missing-mode-defaults-to-conjunctive: The Mode line is optional in both the line-392 parse regex and the proposal sche
+[2026-12-22T16:55:37.135+00:00]   write-proposals-file-enables-round-trip-parse: `write_proposals_file` re-emits `- Mode: {MODE}` in the same format the line-392
+[2026-12-22T16:55:37.136+00:00] Entry: summaries/2026/12/22/topic-compatibility-import-tests.md
+[2026-12-22T16:55:37.216+00:00] Queued 1 new topic(s) (1828 pending)
+[2026-12-22T16:55:37.216+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.216+00:00]   reasons-lib-reexports-reasons-dataclasses: `reasons_lib/__init__.py:1` executes `from reasons import *`, so `reasons_lib.No
+[2026-12-22T16:55:37.216+00:00]   reasons-lib-submodule-import-fails: `import reasons_lib.pg` (or any `reasons_lib.*` submodule) raises `ModuleNotFoun
+[2026-12-22T16:55:37.216+00:00]   import-reasons-loads-no-optional-dependencies: `import reasons` executes only `from dataclasses import dataclass, field` (`reas
+[2026-12-22T16:55:37.216+00:00]   reasons-lib-ships-in-ftl-reasons-0.59.0: `pyproject.toml:30` lists `reasons_lib` in `[tool.setuptools] packages`, so the 
+[2026-12-22T16:55:37.216+00:00]   reasons-lib-deletion-breaks-no-tests: Zero `reasons_lib` references and zero `importlib`/`subprocess` usages in the te
+[2026-12-22T16:55:37.217+00:00] Entry: summaries/2026/12/22/topic-reasons-lib-consumers.md
+[2026-12-22T16:55:37.296+00:00] Queued 1 new topic(s) (1829 pending)
+[2026-12-22T16:55:37.296+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.296+00:00]   no-code-imports-reasons-lib: No Python module, test, or console-script entry point in the repo references `re
+[2026-12-22T16:55:37.296+00:00]   shim-prevents-merkle-submodule-resolution: Because `reasons_lib/` contains only `__init__.py` and uses a star-import rather
+[2026-12-22T16:55:37.296+00:00]   distribution-contains-reasons-lib-shim: `pyproject.toml` ships `reasons_lib` alongside `reasons`, so external installs o
+[2026-12-22T16:55:37.296+00:00]   entry-points-bypass-shim: Both `[project.scripts]` targets (`reasons.cli:main`, `reasons.mcp_server:main`)
+[2026-12-22T16:55:37.296+00:00]   merkle-consumers-import-package-directly: All in-repo consumers of `reasons/merkle.py` use intra-package relative imports 
+[2026-12-22T16:55:37.298+00:00] Entry: summaries/2026/12/22/topic-outlist-vs-multiple-justifications.md
+[2026-12-22T16:55:37.413+00:00] Queued 1 new topic(s) (1830 pending)
+[2026-12-22T16:55:37.414+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.414+00:00]   supporting-justification-maps-to-justifications-index: `Node.supporting_justification` (`reasons/__init__.py:37`) is an integer index i
+[2026-12-22T16:55:37.414+00:00]   any-valid-justification-causes-node-in: A node is IN exactly when at least one of its justifications is valid; multiple 
+[2026-12-22T16:55:37.414+00:00]   outlist-node-in-prevents-justification-validity: An SL justification is invalid whenever any node in its outlist is IN (the "unle
+[2026-12-22T16:55:37.414+00:00]   supporting-justification-switch-causes-merkle-hash-change: `reasons/merkle.py:28–31` hashes `justifications[supporting_justification]` into
+[2026-12-22T16:55:37.414+00:00]   storage-persists-supporting-justification: `reasons/storage.py` persists the index as a nullable INTEGER column (schema L29
+[2026-12-22T16:55:37.415+00:00] Entry: summaries/2026/12/22/topic-outbound-http-clients.md
+[2026-12-22T16:55:37.506+00:00] Queued 1 new topic(s) (1831 pending)
+[2026-12-22T16:55:37.507+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.507+00:00]   http-embedder-is-the-only-http-code: `reasons/embeddings.py:http_embedder` is the package's sole HTTP code path: it b
+[2026-12-22T16:55:37.507+00:00]   embedding-endpoint-is-always-external: `resolve_url()` raises `EmbeddingError` unless `--url` or `REASONS_EMBED_URL` na
+[2026-12-22T16:55:37.507+00:00]   endpoint-url-normalizes-to-v1-embeddings: `endpoint_url()` maps bare hosts, trailing slashes, `/v1` bases, and full paths 
+[2026-12-22T16:55:37.507+00:00]   mcp-server-transport-is-stdio: The FastMCP server in `reasons/mcp_server.py` runs as a stdio subprocess (`claud
+[2026-12-22T16:55:37.507+00:00]   embed-api-key-is-an-outbound-credential: `REASONS_EMBED_API_KEY` is attached as an `Authorization: Bearer` header on outb
+[2026-12-22T16:55:37.508+00:00] Entry: summaries/2026/12/22/topic-schema-version-chain-design.md
+[2026-12-22T16:55:37.591+00:00] Queued 1 new topic(s) (1832 pending)
+[2026-12-22T16:55:37.591+00:00] Surfaced 5 belief(s):
+[2026-12-22T16:55:37.592+00:00]   write-version-constants-are-greenfield: `WRITE_VERSION` and `MIN_SUPPORTED_VERSION` match zero files in the codebase; th
+[2026-12-22T16:55:37.592+00:00]   metadata-module-owns-schema-version: `reasons/storage.py` imports `SCHEMA_VERSION` and `build_meta` from `metadata`, 
+[2026-12-22T16:55:37.592+00:00]   migrate-retract-to-defeaters-returns-fixed-contract: `api.migrate_retract_to_defeaters` (`api.py:1621`) returns a dict with exactly t
+[2026-12-22T16:55:37.592+00:00]   migrate-defeaters-rejects-pg: `cmd_migrate_defeaters` errors out on `--pg` runs (`cli.py:287`) because PgApi h
+[2026-12-22T16:55:37.592+00:00]   retract-reason-removal-prevents-remigration: Migration removes `retract_reason` metadata (`test_metadata_cleared`), and nodes
+[2026-12-22T16:55:37.609+00:00] 
+[2026-12-22T16:55:37.609+00:00] Explored 100 topic(s). 1832 remaining in queue.
+[2026-12-22T16:55:37.610+00:00]   Round 1: Explore (up to 100 topics) took 53m 34s
