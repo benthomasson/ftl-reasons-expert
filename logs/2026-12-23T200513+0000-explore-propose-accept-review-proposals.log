@@ -1,0 +1,235 @@
+=== explore-propose-accept / review-proposals (round 1) — 2026-12-23T20:05:13+00:00 ===
+[2026-12-23T20:05:13.472+00:00] 
+[2026-12-23T20:05:13.472+00:00] === Round 1: Review proposals ===
+[2026-12-23T20:05:13.472+00:00] 
+[2026-12-23T20:05:14.530+00:00] Reviewing 572 proposals (18 already rejected)...
+[2026-12-23T20:05:25.121+00:00]   Batch 2/115 done (1 completed)
+[2026-12-23T20:05:25.825+00:00]   Batch 4/115 done (2 completed)
+[2026-12-23T20:05:30.808+00:00]   REJECT accept-proposal-mutates-network: duplicate: Same claim as existing `accept-proposal-is-only-truth-mutating-transition` and `accept-proposal-is-the-only-truth-mutating-transition`, which already state reject and withdraw leave truth values unchanged.
+[2026-12-23T20:05:30.809+00:00]   REJECT drift-causes-stale-status: duplicate: Covered by multiple existing beliefs including `accept-proposal-returns-stale-not-raises-on-drift`, `accept-proposal-stales-on-drift`, and `accept-proposal-is-drift-safe`.
+[2026-12-23T20:05:30.810+00:00]   Batch 5/115 done (3 completed)
+[2026-12-23T20:05:35.676+00:00]   Batch 3/115 done (4 completed)
+[2026-12-23T20:05:38.231+00:00]   Batch 7/115 done (5 completed)
+[2026-12-23T20:05:50.059+00:00]   Batch 1/115 done (6 completed)
+[2026-12-23T20:06:03.469+00:00]   Batch 6/115 done (7 completed)
+[2026-12-23T20:06:05.678+00:00]   REJECT grep-counts-contain-false-negatives: meta: This is about the reliability of the exploration session's grep results and recommends re-running searches — a claim about the observation process, not a codebase invariant or behavior.
+[2026-12-23T20:06:05.679+00:00]   Batch 12/115 done (8 completed)
+[2026-12-23T20:06:12.803+00:00]   REJECT derive-pipeline-lacks-tag-handling: speculative: the universal claim "no tag feature exists in this codebase" overgeneralizes from zero-match searches of only the derive module, storage, and one test file, and is contradicted by accepted beliefs documenting access_tags, node_tags, and _filter_by_tags elsewhere in the codebase.
+[2026-12-23T20:06:12.803+00:00]   Batch 10/115 done (9 completed)
+[2026-12-23T20:06:14.898+00:00]   REJECT reasons-has-four-modules-absent-from-reasons-lib: trivial: A directory-listing comparison visible directly from file structure; any developer can see which modules exist in `reasons/` vs `reasons_lib/`, and the specific four-module enumeration changes with any file addition.
+[2026-12-23T20:06:14.898+00:00]   Batch 9/115 done (10 completed)
+[2026-12-23T20:06:17.809+00:00]   REJECT reasons-lib-omits-three-modules: trivial: The three-module omission is a file-structure diff visible by listing directories, and the entry-point portion restates the console-scripts packaging fact proposed separately.
+[2026-12-23T20:06:17.809+00:00]   REJECT console-entry-points-are-reasons-and-reasons-mcp: trivial: The console-script mapping is plainly visible in pyproject.toml's project.scripts section and encodes no behavioral invariant beyond naming.
+[2026-12-23T20:06:17.809+00:00]   Batch 8/115 done (11 completed)
+[2026-12-23T20:06:19.072+00:00]   REJECT hyphenated-flag-maps-to-underscore-dest: trivial: argparse's hyphen-to-underscore `dest` conversion is standard Python library behavior visible to any developer, not a codebase-specific invariant.
+[2026-12-23T20:06:19.072+00:00]   REJECT reasons-has-no-ast-usage: ephemeral: a zero-match search snapshot that changes with any edit, plus a speculative claim about a future search being "the first AST-based module".
+[2026-12-23T20:06:19.072+00:00]   REJECT tests-contain-no-tenancy-kwarg-text: ephemeral: point-in-time regex search result explicitly scoped to "the current tree"; expires the moment any test file changes.
+[2026-12-23T20:06:19.072+00:00]   Batch 13/115 done (12 completed)
+[2026-12-23T20:06:19.327+00:00]   Batch 11/115 done (13 completed)
+[2026-12-23T20:06:35.354+00:00]   REJECT source-id-absent-from-indexed-scope: meta: describes exploration-session search results and indexed-scope limitations, not a stable codebase fact; the "proving" inference is also speculative
+[2026-12-23T20:06:35.356+00:00]   Batch 17/115 done (14 completed)
+[2026-12-23T20:07:01.564+00:00]   REJECT alter-table-inventory-excludes-chunks: ephemeral: "all eight ALTER TABLE statements" at specific line numbers is a point-in-time count inventory that changes with any edit; the durable content (production schema/migrations never manage chunks) is captured by chunks-creation-is-test-only and chunks-schema-is-external-to-repo.
+[2026-12-23T20:07:01.564+00:00]   Batch 19/115 done (15 completed)
+[2026-12-23T20:07:10.533+00:00]   Batch 15/115 done (16 completed)
+[2026-12-23T20:07:14.897+00:00]   REJECT borrow-failure-mode-undocumented: ephemeral: The "zero references" claim is a point-in-time grep snapshot that any documentation or code edit invalidates, and the conclusion "must be reproduced manually" is an editorial judgment rather than an observable codebase invariant.
+[2026-12-23T20:07:14.898+00:00]   Batch 16/115 done (17 completed)
+[2026-12-23T20:07:22.173+00:00]   REJECT cli-handlers-are-thin-wrappers-over-api: duplicate: restates the same thin-CLI-wrapper claim as cli-wraps-api, and its dry-run implication is speculative design advice rather than an observed invariant
+[2026-12-23T20:07:22.174+00:00]   Batch 21/115 done (18 completed)
+[2026-12-23T20:07:33.021+00:00]   REJECT cli-imports-api-package-relative: trivial: "module X imports Y" is directly visible from the import statement, and the intra-package edge claim is just a restatement of that import.
+[2026-12-23T20:07:33.022+00:00]   REJECT cli-handles-version-cli-side: trivial: the claim rests entirely on the `importlib.metadata` import visible in the file; the "never maps to an api kwarg" part is a one-step inference from that same import.
+[2026-12-23T20:07:33.023+00:00]   REJECT observation-sweep-results-unreliable: meta: describes the reliability of the exploration session's search results, not a codebase fact; the "search failure, not absence" conclusion is also a speculative inference about the observation process.
+[2026-12-23T20:07:33.023+00:00]   REJECT flag-definitions-unverified: meta: reports a coverage gap in the observation session rather than a codebase invariant, and it conflicts with accepted beliefs that already document `--pg`, `--visible-to`, and `--domain-id` flags.
+[2026-12-23T20:07:33.023+00:00]   Batch 23/115 done (19 completed)
+[2026-12-23T20:07:40.134+00:00]   REJECT cluster-column-write-site-is-unobserved: speculative: Claim is about exploration-session observation coverage (search hit counts, unshown matches) and conjectures where an unobserved writer "must be" rather than stating a grounded codebase fact.
+[2026-12-23T20:07:40.134+00:00]   Batch 24/115 done (20 completed)
+[2026-12-23T20:07:41.050+00:00]   Batch 20/115 done (21 completed)
+[2026-12-23T20:08:00.115+00:00]   Batch 18/115 done (22 completed)
+[2026-12-23T20:08:02.621+00:00]   REJECT changeevent-has-type-discriminator: speculative: the factual core (a `type` field on `ChangeEvent`) is trivial, and the proposal's substance — that it would be "the natural routing key if metadata events were to share the registry" — is a hypothetical design prediction about future use, not an observed code invariant.
+[2026-12-23T20:08:02.622+00:00]   Batch 27/115 done (23 completed)
+[2026-12-23T20:08:07.279+00:00]   REJECT checkers-define-status-vocabularies: speculative: The proposal's operative claim is a convention that "the new checker should mirror" — an editorial judgment about unwritten future code — rather than a standalone codebase invariant; the docstring facts are framed as authoring advice.
+[2026-12-23T20:08:07.279+00:00]   Batch 14/115 done (24 completed)
+[2026-12-23T20:08:26.611+00:00]   Batch 30/115 done (25 completed)
+[2026-12-23T20:08:41.507+00:00]   REJECT command-names-differ-from-handler-names: trivial: Hyphen-vs-underscore naming is a directly visible naming convention, and the claim that the mapping lives only in the registration block rests on explicitly uncaptured/unobserved code, adding no verified architectural content.
+[2026-12-23T20:08:41.508+00:00]   REJECT pattern-searches-returned-false-negatives: meta: Describes exploration-tooling search artifacts and observation-session limitations, not a durable codebase invariant.
+[2026-12-23T20:08:41.508+00:00]   REJECT cli-contains-local-io-imports: trivial: The evidence is a plain import list for `cli.py`; the layering conclusion is inferred from imports alone rather than observed I/O behavior.
+[2026-12-23T20:08:41.508+00:00]   Batch 22/115 done (26 completed)
+[2026-12-23T20:08:56.361+00:00]   REJECT observed-repo-is-ftl-reasons-not-cli: meta: This describes the exploration session's repository provenance and what the observations can cover, not a codebase invariant; the line-numbered clone URL reference is also unstable trivia.
+[2026-12-23T20:08:56.361+00:00]   Batch 28/115 done (27 completed)
+[2026-12-23T20:08:59.819+00:00]   REJECT search-scans-missed-hf-module: meta: This describes a flaw in the exploration session's search methodology (scans not matching the code read), not a durable codebase invariant; it is a provenance note about the observation process itself.
+[2026-12-23T20:08:59.819+00:00]   Batch 32/115 done (28 completed)
+[2026-12-23T20:09:05.314+00:00]   REJECT no-db-snapshot-machinery-exists: speculative: a three-pattern grep (`snapshot|backup|iterdump`) cannot establish that no snapshot/backup path exists "at all" (file copies, `VACUUM INTO`, or pg_dump-style flows would evade it), so the universal absence claim and its "consequently" chain are inference beyond the observed code facts.
+[2026-12-23T20:09:05.314+00:00]   Batch 25/115 done (29 completed)
+[2026-12-23T20:09:31.019+00:00]   REJECT absent-outlist-node-counts-as-out: duplicate: Same claim as existing `absent-outlist-node-is-out`, `absence-equals-out`, and `absent-outlist-nodes-do-not-block-validity` — absent outlist references treated as OUT.
+[2026-12-23T20:09:31.019+00:00]   REJECT any-mode-expands-sl-into-per-premise-justifications: duplicate: Expansion of multi-antecedent SL into per-antecedent justifications is already covered by `add-justification-any-mode-expands-only-sl` and `add-justification-any-mode-returns-last-iteration-result`.
+[2026-12-23T20:09:31.020+00:00]   REJECT outlist-node-registers-justified-node-as-dependent: duplicate: `add-justification-mirrors-new-edges` already records that the host node is added to the `dependents` set of every new antecedent/outlist node.
+[2026-12-23T20:09:31.020+00:00]   Batch 35/115 done (30 completed)
+[2026-12-23T20:09:40.148+00:00]   Batch 33/115 done (31 completed)
+[2026-12-23T20:09:51.536+00:00]   REJECT not-supported-with-pg-contained-in-cli-only: ephemeral: The "all 7 occurrences" count and seven specific line numbers are point-in-time grep snapshots that change with any edit, and the "doc-scoped greps returned zero matches" clause reports session search results rather than a durable codebase invariant.
+[2026-12-23T20:09:51.537+00:00]   REJECT parenthetical-lacks-test-references: ephemeral: This is a point-in-time inventory of which test lines currently match a substring, pinned to specific line numbers that shift with any test edit — an audit snapshot of test content, not a durable behavioral or architectural invariant.
+[2026-12-23T20:09:51.537+00:00]   Batch 26/115 done (32 completed)
+[2026-12-23T20:09:53.929+00:00]   REJECT search-observations-are-miscoped: meta: describes the exploration session's search scoping and observation provenance (which mirror greps ran against), not a durable codebase property; it is about the belief-formation process and expires with the session.
+[2026-12-23T20:09:53.929+00:00]   Batch 34/115 done (33 completed)
+[2026-12-23T20:09:59.806+00:00]   Batch 36/115 done (34 completed)
+[2026-12-23T20:10:37.815+00:00]   REJECT pattern-searches-missed-reasons-package: meta: This is a claim about exploration-session search coverage and observation provenance ("unverified absences"), not a durable codebase invariant.
+[2026-12-23T20:10:37.816+00:00]   Batch 39/115 done (35 completed)
+[2026-12-23T20:11:08.967+00:00]   REJECT claude-md-omits-reasons-mcp-server: trivial: A documentation-listing gap is directly visible by comparing CLAUDE.md against the `reasons/` directory; it carries no architectural, behavioral, or contractual content.
+[2026-12-23T20:11:08.967+00:00]   REJECT code-search-server-config-resides-outside-repo: speculative: Infers external configuration location (~/.claude.json scope) purely from absence of in-repo evidence and admits it is unverified ("confirmable via `claude mcp list`"); it is a prediction about the environment, not an observed codebase fact.
+[2026-12-23T20:11:08.967+00:00]   REJECT no-code-handles-nan-key-order-or-duplicates: speculative: The sweeping conclusion ("serialization is entirely json defaults") rests on keyword-grep absence, which cannot establish behavior — known normalization code (e.g., `sorted(set(access_tags))`) already dedupes/sorts without those tokens, so the inference from zero matches to "no handling exists" is unsound and unstable.
+[2026-12-23T20:11:08.967+00:00]   Batch 38/115 done (36 completed)
+[2026-12-23T20:11:14.977+00:00]   REJECT namespaced-nodes-inherit-active-antecedent: duplicate: The core mechanism — namespaced nodes get `{namespace}:active` added as an antecedent — is already covered by the accepted belief `active-node-presence-gates-namespace-beliefs` (and the network has rejected multiple active-antecedent variants as duplicates); the cross-domain node-ID replication is a corollary of the composite `(id, domain_id)` primary key already captured by `node-ids-unique-only-per-domain`, not an independent code fact.
+[2026-12-23T20:11:14.977+00:00]   Batch 40/115 done (37 completed)
+[2026-12-23T20:11:17.952+00:00]   Batch 41/115 done (38 completed)
+[2026-12-23T20:11:30.583+00:00]   Batch 43/115 done (39 completed)
+[2026-12-23T20:11:41.153+00:00]   REJECT grep-search-yields-no-documentation: meta: This is a claim about the exploration session's search coverage (whether grep usage is documented) derived from a negative string search, not a codebase invariant; the result is also an unstable point-in-time snapshot.
+[2026-12-23T20:11:41.153+00:00]   REJECT github-workflows-directory-absent: trivial: Directory presence/absence is directly visible from file structure, and the claim is a point-in-time snapshot of the repo layout that any commit adding CI would immediately invalidate; the "probed path" framing further ties it to the exploration session rather than a durable architecture fact.
+[2026-12-23T20:11:41.153+00:00]   REJECT dot-grep-zero-matches-implies-empty-corpus: meta: This analyzes the validity of the exploration session's own grep results (proving the corpus was empty and other zero-matches vacuous), which is observation-provenance reasoning about the exploration, not a codebase behavior or invariant.
+[2026-12-23T20:11:41.153+00:00]   REJECT zero-match-grep-lacks-file-attribution: meta: This describes how the exploration's zero-match grep outputs should be interpreted (attribution requires the original invocation), making it a statement about search methodology and observation provenance rather than any codebase fact.
+[2026-12-23T20:11:41.153+00:00]   REJECT content-grep-cannot-enumerate-dockerfiles: meta: This is general reasoning about grep search methodology and Dockerfile naming conventions, not a grounded claim about this codebase's architecture, behavior, or structure.
+[2026-12-23T20:11:41.153+00:00]   Batch 44/115 done (40 completed)
+[2026-12-23T20:12:03.301+00:00]   REJECT repo-lacks-schema-migration-machinery: speculative: Negative-existence claim contradicted by accepted belief `add-column-pattern-is-additive`, which documents `ALTER TABLE ... ADD COLUMN` calls in `reasons/storage.py` (lines 168, 171, 173, 185); the "requires building migration from scratch" conclusion is an unverified editorial prediction.
+[2026-12-23T20:12:03.301+00:00]   REJECT storage-imports-schema-version-constant: trivial: The factual content is a plain import statement (`storage.py` imports `SCHEMA_VERSION`/`build_meta`) visible to any developer, and "the natural gate for a schema-version bump" is an editorial judgment about future migration work.
+[2026-12-23T20:12:03.301+00:00]   Batch 45/115 done (41 completed)
+[2026-12-23T20:12:06.778+00:00]   Batch 37/115 done (42 completed)
+[2026-12-23T20:12:19.304+00:00]   Batch 46/115 done (43 completed)
+[2026-12-23T20:12:32.792+00:00]   REJECT workflows-dir-contains-single-workflow: ephemeral: "contains exactly one entry" is a point-in-time count of directory contents that changes with any added workflow file, and the derived "no release or changelog job" claim inherits that instability.
+[2026-12-23T20:12:32.794+00:00]   REJECT changelog-versions-are-flat: ephemeral: the claim is scoped to a snapshot ("first 50 lines") and an enumerated current version range ([0.14.0]–[0.18.0]), so it describes present file contents rather than a durable format invariant.
+[2026-12-23T20:12:32.794+00:00]   REJECT changelog-declares-keep-a-changelog: trivial: the Keep a Changelog declaration is a file-header self-statement visible to anyone who opens CHANGELOG.md, and the appended release-date span (2026-04-17 to 2026-04-25) is merely a point-in-time snapshot of current changelog extent.
+[2026-12-23T20:12:32.794+00:00]   Batch 29/115 done (44 completed)
+[2026-12-23T20:13:04.030+00:00]   REJECT pg-env-checks-live-at-eight-cli-sites: ephemeral: "exactly eight checking sites" with seven specific line numbers is a point-in-time snapshot that changes with any edit to cli.py.
+[2026-12-23T20:13:04.030+00:00]   REJECT inline-pg-guards-duplicate-require-sqlite: speculative: the claim that all six guards "could delegate" to `_require_sqlite` is a refactoring/editorial judgment about what should happen, and the guard enumeration is an unstable snapshot.
+[2026-12-23T20:13:04.030+00:00]   Batch 49/115 done (45 completed)
+[2026-12-23T20:13:17.904+00:00]   Batch 51/115 done (46 completed)
+[2026-12-23T20:13:32.344+00:00]   Batch 50/115 done (47 completed)
+[2026-12-23T20:13:55.859+00:00]   REJECT sqlite-persistence-prevents-db-side-notify: speculative: The conclusion about "the deployed database" rests on a deployment assumption contradicted by the codebase's own PostgreSQL backend (pg.py, PgApi, --pg flag, REASONS_PG_CONNINFO per existing beliefs), where hand-created triggers could in fact issue NOTIFY; only the SQLite-specific sub-claim is grounded.
+[2026-12-23T20:13:55.861+00:00]   Batch 53/115 done (48 completed)
+[2026-12-23T20:14:09.630+00:00]   REJECT sqlite-schema-is-superset-of-pg-schema: duplicate: merely restates the two sibling schema claims (SQLite join tables; PG lacks them); the 10-vs-5 table counts are point-in-time snapshots and the "cannot work against Postgres" consequence is a derivable, unobserved prediction that overgeneralizes (access tags work on PG via metadata per existing beliefs).
+[2026-12-23T20:14:09.631+00:00]   REJECT network-and-node-do-not-model-tags-sources: duplicate: the tags-live-in-Node.metadata point restates access-tags-are-metadata-key/access-tags-is-metadata-key-not-symbol, and the "no tag methods in Network" half is contradicted by existing beliefs citing Network._inherit_access_tags and _propagate_access_tags in reasons/network.py — grep absence is not sound evidence.
+[2026-12-23T20:14:09.631+00:00]   REJECT reasons-lib-modules-reexport-reasons: trivial: one-line re-export shims are the "module X imports Y" case, directly visible from file contents/structure, and the "all real logic lives in reasons/" generalization extrapolates from only two observed files.
+[2026-12-23T20:14:09.631+00:00]   Batch 42/115 done (49 completed)
+[2026-12-23T20:14:18.478+00:00]   REJECT proposal-target-change-marks-stale: duplicate: Same drift-marks-stale claim already covered by existing `accept-proposal-implements-drift-revalidation` (and `accept-proposal-stale-is-normal-outcome`, `accept-proposal-returns-stale-on-drift`), citing the same mcp_server lines.
+[2026-12-23T20:14:18.479+00:00]   REJECT propose-update-proposals-apply-manually: duplicate: Restates existing `acceptance-is-manual-command`, which already records that proposal markdown emits `reasons update` / `reasons retract --reason` commands for manual acceptance.
+[2026-12-23T20:14:18.479+00:00]   Batch 54/115 done (50 completed)
+[2026-12-23T20:14:23.662+00:00]   Batch 48/115 done (51 completed)
+[2026-12-23T20:14:38.305+00:00]   Batch 56/115 done (52 completed)
+[2026-12-23T20:14:43.546+00:00]   REJECT reasons_lib-shim-is-never-executed-in-ci: speculative: Its only novel content — that a silent break in the shim "would go undetected by the test suite" — is a hypothetical risk prediction about a future failure mode; the factual core (no in-repo importers means no execution path) merely restates reasons_lib-has-zero-in-repo-consumers.
+[2026-12-23T20:14:43.547+00:00]   Batch 31/115 done (53 completed)
+[2026-12-23T20:15:05.394+00:00]   Batch 57/115 done (54 completed)
+[2026-12-23T20:15:06.880+00:00]   REJECT gitignore-excludes-db-artifacts: trivial: directly readable from the `.gitignore` file structure; that `*.db` files are uncommitted generated artifacts is a one-step reading of the ignore pattern, not a synthesized invariant.
+[2026-12-23T20:15:06.880+00:00]   REJECT claude-md-file-inventory-is-stale: ephemeral: a point-in-time snapshot of a doc file's omissions that expires with any CLAUDE.md edit, and the "cannot prove absence" conclusion is a methodological caution rather than a stable codebase behavior.
+[2026-12-23T20:15:06.880+00:00]   Batch 59/115 done (55 completed)
+[2026-12-23T20:15:13.935+00:00]   Batch 58/115 done (56 completed)
+[2026-12-23T20:15:23.380+00:00]   Batch 60/115 done (57 completed)
+[2026-12-23T20:15:27.241+00:00]   REJECT repo-defines-no-custom-jsonb-adaptation: speculative: The zero-match claims for `json.dumps`/`json.loads` are contradicted by known code (snapshot_json/impact_json unpacking in api.py, provider JSON parsing in llm.py, JSON round-trips in storage), so the search evidence is anomalous and the "entirely psycopg3 defaults" conclusion is an ungrounded inference rather than a reliable code fact.
+[2026-12-23T20:15:27.243+00:00]   Batch 55/115 done (58 completed)
+[2026-12-23T20:15:35.364+00:00]   REJECT default-grep-excludes-markdown-and-yaml: meta: describes the exploration pipeline's grep tool behavior, not a codebase fact.
+[2026-12-23T20:15:35.365+00:00]   REJECT follow-up-greps-match-only-literal-reasons: meta: about the exploration session's grep patterns and tooling limitations, not the codebase.
+[2026-12-23T20:15:35.365+00:00]   REJECT path-root-mismatch-causes-false-not-found: meta: analyzes exploration-session grep path errors, not a durable codebase property.
+[2026-12-23T20:15:35.365+00:00]   Batch 63/115 done (59 completed)
+[2026-12-23T20:15:44.865+00:00]   REJECT scanned-surface-has-zero-jsonb-references: meta: This reports the exploration session's pattern-search results ("returned zero matches in the scanned files") — an observation-provenance claim about the scan process and its partial file scope, not a durable codebase invariant; the underlying codebase fact (no GIN index on the jsonb metadata filter) is already covered by existing beliefs.
+[2026-12-23T20:15:44.865+00:00]   Batch 52/115 done (60 completed)
+[2026-12-23T20:16:10.156+00:00]   REJECT storage-depends-on-network: trivial: The entire factual content is a single import statement in `storage.py` — exactly the "module X imports Y" pattern; the "coupling" framing adds no observable fact beyond what any developer sees in the import block.
+[2026-12-23T20:16:10.156+00:00]   Batch 66/115 done (61 completed)
+[2026-12-23T20:16:18.934+00:00]   REJECT skills-md-references-a-beliefs-tool: speculative: The operative claim — whether the sibling `beliefs` CLI actually exists in the repo — is explicitly unconfirmed by any observation, making this an exploration-limitation note rather than a grounded codebase fact; the remaining content (which lines of SKILL.md mention it) is unstable file-content trivia.
+[2026-12-23T20:16:18.935+00:00]   Batch 64/115 done (62 completed)
+[2026-12-23T20:16:23.693+00:00]   REJECT empty-antecedents-vacuously-supported: duplicate: The absent-outlist-treated-as-OUT clause restates existing beliefs (`absence-equals-out`, `absent-outlist-node-is-out`, `absent-outlist-nodes-do-not-block-validity`), and the vacuous-support/outlist-only-dependency semantics for empty-antecedent SL justifications is already captured by `active-outlist-blocks-empty-antecedent-sl-justification` combined with those entries.
+[2026-12-23T20:16:23.693+00:00]   REJECT retracting-active-cascades-imported-beliefs-out: duplicate: This is the already-captured kill-switch mechanism — retracting `agent:active` revoking imported beliefs via the inactive relay and its outlist is covered by existing beliefs such as `active-premise-is-retraction-entry-point`, `active-node-retraction-revokes-agent-or-namespace`, and `kill-switch-uses-outlist-not-antecedent`.
+[2026-12-23T20:16:23.693+00:00]   REJECT derive-requires-two-antecedents: duplicate: Derive's minimum-antecedent enforcement is already established by `accept-and-derive-share-min-antecedent-enforcement`; the added claim that outlist-only nodes can only originate from imports or direct API use is also an unobserved exclusivity inference.
+[2026-12-23T20:16:23.693+00:00]   Batch 47/115 done (63 completed)
+[2026-12-23T20:16:27.133+00:00]   Batch 61/115 done (64 completed)
+[2026-12-23T20:16:27.278+00:00]   REJECT retracted-kwarg-zero-matches: ephemeral: Zero-match grep counts are point-in-time search snapshots that change with any edit, and the durable substance (retraction recorded via the `_retracted` metadata flag rather than a kwarg) is already captured by the retraction-metadata-flag belief.
+[2026-12-23T20:16:27.278+00:00]   Batch 65/115 done (65 completed)
+[2026-12-23T20:17:09.434+00:00]   Batch 70/115 done (66 completed)
+[2026-12-23T20:17:41.346+00:00]   REJECT gitignore-excludes-storage-artifacts-not-storage-py: trivial: .gitignore contents are plainly visible file structure; that no pattern matches a tracked source module is a diagnostic negative with no architectural content, and the 20-pattern count is an unstable snapshot.
+[2026-12-23T20:17:41.346+00:00]   REJECT scope-glob-causes-storage-py-exclusion: meta: it diagnoses the exploration session's search-tool glob/scope configuration (observation provenance) rather than any codebase fact, and the failure cause is inferred rather than observed.
+[2026-12-23T20:17:41.346+00:00]   Batch 67/115 done (67 completed)
+[2026-12-23T20:18:08.154+00:00]   REJECT mcp-server-module-exists-despite-doc-omission: trivial: The module's existence and its pyproject entry point are obvious from file structure (and already implied by many existing beliefs referencing reasons/mcp_server.py); the CLAUDE.md omission is a stale documentation snapshot, not a code invariant.
+[2026-12-23T20:18:08.154+00:00]   REJECT env-grep-pattern-cannot-detect-framework-env-access: meta: This is a caveat about the exploration's grep methodology and search-pattern coverage, not a codebase fact, invariant, or contract.
+[2026-12-23T20:18:08.154+00:00]   Batch 62/115 done (68 completed)
+[2026-12-23T20:18:18.302+00:00]   REJECT claude-dir-contains-only-skill-md: ephemeral: Point-in-time directory inventory and file-absence claim ("contains only", "settings.json does not exist") that changes with any edit; the derived conclusion concerns exploration tooling, not a durable codebase property.
+[2026-12-23T20:18:18.303+00:00]   REJECT savepoint-rollback-contains-simulation-undo: speculative: Describes properties of a hypothetical savepoint-wrapping design rather than observed code; it is alternatives analysis from a design-comparison note, not grounded in current code facts.
+[2026-12-23T20:18:18.303+00:00]   REJECT sequences-are-non-transactional: speculative: General Postgres engine semantics plus a prescriptive design conclusion ("gaps are only avoided by not inserting on the primary's sequences") from an options analysis; not an observable codebase fact.
+[2026-12-23T20:18:18.303+00:00]   REJECT repeatable-read-changes-visibility-not-undo: speculative: Textbook Postgres isolation-level semantics offered as design-analysis context for a possible approach; not grounded in observable code facts of this codebase.
+[2026-12-23T20:18:18.304+00:00]   Batch 68/115 done (69 completed)
+[2026-12-23T20:18:42.779+00:00]   Batch 74/115 done (70 completed)
+[2026-12-23T20:18:43.132+00:00]   Batch 72/115 done (71 completed)
+[2026-12-23T20:19:02.865+00:00]   REJECT star-import-reexport-preserves-signatures: trivial: Signature equality is a tautological consequence of the same-object star-import binding (pure Python semantics, no independent codebase content), and the "only a rewritten or wrapper-based shim could break this" clause is a counterfactual what-if.
+[2026-12-23T20:19:02.867+00:00]   REJECT test-suite-skips-reasons-lib-shim: speculative: The conclusion that "shim breakage would go undetected by CI without a dedicated parity check" is a prediction/editorial judgment about detection capability, and the repo-wide "no code references reasons_lib.api" survey claim conflicts with accepted beliefs that internal modules import through reasons_lib.
+[2026-12-23T20:19:02.868+00:00]   Batch 69/115 done (72 completed)
+[2026-12-23T20:19:12.179+00:00]   REJECT test-suite-excludes-url-semantics: ephemeral: Anchored to point-in-time counts ("13 test files / 211 tests listed in CLAUDE.md") and a "current ... unpinned" coverage snapshot — these counts and the doc listing change with any edit, making this an expiring snapshot rather than a durable invariant.
+[2026-12-23T20:19:12.179+00:00]   Batch 73/115 done (73 completed)
+[2026-12-23T20:19:17.040+00:00]   REJECT supersede-absent-under-all-aliases: speculative: The "does not exist under any naming" conclusion overgeneralizes from a grep of five aliases (which omits "supersede" itself) and conflicts with the accepted belief that `accept_proposal` supports a `supersede` action; the unscoped absence inference is not grounded in the observed search.
+[2026-12-23T20:19:17.040+00:00]   Batch 76/115 done (74 completed)
+[2026-12-23T20:19:22.078+00:00]   REJECT url-construction-tests-pin-exact-strings: speculative: predicts refactor impact ("requires no test changes") and pins specific test line numbers that change with any edit, rather than stating a durable codebase invariant
+[2026-12-23T20:19:22.078+00:00]   Batch 78/115 done (75 completed)
+[2026-12-23T20:19:26.233+00:00]   REJECT wal-mode-prevents-mtime-invalidation: speculative: This is a cascade risk analysis — a conditional prediction ("Under WAL…", "can validate a stale cache") resting on hypothetical configuration and unverified runtime assumptions rather than an observed codebase invariant; no code observation or test demonstrates the stale-cache outcome, and the "as long as any connection holds the database open" duration claim is an unverified estimate.
+[2026-12-23T20:19:26.233+00:00]   REJECT retraction-tests-exist-despite-grep: meta: The claim primarily disputes the accuracy of a prior exploration grep (observation-provenance commentary about the session, not the codebase), and its codebase content is an unstable point-in-time count ("at least five tests within its first 300 lines") that changes with any edit.
+[2026-12-23T20:19:26.233+00:00]   Batch 75/115 done (76 completed)
+[2026-12-23T20:19:27.122+00:00]   REJECT docs-omit-export-import-json-behavior: ephemeral: A "zero mentions / 0 matches" doc-search result is a point-in-time snapshot count that any documentation edit invalidates, and "behavior is undocumented" is a coverage observation rather than a durable codebase invariant.
+[2026-12-23T20:19:27.122+00:00]   Batch 71/115 done (77 completed)
+[2026-12-23T20:19:32.650+00:00]   REJECT conftest-lacks-sqlite-hash-support: speculative: The "fully greenfield" conclusion is a planning/editorial judgment inferred from zero-match searches whose scope cannot be the full codebase (the repo demonstrably uses `sqlite3.connect`), so the absence claim is an ungrounded inference rather than a durable codebase invariant.
+[2026-12-23T20:19:32.650+00:00]   Batch 77/115 done (78 completed)
+[2026-12-23T20:19:39.206+00:00]   Batch 84/115 done (79 completed)
+[2026-12-23T20:19:44.647+00:00]   Batch 80/115 done (80 completed)
+[2026-12-23T20:19:46.069+00:00]   REJECT pyproject-permits-windows-install: trivial: The requires-python value and absence of platform markers are directly visible in pyproject.toml, and "installs on Windows" is an obvious packaging consequence; the test-coverage framing is editorial.
+[2026-12-23T20:19:46.069+00:00]   Batch 83/115 done (81 completed)
+[2026-12-23T20:19:47.065+00:00]   Batch 79/115 done (82 completed)
+[2026-12-23T20:19:58.251+00:00]   Batch 85/115 done (83 completed)
+[2026-12-23T20:20:13.381+00:00]   REJECT accept-proposal-is-sole-mutating-resolution-tool: duplicate: Same claim as existing `accept-proposal-is-only-truth-mutating-transition` and `accept-proposal-is-the-only-truth-mutating-transition` (only accept mutates; reject/withdraw leave truth unchanged).
+[2026-12-23T20:20:13.381+00:00]   REJECT accept-proposal-drift-yields-stale-not-error: duplicate: Restates existing beliefs `accept-proposal-returns-stale-not-raises-on-drift`, `accept-proposal-returns-stale-on-drift`, `accept-proposal-stales-on-drift`, and `accept-proposal-stale-is-normal-outcome`; the "recovery is to re-propose" clause is also editorial.
+[2026-12-23T20:20:13.381+00:00]   Batch 86/115 done (84 completed)
+[2026-12-23T20:20:27.685+00:00]   Batch 89/115 done (85 completed)
+[2026-12-23T20:20:29.371+00:00]   REJECT add-justification-is-append-only: duplicate: The append-without-removing claim restates existing beliefs (`add-justification-appends`, `add-justification-appends-not-replaces`, `add-justification-is-additive-not-replacing`, `add-justification-appends-without-removing-existing-justifications`), and the monotonic-truth consequence is a derivable inference already covered by `add-justification-can-restore-out-node-to-in`.
+[2026-12-23T20:20:29.371+00:00]   Batch 87/115 done (86 completed)
+[2026-12-23T20:20:29.973+00:00]   REJECT oldest-matches-are-sort-options: trivial: The fact that these "oldest" occurrences implement search-result ordering is plainly visible at each code site; this is a grep-level naming observation whose only added value is disambiguating a search, not a durable architecture invariant or contract.
+[2026-12-23T20:20:29.973+00:00]   Batch 81/115 done (87 completed)
+[2026-12-23T20:20:33.717+00:00]   REJECT linux-only-ci-masks-posix-assumptions: speculative: Counterfactual risk analysis ("POSIX-only code would pass CI green") plus editorial judgment about detection gaps; its factual core (all CI runs on Linux) is already covered by the accepted ubuntu-only CI belief.
+[2026-12-23T20:20:33.718+00:00]   Batch 82/115 done (88 completed)
+[2026-12-23T20:20:44.692+00:00]   Batch 88/115 done (89 completed)
+[2026-12-23T20:20:46.746+00:00]   REJECT require-sqlite-guards-pg-mode: duplicate: The core mechanism — `_require_sqlite` rejecting both `--pg` and `REASONS_PG_CONNINFO` — is already covered by existing beliefs (`pg-flag-must-be-rejected-explicitly`, `_require-sqlite-rejects-both-pg-flag-and-env`, `accept-requires-sqlite-backend`); the "stage-1 pattern" framing is a trivial generalization of the same claim.
+[2026-12-23T20:20:46.747+00:00]   Batch 93/115 done (90 completed)
+[2026-12-23T20:20:50.341+00:00]   Batch 92/115 done (91 completed)
+[2026-12-23T20:20:53.064+00:00]   REJECT cli-performs-local-file-io-and-json-parsing: trivial: The claim is an inference drawn purely from module-level imports (json, os, sys, pathlib), which any developer can see instantly; no observed file-reading behavior is cited to establish the layering claim.
+[2026-12-23T20:20:53.064+00:00]   Batch 94/115 done (92 completed)
+[2026-12-23T20:20:53.443+00:00]   REJECT cli-dispatch-table-is-feature-index: trivial: A CLI main dispatch table routing subcommands is visible file structure, and the "fastest index to the feature surface" framing is a navigation/editorial note rather than a codebase invariant or contract.
+[2026-12-23T20:20:53.443+00:00]   REJECT conftest-fixtures-show-instantiation-patterns: trivial: conftest.py holding shared fixtures is definitionally true of pytest layout; the rest is a navigation summary of test file contents, not a durable invariant, contract, or behavioral rule.
+[2026-12-23T20:20:53.443+00:00]   Batch 91/115 done (93 completed)
+[2026-12-23T20:21:02.984+00:00]   Batch 96/115 done (94 completed)
+[2026-12-23T20:21:08.050+00:00]   Batch 97/115 done (95 completed)
+[2026-12-23T20:21:09.558+00:00]   Batch 95/115 done (96 completed)
+[2026-12-23T20:21:19.399+00:00]   Batch 100/115 done (97 completed)
+[2026-12-23T20:21:19.787+00:00]   REJECT claude-dir-contains-only-skill-doc: ephemeral: point-in-time snapshot of directory contents ("contains only X") that expires the moment any settings or config file is added; also trivially visible from file structure
+[2026-12-23T20:21:19.788+00:00]   Batch 98/115 done (98 completed)
+[2026-12-23T20:21:21.870+00:00]   REJECT config-scan-ran-against-empty-corpus: meta: This describes a broken exploration-session scan and observation provenance, not a durable codebase invariant or behavior.
+[2026-12-23T20:21:21.870+00:00]   Batch 101/115 done (99 completed)
+[2026-12-23T20:21:42.108+00:00]   Batch 99/115 done (100 completed)
+[2026-12-23T20:21:49.060+00:00]   Batch 105/115 done (101 completed)
+[2026-12-23T20:21:52.843+00:00]   Batch 106/115 done (102 completed)
+[2026-12-23T20:22:00.322+00:00]   Batch 107/115 done (103 completed)
+[2026-12-23T20:22:03.866+00:00]   Batch 102/115 done (104 completed)
+[2026-12-23T20:22:03.987+00:00]   Batch 108/115 done (105 completed)
+[2026-12-23T20:22:11.584+00:00]   Batch 110/115 done (106 completed)
+[2026-12-23T20:22:14.163+00:00]   Batch 90/115 done (107 completed)
+[2026-12-23T20:22:15.921+00:00]   Batch 111/115 done (108 completed)
+[2026-12-23T20:22:17.608+00:00]   REJECT gitignore-excludes-artifacts-not-storage-module: trivial: .gitignore pattern analysis is file-structure hygiene visible to any developer; not an architectural invariant or behavioral rule.
+[2026-12-23T20:22:17.608+00:00]   REJECT claude-settings-json-does-not-exist: meta: concerns exploration tooling configuration (.claude/settings.json) shaping search results, not a codebase architecture or behavior fact.
+[2026-12-23T20:22:17.608+00:00]   Batch 109/115 done (109 completed)
+[2026-12-23T20:22:28.576+00:00]   REJECT pg-snapshot-requires-explicit-repeatable-read: speculative: This is a "what-if" prediction about hypothetical test assertions failing, not an observed codebase invariant; it states general PostgreSQL behavior plus a forecast about tests the codebase may not contain.
+[2026-12-23T20:22:28.576+00:00]   REJECT contributing-activation-assumes-posix-shell: trivial: The `source .venv/bin/activate` line is directly visible in CONTRIBUTING.md and the POSIX-shell inference is an obvious reading of the doc, not a durable architectural invariant or contract.
+[2026-12-23T20:22:28.576+00:00]   Batch 115/115 done (110 completed)
+[2026-12-23T20:22:40.277+00:00]   Batch 114/115 done (111 completed)
+[2026-12-23T20:22:45.836+00:00]   REJECT agent-import-premises-become-defaults: duplicate: Restates the already-accepted kill-switch semantics (imported claims gate via `agent:inactive` in the outlist, `agent:active` never in antecedents — cf. `kill-switch-uses-outlist-not-antecedent`, `active-not-in-antecedents`, `active-not-an-antecedent-enables-per-belief-retraction`); the "gated defaults" framing is a rewording of that same mechanism.
+[2026-12-23T20:22:45.836+00:00]   Batch 103/115 done (112 completed)
+[2026-12-23T20:22:46.873+00:00]   Batch 113/115 done (113 completed)
+[2026-12-23T20:23:04.127+00:00]   REJECT retract-action-has-proposal-stage-tests: ephemeral: the "at least five tests" scenario enumeration is a point-in-time coverage snapshot that changes with any test edit, and the "contradicting the zero-match grep" framing is session-provenance rather than a durable codebase invariant.
+[2026-12-23T20:23:04.128+00:00]   Batch 112/115 done (114 completed)
+[2026-12-23T20:23:25.907+00:00]   REJECT pin-source-url-single-definition-single-caller: trivial: single-definition/single-caller topology is a file-structure fact visible from one grep; it encodes no invariant, contract, or behavioral rule, and the call-site details merely restate what the sole call site visibly shows.
+[2026-12-23T20:23:25.907+00:00]   Batch 104/115 done (115 completed)
+[2026-12-23T20:23:27.623+00:00] 
+[2026-12-23T20:23:27.623+00:00] Reviewed 572 proposals: 466 kept, 106 rejected
+[2026-12-23T20:23:27.623+00:00] Rejections by category:
+[2026-12-23T20:23:27.623+00:00]   trivial: 26
+[2026-12-23T20:23:27.623+00:00]   speculative: 23
+[2026-12-23T20:23:27.623+00:00]   meta: 22
+[2026-12-23T20:23:27.623+00:00]   duplicate: 19
+[2026-12-23T20:23:27.623+00:00]   ephemeral: 16
+[2026-12-23T20:23:27.691+00:00]   Round 1: Review proposals took 18m 14s

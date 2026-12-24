@@ -1,0 +1,10 @@
+=== explore-propose-accept / accept-beliefs (round 1) — 2026-12-23T20:23:27+00:00 ===
+[2026-12-23T20:23:27.692+00:00] 
+[2026-12-23T20:23:27.692+00:00] === Round 1: Accept beliefs ===
+[2026-12-23T20:23:27.692+00:00] 
+[2026-12-23T20:23:27.715+00:00] Batch-loading network...
+[2026-12-23T20:23:28.483+00:00]   Load: 0.8s (30067 nodes)
+[2026-12-23T20:23:28.562+00:00]   Add loop: 0.1s for 459 added, 7 skipped
+[2026-12-23T20:23:28.562+00:00] Saving 459 new beliefs...
+[2026-12-23T20:23:30.112+00:00]   Save: 1.5s (30526 nodes)
+[2026-12-23T20:23:30.227+00:00]   Round 1: Accept beliefs took 2.5s
