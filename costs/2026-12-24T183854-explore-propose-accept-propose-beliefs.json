@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-24T18:38:54",
+  "operation": "explore-propose-accept-propose-beliefs",
+  "domain": null,
+  "model": "openai:rits/zai-org/glm-5-3",
+  "calls": 20,
+  "input_tokens": 392941,
+  "output_tokens": 563788,
+  "cost_dollars": 0.0,
+  "by_model": {
+    "openai:rits/zai-org/glm-5-3": {
+      "calls": 20,
+      "input_tokens": 392941,
+      "output_tokens": 563788,
+      "total_cost_usd": 0.0
+    }
+  },
+  "beliefs_added": 0,
+  "beliefs_retracted": 0,
+  "beliefs_unchanged": 0,
+  "round_number": 1,
+  "wall_clock_seconds": 5299.98
+}
