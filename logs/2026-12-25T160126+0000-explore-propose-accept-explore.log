@@ -1,0 +1,1033 @@
+=== explore-propose-accept / explore (round 1) — 2026-12-25T16:01:26+00:00 ===
+[2026-12-25T16:01:26.752+00:00] 
+[2026-12-25T16:01:26.752+00:00] === Round 1: Explore (up to 100 topics) ===
+[2026-12-25T16:01:26.752+00:00] 
+[2026-12-25T16:01:28.007+00:00] 
+[2026-12-25T16:01:28.007+00:00] ========================================
+[2026-12-25T16:01:28.007+00:00] [1-10/100] (1885 remaining in queue)
+[2026-12-25T16:01:28.007+00:00] ========================================
+[2026-12-25T16:01:28.007+00:00]   [general] tests-directory-placeholder
+[2026-12-25T16:01:28.007+00:00]   [general] parametrize-vs-pytest-param-audit
+[2026-12-25T16:01:28.007+00:00]   [general] async-test-detection-strategy
+[2026-12-25T16:01:28.007+00:00]   [general] test-class-inheritance-audit
+[2026-12-25T16:01:28.007+00:00]   [general] coverage-arithmetic
+[2026-12-25T16:01:28.007+00:00]   [general] module-basename-grep-scope
+[2026-12-25T16:01:28.007+00:00]   [general] hyphenated-cli-name-policy
+[2026-12-25T16:01:28.007+00:00]   [general] README-line-number-verification
+[2026-12-25T16:01:28.007+00:00]   [function] reasons/export_card.py:65
+[2026-12-25T16:01:28.007+00:00]   [general] yaml-1.1-boolean-coercion
+[2026-12-25T16:01:28.008+00:00] Explaining [general] tests-directory-placeholder with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.022+00:00] Explaining [general] parametrize-vs-pytest-param-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.132+00:00] Explaining [general] async-test-detection-strategy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.171+00:00] Explaining [general] test-class-inheritance-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.201+00:00] Explaining [general] coverage-arithmetic with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.253+00:00] Explaining [general] module-basename-grep-scope with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.284+00:00] Explaining [general] hyphenated-cli-name-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.293+00:00] Explaining [general] README-line-number-verification with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.300+00:00] Explaining [function] reasons/export_card.py:65 with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:01:28.301+00:00] Explaining [general] yaml-1.1-boolean-coercion with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:10.479+00:00] Entry: summaries/2026/12/25/topic-tests-directory-placeholder.md
+[2026-12-25T16:07:10.576+00:00] Queued 3 new topic(s) (1888 pending)
+[2026-12-25T16:07:10.577+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:10.577+00:00]   tests-contains-only-python-files: The full-depth `tests/` listing enumerates exactly 71 entries — `__init__.py`, `
+[2026-12-25T16:07:10.577+00:00]   pytest-config-sets-only-testpaths: `pyproject.toml`'s `[tool.pytest.ini_options]` section (lines 32–33) sets a sing
+[2026-12-25T16:07:10.577+00:00]   scan-scope-gaps-cause-zero-match-results: Both `find_*` probes returned 0 matches even though their patterns occur verbati
+[2026-12-25T16:07:10.577+00:00]   conftest-guard-prevents-repo-root-pollution: `pytest_sessionfinish` in `tests/conftest.py` (lines 29–40) fails the entire ses
+[2026-12-25T16:07:10.577+00:00]   test-extra-requires-pyyaml: The `test` extra in `pyproject.toml:14` declares `pyyaml`, so the suite exercise
+[2026-12-25T16:07:10.578+00:00] Entry: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+[2026-12-25T16:07:10.669+00:00] Queued 2 new topic(s) (1890 pending)
+[2026-12-25T16:07:10.669+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:10.669+00:00]   tests-contain-zero-parametrization: Greps for `pytest.param`, `pytest.mark.parametrize`, bare `parametrize`, and `id
+[2026-12-25T16:07:10.669+00:00]   pytest-param-requires-parametrize: `pytest.param` only attaches per-case ids/marks inside `@pytest.mark.parametrize
+[2026-12-25T16:07:10.669+00:00]   collected-tests-map-one-to-one-to-test-functions: Because nothing is parametrized, CLAUDE.md's "211 tests" corresponds exactly to 
+[2026-12-25T16:07:10.669+00:00]   conftest-lacks-parametrization-machinery: `tests/conftest.py`'s entire pytest surface is the `pg` marker, the `pg_api` fix
+[2026-12-25T16:07:10.669+00:00]   dialectical-missing-entity-errors-raise-keyerror: `tests/test_dialectical.py` asserts `pytest.raises(KeyError)` in three error-pat
+[2026-12-25T16:07:10.670+00:00] Entry: summaries/2026/12/25/topic-async-test-detection-strategy.md
+[2026-12-25T16:07:10.747+00:00] Queued 2 new topic(s) (1892 pending)
+[2026-12-25T16:07:10.747+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:10.747+00:00]   pytest-config-defines-only-testpaths: `[tool.pytest.ini_options]` in `pyproject.toml` (lines 33–34) sets only `testpat
+[2026-12-25T16:07:10.747+00:00]   test-suite-contains-no-async-code: Greps across the tests for `async def`, `pytest.mark.asyncio`, `pytest.mark.anyi
+[2026-12-25T16:07:10.747+00:00]   test-extras-exclude-async-pytest-plugins: Neither the `test` (line 15) nor `test-pg` (line 17) extra installs pytest-async
+[2026-12-25T16:07:10.747+00:00]   missing-async-plugin-causes-async-test-skip: A bare `async def test_*` added to this suite would be skipped with a `PytestUnh
+[2026-12-25T16:07:10.747+00:00]   mcp-extra-implies-untested-async-production-code: The `mcp` extra (`mcp>=1.0`, line 19) and `reasons-mcp` entry point (line 28) im
+[2026-12-25T16:07:10.748+00:00] Entry: summaries/2026/12/25/topic-test-class-inheritance-audit.md
+[2026-12-25T16:07:10.826+00:00] Queued 1 new topic(s) (1893 pending)
+[2026-12-25T16:07:10.826+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:10.826+00:00]   tests-contain-no-inherited-test-methods: tests/ defines no class-based tests (`class .*\((Test|Base)\w+\)`, custom-base p
+[2026-12-25T16:07:10.826+00:00]   unittest-testcase-absent-from-repo: The string "unittest.TestCase" occurs zero times in the codebase; the suite runs
+[2026-12-25T16:07:10.826+00:00]   class-regex-overmatches-production-classes: `class\s+\w+` matches non-test production classes (Node, Justification, Nogood, 
+[2026-12-25T16:07:10.826+00:00]   pg-tests-require-DATABASE_URL: The pg test surface in tests/conftest.py (marker registered at line 10, `skip_no
+[2026-12-25T16:07:10.826+00:00]   claude-md-omits-pg-module: tests/conftest.py imports `reasons.pg.PgApi` (line 54), but CLAUDE.md's project 
+[2026-12-25T16:07:10.827+00:00] Entry: summaries/2026/12/25/topic-coverage-arithmetic.md
+[2026-12-25T16:07:11.028+00:00] Queued 2 new topic(s) (1895 pending)
+[2026-12-25T16:07:11.028+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.028+00:00]   distribution-contains-reasons-lib: `pyproject.toml`'s `[tool.setuptools]` section (line 31) ships both `reasons` an
+[2026-12-25T16:07:11.028+00:00]   reasons-lib-maps-to-reasons: `reasons_lib/__init__.py`'s only executable statement is `from reasons import *`
+[2026-12-25T16:07:11.028+00:00]   cov-reasons-prevents-shim-reporting: A report scoped with `--cov=reasons` resolves to the `reasons` package directory
+[2026-12-25T16:07:11.028+00:00]   conftest-allows-coverage-artifacts: `_TOOL_ARTEFACTS` in `tests/conftest.py` (lines 17–18) exempts `.coverage`, `cov
+[2026-12-25T16:07:11.028+00:00]   coverage-invocation-lives-outside-tracked-config: No tracked file contains a `--cov` flag and `pyproject.toml` has neither `[tool.
+[2026-12-25T16:07:11.029+00:00] Entry: summaries/2026/12/25/topic-module-basename-grep-scope.md
+[2026-12-25T16:07:11.110+00:00] Queued 1 new topic(s) (1896 pending)
+[2026-12-25T16:07:11.110+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.110+00:00]   claude-md-omits-check-quotes: CLAUDE.md's project-structure section omits `reasons/check_quotes.py` (417 lines
+[2026-12-25T16:07:11.110+00:00]   source-resolution-tries-agent-repo-first: `resolve_source_path` in `reasons/check_stale.py` resolves a source string by tr
+[2026-12-25T16:07:11.110+00:00]   quote-checking-requires-source-resolution: `reasons/check_quotes.py` imports `resolve_source_path` from `reasons/check_stal
+[2026-12-25T16:07:11.110+00:00]   reasons-lib-re-exports-reasons: `reasons_lib/` is a backwards-compat shim re-exporting from `reasons/`, so a per
+[2026-12-25T16:07:11.110+00:00]   search-targets-derive-from-node-source: No directory-walking calls (`iterdir`/`rglob`/`walk`/`glob`) appear in the obser
+[2026-12-25T16:07:11.111+00:00] Entry: summaries/2026/12/25/topic-hyphenated-cli-name-policy.md
+[2026-12-25T16:07:11.193+00:00] Queued 1 new topic(s) (1897 pending)
+[2026-12-25T16:07:11.193+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.193+00:00]   reasons-mcp-maps-to-mcp-server-main: `pyproject.toml`'s `[project.scripts]` declares exactly two console scripts — `r
+[2026-12-25T16:07:11.193+00:00]   no-bare-hyphenated-mcp-command-exists: Neither `mcp-server` nor `reasons_mcp` appears in any code file or searched doc;
+[2026-12-25T16:07:11.193+00:00]   reasons-lib-mcp-server-shims-reasons-mcp-server: `reasons_lib/mcp_server.py:1-2` re-exports `reasons.mcp_server` purely for backw
+[2026-12-25T16:07:11.193+00:00]   ask-mcp-servers-are-external-bridges: The `mcp_servers` values in `reasons/cli.py` (~line 1553) and `reasons/ask.py:as
+[2026-12-25T16:07:11.193+00:00]   reasons-mcp-requires-mcp-extra: The `reasons-mcp` script is installed with the base package but `reasons.mcp_ser
+[2026-12-25T16:07:11.194+00:00] Entry: summaries/2026/12/25/topic-readme-line-number-verification.md
+[2026-12-25T16:07:11.276+00:00] Queued 1 new topic(s) (1898 pending)
+[2026-12-25T16:07:11.277+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.277+00:00]   no-readme-line-citations-in-searched-scope: Patterns `18[36]` and `L18[0-9]` both return zero matches, so no code or doc in 
+[2026-12-25T16:07:11.277+00:00]   python-readme-mentions-are-filenames: All 12 `README` matches in Python (`export_card.py`, `cli.py`, `api.py`, tests) 
+[2026-12-25T16:07:11.277+00:00]   readme-183-and-186-are-three-rows-apart: In README.md's CLI command table, lines 183 and 186 sit three lines apart with t
+[2026-12-25T16:07:11.277+00:00]   check-stale-reports-lines-moved: `check_stale` returns a `lines_moved` verdict carrying `old_lines`, `new_lines`,
+[2026-12-25T16:07:11.277+00:00]   export-card-produces-separate-readme: `reasons export-card` (`reasons/cli.py:3846`) writes a per-network README.md dis
+[2026-12-25T16:07:11.277+00:00] Entry: summaries/2026/12/25/reasons-export_card-L65.md
+[2026-12-25T16:07:11.361+00:00] Queued 2 new topic(s) (1900 pending)
+[2026-12-25T16:07:11.362+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.362+00:00]   out-count-classifies-non-in-as-out: `beliefs_out` is computed as `total - in_count`, so any node whose `truth_value`
+[2026-12-25T16:07:11.362+00:00]   frontmatter-emits-unquoted-scalars: `license`, `generator`, `domain` items, and `source_repos` items are interpolate
+[2026-12-25T16:07:11.362+00:00]   node-depth-memo-breaks-justification-cycles: `_node_depth` writes `memo[nid] = 0` before recursing into antecedents, so cycli
+[2026-12-25T16:07:11.362+00:00]   export-card-performs-no-io: `export_card` reads only from `network` and returns the card as a string; writin
+[2026-12-25T16:07:11.362+00:00]   empty-network-produces-zeroed-card: With zero nodes, `retraction_pct` is `"0%"` (guarded division) and `max_depth` i
+[2026-12-25T16:07:11.362+00:00] Entry: summaries/2026/12/25/topic-yaml-1.md
+[2026-12-25T16:07:11.444+00:00] Queued 3 new topic(s) (1903 pending)
+[2026-12-25T16:07:11.444+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:07:11.444+00:00]   reasons-has-no-pyyaml-consumer: A repo-wide grep for `import yaml|yaml\.load|safe_load|add_implicit_resolver|add
+[2026-12-25T16:07:11.444+00:00]   pyyaml-loads-unquoted-on-as-boolean-true: `yaml.safe_load("on: push")` yields `{True: 'push'}`, so the trigger block is re
+[2026-12-25T16:07:11.444+00:00]   quoting-prevents-implicit-boolean-resolution: PyYAML applies implicit type resolution only to plain unquoted scalars, so `"on"
+[2026-12-25T16:07:11.444+00:00]   tests-yml-consumed-only-by-github-loader: `.github/workflows/tests.yml` is the repo's sole YAML file and is parsed exclusi
+[2026-12-25T16:07:11.444+00:00]   workflow-file-contents-unobserved: `.github/workflows/tests.yml` was listed but never read; the zero matches for `^
+[2026-12-25T16:07:11.527+00:00] 
+[2026-12-25T16:07:11.527+00:00] ========================================
+[2026-12-25T16:07:11.527+00:00] [11-20/100] (1893 remaining in queue)
+[2026-12-25T16:07:11.527+00:00] ========================================
+[2026-12-25T16:07:11.527+00:00]   [general] actionlint-installation
+[2026-12-25T16:07:11.527+00:00]   [general] github-workflow-jsonschema
+[2026-12-25T16:07:11.527+00:00]   [general] yaml-1-1-on-boolean-gotcha
+[2026-12-25T16:07:11.527+00:00]   [general] branch-path-and-semantics
+[2026-12-25T16:07:11.527+00:00]   [general] ignore-filter-interactions
+[2026-12-25T16:07:11.527+00:00]   [general] filter-documentation-and-tests
+[2026-12-25T16:07:11.527+00:00]   [general] github-actions-on-syntax
+[2026-12-25T16:07:11.527+00:00]   [general] paths-vs-branches-filters
+[2026-12-25T16:07:11.527+00:00]   [general] github-actions-pull-request-branch-semantics
+[2026-12-25T16:07:11.527+00:00]   [general] workflow-validation-tests
+[2026-12-25T16:07:11.528+00:00] Explaining [general] actionlint-installation with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.535+00:00] Explaining [general] github-workflow-jsonschema with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.544+00:00] Explaining [general] yaml-1-1-on-boolean-gotcha with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.560+00:00] Explaining [general] branch-path-and-semantics with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.567+00:00] Explaining [general] ignore-filter-interactions with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.578+00:00] Explaining [general] filter-documentation-and-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.588+00:00] Explaining [general] github-actions-on-syntax with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.595+00:00] Explaining [general] paths-vs-branches-filters with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.603+00:00] Explaining [general] github-actions-pull-request-branch-semantics with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:07:11.608+00:00] Explaining [general] workflow-validation-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:39.662+00:00] Entry: summaries/2026/12/25/topic-actionlint-installation.md
+[2026-12-25T16:12:39.781+00:00] Queued 4 new topic(s) (1897 pending)
+[2026-12-25T16:12:39.782+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:39.782+00:00]   repo-contains-zero-actionlint-references: Repo-wide searches for `actionlint` and `rhysd/actionlint` return zero matches, 
+[2026-12-25T16:12:39.782+00:00]   reasons-installs-via-python-packaging: The project is distributed as the Python package `ftl-reasons` and installed via
+[2026-12-25T16:12:39.782+00:00]   tests-yml-is-the-sole-workflow-file: `.github/workflows/` contains exactly one entry, `tests.yml`, making it the only
+[2026-12-25T16:12:39.782+00:00]   check-quotes-exits-1-on-missing-quote: The repo's only documented exit code belongs to `reasons check-quotes`, which ex
+[2026-12-25T16:12:39.782+00:00]   actionlint-exit-1-maps-to-lint-findings: In actionlint's exit contract, 0 means no problems, 1 means problems found in wo
+[2026-12-25T16:12:39.782+00:00] Entry: summaries/2026/12/25/topic-github-workflow-jsonschema.md
+[2026-12-25T16:12:39.866+00:00] Queued 4 new topic(s) (1901 pending)
+[2026-12-25T16:12:39.866+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:39.866+00:00]   workflows-dir-contains-tests-yml-only: `.github/workflows/` has exactly one entry, the file `tests.yml`, making it the 
+[2026-12-25T16:12:39.866+00:00]   no-file-references-jsonschema-tooling: Project-wide greps for `jsonschema`, `github-workflow`, and `schemastore` each r
+[2026-12-25T16:12:39.866+00:00]   pyproject-declares-no-schema-validation-dependency: No dependency group in `pyproject.toml` (base, `test`, `pg`, `test-pg`, `cluster
+[2026-12-25T16:12:39.866+00:00]   pyyaml-in-test-extra-enables-yaml-validation: The `test` extra already ships `pyyaml`, the YAML parser `check-jsonschema` need
+[2026-12-25T16:12:39.866+00:00]   check-jsonschema-schemafile-enables-remote-schemastore-validation: `check-jsonschema --schemafile https://json.schemastore.org/github-workflow.json
+[2026-12-25T16:12:39.867+00:00] Entry: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+[2026-12-25T16:12:39.961+00:00] Queued 3 new topic(s) (1904 pending)
+[2026-12-25T16:12:39.962+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:39.962+00:00]   reasons-has-no-yaml-surface: Repo-wide searches for YAML usage, loader calls, `on` keys, schema validation, a
+[2026-12-25T16:12:39.962+00:00]   import-beliefs-parses-markdown-not-yaml: `reasons/import_beliefs.py` (CLAUDE.md:29) ingests beliefs.md as Markdown, and t
+[2026-12-25T16:12:39.962+00:00]   pyyaml-resolves-on-keys-to-true: Under PyYAML's default resolution, `yaml.safe_load("on: off")` returns `{True: F
+[2026-12-25T16:12:39.962+00:00]   safe-load-preserves-implicit-coercion: `yaml.safe_load` restricts object construction only; it performs full YAML 1.1 s
+[2026-12-25T16:12:39.962+00:00]   bool-key-coercion-is-lossy: After parsing, `on:`, `yes:`, and `true:` all become the identical Python object
+[2026-12-25T16:12:39.963+00:00] Entry: summaries/2026/12/25/topic-branch-path-and-semantics.md
+[2026-12-25T16:12:40.060+00:00] Queued 4 new topic(s) (1908 pending)
+[2026-12-25T16:12:40.061+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.061+00:00]   same-event-run-requires-branch-and-path-match: Under a single event block, a workflow run is created only when the pushed ref m
+[2026-12-25T16:12:40.061+00:00]   filter-list-values-or-together: Multiple values inside one `branches` or `paths` list are OR'd; the AND applies 
+[2026-12-25T16:12:40.061+00:00]   tests-yml-is-unfiltered: Repo-wide greps for `branches:` and `paths:` returned 0 matches, so the sole wor
+[2026-12-25T16:12:40.061+00:00]   pr-workflow-targets-main: CONTRIBUTING.md's "Submitting changes" section requires branching from and PRing
+[2026-12-25T16:12:40.061+00:00]   workflow-dispatch-bypasses-filters: Manually dispatched runs ignore `branches`/`paths` filters, so the probe must re
+[2026-12-25T16:12:40.062+00:00] Entry: summaries/2026/12/25/topic-ignore-filter-interactions.md
+[2026-12-25T16:12:40.145+00:00] Queued 4 new topic(s) (1912 pending)
+[2026-12-25T16:12:40.146+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.146+00:00]   ignore-filter-references-are-absent: Searches for the literal strings `branches-ignore` and `paths-ignore` returned z
+[2026-12-25T16:12:40.146+00:00]   filter-evaluation-is-unimplemented: No Python code contains `branches`/`paths` string literals or any `fnmatch`/`wor
+[2026-12-25T16:12:40.146+00:00]   same-type-positive-and-ignore-is-invalid: GitHub Actions disallows defining both `branches` and `branches-ignore` (or `pat
+[2026-12-25T16:12:40.146+00:00]   paths-ignore-skips-only-when-all-files-match: A `paths-ignore` filter suppresses a run only when every changed file matches an
+[2026-12-25T16:12:40.146+00:00]   cross-type-filters-are-anded: `branches`-family and `paths`-family filters on the same event are legal togethe
+[2026-12-25T16:12:40.147+00:00] Entry: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+[2026-12-25T16:12:40.230+00:00] Queued 2 new topic(s) (1914 pending)
+[2026-12-25T16:12:40.230+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.230+00:00]   no-branch-path-filter-coverage-exists: No documentation or test in this repo covers branch/path filter semantics; the d
+[2026-12-25T16:12:40.230+00:00]   branch-grep-hits-are-git-hook-samples: All 31 displayed "branch" matches (pre-push.sample:36, pre-rebase.sample:12–123,
+[2026-12-25T16:12:40.230+00:00]   path-matches-are-filesystem-io: Every observed "path" match in Python (`output_path` in contradictions.py:113, `
+[2026-12-25T16:12:40.230+00:00]   filters-scope-belief-data-not-branches-or-paths: The project's actual filters — topic (derive.py:157), depth (derive.py:439), sta
+[2026-12-25T16:12:40.230+00:00]   hf-upload-hardcodes-main-branch: `reasons/hf.py:145` hardcodes `main` as the upload branch and appends `path_in_r
+[2026-12-25T16:12:40.231+00:00] Entry: summaries/2026/12/25/topic-github-actions-on-syntax.md
+[2026-12-25T16:12:40.320+00:00] Queued 2 new topic(s) (1916 pending)
+[2026-12-25T16:12:40.321+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.321+00:00]   subscriber-registry-is-flat: `reasons/pubsub.py` keys its subscriber registry solely by `db_path` or `None`; 
+[2026-12-25T16:12:40.321+00:00]   publish-merges-registry-branches-without-dedup: `publish()` independently concatenates the `None`-keyed and `db_path`-keyed subs
+[2026-12-25T16:12:40.321+00:00]   db-scoping-is-exact-string-match: db_path routing is exact dict-key equality; `test_db_scoped_subscriber` shows a 
+[2026-12-25T16:12:40.321+00:00]   subscriber-exceptions-are-isolated: `publish()` catches and logs each subscriber's exceptions, so every matching sub
+[2026-12-25T16:12:40.321+00:00]   pubsub-layer-has-no-event-filters: No filter mechanism exists in the pubsub layer; subscribers always receive the f
+[2026-12-25T16:12:40.322+00:00] Entry: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+[2026-12-25T16:12:40.409+00:00] Queued 1 new topic(s) (1917 pending)
+[2026-12-25T16:12:40.410+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.410+00:00]   tests-workflow-contains-exactly-two-branch-filters: `.github/workflows/tests.yml` contains exactly two `branches: [main]` declaratio
+[2026-12-25T16:12:40.410+00:00]   branch-filters-require-distinct-triggers: Because YAML forbids duplicate keys in one mapping and the repo has a single wor
+[2026-12-25T16:12:40.410+00:00]   branch-filters-restrict-runs-to-main: Both filters limit the workflow to events concerning `main`: direct pushes to `m
+[2026-12-25T16:12:40.410+00:00]   main-only-push-filter-prevents-feature-branch-ci: With a `push: branches: [main]` filter, pushing to a feature branch triggers no 
+[2026-12-25T16:12:40.410+00:00]   paths-absence-runs-tests-on-docs-changes: The absence of any `paths`/`paths-ignore` filter means every qualifying push or 
+[2026-12-25T16:12:40.411+00:00] Entry: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+[2026-12-25T16:12:40.495+00:00] Queued 2 new topic(s) (1919 pending)
+[2026-12-25T16:12:40.495+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.495+00:00]   pull-request-branches-filter-matches-base-branch: In `.github/workflows/tests.yml`, the `branches: [main]` on line 7 under the `pu
+[2026-12-25T16:12:40.495+00:00]   push-branches-filter-matches-pushed-branch: In `.github/workflows/tests.yml`, the `branches: [main]` on line 5 restricts pus
+[2026-12-25T16:12:40.495+00:00]   ci-requires-prs-targeting-main: CONTRIBUTING.md instructs contributors to open PRs against `main`, which is exac
+[2026-12-25T16:12:40.495+00:00]   tests-yml-is-the-only-workflow: `.github/workflows/tests.yml` is the repository's sole workflow file; `.github/w
+[2026-12-25T16:12:40.495+00:00]   workflow-contains-no-ref-conditions: The workflow contains no `head_ref`/`base_ref` conditionals, so the trigger-leve
+[2026-12-25T16:12:40.496+00:00] Entry: summaries/2026/12/25/topic-workflow-validation-tests.md
+[2026-12-25T16:12:40.673+00:00] Queued 1 new topic(s) (1920 pending)
+[2026-12-25T16:12:40.674+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:12:40.674+00:00]   changeevent-has-no-cause-field: `ChangeEvent` exposes exactly {type, node_id, old_truth_value, new_truth_value, 
+[2026-12-25T16:12:40.674+00:00]   db-path-filters-subscriber-delivery: A subscriber registered with `db_path="x.db"` only receives events published for
+[2026-12-25T16:12:40.674+00:00]   publish-merges-global-and-db-subscribers: `publish()` delivers each event batch to the union of global subscribers and db-
+[2026-12-25T16:12:40.674+00:00]   write-transaction-batches-events: Truth-value change events are emitted exactly once, after the enclosing `_with_n
+[2026-12-25T16:12:40.674+00:00]   pyproject-contains-no-lint-config: `pyproject.toml` configures only `[tool.pytest.ini_options]`, and no optional de
+[2026-12-25T16:12:40.750+00:00] 
+[2026-12-25T16:12:40.750+00:00] ========================================
+[2026-12-25T16:12:40.750+00:00] [21-30/100] (1910 remaining in queue)
+[2026-12-25T16:12:40.750+00:00] ========================================
+[2026-12-25T16:12:40.750+00:00]   [general] workflow-call-vs-event-trigger-syntax
+[2026-12-25T16:12:40.750+00:00]   [general] reusable-workflow-caller-pattern
+[2026-12-25T16:12:40.750+00:00]   [general] workflow-run-artifact-handoff
+[2026-12-25T16:12:40.750+00:00]   [general] github-actions-reusable-workflows
+[2026-12-25T16:12:40.750+00:00]   [general] github-code-search-cross-repo
+[2026-12-25T16:12:40.750+00:00]   [diff] add-workflow-call-trigger
+[2026-12-25T16:12:40.750+00:00]   [general] workflow_run-event-semantics
+[2026-12-25T16:12:40.750+00:00]   [general] workflow-call-vs-workflow-run
+[2026-12-25T16:12:40.750+00:00]   [general] external-dispatch-triggers
+[2026-12-25T16:12:40.750+00:00]   [general] search-scope-gaps
+[2026-12-25T16:12:40.751+00:00] Explaining [general] workflow-call-vs-event-trigger-syntax with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.757+00:00] Explaining [general] reusable-workflow-caller-pattern with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.766+00:00] Explaining [general] workflow-run-artifact-handoff with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.777+00:00] Explaining [general] github-actions-reusable-workflows with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.787+00:00] Explaining [general] github-code-search-cross-repo with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.801+00:00] Explaining [diff] add-workflow-call-trigger with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.810+00:00] Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...add-workflow-call-trigger': unknown revision or path not in the working tree.
+[2026-12-25T16:12:40.810+00:00] Use '--' to separate paths from revisions, like this:
+[2026-12-25T16:12:40.810+00:00] 'git <command> [<revision>...] -- [<file>...]'
+[2026-12-25T16:12:40.810+00:00] 
+[2026-12-25T16:12:40.888+00:00] Explaining [general] workflow_run-event-semantics with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.893+00:00] Explaining [general] workflow-call-vs-workflow-run with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.900+00:00] Explaining [general] external-dispatch-triggers with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:12:40.907+00:00] Explaining [general] search-scope-gaps with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:11.374+00:00] Entry: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+[2026-12-25T16:18:11.491+00:00] Queued 4 new topic(s) (1914 pending)
+[2026-12-25T16:18:11.491+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:11.491+00:00]   repo-contains-single-workflow: The `.github/workflows/` directory contains exactly one file: `tests.yml`, so th
+[2026-12-25T16:18:11.491+00:00]   repo-defines-no-reusable-workflows: `workflow_call` appears in zero files, so no workflow in this repo can be invoke
+[2026-12-25T16:18:11.491+00:00]   repo-defines-no-dispatch-triggers: Neither `workflow_dispatch` nor `repository_dispatch` appears anywhere, so no wo
+[2026-12-25T16:18:11.491+00:00]   repo-defines-no-workflow-run-listeners: `workflow_run` appears in zero files, so nothing in the repo reacts to the compl
+[2026-12-25T16:18:11.491+00:00]   repo-calls-no-reusable-workflows: No `uses:` reference to any `.github/workflows/` path exists, so this repo's CI 
+[2026-12-25T16:18:11.492+00:00] Entry: summaries/2026/12/25/topic-reusable-workflow-caller-pattern.md
+[2026-12-25T16:18:11.578+00:00] Queued 4 new topic(s) (1918 pending)
+[2026-12-25T16:18:11.578+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:11.578+00:00]   repo-contains-single-workflow-file: `.github/workflows` contains exactly one file, `tests.yml`, so this repo can at 
+[2026-12-25T16:18:11.578+00:00]   scan-detected-no-triggers-or-invocations: All four pattern searches (`find_on_blocks`, `find_trigger_events`, `find_uses_i
+[2026-12-25T16:18:11.578+00:00]   claude-md-documents-tests-without-ci: CLAUDE.md's "Running Tests" section (≈ line 86 of 99) specifies `uv run --extra 
+[2026-12-25T16:18:11.578+00:00]   workflow-call-enables-uses-invocation: A workflow can be invoked via job-level `uses:` only if its own top-level `on:` 
+[2026-12-25T16:18:11.578+00:00]   job-level-uses-excludes-steps-and-runs-on: A job that calls a reusable workflow with `uses:` must not define `steps` or `ru
+[2026-12-25T16:18:11.579+00:00] Entry: summaries/2026/12/25/topic-workflow-run-artifact-handoff.md
+[2026-12-25T16:18:11.670+00:00] Queued 3 new topic(s) (1921 pending)
+[2026-12-25T16:18:11.670+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:11.670+00:00]   workflows-dir-contains-one-workflow: `.github/workflows` contains exactly one entry: the file `tests.yml`.
+[2026-12-25T16:18:11.670+00:00]   repo-lacks-workflow-run-trigger: Zero matches for the `workflow_run` pattern in the codebase search; no workflow 
+[2026-12-25T16:18:11.670+00:00]   repo-lacks-artifact-and-api-consumption: Zero matches for `upload-artifact`/`download-artifact` and for `gh api`/`github-
+[2026-12-25T16:18:11.670+00:00]   tests-workflow-references-no-secrets-or-inputs: Zero matches for `secrets\.` and `inputs\.`; the CI test job consumes no credent
+[2026-12-25T16:18:11.670+00:00]   tests-workflow-inherits-default-token-permissions: Zero matches for `permissions:`/`GITHUB_TOKEN`/`token:`; the workflow's token us
+[2026-12-25T16:18:11.671+00:00] Entry: summaries/2026/12/25/topic-github-actions-reusable-workflows.md
+[2026-12-25T16:18:11.767+00:00] Queued 2 new topic(s) (1923 pending)
+[2026-12-25T16:18:11.768+00:00] Surfaced 4 belief(s):
+[2026-12-25T16:18:11.768+00:00]   calling-tests-yml-requires-workflow-call-trigger: Any `jobs.<id>.uses` reference to `.github/workflows/tests.yml` fails, because t
+[2026-12-25T16:18:11.768+00:00]   repo-defines-no-reusable-workflow-callers: No file in the repo contains `uses: .github/workflows/…`, `secrets: inherit`, `i
+[2026-12-25T16:18:11.768+00:00]   workflows-dir-contains-tests-yml-only: `.github/workflows/` holds exactly one entry (`tests.yml`), making that single f
+[2026-12-25T16:18:11.768+00:00]   test-invocation-requires-uv-extra-test: `CLAUDE.md` specifies `uv run --extra test pytest tests/ -v` as the canonical te
+[2026-12-25T16:18:11.769+00:00] Entry: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+[2026-12-25T16:18:11.864+00:00] Queued 1 new topic(s) (1924 pending)
+[2026-12-25T16:18:11.864+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:11.864+00:00]   node-schema-has-no-uses-field: `Network.add_node` (`reasons/network.py:71–86`) accepts id, text, justifications
+[2026-12-25T16:18:11.864+00:00]   no-uses-key-in-code-or-docs: Greps for `uses:` in docs and `["']uses["']` in code both return zero matches, s
+[2026-12-25T16:18:11.864+00:00]   verify-dependents-recomputes-from-justifications: `verify_dependents` (`reasons/network.py:44`) rebuilds the expected dependents i
+[2026-12-25T16:18:11.864+00:00]   dependency-edges-are-internal-only: Graph edges exist solely between node IDs named in justification antecedents/out
+[2026-12-25T16:18:11.864+00:00]   hf-module-lacks-org-repo-listing: `reasons/hf.py` provides per-repo resolve/create/download/upload but no API call
+[2026-12-25T16:18:11.865+00:00] Entry: summaries/2026/12/25/topic-workflow_run-event-semantics.md
+[2026-12-25T16:18:11.961+00:00] Queued 4 new topic(s) (1928 pending)
+[2026-12-25T16:18:11.961+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:11.961+00:00]   repo-contains-single-workflow-file: `.github/workflows/` contains exactly one file, `tests.yml`; the repo has no dep
+[2026-12-25T16:18:11.961+00:00]   repo-lacks-workflow-run-trigger: No file in the repo uses the `workflow_run` trigger or a `types:` filter (grep f
+[2026-12-25T16:18:11.961+00:00]   tests-yml-filters-branches-to-main: Both `branches:` filters in `.github/workflows/tests.yml` (lines 5 and 7) restri
+[2026-12-25T16:18:11.961+00:00]   workflow-run-branches-matches-watched-run-head-branch: Under `workflow_run`, the `branches`/`branches-ignore` filter matches the head b
+[2026-12-25T16:18:11.961+00:00]   workflow-run-listener-requires-default-branch-file: A workflow with a `workflow_run` trigger only fires when its own workflow file e
+[2026-12-25T16:18:11.962+00:00] Entry: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+[2026-12-25T16:18:12.064+00:00] Queued 3 new topic(s) (1931 pending)
+[2026-12-25T16:18:12.064+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:12.065+00:00]   tests-yml-has-no-cross-workflow-trigger: `.github/workflows/tests.yml` declares neither `workflow_call` nor `workflow_run
+[2026-12-25T16:18:12.065+00:00]   all-uses-are-step-level-actions: Every `uses:` in `.github/workflows/tests.yml` (lines 17, 20, 46, 49, 63, 66) is
+[2026-12-25T16:18:12.065+00:00]   missing-workflow-call-prevents-reusable-invocation: Because no workflow in this repo declares `on: workflow_call`, `tests.yml` canno
+[2026-12-25T16:18:12.065+00:00]   tests-workflow-triggers-on-push-and-pr: The repo's sole workflow is a CI test workflow that runs on `push` and `pull_req
+[2026-12-25T16:18:12.065+00:00]   ci-uses-uv-toolchain: All three job prologues in tests.yml run `astral-sh/setup-uv@v5` (lines 20, 49, 
+[2026-12-25T16:18:12.066+00:00] Entry: summaries/2026/12/25/topic-external-dispatch-triggers.md
+[2026-12-25T16:18:12.156+00:00] Queued 3 new topic(s) (1934 pending)
+[2026-12-25T16:18:12.156+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:12.156+00:00]   repo-contains-single-workflow-file: `.github/workflows/` holds exactly one file, `tests.yml`, so the entire GitHub A
+[2026-12-25T16:18:12.156+00:00]   tests-yml-lacks-dispatch-triggers: Grep of `.github/workflows/` for `workflow_dispatch|repository_dispatch|workflow
+[2026-12-25T16:18:12.156+00:00]   missing-dispatch-declaration-prevents-manual-runs: Because GitHub enables dispatch only for workflows declaring the trigger under `
+[2026-12-25T16:18:12.156+00:00]   no-in-repo-code-invokes-actions-api: Zero matches for `gh workflow|gh api|/dispatches|curl` across Python sources and
+[2026-12-25T16:18:12.156+00:00]   external-dispatch-invisible-to-repo-grep: Callers of the dispatch endpoints can live entirely outside the repository, so r
+[2026-12-25T16:18:12.157+00:00] Entry: summaries/2026/12/25/topic-search-scope-gaps.md
+[2026-12-25T16:18:12.244+00:00] Queued 2 new topic(s) (1936 pending)
+[2026-12-25T16:18:12.244+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:18:12.244+00:00]   repo-contains-single-yaml-file: `.github/workflows/tests.yml` is the only YAML file confirmed to exist in the re
+[2026-12-25T16:18:12.244+00:00]   python-code-never-generates-yaml: No Python module calls `yaml.dump`, `yaml.safe_dump`, `yaml.dump_all`, or frontm
+[2026-12-25T16:18:12.244+00:00]   gitignore-lacks-yaml-patterns: `.gitignore` contains no `*.yml` or `*.yaml` entries, so no YAML files are delib
+[2026-12-25T16:18:12.245+00:00]   pyyaml-is-test-only-dependency: `pyyaml` appears only in the `test` optional dependency group of `pyproject.toml
+[2026-12-25T16:18:12.245+00:00]   repo-listing-omits-known-files: The recursive listing reports 151 entries but shows only 100, omitting at least 
+[2026-12-25T16:18:12.336+00:00] 
+[2026-12-25T16:18:12.336+00:00] ========================================
+[2026-12-25T16:18:12.336+00:00] [31-40/100] (1926 remaining in queue)
+[2026-12-25T16:18:12.336+00:00] ========================================
+[2026-12-25T16:18:12.336+00:00]   [general] top-level-workflows-directory
+[2026-12-25T16:18:12.336+00:00]   [general] cross-repo-workflow-invocation
+[2026-12-25T16:18:12.336+00:00]   [general] github-actions-trigger-syntax
+[2026-12-25T16:18:12.336+00:00]   [general] ci-trigger-efficiency
+[2026-12-25T16:18:12.336+00:00]   [general] github-actions-default-token-permissions
+[2026-12-25T16:18:12.336+00:00]   [general] untrusted-pr-threat-model
+[2026-12-25T16:18:12.336+00:00]   [general] workflow-secret-indirection
+[2026-12-25T16:18:12.336+00:00]   [repo] org-level-workflow-policy
+[2026-12-25T16:18:12.336+00:00]   [general] lockfile-policy
+[2026-12-25T16:18:12.336+00:00]   [general] dependency-cache-design
+[2026-12-25T16:18:12.336+00:00] Explaining [general] top-level-workflows-directory with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.342+00:00] Explaining [general] cross-repo-workflow-invocation with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.350+00:00] Explaining [general] github-actions-trigger-syntax with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.361+00:00] Explaining [general] ci-trigger-efficiency with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.370+00:00] Explaining [general] github-actions-default-token-permissions with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.386+00:00] Explaining [general] untrusted-pr-threat-model with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.396+00:00] Explaining [general] workflow-secret-indirection with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.406+00:00] Explaining [repo] org-level-workflow-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.418+00:00] Explaining [general] lockfile-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:18:12.424+00:00] Explaining [general] dependency-cache-design with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:35.836+00:00] Entry: summaries/2026/12/25/topic-top-level-workflows-directory.md
+[2026-12-25T16:22:35.954+00:00] Queued 3 new topic(s) (1929 pending)
+[2026-12-25T16:22:35.955+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:35.955+00:00]   ci-config-has-no-copy-operations: No CI file matched `copy|rsync|cp -r|copytree`, so no CI-defined automation copi
+[2026-12-25T16:22:35.955+00:00]   no-workflows-string-in-searched-scopes: The string `workflows` appears zero times across CI YAML, alt-ext YAML, docs, an
+[2026-12-25T16:22:35.955+00:00]   workflows-dir-existence-unconfirmed: Both directory probes errored on the unresolvable `repo/` base path, so the phys
+[2026-12-25T16:22:35.955+00:00]   claude-md-absent: `repo/CLAUDE.md` does not exist, so automation conventions are not documented at
+[2026-12-25T16:22:35.955+00:00]   directory-probes-share-broken-prefix: Every failing observation targeted the `repo/` path prefix, indicating an observ
+[2026-12-25T16:22:35.956+00:00] Entry: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+[2026-12-25T16:22:36.057+00:00] Queued 4 new topic(s) (1933 pending)
+[2026-12-25T16:22:36.058+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.058+00:00]   repo-contains-single-workflow-file: `.github/workflows/tests.yml` is the only workflow in the repository; the `.gith
+[2026-12-25T16:22:36.058+00:00]   search-finds-no-manual-or-dispatch-triggers: No indexed code contains `workflow_dispatch`, `repository_dispatch`, `workflow_c
+[2026-12-25T16:22:36.058+00:00]   zero-trigger-matches-are-not-proof-of-absence: The trigger-block search returned zero matches despite a workflow file existing,
+[2026-12-25T16:22:36.058+00:00]   no-internal-dispatch-caller: No repository code invokes `gh workflow`, the `/dispatches` endpoint, or `create
+[2026-12-25T16:22:36.058+00:00]   tests-yml-uses-no-secrets-or-environments: Per code search, the workflow references no `secrets.*` values and declares no `
+[2026-12-25T16:22:36.059+00:00] Entry: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+[2026-12-25T16:22:36.154+00:00] Queued 1 new topic(s) (1934 pending)
+[2026-12-25T16:22:36.155+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.155+00:00]   repo-lacks-yaml-handling: A codebase-wide search for `anchor|aliases|yaml|YAML` returns zero matches, so n
+[2026-12-25T16:22:36.155+00:00]   trigger-matches-are-backtracking-only: All 11 code matches for "trigger" (reasons/api.py:6279, reasons/mcp_server.py:22
+[2026-12-25T16:22:36.155+00:00]   check-quotes-implements-context-sensitive-pairing: extract_quotations pairs straight quotes via the `_can_open`/`_can_close` neighb
+[2026-12-25T16:22:36.155+00:00]   check-stale-detects-staleness-by-hash: reasons/check_stale.py decides staleness only by SHA-256 comparison (hash_file, 
+[2026-12-25T16:22:36.155+00:00]   resolve-source-path-tries-ordered-roots: resolve_source_path resolves a source string by trying the agent's repo first, t
+[2026-12-25T16:22:36.156+00:00] Entry: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+[2026-12-25T16:22:36.247+00:00] Queued 3 new topic(s) (1937 pending)
+[2026-12-25T16:22:36.247+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.247+00:00]   repo-contains-single-workflow: `.github/workflows` contains exactly one file, `tests.yml`, so any skip mechanis
+[2026-12-25T16:22:36.247+00:00]   tests-yml-has-no-static-filters: `tests.yml` contains no `paths`, `paths-ignore`, `branches`, or `branches-ignore
+[2026-12-25T16:22:36.247+00:00]   tests-yml-has-no-conditional-skip-logic: The workflow contains no filter/changed-files actions, no `[skip` marker handlin
+[2026-12-25T16:22:36.247+00:00]   prs-target-main-branch: CONTRIBUTING.md (lines 26–30) directs contributors to branch from and open PRs a
+[2026-12-25T16:22:36.247+00:00]   beliefs-md-is-a-data-format-not-docs: `reasons/import_beliefs.py` and `reasons/export_markdown.py` round-trip beliefs.
+[2026-12-25T16:22:36.248+00:00] Entry: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+[2026-12-25T16:22:36.503+00:00] Queued 2 new topic(s) (1939 pending)
+[2026-12-25T16:22:36.503+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.503+00:00]   tests-yml-has-no-permissions-declaration: `.github/workflows/tests.yml` contains no `permissions:` key at workflow or job 
+[2026-12-25T16:22:36.503+00:00]   single-workflow-in-repository: `.github/workflows/tests.yml` is the only GitHub Actions workflow in the reposit
+[2026-12-25T16:22:36.503+00:00]   missing-permissions-block-causes-default-scope: Without a `permissions:` declaration, the job's `GITHUB_TOKEN` receives exactly 
+[2026-12-25T16:22:36.503+00:00]   checkout-is-implicit-token-consumer: `actions/checkout` uses the `GITHUB_TOKEN` by default via its `token` input, so 
+[2026-12-25T16:22:36.503+00:00]   workflow-content-observation-failed: The `.*` pattern dump of the workflow returned 0 matches, which is impossible fo
+[2026-12-25T16:22:36.504+00:00] Entry: summaries/2026/12/25/topic-untrusted-pr-threat-model.md
+[2026-12-25T16:22:36.590+00:00] Queued 4 new topic(s) (1943 pending)
+[2026-12-25T16:22:36.590+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.590+00:00]   tests-yml-is-sole-workflow: The `.github/workflows` directory contains exactly one file, `tests.yml`, making
+[2026-12-25T16:22:36.590+00:00]   tests-yml-uses-pull-request-not-target: `tests.yml` line 6 declares the plain `pull_request` trigger, and no `pull_reque
+[2026-12-25T16:22:36.590+00:00]   workflows-reference-no-secrets: No workflow reads `secrets.*` or references `GITHUB_TOKEN`, so a compromised run
+[2026-12-25T16:22:36.590+00:00]   tests-yml-lacks-permissions-block: No workflow defines a `permissions:` key, so the auto-provisioned GITHUB_TOKEN i
+[2026-12-25T16:22:36.590+00:00]   fork-pull-request-runs-get-read-only-token: For fork-originated `pull_request` runs, GitHub withholds secrets and downgrades
+[2026-12-25T16:22:36.591+00:00] Entry: summaries/2026/12/25/topic-workflow-secret-indirection.md
+[2026-12-25T16:22:36.674+00:00] Queued 4 new topic(s) (1947 pending)
+[2026-12-25T16:22:36.674+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.674+00:00]   github-dir-contains-single-workflow: The `.github` tree contains exactly one workflow file (`.github/workflows/tests.
+[2026-12-25T16:22:36.674+00:00]   repo-defines-no-reusable-workflows: No file contains `workflow_call`, so no workflow in this repo can be invoked via
+[2026-12-25T16:22:36.674+00:00]   workflows-reference-zero-secrets: Zero occurrences of the `secrets.` prefix exist across workflows, so no secret (
+[2026-12-25T16:22:36.674+00:00]   no-job-declares-environment: No job declares `environment:`, so no job consults a GitHub environment-scoped s
+[2026-12-25T16:22:36.674+00:00]   python-has-no-env-reads: No Python file calls `os.environ` or `os.getenv`, and no identifier matching TOK
+[2026-12-25T16:22:36.675+00:00] Entry: summaries/2026/12/25/repo-overview.md
+[2026-12-25T16:22:36.692+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.692+00:00]   core-runtime-has-zero-dependencies: The base `ftl-reasons` install declares `dependencies = []`; the TMS runs entire
+[2026-12-25T16:22:36.692+00:00]   storage-dispatches-between-sqlite-and-postgres: `reasons/storage.py` persists to `reasons.db` (SQLite) by default and dispatches
+[2026-12-25T16:22:36.692+00:00]   nogood-causes-targeted-premise-retraction: Recording a nogood triggers dependency-directed backtracking that retracts the r
+[2026-12-25T16:22:36.692+00:00]   outlist-enables-non-monotonic-defaults: An SL justification is valid only while its outlist nodes are OUT, so `--unless 
+[2026-12-25T16:22:36.692+00:00]   reasons-extends-reasons-lib: The `reasons/` package contains every module in `reasons_lib/` plus `check_quote
+[2026-12-25T16:22:36.693+00:00] Entry: summaries/2026/12/25/topic-lockfile-policy.md
+[2026-12-25T16:22:36.781+00:00] Queued 2 new topic(s) (1949 pending)
+[2026-12-25T16:22:36.781+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.781+00:00]   gitignore-excludes-uv-lock: `.gitignore` line 9 lists `uv.lock`, deliberately excluding the uv-generated loc
+[2026-12-25T16:22:36.782+00:00]   no-committed-lockfile-referenced: No lockfile of any format is referenced as committed in the observed files; the 
+[2026-12-25T16:22:36.782+00:00]   base-install-has-zero-runtime-deps: `ftl-reasons` declares `dependencies = []` (pyproject.toml line 12), so a base i
+[2026-12-25T16:22:36.782+00:00]   extras-are-open-ended-floors: Every optional dependency (pyproject.toml lines 15–24) uses `>=` lower bounds wi
+[2026-12-25T16:22:36.782+00:00]   changelog-lock-hit-is-substring-false-positive: The sole "lock" match at CHANGELOG.md:124 is the substring in "full belief block
+[2026-12-25T16:22:36.782+00:00] Entry: summaries/2026/12/25/topic-dependency-cache-design.md
+[2026-12-25T16:22:36.866+00:00] Queued 3 new topic(s) (1952 pending)
+[2026-12-25T16:22:36.866+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:22:36.866+00:00]   uv-lock-is-gitignored: `.gitignore` line 9 ignores `uv.lock`, so the repository tracks no lockfile; any
+[2026-12-25T16:22:36.866+00:00]   pyproject-has-empty-core-dependencies: `pyproject.toml` line 12 declares `dependencies = []`; all packages live in `[pr
+[2026-12-25T16:22:36.866+00:00]   pyproject-constraints-are-floor-only: Every version constraint in `pyproject.toml` is an unbounded `>=` lower bound, s
+[2026-12-25T16:22:36.866+00:00]   requires-python-permits-3-10-plus: `requires-python = ">=3.10"` (`pyproject.toml` line 11) admits any interpreter ≥
+[2026-12-25T16:22:36.866+00:00]   contributing-and-claude-md-disagree-on-installer: `CONTRIBUTING.md` line 13 prescribes `pip install -e ".[test]"` while `CLAUDE.md
+[2026-12-25T16:22:36.947+00:00] 
+[2026-12-25T16:22:36.947+00:00] ========================================
+[2026-12-25T16:22:36.947+00:00] [41-50/100] (1942 remaining in queue)
+[2026-12-25T16:22:36.947+00:00] ========================================
+[2026-12-25T16:22:36.947+00:00]   [general] github-actions-billing-docs
+[2026-12-25T16:22:36.947+00:00]   [general] repo-visibility-and-plan
+[2026-12-25T16:22:36.947+00:00]   [general] runner-multipliers
+[2026-12-25T16:22:36.947+00:00]   [general] github-actions-matrix-include-exclude
+[2026-12-25T16:22:36.947+00:00]   [general] fail-fast-ci-tradeoffs
+[2026-12-25T16:22:36.947+00:00]   [general] windows-python-support-policy
+[2026-12-25T16:22:36.947+00:00]   [general] workflow-search-scope
+[2026-12-25T16:22:36.947+00:00]   [general] reasons-package-runtime-gates
+[2026-12-25T16:22:36.947+00:00]   [general] reasons-lib-drift
+[2026-12-25T16:22:36.947+00:00]   [general] pull-request-vs-pull-request-target
+[2026-12-25T16:22:36.948+00:00] Explaining [general] github-actions-billing-docs with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:36.953+00:00] Explaining [general] repo-visibility-and-plan with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:36.961+00:00] Explaining [general] runner-multipliers with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:36.973+00:00] Explaining [general] github-actions-matrix-include-exclude with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:36.983+00:00] Explaining [general] fail-fast-ci-tradeoffs with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:36.992+00:00] Explaining [general] windows-python-support-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:37.001+00:00] Explaining [general] workflow-search-scope with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:37.016+00:00] Explaining [general] reasons-package-runtime-gates with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:37.022+00:00] Explaining [general] reasons-lib-drift with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:22:37.027+00:00] Explaining [general] pull-request-vs-pull-request-target with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:57.854+00:00] Entry: summaries/2026/12/25/topic-github-actions-billing-docs.md
+[2026-12-25T16:29:57.970+00:00] Queued 2 new topic(s) (1944 pending)
+[2026-12-25T16:29:57.970+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:57.970+00:00]   llm-cost-is-cli-reported-not-computed: `_parse_cli_json` in `reasons/llm.py` records `total_cost_usd` verbatim from the
+[2026-12-25T16:29:57.970+00:00]   gemini-cli-cost-recorded-as-zero: For gemini models, `_parse_cli_json` accumulates token counts from `stats.models
+[2026-12-25T16:29:57.970+00:00]   quota-search-hits-are-quotation-substrings: All 81 "quota" matches are substrings of "quotation" in the quote-verification f
+[2026-12-25T16:29:57.970+00:00]   repo-has-no-rounding-or-minute-pricing: Repo-wide searches for `round|ceil|floor` and for `pricing|billing|per_minute|co
+[2026-12-25T16:29:57.970+00:00]   cost-tracker-is-aggregation-only: `_cost_tracker` in `reasons/llm.py` accumulates per-call stats under a threading
+[2026-12-25T16:29:57.971+00:00] Entry: summaries/2026/12/25/topic-repo-visibility-and-plan.md
+[2026-12-25T16:29:58.071+00:00] Queued 2 new topic(s) (1946 pending)
+[2026-12-25T16:29:58.072+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.072+00:00]   workflows-dir-contains-single-workflow: `.github/workflows` holds exactly one file, `tests.yml`, so this repository has 
+[2026-12-25T16:29:58.072+00:00]   skills-dir-contains-single-skill: `.claude/skills` contains exactly one skill directory (`reasons`) whose sole fil
+[2026-12-25T16:29:58.072+00:00]   searched-scope-lacks-billing-terminology: Zero occurrences of "included minutes", `public.{0,4}repo`, `billing|quota|free 
+[2026-12-25T16:29:58.072+00:00]   billing-branch-absent-from-observed-files: No code path in the observed scope branches on repository visibility or minute m
+[2026-12-25T16:29:58.072+00:00]   statement-maps-to-github-billing-docs: The statement's terminology ("free usage" for public repos, "included minutes" f
+[2026-12-25T16:29:58.073+00:00] Entry: summaries/2026/12/25/topic-runner-multipliers.md
+[2026-12-25T16:29:58.167+00:00] Queued 3 new topic(s) (1949 pending)
+[2026-12-25T16:29:58.167+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.167+00:00]   all-ci-jobs-use-standard-runners: Every `runs-on` directive in the repo (`.github/workflows/tests.yml` lines 11, 2
+[2026-12-25T16:29:58.167+00:00]   ubuntu-latest-is-reserved-hosted-label: The `ubuntu-latest` label can only be satisfied by GitHub's standard hosted flee
+[2026-12-25T16:29:58.167+00:00]   workflows-dir-contains-single-workflow: `.github/workflows` contains exactly one file (`tests.yml`), so all runner selec
+[2026-12-25T16:29:58.167+00:00]   repo-references-no-alternate-runner-types: Repo-wide searches for `self-hosted` and for larger-runner labels (`larger`, `ub
+[2026-12-25T16:29:58.167+00:00]   contributing-docs-omit-ci-runners: Neither `CONTRIBUTING.md` nor `CLAUDE.md` mentions CI or its runners; contributo
+[2026-12-25T16:29:58.169+00:00] Entry: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+[2026-12-25T16:29:58.291+00:00] Queued 1 new topic(s) (1950 pending)
+[2026-12-25T16:29:58.291+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.291+00:00]   sim-matrix-is-derived-not-configured: `sim_matrix` (reasons/api.py:5835) is computed at runtime as `normed @ normed.T`
+[2026-12-25T16:29:58.291+00:00]   defeat-with-scope-produces-scope-belief-premises: Each entry in `scope_findings` becomes a new IN premise node with no justificati
+[2026-12-25T16:29:58.291+00:00]   defeater-requires-scope-beliefs: The defeater from `defeat_with_scope` has exactly one SL justification whose ant
+[2026-12-25T16:29:58.291+00:00]   defeat-with-scope-raises-typed-errors: `defeat_with_scope` raises KeyError for unknown node IDs, ValueError for a node 
+[2026-12-25T16:29:58.291+00:00]   scope-search-zero-match-is-unreliable: The library search for "scope" returned 0 matches while the tests call `api.defe
+[2026-12-25T16:29:58.292+00:00] Entry: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+[2026-12-25T16:29:58.390+00:00] Queued 2 new topic(s) (1952 pending)
+[2026-12-25T16:29:58.390+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.390+00:00]   pytest-config-lacks-failfast-flags: `pyproject.toml`'s `[tool.pytest.ini_options]` (~lines 33–35) sets only `testpat
+[2026-12-25T16:29:58.390+00:00]   python-sources-contain-no-failfast-logic: A repo-wide search for `fail_fast|fail-fast|failfast|exitfirst|maxfail` returned
+[2026-12-25T16:29:58.390+00:00]   ci-workflows-dir-contains-single-workflow: `.github/workflows/` holds exactly one file, `tests.yml`, making it the only pla
+[2026-12-25T16:29:58.390+00:00]   ci-config-contains-no-explicit-pytest-call: Grepping `.github/workflows` for `pytest` returned 0 matches, so any CI test run
+[2026-12-25T16:29:58.390+00:00]   test-extra-excludes-heavy-runtime-deps: The `test` extra in `pyproject.toml` (~line 15) pulls only pytest, pytest-cov, a
+[2026-12-25T16:29:58.391+00:00] Entry: summaries/2026/12/25/topic-windows-python-support-policy.md
+[2026-12-25T16:29:58.485+00:00] Queued 1 new topic(s) (1953 pending)
+[2026-12-25T16:29:58.485+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.485+00:00]   requires-python-is-platform-agnostic: `pyproject.toml:10` declares `requires-python = ">=3.10"` with no upper bound or
+[2026-12-25T16:29:58.485+00:00]   core-package-has-zero-runtime-dependencies: `pyproject.toml:11` sets `dependencies = []`; the installed core package (`reaso
+[2026-12-25T16:29:58.485+00:00]   extras-lack-platform-markers: All optional extras (pg, cluster, mcp, api, vertex, langfuse, openai, llm) insta
+[2026-12-25T16:29:58.485+00:00]   grep-coverage-excludes-packaging-and-ci-files: The grep for `python-version|requires-python` returned 0 matches although `requi
+[2026-12-25T16:29:58.485+00:00]   search-stack-depends-on-stdlib-sqlite-fts5: Search and lookup run on SQLite FTS5 (CHANGELOG.md `[0.2.0]`), whose availabilit
+[2026-12-25T16:29:58.486+00:00] Entry: summaries/2026/12/25/topic-workflow-search-scope.md
+[2026-12-25T16:29:58.578+00:00] Queued 3 new topic(s) (1956 pending)
+[2026-12-25T16:29:58.579+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.579+00:00]   repo-has-single-workflow-file: `.github/workflows/tests.yml` is the repository's only GitHub Actions workflow; 
+[2026-12-25T16:29:58.579+00:00]   matrix-python-version-is-static-literal-list: The `python-version` axis at line 14 is hardcoded as `["3.10", "3.11", "3.12", "
+[2026-12-25T16:29:58.579+00:00]   matrix-expression-drives-python-setup: Lines 22–23 expand `${{ matrix.python-version }}` in the step name and in `uv py
+[2026-12-25T16:29:58.579+00:00]   non-matrix-jobs-pin-python-312: The PG job (line 57) and the pinned-subset job (lines 74–81) install a hardcoded
+[2026-12-25T16:29:58.579+00:00]   tests-yml-contains-unobserved-lines: `.github/workflows/tests.yml` spans at least 81 lines, but the searches directly
+[2026-12-25T16:29:58.580+00:00] Entry: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+[2026-12-25T16:29:58.671+00:00] Queued 1 new topic(s) (1957 pending)
+[2026-12-25T16:29:58.671+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.671+00:00]   embeddings-reads-env-via-os-environ: `reasons/embeddings.py:85` reads `REASONS_EMBED_MODEL` through `os.environ.get(E
+[2026-12-25T16:29:58.671+00:00]   model-resolution-requires-model-or-env: Resolving the embedding model requires either an explicit `model` argument or a 
+[2026-12-25T16:29:58.671+00:00]   mode-search-hits-are-model-substrings: All 23 `_MODE` search hits are substrings of `_MODEL` or `_MODES` identifiers (`
+[2026-12-25T16:29:58.671+00:00]   alternation-patterns-produce-false-zeros: Every search whose pattern contains `|` returned zero matches despite its altern
+[2026-12-25T16:29:58.671+00:00]   embeddings-env-surface-spans-four-vars: `tests/test_embeddings.py:58` references four env-var constants on the embedding
+[2026-12-25T16:29:58.673+00:00] Entry: summaries/2026/12/25/topic-reasons-lib-drift.md
+[2026-12-25T16:29:58.762+00:00] Queued 1 new topic(s) (1958 pending)
+[2026-12-25T16:29:58.763+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.763+00:00]   wheel-contains-reasons-and-reasons-lib: The `ftl-reasons` distribution installs two top-level packages because `pyprojec
+[2026-12-25T16:29:58.763+00:00]   reasons-lib-delegates-to-reasons: Every `reasons_lib` file is a logic-free re-export of its `reasons` counterpart 
+[2026-12-25T16:29:58.763+00:00]   reasons-replaces-reasons-lib: `reasons_lib` was the original library import path (changelog §0.1.0 documents `
+[2026-12-25T16:29:58.763+00:00]   shim-star-import-reexports-dataclasses-only: `from reasons import *` at `reasons_lib/__init__.py:1` re-exports only the `Node
+[2026-12-25T16:29:58.763+00:00]   delta-modules-postdate-changelog-coverage: None of `check_quotes`, `embeddings`, `merkle`, or `verify` appears in CHANGELOG
+[2026-12-25T16:29:58.764+00:00] Entry: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+[2026-12-25T16:29:58.854+00:00] Queued 3 new topic(s) (1961 pending)
+[2026-12-25T16:29:58.854+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:29:58.854+00:00]   github-dir-contains-single-workflow-file: The `.github` directory holds exactly two entries: the `workflows/` directory an
+[2026-12-25T16:29:58.854+00:00]   tests-yml-has-no-detectable-trigger-block: Searches for `pull_request`, `push`, `workflow_run`, `schedule`, `issue_comment`
+[2026-12-25T16:29:58.854+00:00]   tests-yml-has-no-detectable-secret-references: The `secrets\.` pattern matched zero times, so no workflow step reads from the s
+[2026-12-25T16:29:58.855+00:00]   tests-yml-has-no-detectable-actions-or-token-usage: The `uses:` and `GITHUB_TOKEN` patterns matched zero times, so no action steps o
+[2026-12-25T16:29:58.855+00:00]   tests-yml-inherits-default-token-permissions: With no detectable `permissions` block, a run of `tests.yml` would receive repos
+[2026-12-25T16:29:59.030+00:00] 
+[2026-12-25T16:29:59.031+00:00] ========================================
+[2026-12-25T16:29:59.031+00:00] [51-60/100] (1951 remaining in queue)
+[2026-12-25T16:29:59.031+00:00] ========================================
+[2026-12-25T16:29:59.031+00:00]   [general] github-actions-token-permissions
+[2026-12-25T16:29:59.031+00:00]   [general] github-environments-api
+[2026-12-25T16:29:59.031+00:00]   [general] required-reviewers-and-prevent-self-review
+[2026-12-25T16:29:59.031+00:00]   [general] deployment-branch-policy
+[2026-12-25T16:29:59.031+00:00]   [general] environment-protection-audit
+[2026-12-25T16:29:59.031+00:00]   [general] pull-request-target-privileged-context
+[2026-12-25T16:29:59.031+00:00]   [general] workflow-run-artifact-trust-boundary
+[2026-12-25T16:29:59.031+00:00]   [general] github-actions-secret-exposure-audit
+[2026-12-25T16:29:59.031+00:00]   [general] untrusted-checkout-refs
+[2026-12-25T16:29:59.031+00:00]   [general] git log --all --grep=cache --oneline
+[2026-12-25T16:29:59.031+00:00] Explaining [general] github-actions-token-permissions with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.038+00:00] Explaining [general] github-environments-api with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.047+00:00] Explaining [general] required-reviewers-and-prevent-self-review with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.057+00:00] Explaining [general] deployment-branch-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.072+00:00] Explaining [general] environment-protection-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.081+00:00] Explaining [general] pull-request-target-privileged-context with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.094+00:00] Explaining [general] workflow-run-artifact-trust-boundary with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.107+00:00] Explaining [general] github-actions-secret-exposure-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.115+00:00] Explaining [general] untrusted-checkout-refs with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:29:59.122+00:00] Explaining [general] git log --all --grep=cache --oneline with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:53.052+00:00] Entry: summaries/2026/12/25/topic-github-actions-token-permissions.md
+[2026-12-25T16:33:53.182+00:00] Queued 2 new topic(s) (1953 pending)
+[2026-12-25T16:33:53.182+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.182+00:00]   tests-yml-has-no-permissions-key: `.github/workflows/tests.yml` contains no workflow-level or job-level `permissio
+[2026-12-25T16:33:53.182+00:00]   tests-yml-token-maps-to-defaults: The `GITHUB_TOKEN` in `tests.yml` receives exactly the org/repo default scopes, 
+[2026-12-25T16:33:53.182+00:00]   repo-has-no-explicit-token-references: Zero files reference `GITHUB_TOKEN` or `github.token`, so any token consumption 
+[2026-12-25T16:33:53.182+00:00]   single-workflow-contains-all-token-surface: `.github/workflows/tests.yml` is the repo's only workflow file, making it the en
+[2026-12-25T16:33:53.182+00:00]   permissions-key-replaces-default-scopes: Adding any `permissions:` block to `tests.yml` would replace the inherited defau
+[2026-12-25T16:33:53.184+00:00] Entry: summaries/2026/12/25/topic-github-environments-api.md
+[2026-12-25T16:33:53.284+00:00] Queued 2 new topic(s) (1955 pending)
+[2026-12-25T16:33:53.284+00:00] Surfaced 4 belief(s):
+[2026-12-25T16:33:53.284+00:00]   tests-yml-has-no-environment-key: `.github/workflows/tests.yml` — the repo's only workflow — contains no `environm
+[2026-12-25T16:33:53.284+00:00]   codebase-has-no-github-api-client: Zero matches for `api.github.com`, `gh api`, `GITHUB_TOKEN`, and `PyGithub` mean
+[2026-12-25T16:33:53.285+00:00]   protection-rules-reside-outside-repo: Environment protection rules are stored in GitHub's settings store rather than a
+[2026-12-25T16:33:53.285+00:00]   file-greps-cannot-prove-no-environments: The zero-match greps prove only that no file *references* environments; an envir
+[2026-12-25T16:33:53.286+00:00] Entry: summaries/2026/12/25/topic-required-reviewers-and-prevent-self-review.md
+[2026-12-25T16:33:53.386+00:00] Queued 3 new topic(s) (1958 pending)
+[2026-12-25T16:33:53.386+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.386+00:00]   tests-yml-has-no-environment-key: No job in `.github/workflows/tests.yml` declares an `environment:` key, so no en
+[2026-12-25T16:33:53.386+00:00]   environment-reviewers-are-configured-not-coded: GitHub stores required reviewers for environments in repository settings / REST 
+[2026-12-25T16:33:53.386+00:00]   github-excludes-actor-approval: GitHub's deployment protection does not count an approval from the actor who tri
+[2026-12-25T16:33:53.386+00:00]   doc-matches-are-false-positives: The `environment` match at `CODE_OF_CONDUCT.md:17` and `reviewer` match at `.cla
+[2026-12-25T16:33:53.386+00:00]   no-custom-actor-guard: Zero `actor` matches across workflows show the repo implements no custom `github
+[2026-12-25T16:33:53.387+00:00] Entry: summaries/2026/12/25/topic-deployment-branch-policy.md
+[2026-12-25T16:33:53.473+00:00] Queued 1 new topic(s) (1959 pending)
+[2026-12-25T16:33:53.473+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.473+00:00]   tests-yml-is-sole-workflow: `.github/workflows/tests.yml` is the only GitHub Actions workflow file in the re
+[2026-12-25T16:33:53.473+00:00]   no-job-declares-environment: No workflow job declares an `environment:` key, so GitHub environment protection
+[2026-12-25T16:33:53.473+00:00]   deploy-strings-are-test-fixtures: The "deploy" identifiers at `tests/test_derive.py:786`, `tests/test_network_cach
+[2026-12-25T16:33:53.473+00:00]   branch-matches-confined-to-git-hook-samples: Every `branch` match in the observations lives in `.git/hooks/*.sample` files, w
+[2026-12-25T16:33:53.473+00:00]   no-ref-gating-logic: Nothing in the repo matches `refs/`, `github.ref`, or `heads/`, so no code perfo
+[2026-12-25T16:33:53.474+00:00] Entry: summaries/2026/12/25/topic-environment-protection-audit.md
+[2026-12-25T16:33:53.556+00:00] Queued 1 new topic(s) (1960 pending)
+[2026-12-25T16:33:53.556+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.556+00:00]   workflows-contain-zero-environment-references: `.github/workflows/tests.yml`, the only workflow file, contains no occurrence of
+[2026-12-25T16:33:53.556+00:00]   python-environment-matches-are-env-vars: All five Python matches (`reasons/hf.py:35`, `reasons/mind_service.py:14`, `reas
+[2026-12-25T16:33:53.556+00:00]   repo-has-no-gh-api-invocations: No code in the repo calls `gh api` (0 grep matches), so the environments invento
+[2026-12-25T16:33:53.556+00:00]   any-api-environment-is-unreferenced: Because the workflow-reference set is empty, every environment returned by the e
+[2026-12-25T16:33:53.556+00:00]   mind-service-prefers-explicit-params: `reasons/mind_service.py` resolves service config with explicit parameters takin
+[2026-12-25T16:33:53.557+00:00] Entry: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+[2026-12-25T16:33:53.639+00:00] Queued 4 new topic(s) (1964 pending)
+[2026-12-25T16:33:53.639+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.639+00:00]   tests-yml-triggers-on-pull-request: `.github/workflows/tests.yml` declares `pull_request:` at line 6, so PR runs exe
+[2026-12-25T16:33:53.639+00:00]   repo-contains-zero-pull-request-target-usage: No workflow or documentation in the repo references `pull_request_target`, so no
+[2026-12-25T16:33:53.639+00:00]   workflows-consume-no-secrets-or-token: `.github/workflows/tests.yml` contains zero references to `secrets.*` or `GITHUB
+[2026-12-25T16:33:53.639+00:00]   tests-yml-lacks-permissions-block: `.github/workflows/tests.yml` defines no `permissions:` block, so its `GITHUB_TO
+[2026-12-25T16:33:53.639+00:00]   fork-pull-request-prevents-base-secret-access: For PRs opened from forks, the `pull_request` trigger causes GitHub to withhold 
+[2026-12-25T16:33:53.640+00:00] Entry: summaries/2026/12/25/topic-workflow-run-artifact-trust-boundary.md
+[2026-12-25T16:33:53.720+00:00] Queued 1 new topic(s) (1965 pending)
+[2026-12-25T16:33:53.720+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.720+00:00]   repo-contains-single-workflow-file: `.github/workflows/` contains exactly one entry, `tests.yml`, per `list_workflow
+[2026-12-25T16:33:53.720+00:00]   repo-lacks-workflow-run-trigger: The `workflow_run` pattern scan returned zero matches, so no privileged post-run
+[2026-12-25T16:33:53.720+00:00]   repo-lacks-artifact-and-checkout-steps: Zero matches for `actions/checkout` and `upload-artifact|download-artifact` mean
+[2026-12-25T16:33:53.720+00:00]   workflows-inherit-default-token-permissions: No `permissions:` blocks exist anywhere, so any workflow's `GITHUB_TOKEN` scopes
+[2026-12-25T16:33:53.720+00:00]   import-json-command-parses-external-json: `uv run reasons import-json network.json` ingests a caller-supplied JSON file in
+[2026-12-25T16:33:53.721+00:00] Entry: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+[2026-12-25T16:33:53.831+00:00] Queued 2 new topic(s) (1967 pending)
+[2026-12-25T16:33:53.831+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.831+00:00]   repo-defines-single-workflow: The repository's entire GitHub Actions surface consists of exactly one file, `.g
+[2026-12-25T16:33:53.831+00:00]   no-secrets-reference-found: The `secrets\.` grep returned zero matches, so no workflow in the searched scope
+[2026-12-25T16:33:53.831+00:00]   no-pull-request-trigger-found: Zero matches for `pull_request` means neither `pull_request` nor `pull_request_t
+[2026-12-25T16:33:53.831+00:00]   no-permissions-block-found: No workflow defines a `permissions:` block, so GITHUB_TOKEN scopes fall back to 
+[2026-12-25T16:33:53.831+00:00]   tests-yml-content-unobserved: The raw content of `.github/workflows/tests.yml` was never directly read; every 
+[2026-12-25T16:33:53.832+00:00] Entry: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+[2026-12-25T16:33:53.914+00:00] Queued 4 new topic(s) (1971 pending)
+[2026-12-25T16:33:53.914+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:53.914+00:00]   checkout-default-ref-maps-to-github-sha: All three `actions/checkout@v4` steps (`.github/workflows/tests.yml:17`, `:46`, 
+[2026-12-25T16:33:53.914+00:00]   pr-trigger-absence-prevents-fork-code-checkout: `.github/workflows/tests.yml` contains zero occurrences of `pull_request`, `pull
+[2026-12-25T16:33:53.914+00:00]   tests-yml-contains-no-github-event-interpolation: No `github.event.*` expression appears in `tests.yml`, blocking attacker-supplie
+[2026-12-25T16:33:53.914+00:00]   checkout-action-pinned-by-mutable-tag: All three checkout steps reference `actions/checkout@v4` by mutable tag rather t
+[2026-12-25T16:33:53.914+00:00]   single-workflow-contains-all-checkouts: `.github/workflows/` holds exactly one workflow file (`tests.yml`), so the repos
+[2026-12-25T16:33:53.916+00:00] Entry: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+[2026-12-25T16:33:54.022+00:00] Queued 1 new topic(s) (1972 pending)
+[2026-12-25T16:33:54.022+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:33:54.022+00:00]   network-cache-branch-tip-is-4af7e26: Both `.git/packed-refs:26` and `.git/FETCH_HEAD:27` record `feature/network-cach
+[2026-12-25T16:33:54.022+00:00]   clustercache-is-separate-from-network-cache: The codebase contains two unrelated caches: `ClusterCache` (`reasons/cluster.py:
+[2026-12-25T16:33:54.022+00:00]   clustercache-is-instantiated-in-api-and-cli: `ClusterCache` is constructed in `reasons/api.py:5830` and `reasons/cli.py:1888`
+[2026-12-25T16:33:54.022+00:00]   mtime-change-invalidates-network-cache: `_with_network` bypasses or refreshes its cached `Network` when the db file's mt
+[2026-12-25T16:33:54.022+00:00]   changelog-omits-both-caches: `CHANGELOG.md`'s newest entry is 0.18.0 (2026-04-25) and mentions neither cache,
+[2026-12-25T16:33:54.105+00:00] 
+[2026-12-25T16:33:54.105+00:00] ========================================
+[2026-12-25T16:33:54.105+00:00] [61-70/100] (1962 remaining in queue)
+[2026-12-25T16:33:54.105+00:00] ========================================
+[2026-12-25T16:33:54.105+00:00]   [repo] feature/network-cache@4af7e26754d8cd7d567b327dcb9ed56fe8271c54
+[2026-12-25T16:33:54.105+00:00]   [general] github-org-reusable-workflows
+[2026-12-25T16:33:54.105+00:00]   [general] search-scope-hidden-directories
+[2026-12-25T16:33:54.105+00:00]   [general] ci-dependency-provisioning
+[2026-12-25T16:33:54.105+00:00]   [general] runner-image-build-and-refresh
+[2026-12-25T16:33:54.105+00:00]   [general] org-level-workflow-inheritance
+[2026-12-25T16:33:54.105+00:00]   [general] codecov-dashboard-audit
+[2026-12-25T16:33:54.105+00:00]   [general] branch-protection-required-checks
+[2026-12-25T16:33:54.105+00:00]   [general] pypi-trusted-publishing
+[2026-12-25T16:33:54.105+00:00]   [general] github-release-workflow
+[2026-12-25T16:33:54.106+00:00] Explaining [repo] feature/network-cache@4af7e26754d8cd7d567b327dcb9ed56fe8271c54 with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.112+00:00] Explaining [general] github-org-reusable-workflows with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.121+00:00] Explaining [general] search-scope-hidden-directories with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.134+00:00] Explaining [general] ci-dependency-provisioning with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.142+00:00] Explaining [general] runner-image-build-and-refresh with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.153+00:00] Explaining [general] org-level-workflow-inheritance with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.172+00:00] Explaining [general] codecov-dashboard-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.188+00:00] Explaining [general] branch-protection-required-checks with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.196+00:00] Explaining [general] pypi-trusted-publishing with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:33:54.200+00:00] Explaining [general] github-release-workflow with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:54.941+00:00] Entry: summaries/2026/12/25/repo-overview-2.md
+[2026-12-25T16:37:55.044+00:00] Queued 1 new topic(s) (1963 pending)
+[2026-12-25T16:37:55.044+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.044+00:00]   core-has-zero-runtime-dependencies: `pyproject.toml` declares `dependencies = []`; the TMS core runs on the Python s
+[2026-12-25T16:37:55.044+00:00]   reasons-lib-omits-three-modules: `reasons_lib/` mirrors `reasons/` exactly except for `check_quotes.py`, `embeddi
+[2026-12-25T16:37:55.044+00:00]   entry-points-bind-only-to-reasons: Both console scripts resolve into the `reasons` package (`reasons.cli:main` and 
+[2026-12-25T16:37:55.044+00:00]   nogood-retraction-targets-responsible-premise: Recording a nogood triggers dependency-directed backtracking that traces through
+[2026-12-25T16:37:55.044+00:00]   outlist-assertion-invalidates-justification: A justification with an outlist is valid only while every outlist node is OUT, s
+[2026-12-25T16:37:55.045+00:00] Entry: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+[2026-12-25T16:37:55.145+00:00] Queued 3 new topic(s) (1966 pending)
+[2026-12-25T16:37:55.145+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.146+00:00]   every-uses-references-an-action: All six `uses:` occurrences in `.github/workflows/tests.yml` (lines 17, 20, 46, 
+[2026-12-25T16:37:55.146+00:00]   tests-yml-lacks-workflow-call: `.github/workflows/tests.yml` declares no `workflow_call` trigger, so no caller 
+[2026-12-25T16:37:55.146+00:00]   repo-has-zero-reusable-call-sites: No `uses:` value in the repo contains `.github/workflows/`, so there are no reus
+[2026-12-25T16:37:55.146+00:00]   job-level-uses-excludes-steps-and-runs-on: A job defined with `uses:` must not define `steps:` or `runs-on:`; runner select
+[2026-12-25T16:37:55.146+00:00]   cross-repo-uses-requires-ref-suffix: A cross-repo job-level `uses:` value must end in `@ref` (branch, tag, or SHA), w
+[2026-12-25T16:37:55.147+00:00] Entry: summaries/2026/12/25/topic-search-scope-hidden-directories.md
+[2026-12-25T16:37:55.236+00:00] Queued 2 new topic(s) (1968 pending)
+[2026-12-25T16:37:55.237+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.237+00:00]   pattern-searches-scan-dot-directories: The session's pattern searches included hidden paths: the `uses:` probe returned
+[2026-12-25T16:37:55.237+00:00]   workflows-grep-zero-matches-is-true-negative: Because dot-directory coverage is demonstrated, the 0 matches for the pattern `w
+[2026-12-25T16:37:55.237+00:00]   tests-yml-invokes-checkout-and-setup-uv-three-times-each: `.github/workflows/tests.yml` runs `actions/checkout@v4` (lines 17, 46, 63) and 
+[2026-12-25T16:37:55.237+00:00]   codebase-contains-no-rglob-calls: The `rglob` search returned 0 matches, so the application code has no `Path.rglo
+[2026-12-25T16:37:55.237+00:00]   check-quotes-requires-check-stale: `reasons/check_quotes.py` imports `resolve_source_path` from `reasons/check_stal
+[2026-12-25T16:37:55.238+00:00] Entry: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+[2026-12-25T16:37:55.320+00:00] Queued 2 new topic(s) (1970 pending)
+[2026-12-25T16:37:55.320+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.320+00:00]   ci-omits-cache-and-setup-actions: The grep of `.github/workflows` for `actions/cache` and `actions/setup` returns 
+[2026-12-25T16:37:55.320+00:00]   ci-runs-on-bare-runner: No job-level `container:`, no `services:`/`image:` blocks, and no Dockerfile or 
+[2026-12-25T16:37:55.320+00:00]   conftest-whitelist-implies-uv-environment: `tests/conftest.py:16-17` whitelists `.venv` and `uv.lock` as tolerated artefact
+[2026-12-25T16:37:55.320+00:00]   test-deps-require-extra-install: `pyproject.toml:11` declares `dependencies = []` and test packages exist only in
+[2026-12-25T16:37:55.320+00:00]   pg-tests-self-skip-without-database-url: `tests/conftest.py:43` makes all PostgreSQL tests skip unless `DATABASE_URL` is 
+[2026-12-25T16:37:55.321+00:00] Entry: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+[2026-12-25T16:37:55.500+00:00] Queued 3 new topic(s) (1973 pending)
+[2026-12-25T16:37:55.500+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.500+00:00]   single-ci-image-is-postgres-16: The only container image referenced anywhere in CI is `postgres:16`, declared at
+[2026-12-25T16:37:55.500+00:00]   postgres-16-resolves-to-docker-hub: The reference carries no registry prefix and no workflow contains a registry URL
+[2026-12-25T16:37:55.500+00:00]   repo-contains-no-image-build-definition: No file in the repository defines an image build (zero `FROM` matches), so the p
+[2026-12-25T16:37:55.500+00:00]   no-scheduled-image-refresh-triggers: No workflow defines `schedule:`, `cron`, or `workflow_dispatch`, so image refres
+[2026-12-25T16:37:55.500+00:00]   postgres-16-is-not-digest-pinned: Because the tag `16` floats without a digest, two CI runs on unchanged code can 
+[2026-12-25T16:37:55.501+00:00] Entry: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+[2026-12-25T16:37:55.585+00:00] Queued 4 new topic(s) (1977 pending)
+[2026-12-25T16:37:55.585+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.585+00:00]   tests-yml-uses-only-marketplace-actions: All six `uses:` statements in `.github/workflows/tests.yml` (lines 17, 20, 46, 4
+[2026-12-25T16:37:55.585+00:00]   repo-references-no-org-dot-github-workflows: A repo-wide search for the org-level reusable-workflow reference pattern (`\.git
+[2026-12-25T16:37:55.585+00:00]   repo-docs-omit-ruleset-and-reusable-mentions: Zero files match `[Rr]uleset` or `[Rr]eusable`, so local documentation describes
+[2026-12-25T16:37:55.585+00:00]   owner-account-is-benthomasson: The clone URL in CONTRIBUTING.md (`https://github.com/benthomasson/ftl-reasons.g
+[2026-12-25T16:37:55.585+00:00]   ruleset-enforcement-resides-server-side: GitHub rulesets (required status checks, required workflows) are stored in org/r
+[2026-12-25T16:37:55.586+00:00] Entry: summaries/2026/12/25/topic-codecov-dashboard-audit.md
+[2026-12-25T16:37:55.668+00:00] Queued 3 new topic(s) (1980 pending)
+[2026-12-25T16:37:55.668+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.668+00:00]   repo-has-zero-codecov-references: A repo-wide grep for `codecov` returns zero matches, so `ftl-reasons` contains n
+[2026-12-25T16:37:55.668+00:00]   tests-workflow-produces-no-coverage-data: `.github/workflows/tests.yml` never invokes pytest with coverage flags, so CI ge
+[2026-12-25T16:37:55.668+00:00]   pytest-cov-not-wired-into-defaults: pytest-cov appears in the `test` and `test-pg` extras of `pyproject.toml` (lines
+[2026-12-25T16:37:55.669+00:00]   no-coverage-thresholds-configured: No `fail_under`, `fail-under`, or `fail_ci_if_error` appears anywhere in the rep
+[2026-12-25T16:37:55.669+00:00]   codecov-reports-require-uploads-not-config: The absence of `.codecov.yml` cannot suppress Codecov reports; only the missing 
+[2026-12-25T16:37:55.670+00:00] Entry: summaries/2026/12/25/topic-branch-protection-required-checks.md
+[2026-12-25T16:37:55.755+00:00] Queued 3 new topic(s) (1983 pending)
+[2026-12-25T16:37:55.755+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.755+00:00]   repo-has-zero-codecov-references: A repo-wide grep for `codecov` returns zero matches, so no CI step can produce a
+[2026-12-25T16:37:55.755+00:00]   tests-yml-is-sole-check-producer: `.github/workflows/tests.yml` is the repository's only GitHub Actions workflow, 
+[2026-12-25T16:37:55.755+00:00]   pytest-cov-declared-without-coverage-config: `pyproject.toml` declares pytest-cov in the `test` and `test-pg` extras but cont
+[2026-12-25T16:37:55.755+00:00]   branch-protection-not-materialized-in-repo: No `.github/rulesets/` files or branch-protection references exist in the reposi
+[2026-12-25T16:37:55.755+00:00]   contributing-defines-gate-as-pytest-pass: CONTRIBUTING.md's PR checklist requires the full pytest suite to pass and mentio
+[2026-12-25T16:37:55.756+00:00] Entry: summaries/2026/12/25/topic-pypi-trusted-publishing.md
+[2026-12-25T16:37:55.847+00:00] Queued 3 new topic(s) (1986 pending)
+[2026-12-25T16:37:55.847+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.847+00:00]   oidc-publishing-unavailable-in-repo: No file in the repository grants `id-token: write`, declares an `environment:`, 
+[2026-12-25T16:37:55.847+00:00]   tests-yml-is-sole-workflow: `.github/workflows/tests.yml` is the only GitHub Actions workflow in the reposit
+[2026-12-25T16:37:55.847+00:00]   repo-contains-no-publish-credential-references: The codebase has zero occurrences of `twine`, `OIDC`, `trusted publishing`, `PYP
+[2026-12-25T16:37:55.847+00:00]   ftl-reasons-version-is-statically-declared: The `ftl-reasons` version 0.59.0 is a hardcoded literal at `pyproject.toml:7` wi
+[2026-12-25T16:37:55.847+00:00]   trusted-publisher-bindings-are-repo-external: PyPI trusted-publisher registrations are stored in pypi.org project settings, no
+[2026-12-25T16:37:55.848+00:00] Entry: summaries/2026/12/25/topic-github-release-workflow.md
+[2026-12-25T16:37:55.929+00:00] Queued 2 new topic(s) (1988 pending)
+[2026-12-25T16:37:55.929+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:37:55.929+00:00]   ci-contains-single-workflow: The repository's GitHub Actions configuration consists of exactly one workflow f
+[2026-12-25T16:37:55.929+00:00]   release-and-tag-events-trigger-no-workflow: No workflow declares a `release` trigger or a `push: tags:` trigger, so neither 
+[2026-12-25T16:37:55.929+00:00]   workflows-do-not-declare-environments: No workflow uses the `environment:` job key, so GitHub Environments (if any exis
+[2026-12-25T16:37:55.929+00:00]   ci-does-not-invoke-hf-uploader: No workflow references HuggingFace, `HF_TOKEN`, or upload steps, so the publishi
+[2026-12-25T16:37:55.929+00:00]   hf-token-falls-back-arg-then-env-then-cache: `reasons/hf.py:_resolve_token` resolves the HuggingFace token in strict order: e
+[2026-12-25T16:37:56.016+00:00] 
+[2026-12-25T16:37:56.016+00:00] ========================================
+[2026-12-25T16:37:56.016+00:00] [71-80/100] (1978 remaining in queue)
+[2026-12-25T16:37:56.016+00:00] ========================================
+[2026-12-25T16:37:56.016+00:00]   [general] argparse-subparser-dispatch
+[2026-12-25T16:37:56.016+00:00]   [general] command-registry-pattern
+[2026-12-25T16:37:56.016+00:00]   [general] argparse-subcommand-dispatch
+[2026-12-25T16:37:56.016+00:00]   [general] pg-domain-vs-sqlite-init
+[2026-12-25T16:37:56.016+00:00]   [general] argparse-subparser-introspection
+[2026-12-25T16:37:56.016+00:00]   [general] ci-python-version-matrix
+[2026-12-25T16:37:56.016+00:00]   [general] recent-ci-run-logs
+[2026-12-25T16:37:56.016+00:00]   [file] pyproject.toml:35
+[2026-12-25T16:37:56.016+00:00]   [general] reference-count-provenance
+[2026-12-25T16:37:56.016+00:00]   [general] star-import-leak-surface
+[2026-12-25T16:37:56.016+00:00] Explaining [general] argparse-subparser-dispatch with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.023+00:00] Explaining [general] command-registry-pattern with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.030+00:00] Explaining [general] argparse-subcommand-dispatch with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.039+00:00] Explaining [general] pg-domain-vs-sqlite-init with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.050+00:00] Explaining [general] argparse-subparser-introspection with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.060+00:00] Explaining [general] ci-python-version-matrix with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.070+00:00] Explaining [general] recent-ci-run-logs with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.080+00:00] Explaining [file] pyproject.toml:35 with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.139+00:00] Explaining [general] reference-count-provenance with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:37:56.144+00:00] Explaining [general] star-import-leak-surface with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:22.401+00:00] Entry: summaries/2026/12/25/topic-argparse-subparser-dispatch.md
+[2026-12-25T16:45:22.535+00:00] Queued 1 new topic(s) (1979 pending)
+[2026-12-25T16:45:22.535+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.535+00:00]   cli-does-not-use-set-defaults: The string `set_defaults` occurs zero times in the codebase, so argparse's `set_
+[2026-12-25T16:45:22.535+00:00]   reasons-script-maps-to-cli-main: `[project.scripts]` in `pyproject.toml` binds the `reasons` executable to `reaso
+[2026-12-25T16:45:22.535+00:00]   cli-getattr-accesses-args-namespace: Every surfaced `getattr` in `reasons/cli.py` reads an optional attribute from th
+[2026-12-25T16:45:22.535+00:00]   cli-dash-verb-maps-to-underscore-handler: Each dashed CLI verb corresponds to an underscored `cmd_*` handler (`add-justifi
+[2026-12-25T16:45:22.535+00:00]   defeater-commands-reject-pg-backend: Six handlers (lines 156, 178, 200, 231, 286, 323) exit with status 1 when `--pg`
+[2026-12-25T16:45:22.536+00:00] Entry: summaries/2026/12/25/topic-command-registry-pattern.md
+[2026-12-25T16:45:22.622+00:00] Queued 1 new topic(s) (1980 pending)
+[2026-12-25T16:45:22.622+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.622+00:00]   cli-contains-no-named-registry: No symbol named `_COMMAND_MAP`, `_DISPATCH_TABLE`, `ACTIONS`, `SUBCOMMANDS`, or 
+[2026-12-25T16:45:22.622+00:00]   cli-handlers-follow-cmd-prefix-convention: Every command handler in `reasons/cli.py` is a module-level `cmd_*` function tak
+[2026-12-25T16:45:22.622+00:00]   cli-handler-error-contract: `cmd_*` handlers catch `(KeyError, ValueError, IndexError)`, print `Error: {e}` 
+[2026-12-25T16:45:22.622+00:00]   five-cmd-handlers-reject-pg-backend: `cmd_mark_duplicate`, `cmd_mark_superseded`, `cmd_defeat_justification`, `cmd_de
+[2026-12-25T16:45:22.622+00:00]   cli-dispatch-wiring-lives-in-unobserved-region: The subcommand-to-handler binding must exist in `reasons/cli.py` between lines ~
+[2026-12-25T16:45:22.623+00:00] Entry: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+[2026-12-25T16:45:22.706+00:00] Queued 2 new topic(s) (1982 pending)
+[2026-12-25T16:45:22.706+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.706+00:00]   add-subparsers-dest-names-attribute-not-value: At `reasons/cli.py:3403`, `dest="command"` fixes only the attribute name; the va
+[2026-12-25T16:45:22.706+00:00]   cli-registers-no-subparser-aliases: A plain-substring search for `aliases` returns zero matches across the codebase,
+[2026-12-25T16:45:22.706+00:00]   observed-handlers-never-read-args-command: All handlers visible in the first 200 lines of `reasons/cli.py` (`cmd_init` thro
+[2026-12-25T16:45:22.706+00:00]   option-dest-overrides-are-orthogonal-to-command: The option-level `dest=` overrides (`--of`→`canonical_id` at `reasons/cli.py:345
+[2026-12-25T16:45:22.706+00:00]   metacharacter-searches-return-false-negatives: The `add_subparsers|add_parser\(` search found 0 matches despite `add_subparsers
+[2026-12-25T16:45:22.707+00:00] Entry: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+[2026-12-25T16:45:22.787+00:00] Queued 3 new topic(s) (1985 pending)
+[2026-12-25T16:45:22.787+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.787+00:00]   pg-domain-scopes-all-rows: Every table in pg.py's SCHEMA carries `domain_id UUID NOT NULL`, and the composi
+[2026-12-25T16:45:22.787+00:00]   sqlite-file-is-a-network: storage.py's schema has no tenant column (`nodes.id TEXT PRIMARY KEY`; `network_
+[2026-12-25T16:45:22.787+00:00]   sqlite-file-maps-to-pg-domain: A SQLite database file and a PG `(conninfo, domain_id)` pair play the same seman
+[2026-12-25T16:45:22.787+00:00]   project_name-defaults-to-identity-token: pg.py:149 defaults `project_name` to `str(self.domain_id)` (a UUID) while storag
+[2026-12-25T16:45:22.787+00:00]   pg-init-seeds-meta-idempotently: pg.py's `init_db` upserts meta with `ON CONFLICT (key, domain_id) DO NOTHING` (p
+[2026-12-25T16:45:22.788+00:00] Entry: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+[2026-12-25T16:45:22.867+00:00] Queued 2 new topic(s) (1987 pending)
+[2026-12-25T16:45:22.867+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.867+00:00]   cli-holds-subparsers-reference: Both `add_subparsers(dest="command")` call sites (`reasons/cli.py:3403`, `tests/
+[2026-12-25T16:45:22.867+00:00]   repo-avoids-argparse-internals: No code in the repo reads `parser._subparsers`, `parser._actions`, or `argparse.
+[2026-12-25T16:45:22.867+00:00]   supported-versions-exceed-tested-versions: `pyproject.toml` sets `requires-python = ">=3.10"` (open-ended) while `.github/w
+[2026-12-25T16:45:22.867+00:00]   actions-list-flat-registration-ordered: In CPython 3.10–3.13, `parser._actions` is a flat, registration-ordered list per
+[2026-12-25T16:45:22.867+00:00]   subparsers-attr-none-before-add-subparsers: `parser._subparsers` is `None` until `add_subparsers()` runs, so `parser._subpar
+[2026-12-25T16:45:22.868+00:00] Entry: summaries/2026/12/25/topic-ci-python-version-matrix.md
+[2026-12-25T16:45:22.945+00:00] Queued 2 new topic(s) (1989 pending)
+[2026-12-25T16:45:22.945+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:22.945+00:00]   repo-contains-single-github-workflow: `.github/workflows` contains exactly one CI file, `tests.yml`, and no other work
+[2026-12-25T16:45:22.945+00:00]   ftl-reasons-requires-python-ge-310: `pyproject.toml` line 10 (0-indexed) declares `requires-python = ">=3.10"` with 
+[2026-12-25T16:45:22.945+00:00]   ci-lacks-python-version-matrix: No `.yml`/`.yaml` file in the repo contains `python-version`, `matrix`, or `stra
+[2026-12-25T16:45:22.945+00:00]   pyproject-omits-python-classifiers: `pyproject.toml` declares no trove classifiers, so supported minor Python versio
+[2026-12-25T16:45:22.946+00:00]   pyproject-configures-pytest-directly: Pytest configuration lives in `pyproject.toml` (`[tool.pytest.ini_options]`, `te
+[2026-12-25T16:45:22.946+00:00] Entry: summaries/2026/12/25/topic-recent-ci-run-logs.md
+[2026-12-25T16:45:23.030+00:00] Queued 3 new topic(s) (1992 pending)
+[2026-12-25T16:45:23.030+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:23.030+00:00]   tests-yml-omits-python-string: `.github/workflows/tests.yml` contains no lowercase occurrence of the substring 
+[2026-12-25T16:45:23.030+00:00]   repo-lacks-python-version-pin: No file observed pins the CI interpreter version; the only constraint is `requir
+[2026-12-25T16:45:23.030+00:00]   ftl-reasons-requires-python-310: Installing `ftl-reasons` fails on CPython < 3.10 (pip enforces `requires-python`
+[2026-12-25T16:45:23.030+00:00]   tests-lack-version-gating: No test references `sys.version_info`, so skip/xfail patterns in CI logs cannot 
+[2026-12-25T16:45:23.030+00:00]   test-extra-contains-pytest-cov: The `test` extra in `pyproject.toml` includes `pytest-cov` (alongside `pytest` a
+[2026-12-25T16:45:23.031+00:00] Entry: summaries/2026/12/25/pyproject.md
+[2026-12-25T16:45:23.125+00:00] Queued 1 new topic(s) (1993 pending)
+[2026-12-25T16:45:23.126+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:23.126+00:00]   core-runtime-has-zero-required-dependencies: `pip install ftl-reasons` installs no third-party runtime packages; every extern
+[2026-12-25T16:45:23.126+00:00]   package-allowlist-ships-only-reasons-and-reasons-lib: The built wheel contains only the `reasons` and `reasons_lib` packages; `tests/`
+[2026-12-25T16:45:23.126+00:00]   llm-extra-combines-api-vertex-langfuse: The `llm` extra is exactly the union of the `api`, `vertex`, and `langfuse` extr
+[2026-12-25T16:45:23.126+00:00]   test-pg-extra-omits-pyyaml: `test-pg` includes psycopg, pytest, and pytest-cov but not `pyyaml` (unlike the 
+[2026-12-25T16:45:23.126+00:00]   reasons-lib-lacks-check-quotes-embeddings-merkle: `reasons_lib` mirrors `reasons` (32 vs 35 modules) but omits `check_quotes`, `em
+[2026-12-25T16:45:23.127+00:00] Entry: summaries/2026/12/25/topic-reference-count-provenance.md
+[2026-12-25T16:45:23.215+00:00] Queued 4 new topic(s) (1997 pending)
+[2026-12-25T16:45:23.215+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:23.215+00:00]   figure-283-absent-from-working-tree: Literal searches for "283" across top-level docs, Python sources, and nested mar
+[2026-12-25T16:45:23.215+00:00]   claude-md-documents-211-tests: CLAUDE.md § Running Tests (≈line 89 of 99) states "211 tests covering all featur
+[2026-12-25T16:45:23.215+00:00]   changelog-018-adds-63-cli-tests: CHANGELOG.md's 0.18.0 entry (2026-04-25) records a 63-test CLI suite covering 27
+[2026-12-25T16:45:23.215+00:00]   claude-md-tree-omits-cli-test-file: CLAUDE.md's Project Structure lists 13 test files with no CLI test file, so its 
+[2026-12-25T16:45:23.215+00:00]   issue-references-max-at-42: All issue/PR references in CHANGELOG.md are ≤ #42, so 283 cannot be an issue or 
+[2026-12-25T16:45:23.216+00:00] Entry: summaries/2026/12/25/topic-star-import-leak-surface.md
+[2026-12-25T16:45:23.408+00:00] Queued 2 new topic(s) (1999 pending)
+[2026-12-25T16:45:23.408+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:45:23.408+00:00]   missing-all-causes-star-import-fallback: No module in the repo defines `__all__`, `__getattr__`, or `__dir__` (grep: 0 ma
+[2026-12-25T16:45:23.408+00:00]   reasons-init-imports-leak-into-shim: `reasons/__init__.py:3` binds `dataclass` and `field` at module level, so both a
+[2026-12-25T16:45:23.408+00:00]   import-order-determines-reasons-lib-contents: If `reasons.api` is imported before the first `import reasons_lib`, the shim's n
+[2026-12-25T16:45:23.408+00:00]   reasons-lib-attributes-are-not-submodules: After the order-dependent copy, `reasons_lib.network` resolves to the `reasons.n
+[2026-12-25T16:45:23.408+00:00]   reasons-lib-is-dead-code-internally: Nothing in the repo imports `reasons_lib` (grep for `from reasons_lib|import rea
+[2026-12-25T16:45:23.495+00:00] 
+[2026-12-25T16:45:23.495+00:00] ========================================
+[2026-12-25T16:45:23.495+00:00] [81-90/100] (1989 remaining in queue)
+[2026-12-25T16:45:23.495+00:00] ========================================
+[2026-12-25T16:45:23.495+00:00]   [general] reasons-lib-backcompat-strategy
+[2026-12-25T16:45:23.495+00:00]   [general] importlib.metadata-version-failure-modes
+[2026-12-25T16:45:23.495+00:00]   [general] argparse-version-action-evaluation-order
+[2026-12-25T16:45:23.495+00:00]   [general] grep-scope-metadata
+[2026-12-25T16:45:23.495+00:00]   [general] unretrieved-line-audit
+[2026-12-25T16:45:23.495+00:00]   [general] path_ops_reasons-pattern-origin
+[2026-12-25T16:45:23.495+00:00]   [general] private-assignment-regex-source
+[2026-12-25T16:45:23.495+00:00]   [general] stdout-purity-test
+[2026-12-25T16:45:23.495+00:00]   [diff] mcp-sdk-defaults-vs-spec
+[2026-12-25T16:45:23.495+00:00]   [general] wheel-entry-points-verification
+[2026-12-25T16:45:23.496+00:00] Explaining [general] reasons-lib-backcompat-strategy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.502+00:00] Explaining [general] importlib.metadata-version-failure-modes with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.512+00:00] Explaining [general] argparse-version-action-evaluation-order with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.522+00:00] Explaining [general] grep-scope-metadata with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.533+00:00] Explaining [general] unretrieved-line-audit with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.544+00:00] Explaining [general] path_ops_reasons-pattern-origin with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.552+00:00] Explaining [general] private-assignment-regex-source with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.564+00:00] Explaining [general] stdout-purity-test with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.571+00:00] Explaining [diff] mcp-sdk-defaults-vs-spec with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:45:23.578+00:00] Error getting diff: Git diff failed: fatal: ambiguous argument 'origin/main...mcp-sdk-defaults-vs-spec': unknown revision or path not in the working tree.
+[2026-12-25T16:45:23.578+00:00] Use '--' to separate paths from revisions, like this:
+[2026-12-25T16:45:23.578+00:00] 'git <command> [<revision>...] -- [<file>...]'
+[2026-12-25T16:45:23.578+00:00] 
+[2026-12-25T16:45:23.655+00:00] Explaining [general] wheel-entry-points-verification with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:17.530+00:00] Entry: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+[2026-12-25T16:51:17.562+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.563+00:00]   console-scripts-bypass-reasons-lib: Both `[project.scripts]` entry points (pyproject.toml:26–27) resolve into the `r
+[2026-12-25T16:51:17.563+00:00]   reasons-lib-shim-reexports-identical-objects: `reasons_lib.Node is reasons.Node` evaluates `True` and `Node.__module__ == "rea
+[2026-12-25T16:51:17.563+00:00]   reasons-lib-leaks-dataclass-and-field: With no `__all__` in the 58 observed lines of `reasons/__init__.py`, `from reaso
+[2026-12-25T16:51:17.563+00:00]   reasons-lib-lacks-submodule-shims: `import reasons_lib.network` raises `ModuleNotFoundError` today; star-import shi
+[2026-12-25T16:51:17.563+00:00]   claude-md-tree-omits-mcp-server: CLAUDE.md's project-structure listing omits `reasons/mcp_server.py` despite pypr
+[2026-12-25T16:51:17.564+00:00] Entry: summaries/2026/12/25/topic-importlib.md
+[2026-12-25T16:51:17.654+00:00] Queued 2 new topic(s) (1991 pending)
+[2026-12-25T16:51:17.654+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.654+00:00]   version-lookup-delegates-to-importlib-metadata: The repo defines zero `Version` symbols; all version resolution delegates to std
+[2026-12-25T16:51:17.654+00:00]   editable-install-maps-to-identical-lookup: Editable and regular installs produce the same version string because both write
+[2026-12-25T16:51:17.654+00:00]   missing-distribution-causes-unknown-fallback: When `ftl-reasons` is not installed, the stdlib raises `PackageNotFoundError`, w
+[2026-12-25T16:51:17.654+00:00]   build-meta-produces-generator-field: Every dict returned by `build_meta` includes a `"generator"` key (line 54) whose
+[2026-12-25T16:51:17.654+00:00]   star-import-prevents-private-helper-reexport: Because `reasons/metadata.py` defines no `__all__`, the `from reasons.metadata i
+[2026-12-25T16:51:17.656+00:00] Entry: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+[2026-12-25T16:51:17.738+00:00] Queued 2 new topic(s) (1993 pending)
+[2026-12-25T16:51:17.738+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.738+00:00]   version-kwarg-evaluated-at-parser-build-time: In stdlib argparse, the `version=` kwarg passed to `add_argument(action="version
+[2026-12-25T16:51:17.738+00:00]   reasons-cli-binds-pkg-version-at-import: `reasons/cli.py` line 12 (0-indexed) imports `importlib.metadata.version` as `_p
+[2026-12-25T16:51:17.738+00:00]   pkg-version-reads-installed-metadata: `importlib.metadata.version(dist)` returns the version recorded in installed dis
+[2026-12-25T16:51:17.738+00:00]   version-searches-have-false-negatives: The 0-match search results for `importlib\.metadata` are contradicted by `reason
+[2026-12-25T16:51:17.738+00:00]   reasons-lib-cli-delegates-to-reasons-cli: `reasons_lib/cli.py` is a 3-line `from reasons.cli import *` shim, so all CLI be
+[2026-12-25T16:51:17.739+00:00] Entry: summaries/2026/12/25/topic-grep-scope-metadata.md
+[2026-12-25T16:51:17.818+00:00] Queued 5 new topic(s) (1998 pending)
+[2026-12-25T16:51:17.819+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.819+00:00]   find-path-ops-references-absent: The symbol `find_path_ops_references` has zero definitions and zero references i
+[2026-12-25T16:51:17.819+00:00]   find-exact-path-ops-reasons-labels-absent: The symbol `find_exact_path_ops_reasons_labels` has zero definitions and zero re
+[2026-12-25T16:51:17.819+00:00]   search-results-lack-files-searched: No recorded search result includes a `files_searched` key, and the string `files
+[2026-12-25T16:51:17.819+00:00]   search-results-lack-line-ranges: No recorded search result includes a `line_ranges` key, and the string `line_ran
+[2026-12-25T16:51:17.819+00:00]   scope-recording-unverified: No observation searched for the pattern `scope`, so whether the tooling records 
+[2026-12-25T16:51:17.820+00:00] Entry: summaries/2026/12/25/topic-unretrieved-line-audit.md
+[2026-12-25T16:51:17.905+00:00] Queued 2 new topic(s) (2000 pending)
+[2026-12-25T16:51:17.905+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.905+00:00]   count-greps-captured-zero-lines: All five line-count greps used the always-matching pattern `^` yet returned `tot
+[2026-12-25T16:51:17.905+00:00]   claude-md-contributes-no-unretrieved-lines: CLAUDE.md was read in full (99 of 99 lines from `start_line: 0`), making every o
+[2026-12-25T16:51:17.906+00:00]   unretrieved-figure-absent-from-repo: The strings "unretrieved," "3,400," and "5,300" appear in zero files, so the lin
+[2026-12-25T16:51:17.906+00:00]   tests-dir-is-nonempty-despite-zero-grep-count: CLAUDE.md documents 211 tests across 13 files in tests/, which contradicts any r
+[2026-12-25T16:51:17.906+00:00]   unretrieved-candidates-enumerated-by-claude-md: The candidate set for the unretrieved lines is exactly CLAUDE.md's project tree 
+[2026-12-25T16:51:17.907+00:00] Entry: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+[2026-12-25T16:51:17.991+00:00] Queued 2 new topic(s) (2002 pending)
+[2026-12-25T16:51:17.991+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:17.991+00:00]   path-ops-absent-from-working-tree: The contiguous string "path_ops" appears in zero working-tree files, including h
+[2026-12-25T16:51:17.991+00:00]   labels-are-persisted-data: Justification labels are caller-supplied values stored in a `label` column (`rms
+[2026-12-25T16:51:17.991+00:00]   working-tree-grep-blind-to-git-history: The searches cover only the checked-out tree; content on the `list-label-filter`
+[2026-12-25T16:51:17.991+00:00]   import-agent-synthesizes-labels: `reasons/import_agent.py:224` fabricates labels from external input (`f"imported
+[2026-12-25T16:51:17.991+00:00]   rms-identifiers-survive-rename: Despite the `rms`→`reasons` rename documented in CLAUDE.md, `reasons/pg.py`'s sc
+[2026-12-25T16:51:17.992+00:00] Entry: summaries/2026/12/25/topic-private-assignment-regex-source.md
+[2026-12-25T16:51:18.081+00:00] Queued 1 new topic(s) (2003 pending)
+[2026-12-25T16:51:18.082+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:18.082+00:00]   check-quotes-contains-two-compiled-regexes: `reasons/check_quotes.py` defines exactly two module-level compiled patterns, `_
+[2026-12-25T16:51:18.082+00:00]   regex-searches-falsely-report-zero-matches: The `re\.compile` and `re\.(search|match|fullmatch|findall|finditer|sub|split)\(
+[2026-12-25T16:51:18.082+00:00]   re-import-search-has-substring-false-positives: Only 9 of the 30 shown `import re` matches are genuine `import re` statements (o
+[2026-12-25T16:51:18.082+00:00]   quote-pairing-bypasses-regex: In `check_quotes.py`, quotation pairing and word-boundary matching are regex-fre
+[2026-12-25T16:51:18.082+00:00]   check-stale-regex-use-lives-beyond-line-300: `reasons/check_stale.py` imports `re` at line 15 but shows no `re.*` call in its
+[2026-12-25T16:51:18.083+00:00] Entry: summaries/2026/12/25/topic-stdout-purity-test.md
+[2026-12-25T16:51:18.168+00:00] Queued 1 new topic(s) (2004 pending)
+[2026-12-25T16:51:18.168+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:18.168+00:00]   reasons-mcp-maps-to-reasons-mcp-server-main: Spawning the `reasons-mcp` console script (`pyproject.toml:28`) runs `reasons.mc
+[2026-12-25T16:51:18.168+00:00]   test-mcp-server-skips-without-mcp-extra: `tests/test_mcp_server.py` gates the entire module on `pytest.importorskip("mcp"
+[2026-12-25T16:51:18.168+00:00]   find-db-prefers-reasons-db-env-var: `mcp_server._find_db()` resolves the database in strict order: `REASONS_DB` env 
+[2026-12-25T16:51:18.168+00:00]   db-fixture-is-invisible-to-spawned-children: The `db` fixture configures the server via the `mcp_server._db` module global in
+[2026-12-25T16:51:18.168+00:00]   conftest-fails-session-on-repo-root-artifacts: `tests/conftest.py` compares repo-root entries before and after the session and 
+[2026-12-25T16:51:18.170+00:00] Entry: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+[2026-12-25T16:51:18.254+00:00] Queued 2 new topic(s) (2006 pending)
+[2026-12-25T16:51:18.254+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:51:18.254+00:00]   ci-contains-single-workflow: `.github/workflows/` contains exactly one file, `tests.yml`, so the packaging ch
+[2026-12-25T16:51:18.254+00:00]   project-scripts-contains-two-console-scripts: `pyproject.toml` lines 26–28 declare exactly two console scripts, `reasons = "re
+[2026-12-25T16:51:18.254+00:00]   dist-info-name-maps-to-distribution-name: The wheel's metadata directory is `ftl_reasons-0.59.0.dist-info` (derived from `
+[2026-12-25T16:51:18.254+00:00]   entry-points-check-verifies-declaration-not-resolution: The unzip assertion passes even if `reasons/mcp_server.py` is absent; only an in
+[2026-12-25T16:51:18.254+00:00]   tests-import-from-source-tree: The 211-test suite runs against the working tree via `uv run --extra test pytest
+[2026-12-25T16:51:18.341+00:00] 
+[2026-12-25T16:51:18.341+00:00] ========================================
+[2026-12-25T16:51:18.341+00:00] [91-100/100] (1996 remaining in queue)
+[2026-12-25T16:51:18.341+00:00] ========================================
+[2026-12-25T16:51:18.341+00:00]   [general] setuptools-project-scripts-mapping
+[2026-12-25T16:51:18.341+00:00]   [general] pip-launcher-templates
+[2026-12-25T16:51:18.341+00:00]   [repo] pypa/pip
+[2026-12-25T16:51:18.341+00:00]   [general] pip-vendoring-policy
+[2026-12-25T16:51:18.341+00:00]   [general] vendor-txt-manifest
+[2026-12-25T16:51:18.341+00:00]   [general] distlib-vendoring-patches
+[2026-12-25T16:51:18.341+00:00]   [general] native-launcher-source
+[2026-12-25T16:51:18.341+00:00]   [general] launcher-build-packaging
+[2026-12-25T16:51:18.341+00:00]   [general] launcher-runtime-tests
+[2026-12-25T16:51:18.341+00:00]   [repo] astral-sh/uv
+[2026-12-25T16:51:18.341+00:00] Explaining [general] setuptools-project-scripts-mapping with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.349+00:00] Explaining [general] pip-launcher-templates with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.357+00:00] Explaining [repo] pypa/pip with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.368+00:00] Explaining [general] pip-vendoring-policy with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.379+00:00] Explaining [general] vendor-txt-manifest with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.393+00:00] Explaining [general] distlib-vendoring-patches with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.404+00:00] Explaining [general] native-launcher-source with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.421+00:00] Explaining [general] launcher-build-packaging with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.426+00:00] Explaining [general] launcher-runtime-tests with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:51:18.431+00:00] Explaining [repo] astral-sh/uv with openai:rits/zai-org/glm-5-3...
+[2026-12-25T16:55:24.201+00:00] Entry: summaries/2026/12/25/topic-setuptools-project-scripts-mapping.md
+[2026-12-25T16:55:24.313+00:00] Queued 2 new topic(s) (1998 pending)
+[2026-12-25T16:55:24.314+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.314+00:00]   project-scripts-maps-to-console-scripts: The two `[project.scripts]` entries (`pyproject.toml` lines 27–28) are emitted v
+[2026-12-25T16:55:24.314+00:00]   pyproject-toml-is-sole-entry-point-source: No legacy `setup.py`/`setup.cfg` `entry_points` declarations exist in this repo,
+[2026-12-25T16:55:24.314+00:00]   console-scripts-require-packaged-modules: Both script targets (`reasons.cli:main`, `reasons.mcp_server:main`) depend on th
+[2026-12-25T16:55:24.314+00:00]   reasons-lib-shim-unused-by-scripts: `reasons_lib/cli.py` re-exports `reasons.cli` for import-level backwards compati
+[2026-12-25T16:55:24.314+00:00]   script-targets-unvalidated-at-build-time: Setuptools does not import or verify the `module:attr` target when building the 
+[2026-12-25T16:55:24.315+00:00] Entry: summaries/2026/12/25/topic-pip-launcher-templates.md
+[2026-12-25T16:55:24.403+00:00] Queued 2 new topic(s) (2000 pending)
+[2026-12-25T16:55:24.403+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.403+00:00]   project-scripts-maps-to-console-scripts: The `[project.scripts]` table in `pyproject.toml` (lines 26–28) is serialized by
+[2026-12-25T16:55:24.403+00:00]   launcher-calls-main-with-zero-arguments: Every launcher variant imports the entry-point target as a package module (`from
+[2026-12-25T16:55:24.403+00:00]   pip-posix-launcher-is-shebang-text-script: After `pip install ftl-reasons` on Linux/macOS, `bin/reasons` is a plain-text Py
+[2026-12-25T16:55:24.403+00:00]   pip-windows-exe-copies-shipped-stub: `Scripts\reasons.exe` is a byte-copy of a prebuilt distlib launcher stub (shippe
+[2026-12-25T16:55:24.403+00:00]   uv-launchers-are-binary-trampolines: `uv tool install ftl-reasons` produces a native trampoline executable whose inte
+[2026-12-25T16:55:24.405+00:00] Entry: summaries/2026/12/25/repo-overview-3.md
+[2026-12-25T16:55:24.424+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.425+00:00]   base-install-has-zero-runtime-dependencies: `pyproject.toml` declares `dependencies = []`; every non-stdlib capability (Post
+[2026-12-25T16:55:24.425+00:00]   challenge-causes-target-out: `reasons challenge ID "reason"` retracts the target node with a cascade, and `re
+[2026-12-25T16:55:24.425+00:00]   embeddings-storage-is-sqlite-only: Embedding vectors (stored per node and model, with the hash of the text they wer
+[2026-12-25T16:55:24.425+00:00]   check-quotes-exits-one-on-missing-quote: `reasons check-quotes` exits with status 1 when a quotation from belief text is 
+[2026-12-25T16:55:24.425+00:00]   merkle-embeddings-check-quotes-live-only-in-reasons: `merkle.py`, `embeddings.py`, and `check_quotes.py` exist in the `reasons` packa
+[2026-12-25T16:55:24.426+00:00] Entry: summaries/2026/12/25/topic-pip-vendoring-policy.md
+[2026-12-25T16:55:24.511+00:00] Queued 3 new topic(s) (2003 pending)
+[2026-12-25T16:55:24.511+00:00] Surfaced 4 belief(s):
+[2026-12-25T16:55:24.511+00:00]   repo-is-a-truth-maintenance-system: This codebase is `ftl-reasons`, an implementation of Doyle's 1979 Truth Maintena
+[2026-12-25T16:55:24.511+00:00]   repo-has-no-vendored-code: Substring searches for `endor` across Python sources and docs returned 0 matches
+[2026-12-25T16:55:24.511+00:00]   pip-hits-are-install-instructions: The only two "pip" references (`CONTRIBUTING.md:13` and `README.md:20`) are `pip
+[2026-12-25T16:55:24.511+00:00]   vendoring-policy-rst-maps-to-pypa-pip: The path `docs/html/development/vendoring-policy.rst` corresponds to a file in t
+[2026-12-25T16:55:24.512+00:00] Entry: summaries/2026/12/25/topic-vendor-txt-manifest.md
+[2026-12-25T16:55:24.603+00:00] Queued 2 new topic(s) (2005 pending)
+[2026-12-25T16:55:24.604+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.604+00:00]   vendor-txt-absent-from-observed-repo: Greps for `vendor` and `vendor.txt` across the observed codebase returned zero m
+[2026-12-25T16:55:24.604+00:00]   pinned-lines-uses-start-end-format: `pinned_lines` node metadata is a `"start-end"` string parsed by `parse_pinned_l
+[2026-12-25T16:55:24.604+00:00]   store-source-hashes-produces-two-hashes: `store_source_hashes` at `reasons/check_stale.py:120` writes both `source_hash` 
+[2026-12-25T16:55:24.604+00:00]   pinned-sha-is-40-char-commit: `pinned_sha` metadata holds a 40-character git commit SHA, asserted by `TestGetF
+[2026-12-25T16:55:24.604+00:00]   moved-pin-requires-manual-repin: A node whose pinned text has moved keeps its old `pinned_lines` value until an e
+[2026-12-25T16:55:24.604+00:00] Entry: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+[2026-12-25T16:55:24.800+00:00] Queued 2 new topic(s) (2007 pending)
+[2026-12-25T16:55:24.801+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.801+00:00]   repo-is-ftl-reasons-not-pip: The observed repository is `ftl-reasons` 0.59.0, a truth-maintenance system; it 
+[2026-12-25T16:55:24.801+00:00]   distlib-has-zero-references: A repository-wide search for "distlib" returns zero matches, so no patch set, pi
+[2026-12-25T16:55:24.801+00:00]   ftl-reasons-declares-zero-runtime-deps: `pyproject.toml` sets `dependencies = []` and packages only `["reasons", "reason
+[2026-12-25T16:55:24.801+00:00]   patch-search-hits-are-substring-artifacts: Every shown "patch" match is either Git hook boilerplate in `.git/hooks/*.sample
+[2026-12-25T16:55:24.801+00:00]   distlib-patch-set-requires-pip-repo: Enumerating the per-release distlib patch set requires pip's own repository (`sr
+[2026-12-25T16:55:24.802+00:00] Entry: summaries/2026/12/25/topic-native-launcher-source.md
+[2026-12-25T16:55:24.890+00:00] Queued 2 new topic(s) (2009 pending)
+[2026-12-25T16:55:24.890+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.890+00:00]   repo-contains-no-t32-t64-w32-w64-references: No Python source, documentation, or workflow file in the repository mentions `t3
+[2026-12-25T16:55:24.890+00:00]   repo-lacks-shebang-and-exec-resolution-code: No module in the codebase implements shebang parsing or executable-path resoluti
+[2026-12-25T16:55:24.890+00:00]   ftl-reasons-is-pure-python: The package builds via `setuptools.build_meta`, ships only the Python packages `
+[2026-12-25T16:55:24.890+00:00]   tests-yml-produces-no-native-artifacts: `.github/workflows/tests.yml` is the sole workflow and contains no cargo/rustc/g
+[2026-12-25T16:55:24.890+00:00]   cli-dispatch-maps-to-python-entry-points: All executable dispatch for the package flows through the `[project.scripts]` en
+[2026-12-25T16:55:24.891+00:00] Entry: summaries/2026/12/25/topic-launcher-build-packaging.md
+[2026-12-25T16:55:24.980+00:00] Queued 4 new topic(s) (2013 pending)
+[2026-12-25T16:55:24.981+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:24.981+00:00]   exe-variants-absent-from-repo: The strings `t32`, `t64`, `w32`, and `w64` occur nowhere in the repository, so n
+[2026-12-25T16:55:24.981+00:00]   tests-yml-is-sole-workflow: `.github/workflows/` contains exactly one file, `tests.yml`; the repository has 
+[2026-12-25T16:55:24.981+00:00]   payload-means-json-api-body: Every "payload" occurrence (`reasons/hf.py:100,109`; `reasons/embeddings.py:135,
+[2026-12-25T16:55:24.981+00:00]   repo-implements-hf-embeddings-client: The core modules `reasons/hf.py` and `reasons/embeddings.py` implement a Hugging
+[2026-12-25T16:55:24.981+00:00]   no-shebang-writer-exists: A repo-wide search for "shebang" returns zero matches, so the repository contain
+[2026-12-25T16:55:24.982+00:00] Entry: summaries/2026/12/25/topic-launcher-runtime-tests.md
+[2026-12-25T16:55:25.073+00:00] Queued 3 new topic(s) (2016 pending)
+[2026-12-25T16:55:25.074+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:25.074+00:00]   codebase-has-no-shebang-or-launcher-references: Case-sensitive searches for "shebang", "-script", and "launcher" each return zer
+[2026-12-25T16:55:25.074+00:00]   conftest-contains-only-pg-and-hygiene-concerns: The 71-line `tests/conftest.py` consists solely of the `pg` marker registration,
+[2026-12-25T16:55:25.074+00:00]   sessionfinish-prevents-checkout-pollution: `pytest_sessionfinish` in `tests/conftest.py` forces `ExitCode.TESTS_FAILED` whe
+[2026-12-25T16:55:25.074+00:00]   project-scripts-table-is-sole-console-script-reference: `pyproject.toml:26` (`[project.scripts]`) is the only match for "scripts" in the
+[2026-12-25T16:55:25.074+00:00]   pg-api-requires-database-url: The `pg_api` fixture skips when `DATABASE_URL` is unset and, on teardown, delete
+[2026-12-25T16:55:25.075+00:00] Entry: summaries/2026/12/25/repo-overview-4.md
+[2026-12-25T16:55:25.163+00:00] Queued 1 new topic(s) (2017 pending)
+[2026-12-25T16:55:25.163+00:00] Surfaced 5 belief(s):
+[2026-12-25T16:55:25.163+00:00]   core-requires-zero-dependencies: `pyproject.toml` declares `dependencies = []`, so the full TMS engine and CLI ru
+[2026-12-25T16:55:25.163+00:00]   reasons-supersets-reasons-lib: Every module in `reasons_lib/` has a counterpart in `reasons/`, which additional
+[2026-12-25T16:55:25.163+00:00]   retract-causes-cascade: Retracting a node marks every dependent whose justifications break as OUT, and r
+[2026-12-25T16:55:25.163+00:00]   nogood-causes-premise-retraction: Recording a nogood triggers dependency-directed backtracking that retracts a res
+[2026-12-25T16:55:25.163+00:00]   embeddings-are-sqlite-only: Embedding vectors are stored exclusively in the SQLite database, so `reasons sim
+[2026-12-25T16:55:25.184+00:00] 
+[2026-12-25T16:55:25.184+00:00] Explored 100 topic(s). 2017 remaining in queue.
+[2026-12-25T16:55:25.184+00:00]   Round 1: Explore (up to 100 topics) took 53m 58s

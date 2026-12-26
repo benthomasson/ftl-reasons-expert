@@ -127699,7 +127699,7 @@ With default dataclass settings (`eq=True`, `frozen=False`), `__hash__` is set t
 Two instances with identical `nodes` but different `id`, `discovered`, or `resolution` compare unequal.
 - Source: summaries/2026/12/24/reasons-__init__-Nogood.md
 
-### [ACCEPT] nogood-has-fresh-default-nodes-list
+### [ACCEPTED] nogood-has-fresh-default-nodes-list
 `field(default_factory=list)` allocates a new list per instance, so defaulted instances never share mutable state.
 - Source: summaries/2026/12/24/reasons-__init__-Nogood.md
 - Rejected: trivial: Merely restates what the visible `field(default_factory=list)` idiom does — fresh list per instance is elementary Python semantics any developer sees directly in the field declaration, with no non-obvious design content.
@@ -127756,7 +127756,7 @@ The `j > 0` and `j + 1 < len(text)` guards make `_can_close` exception-free for 
 For every valid `j`, `_can_open(text, j) == _can_close(text[::-1], len(text) - 1 - j)`; the two rules are exact reverses of each other.
 - Source: summaries/2026/12/24/reasons-check_quotes-_can_open.md
 
-### [ACCEPT] inch-mark-cannot-open
+### [ACCEPTED] inch-mark-cannot-open
 A straight quote immediately preceded by an alphanumeric character (as in `12" ruler`) always fails `_can_open`, which is what keeps inch marks from starting quotations.
 - Source: summaries/2026/12/24/reasons-check_quotes-_can_open.md
 - Rejected: duplicate: This is a trivial corollary of the left-boundary condition already captured by can-open-requires-boundary-left-and-nonspace-right (quote preceded by alphanumeric fails `_can_open`); the inch-mark framing adds no new code fact.
@@ -127777,7 +127777,7 @@ Running `reasons publish` without `--license` sets `args.license` to the string 
 The `--license` flag has no `choices` restriction and no type conversion, so any string (including empty via `--license=`) is accepted locally and passed through verbatim.
 - Source: summaries/2026/12/24/reasons-cli-L3814.md
 
-### [ACCEPT] publish-license-maps-to-args-license
+### [ACCEPTED] publish-license-maps-to-args-license
 argparse derives `dest="license"` from `--license`, and `cmd_publish` reads it via `getattr(args, "license", "mit")` before passing it as the `license` keyword to `api.publish_hf`.
 - Source: summaries/2026/12/24/reasons-cli-L3814.md
 - Rejected: trivial: argparse deriving `dest` from the flag name and the `getattr` read are universal mechanics; the forwarding to `api.publish_hf` is already covered by the default-license belief.
@@ -127786,7 +127786,7 @@ argparse derives `dest="license"` from `--license`, and `cmd_publish` reads it v
 The `export-card` subparser defines an independent `--license` argument with the same `"mit"` default; changing one default does not change the other.
 - Source: summaries/2026/12/24/reasons-cli-L3814.md
 
-### [ACCEPT] publish-license-is-subcommand-scoped
+### [ACCEPTED] publish-license-is-subcommand-scoped
 Because the argument is registered only on the `publish` subparser, `--license` is rejected by argparse on the root parser and on every other subcommand.
 - Source: summaries/2026/12/24/reasons-cli-L3814.md
 - Rejected: trivial: arguments registered on a subparser being unavailable on the root parser or sibling subcommands is standard argparse behavior visible directly from the parser setup.
@@ -127875,7 +127875,7 @@ Because inputs are sets, repeated tokens within a belief ID have no effect on si
 Every imported node is stored under `{agent_name}:{original_id}`, with the unprefixed ID preserved in `metadata["original_id"]`.
 - Source: summaries/2026/12/24/reasons-import_agent-import_agent_json.md
 
-### [ACCEPT] retracting-agent-active-cascades-beliefs-out
+### [ACCEPTED] retracting-agent-active-cascades-beliefs-out
 Retracting `{agent_name}:active` makes `{agent_name}:inactive` IN, which invalidates every justification this function created (inactive is prepended to every outlist) and cascades the agent's beliefs OUT.
 - Source: summaries/2026/12/24/reasons-import_agent-import_agent_json.md
 - Rejected: duplicate: Restates existing coverage — `active-premise-is-retraction-entry-point` and `active-node-retraction-revokes-agent-or-namespace` already establish that retracting `{agent}:active` revokes the agent's beliefs, and the inactive-in-outlist kill-switch mechanism plus the active/inactive relay justification (`active-not-an-antecedent-enables-per-belief-retraction`, `active-outlist-blocks-empty-antecedent-sl-justification`) already imply the "inactive flips IN" step.
@@ -127896,7 +127896,7 @@ OUT nodes imported with their justifications get `metadata["_retracted"] = True`
 The JSON export is authoritative: new remote nodes are added, changed nodes are updated in place, and local `agent:*` nodes absent from the export are retracted, never deleted from `network.nodes`.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 
-### [ACCEPT] active-retraction-cascades-agent-beliefs-out
+### [ACCEPTED] active-retraction-cascades-agent-beliefs-out
 Because `agent:inactive` is prepended to every imported belief's outlist, retracting `agent:active` makes `inactive` go IN and cascades every belief of that agent OUT.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 - Rejected: duplicate: Retracting `agent:active` revoking all of that agent's beliefs is already held (`active-node-retraction-revokes-agent-or-namespace`, `active-premise-is-retraction-entry-point`), and the inactive-in-outlist mechanism is covered by `kill-switch-uses-outlist-not-antecedent`; this proposal only recombines existing claims.
@@ -127909,7 +127909,7 @@ Unlike the markdown path (which strips justifications from OUT claims), this fun
 A `data` dict without a `"nodes"` key is treated as an empty remote and retracts every existing node under the agent prefix, without raising.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 
-### [ACCEPT] propose-nogood-never-mutates-network
+### [ACCEPTED] propose-nogood-never-mutates-network
 Calling this tool never changes any belief's IN/OUT status; the nogood and backtracking are applied only by `accept_proposal` after acceptance.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 - Rejected: duplicate: Subsumed by existing beliefs that only `accept_proposal` mutates truth values (`accept-proposal-is-only-truth-mutating-transition`) and that acceptance is what invokes `add_nogood()` (`accept-operation-invokes-add-nogood`); the propose_nogood non-mutation claim is a direct corollary.
@@ -127918,7 +127918,7 @@ Calling this tool never changes any belief's IN/OUT status; the nogood and backt
 Both success and failure return a JSON string; `KeyError` and `ValueError` are serialized as `{"error": ...}` rather than raised to the MCP client.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 
-### [ACCEPT] propose-nogood-extends-nogood
+### [ACCEPTED] propose-nogood-extends-nogood
 `propose_nogood` is the review-gated counterpart of the Tier-2 `nogood` tool; both resolve contradictions via dependency-directed backtracking, but only after different gating.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 - Rejected: speculative: interpretive "counterpart" framing that misstates behavior — propose_nogood only creates a pending proposal without resolving contradictions (only accept mutates truth), and the concrete gating fact is already covered by the pending-proposal belief.
@@ -127927,7 +127927,7 @@ Both success and failure return a JSON string; `KeyError` and `ValueError` are s
 A successful call persists a new proposal row with status "pending" in the proposals table, attributed via `proposer` and `tags`.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 
-### [ACCEPT] mcp-db-path-resolution-order
+### [ACCEPTED] mcp-db-path-resolution-order
 The database path is resolved once per process: `REASONS_DB` env var first, then the nearest `reasons.db` walking up from cwd, then `api.DEFAULT_DB`; cached in the `_db` module global.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 - Rejected: duplicate: restates the existing MCP DB discovery/precedence beliefs and lazy `_db` module-global resolution already present in the network (cf. `_get-db-provides-lazy-db-resolution`).
@@ -128028,12 +128028,12 @@ An SL justification is valid iff all inlist nodes are IN *and* all outlist nodes
 Because `reasons/__init__.py` has no `__all__` and imports `dataclass`/`field` at line 3, the shim's `from reasons import *` at `reasons_lib/__init__.py:2` re-exports both names, making `reasons_lib.dataclass` resolvable today.
 - Source: summaries/2026/12/24/topic-__all__-omissions.md
 
-### [ACCEPT] adding-reasons-init-all-prevents-shim-leak
+### [ACCEPTED] adding-reasons-init-all-prevents-shim-leak
 Adding `__all__ = ["Justification", "Node", "Nogood"]` to `reasons/__init__.py` restricts the shim's star-import to exactly those three names, removing `dataclass`/`field` from the `reasons_lib` namespace.
 - Source: summaries/2026/12/24/topic-__all__-omissions.md
 - Rejected: speculative: describes the effect of a hypothetical future edit that has not been made; it is a recommendation/prediction, not an observable current code fact
 
-### [ACCEPT] all-governs-only-star-imports
+### [ACCEPTED] all-governs-only-star-imports
 `__all__` changes only `import *` behavior (plus doc tooling); `reasons.dataclass` attribute access and explicit `from reasons import dataclass` keep working after the fix.
 - Source: summaries/2026/12/24/topic-__all__-omissions.md
 - Rejected: trivial: restates standard Python import semantics (that `__all__` only affects star imports) known to any developer; it is a language fact, not a codebase-specific invariant
@@ -128042,7 +128042,7 @@ Adding `__all__ = ["Justification", "Node", "Nogood"]` to `reasons/__init__.py` 
 `from reasons.api import *` at `reasons_lib/api.py:2` re-exports `copy`, `json`, `sqlite3`, `sys`, `pubsub`, `Storage`, `Network`, `build_meta`, `logger`, and `DEFAULT_DB` into `reasons_lib.api`, because `reasons/api.py`'s module-level import block (lines 10–26) is unguarded by `__all__`.
 - Source: summaries/2026/12/24/topic-__all__-omissions.md
 
-### [ACCEPT] underscore-names-excluded-from-star-import
+### [ACCEPTED] underscore-names-excluded-from-star-import
 `_network_cache`, `_is_visible`, `_get_node_tags`, and `_filter_by_tags` never reach `reasons_lib.api`, because star-import without `__all__` skips underscore-prefixed names.
 - Source: summaries/2026/12/24/topic-__all__-omissions.md
 - Rejected: trivial: This is a basic Python language rule (star imports skip underscore names without `__all__`), not a codebase-specific architectural fact.
@@ -128071,7 +128071,7 @@ Argument parsing completes before any `cmd_*` handler runs, so syntax errors nev
 Strategy selection in `reasons/api.py:4320–4338` uses only literal string equality against the four values validated at line 4232, so dispatch introduces no dynamic call edges for static analysis to miss.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 
-### [ACCEPT] package-source-has-no-retry-coerce-safe-identifiers
+### [ACCEPTED] package-source-has-no-retry-coerce-safe-identifiers
 Repo-wide search finds zero `retry`/`coerce`/`safe_` identifiers in `reasons/` or `reasons_lib/` source; the only hits are a test name (`tests/test_ask.py:226`) and `yaml.safe_load` in a test (`tests/test_export_card.py:15`).
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 - Rejected: trivial: repo-wide identifier-name absence is a surface-level naming/grep snapshot with no architectural or behavioral invariant, and the enumerated test-file/line hits are point-in-time details that shift with any edit.
@@ -128080,12 +128080,12 @@ Repo-wide search finds zero `retry`/`coerce`/`safe_` identifiers in `reasons/` o
 `tests/test_ask.py:226` exercises retry behavior even though the token `retry` appears nowhere in `reasons/` source, proving name-based search cannot establish behavioral absence.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 
-### [ACCEPT] derive-imports-random-subprocess-and-api
+### [ACCEPTED] derive-imports-random-subprocess-and-api
 `reasons/derive.py` imports `random`, `subprocess`, and the `api` module, so any strategy path reaching derive would gain nondeterminism and process spawning; that reachability is currently unverified.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 - Rejected: trivial: The only verified content is that `derive.py` imports `random`/`subprocess`/`api` — an import-level fact any developer can see — and the nondeterminism/process-spawning consequence rests on explicitly unverified reachability (speculative cascade).
 
-### [ACCEPT] cli-interactive-fallback-reachable-from-every-strategy
+### [ACCEPTED] cli-interactive-fallback-reachable-from-every-strategy
 `reasons/cli.py:2384` enters interactive handling whenever `not result["resolved"]` regardless of chosen strategy, so the interactive code path must be included in the strategy call-graph root set.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 - Rejected: speculative: The proposal's assertion is an editorial directive ("must be included in the strategy call-graph root set") about the dependency-scan methodology rather than a durable codebase invariant.
@@ -128126,7 +128126,7 @@ A domain id resolved without a pg conninfo is discarded; the SQLite branch retur
 `_get_node_tags`/`_filter_by_tags` in api.py open `sqlite3.connect(db_path)` directly rather than going through `Storage`, so tag filtering is hard-coupled to a SQLite file path regardless of backend kwargs.
 - Source: summaries/2026/12/24/topic-backend-parameter-plumbing.md
 
-### [ACCEPT] schemas-define-no-chunks-table
+### [ACCEPTED] schemas-define-no-chunks-table
 Neither persistence layer defines a `chunks` table: storage.py's three schema constants create 11 SQLite tables and pg.py's SCHEMA/INDEXES create 5 Postgres tables, none chunk-grained.
 - Source: summaries/2026/12/24/topic-broader-chunks-write-search.md
 - Rejected: ephemeral: the specific table counts (11 SQLite, 5 Postgres) are point-in-time snapshots that change with any schema edit
@@ -128139,7 +128139,7 @@ The only REPLACE-family statement in the examined code is `INSERT OR REPLACE INT
 Every SQL statement in the examined files names its target table as a string literal (only column names from fixed tuples are interpolated), so no statement can target a runtime-named table such as `chunks`.
 - Source: summaries/2026/12/24/topic-broader-chunks-write-search.md
 
-### [ACCEPT] content-sweeps-produce-false-negatives
+### [ACCEPTED] content-sweeps-produce-false-negatives
 The three keyword sweeps reported zero matches for patterns that visibly occur in the read files (`execute(`, `REPLACE`, `sqlite3`), so their results cannot be used as audit evidence.
 - Source: summaries/2026/12/24/topic-broader-chunks-write-search.md
 - Rejected: meta: describes the exploration session's keyword-sweep reliability, not a codebase property
@@ -128152,7 +128152,7 @@ The three keyword sweeps reported zero matches for patterns that visibly occur i
 A case-insensitive search for "builder" across the repo yields zero matches; no class, function, file, or comment uses the word.
 - Source: summaries/2026/12/24/topic-builder-pattern-aliases.md
 
-### [ACCEPT] dataclasses-replace-builder-methods
+### [ACCEPTED] dataclasses-replace-builder-methods
 Node, Justification, and Nogood are `@dataclass`-declared (`reasons/__init__.py:6, 26, 52`), so their construction is a single generated keyword-argument call rather than stepwise assembly.
 - Source: summaries/2026/12/24/topic-builder-pattern-aliases.md
 - Rejected: trivial: The `@dataclass` decorators on Node, Justification, and Nogood are directly visible in `reasons/__init__.py`, and "dataclasses generate a single keyword-arg `__init__`" is basic Python semantics, not a non-obvious codebase invariant.
@@ -128161,7 +128161,7 @@ Node, Justification, and Nogood are `@dataclass`-declared (`reasons/__init__.py:
 The repo contains zero `@classmethod` and zero `def from_*` definitions, so all rehydration (e.g., the lossless JSON import) must go through generated `__init__` or module-level functions.
 - Source: summaries/2026/12/24/topic-builder-pattern-aliases.md
 
-### [ACCEPT] fluent-chaining-limited-to-two-sites
+### [ACCEPTED] fluent-chaining-limited-to-two-sites
 Only `reasons/mcp_client.py:128` and `reasons/pg.py:119` return the bare instance; the other 16 `return self…` matches are getters, computed values, or delegation and cannot be chained.
 - Source: summaries/2026/12/24/topic-builder-pattern-aliases.md
 - Rejected: ephemeral: This is a point-in-time grep snapshot pinned to exact line numbers (`mcp_client.py:128`, `pg.py:119`) and a specific match count (16 others) that drift with any edit; the durable kernel (fluent chaining is not a pattern) is buried in unstable enumeration details.
@@ -128210,7 +128210,7 @@ No production module creates `chunks_fts`, its content table `chunks`, or runs t
 Test fixtures create `chunks_fts` without `tokenize=` (default `unicode61`) while `nodes_fts` uses `'porter unicode61'` (`storage.py:20-22`), so stemming behavior differs between the two FTS indexes.
 - Source: summaries/2026/12/24/topic-chunks-fts-trigger-sync.md
 
-### [ACCEPT] cli-registers-classify-defeaters-subcommand
+### [ACCEPTED] cli-registers-classify-defeaters-subcommand
 The `reasons` CLI registers `classify-defeaters` (`reasons/cli.py:3498`) whose handler `cmd_classify_defeaters` (cli.py:322) delegates to `api.classify_defeat_reason_types` (cli.py:328).
 - Source: summaries/2026/12/24/topic-cli-argument-surface.md
 - Rejected: trivial: Subcommand registration and handler wiring are directly visible from the CLI parser setup; this documents code structure (which function calls which) with no behavioral contract, and the behaviorally meaningful part of the command is captured separately.
@@ -128219,7 +128219,7 @@ The `reasons` CLI registers `classify-defeaters` (`reasons/cli.py:3498`) whose h
 `cmd_classify_defeaters` prints an error and bails when run with `--pg` (cli.py:324), so defeat-reason classification only runs against the non-Postgres store.
 - Source: summaries/2026/12/24/topic-cli-argument-surface.md
 
-### [ACCEPT] cli-defines-two-classification-filter-arguments
+### [ACCEPTED] cli-defines-two-classification-filter-arguments
 `reasons/cli.py` defines two arguments at lines 3474 and 3489 whose help text is "Logical failure mode classification", adjacent to the `classify-defeaters` parser registration.
 - Source: summaries/2026/12/24/topic-cli-argument-surface.md
 - Rejected: trivial: A surface-level observation that two arguments share a help string, pinned to specific line numbers that shift with any edit; it names no argument semantics, owners, or architectural content.
@@ -128228,7 +128228,7 @@ The `reasons` CLI registers `classify-defeaters` (`reasons/cli.py:3498`) whose h
 `defeat_reason_type` is stored as metadata on the defeater node and read with a default of `""` (`reasons/export_markdown.py:86–90`; `reasons/review.py:47, 209`).
 - Source: summaries/2026/12/24/topic-cli-argument-surface.md
 
-### [ACCEPT] pyproject-contains-reasons-mcp-entry-point
+### [ACCEPTED] pyproject-contains-reasons-mcp-entry-point
 `pyproject.toml` defines `reasons-mcp = "reasons.mcp_server:main"` alongside `reasons = "reasons.cli:main"`, so any CLI-surface audit must also cover `reasons/mcp_server.py`.
 - Source: summaries/2026/12/24/topic-cli-argument-surface.md
 - Rejected: trivial: Entry-point definitions are directly visible file content in `pyproject.toml`, and the "audit must also cover" clause is editorial advice rather than a codebase invariant.
@@ -128261,7 +128261,7 @@ The token `compact` names three unrelated things in this repo: the budget summar
 CP justifications carry an outlist (`reasons/api.py:331` passes `outlist=outlist` to the CP constructor), so unless-style gating is representable on CP without any data-model changes.
 - Source: summaries/2026/12/24/topic-conditional-proof-cp-justifications.md
 
-### [ACCEPT] any-mode-splitting-excludes-cp
+### [ACCEPTED] any-mode-splitting-excludes-cp
 The `any_mode` splitter at `reasons/api.py:457` decomposes multi-antecedent SL justifications into per-antecedent ones (line 460) but never applies to CP; a CP justification's antecedent list always remains a single justification.
 - Source: summaries/2026/12/24/topic-conditional-proof-cp-justifications.md
 - Rejected: duplicate: Same claim as existing `add-justification-any-mode-expands-only-sl` and `add-justification-any-mode-is-sl-only-and-pg-unsupported` — any_mode expansion applies only to SL and never CP.
@@ -128294,7 +128294,7 @@ Because `chunks_fts` is declared `content=chunks, content_rowid=id`, rows insert
 `Storage._init_schema` runs only `IF NOT EXISTS` DDL for its own tables, so an externally created `chunks` table coexists untouched in the same SQLite file.
 - Source: summaries/2026/12/24/topic-corpus-ingest-entrypoint.md
 
-### [ACCEPT] counting-is-len-based
+### [ACCEPTED] counting-is-len-based
 Repo-wide searches for `Counter`, `defaultdict(int)`, and `+= 1` return zero matches; every count in the observed code is `len()` over a collection or a precomputed `*_count` field.
 - Source: summaries/2026/12/24/topic-counter-overlap-semantics.md
 - Rejected: ephemeral: repo-wide "zero matches" search results are a point-in-time snapshot that any edit invalidates, and the "every count is len()-based" generalization is not a durable architectural invariant.
@@ -128347,7 +128347,7 @@ Every node's `dependents` set must exactly equal the reverse image of all justif
 `_rebuild_dependents()` (`reasons/network.py:27`) is the single canonical rebuild; it clears all dependents entries before repopulating from justifications, making it idempotent (`tests/test_dependents_integrity.py:241`) and insertion-order-independent.
 - Source: summaries/2026/12/24/topic-cycle-handling-in-import.md
 
-### [ACCEPT] import-agent-replaces-fallback-with-rebuild
+### [ACCEPTED] import-agent-replaces-fallback-with-rebuild
 The import agent no longer attaches an always-valid fallback justification (it defeated per-belief retraction, per `reasons/import_agent.py:10` and `tests/test_import_agent.py:359`); instead it calls `network._rebuild_dependents()` after import mutations (`reasons/import_agent.py:37, 84`).
 - Source: summaries/2026/12/24/topic-cycle-handling-in-import.md
 - Rejected: duplicate: The claim that imported beliefs carry no always-valid fallback justification (because it defeated per-belief retraction) restates the already-accepted import-agent design covered by `active-not-an-antecedent-enables-per-belief-retraction`, `kill-switch-uses-outlist-not-antecedent`, and `active-not-in-antecedents`; the `_rebuild_dependents` call-site mention is just the same fix's implementation detail.
@@ -128384,7 +128384,7 @@ All 62 repo occurrences of `defeat_reason_type` are Python dict keys; it is pers
 The only "namespace" occurrence in the observations (CHANGELOG.md:83) describes belief namespace prefixing in the `import-agent` command, not Python PEP 420 namespace packages.
 - Source: summaries/2026/12/24/topic-directory-inclusive-reasons-listing.md
 
-### [ACCEPT] init-grep-misses-claude-md
+### [ACCEPTED] init-grep-misses-claude-md
 The `__init__` grep returned zero matches despite CLAUDE.md containing `__init__.py` (~line 25) in the same observation set, demonstrating that the alternation-pattern greps produced artifacts rather than repo-wide absence proofs.
 - Source: summaries/2026/12/24/topic-directory-inclusive-reasons-listing.md
 - Rejected: meta: This is a claim about the exploration session's grep reliability and observation artifacts, not a durable codebase invariant, contract, or behavior.
@@ -128397,32 +128397,32 @@ The `__init__` grep returned zero matches despite CLAUDE.md containing `__init__
 A `method_name` that doesn't resolve on `pg` causes `getattr` at `reasons/api.py:188` to raise an uncaught `AttributeError` — an implicit hard-fail with no warn path.
 - Source: summaries/2026/12/24/topic-dynamic-dispatch-detection.md
 
-### [ACCEPT] no-explicit-non-literal-method-name-policy
+### [ACCEPTED] no-explicit-non-literal-method-name-policy
 No code, comment, or documentation in the repo mentions non-literal `method_name` handling or a hard-fail-vs-warn policy (zero matches across three greps and the docs).
 - Source: summaries/2026/12/24/topic-dynamic-dispatch-detection.md
 - Rejected: speculative: A repo-wide universal absence ("no code, comment, or documentation mentions...") extrapolated from three greps whose reliability the same exploration shows to be broken; it is an inferred documentation-gap judgment, not a grounded behavioral fact.
 
-### [ACCEPT] test-topics-match-is-node-id-literal
+### [ACCEPTED] test-topics-match-is-node-id-literal
 The `method_name` occurrence at `tests/test_topics.py:71` is a substring of the node-ID string literal `"module.class:method_name"`, not a dispatch argument, so it imposes no policy.
 - Source: summaries/2026/12/24/topic-dynamic-dispatch-detection.md
 - Rejected: trivial: Observing that one test line's `method_name` token sits inside a string literal is directly visible by reading the file; it is a grep-result triage footnote with no architectural or behavioral content.
 
-### [ACCEPT] pg-dispatch-undocumented-in-claude-md
+### [ACCEPTED] pg-dispatch-undocumented-in-claude-md
 CLAUDE.md documents SQLite as the sole storage layer and lists neither `_pg_dispatch`, `pg_conninfo`, `domain_id`, nor `tests/test_topics.py`, so the Postgres dispatch path and its tests are undocumented.
 - Source: summaries/2026/12/24/topic-dynamic-dispatch-detection.md
 - Rejected: trivial: A direct restatement of CLAUDE.md's contents (what it documents and which terms it omits), verifiable by opening the file; a documentation-coverage snapshot, not an architectural or behavioral invariant.
 
-### [ACCEPT] getattr-grep-missed-api-py-188
+### [ACCEPTED] getattr-grep-missed-api-py-188
 The grep for `getattr\(|__getattr__` returned zero matches despite `getattr(` appearing at `reasons/api.py:188`, so its negative result — and any claim that this is the only dynamic-dispatch site — is unreliable.
 - Source: summaries/2026/12/24/topic-dynamic-dispatch-detection.md
 - Rejected: meta: Describes a failure of this exploration session's grep tooling and the reliability of session-derived claims — observation provenance about the knowledge-acquisition process, not a codebase property.
 
-### [ACCEPT] reasons-prefix-replaces-rms-prefix
+### [ACCEPTED] reasons-prefix-replaces-rms-prefix
 The 0.3.0 rename replaced the `rms` identity (CLI, library, package, PyPI name `ftl-reasons`) with `reasons`, and a repo-wide search for `RMS_` returns zero matches in the current tree.
 - Source: summaries/2026/12/24/topic-environment-variable-prefix.md
 - Rejected: duplicate: the 0.3.0 `rms`→`reasons` rename (including the `ftl-reasons` PyPI name) is already covered by existing 0.3.0 beliefs, and the "zero `RMS_` matches in the current tree" search result is an ephemeral snapshot.
 
-### [ACCEPT] rms-rename-predates-embeddings
+### [ACCEPTED] rms-rename-predates-embeddings
 CHANGELOG.md dates the `rms`→`reasons` rename at 0.3.0 (2026-03-23) and records no embeddings feature in any entry through 0.18.0, so the embedding env var was born after the rename.
 - Source: summaries/2026/12/24/topic-environment-variable-prefix.md
 - Rejected: speculative: "the embedding env var was born after the rename" is an argument from changelog silence rather than an observed fact, and the changelog is already known to have missing entries (0.11.0, 0.58.0, 0.60.0), so feature-birth timing cannot be established from absence; the 0.3.0 rename date portion also restates existing beliefs.
@@ -128439,7 +128439,7 @@ All four embedding environment variables (`REASONS_EMBED_URL`, `REASONS_EMBED_MO
 The unconfigured-endpoint error interpolates `ENV_URL` into its message, so the literal string "REASONS_EMBED_URL" reaches the user, as asserted at tests/test_embeddings.py:691.
 - Source: summaries/2026/12/24/topic-environment-variable-prefix.md
 
-### [ACCEPT] changelog-lags-pyproject-version
+### [ACCEPTED] changelog-lags-pyproject-version
 CHANGELOG.md's newest entry is 0.18.0 while `pyproject.toml` declares 0.59.0, leaving ~41 releases without changelog coverage, so it cannot serve as a deprecation record
 - Source: summaries/2026/12/24/topic-external-consumers-of-reasons-lib.md
 - Rejected: ephemeral: Version-specific comparison (0.18.0 vs 0.59.0, ~41-release gap) is a point-in-time snapshot that changes with any release or changelog edit, matching the pattern of already-rejected version-history beliefs.
@@ -128484,7 +128484,7 @@ An exception escaping a tool function never produces the tool's structured JSON;
 `pyproject.toml` declares `mcp>=1.0` with no upper bound, so exception-to-error mapping can change between installs; the return-value convention is the only version-stable error channel
 - Source: summaries/2026/12/24/topic-fastmcp-error-semantics.md
 
-### [ACCEPT] fastmcp-imported-not-defined
+### [ACCEPTED] fastmcp-imported-not-defined
 Neither `FastMCP` nor `CallToolResult` is defined anywhere in ftl-reasons; both come from the external `mcp` package, declared as an unbounded `mcp>=1.0` optional extra in `pyproject.toml` (line 18).
 - Source: summaries/2026/12/24/topic-fastmcp-tool-registration.md
 - Rejected: trivial: The fact that FastMCP/CallToolResult come from the external mcp package is directly visible from the import statements and pyproject.toml entry; "imported, not defined" is exactly the "module X imports Y" class of obvious facts.
@@ -128505,7 +128505,7 @@ Every guarded tool in `reasons/mcp_server.py` catches expected exceptions and re
 Only the unguarded tools (`search`, `list_beliefs`, `compact`) can produce `isError: true`, via the SDK's exception handling, yielding SDK-generated error text instead of the repo's structured `{"error": ...}` shape.
 - Source: summaries/2026/12/24/topic-fastmcp-tool-registration.md
 
-### [ACCEPT] subprocess-output-bypasses-stringio
+### [ACCEPTED] subprocess-output-bypasses-stringio
 Output written by a child spawned via `subprocess.run` goes to the inherited OS file descriptor and is invisible to a `StringIO` installed as `sys.stdout`.
 - Source: summaries/2026/12/24/topic-fd-level-output-sources.md
 - Rejected: trivial: This is universal Python/OS semantics (child processes inherit file descriptors, not Python-level sys.stdout objects) that holds in any codebase, not a codebase-specific invariant, contract, or data-flow rule.
@@ -128522,7 +128522,7 @@ Every subprocess-dependent test in `tests/test_classify_defeaters.py` works by p
 The codebase contains zero matches for `os.write`/`sys.stdout.buffer` and zero for `ctypes`/`cffi`/`Cython`, so subprocesses are the only output source that a `StringIO` capture would miss.
 - Source: summaries/2026/12/24/topic-fd-level-output-sources.md
 
-### [ACCEPT] tests-have-no-capture-fixtures
+### [ACCEPTED] tests-have-no-capture-fixtures
 No test uses `StringIO`/`BytesIO`, `capsys`, `capfd`, or `CliRunner`, and `tests/conftest.py` provides only the `pg_api` fixture plus repo-root cleanliness hooks, so any output-capture strategy must be introduced fresh.
 - Source: summaries/2026/12/24/topic-fd-level-output-sources.md
 - Rejected: ephemeral: Point-in-time absence snapshot of test-suite tooling ("no test uses capsys/CliRunner", conftest "provides only" certain fixtures) that any test edit invalidates; the "must be introduced fresh" conclusion is forward-looking advice, not a durable invariant.
@@ -128531,7 +128531,7 @@ No test uses `StringIO`/`BytesIO`, `capsys`, `capfd`, or `CliRunner`, and `tests
 Repo-wide searches for `graphql|api.github.com|/repos/|gh api`, `timeline`, `head_ref|headRef`, and `linked|crossReferenced|connectedEvent|closingIssueReferences` all return zero matches.
 - Source: summaries/2026/12/24/topic-github-issue-to-branch-mapping.md
 
-### [ACCEPT] issue-branch-requires-pr-or-timeline
+### [ACCEPTED] issue-branch-requires-pr-or-timeline
 GitHub issue objects carry no branch field, so any issue-to-branch mapping must be derived indirectly from linked PR head refs or issue timeline cross-reference events.
 - Source: summaries/2026/12/24/topic-github-issue-to-branch-mapping.md
 - Rejected: speculative: Claim about GitHub's external API data model plus design guidance ("must be derived indirectly") for hypothetical functionality that does not exist in this codebase; not grounded in observable facts of this repo.
@@ -128544,32 +128544,32 @@ The rewriter at `reasons/check_stale.py:572`, exposed as a CLI option at `reason
 Branch names containing `/` make GitHub blob URLs ambiguous, so `tests/test_pin_sources.py:111` supplies the source path to disambiguate branch from file path.
 - Source: summaries/2026/12/24/topic-github-issue-to-branch-mapping.md
 
-### [ACCEPT] claude-md-omits-recent-files
+### [ACCEPTED] claude-md-omits-recent-files
 CLAUDE.md's project tree omits `reasons/import_agent.py` and its test list omits `tests/test_pin_sources.py`, even though both files exist and contain working code.
 - Source: summaries/2026/12/24/topic-github-issue-to-branch-mapping.md
 - Rejected: ephemeral: This is a point-in-time snapshot of CLAUDE.md's contents — the omission disappears the moment the doc is regenerated or edited, and documentation-vs-tree drift is not a durable codebase invariant.
 
-### [ACCEPT] regex-escape-pair-matches-one-backslash
+### [ACCEPTED] regex-escape-pair-matches-one-backslash
 In a Python regex pattern, each two-character `\\` sequence matches exactly one literal backslash, so the four-character pattern `\\\\` matches exactly two.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: trivial: This is generic Python regex language semantics with no grounding in this codebase; it is standard knowledge any developer already has.
 
-### [ACCEPT] json-serialization-doubles-pattern-backslashes
+### [ACCEPTED] json-serialization-doubles-pattern-backslashes
 Every backslash in a regex pattern must be written as `\\` when serialized as JSON, so the observation grep pattern with eight JSON backslashes (`\\\\\\\\\\\\`) decodes to the four-character regex `\\\\`, which matches two consecutive literal backslashes.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: meta: It explains the exploration session's own grep-pattern encoding (plus generic JSON escaping rules), describing the observation tooling rather than any codebase behavior or invariant.
 
-### [ACCEPT] check-quotes-escapes-stay-in-regex-layer
+### [ACCEPTED] check-quotes-escapes-stay-in-regex-layer
 All regex patterns in check_quotes.py are raw strings (lines 57, 60, 67, 161, 191) whose `\s`/`\d`/`\.` escapes are interpreted only by the regex engine; the single non-raw pattern `"\n"` at line 197 is decoded by Python's string parser into a literal newline before compilation.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: trivial: Raw-string prefixes in check_quotes.py are directly visible code style with no architectural content, and the claim is anchored to specific line numbers that shift with any edit.
 
-### [ACCEPT] repair-never-regexes-json-decoded-text
+### [ACCEPTED] repair-never-regexes-json-decoded-text
 The three JSON-parsing functions in repair.py (`parse_match_response`, `parse_triage_response`, `parse_soften_response`) decode LLM output via `json.JSONDecoder().raw_decode` but apply no regex to either the raw or decoded text, so the JSON and regex escaping layers never compose anywhere in this codebase.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: speculative: The observation that three repair.py functions use `raw_decode` without regex is grounded, but the conclusion that JSON and regex escaping "never compose anywhere in this codebase" extrapolates a codebase-wide universal from one file's functions.
 
-### [ACCEPT] grep-observations-miss-re-compile-sites
+### [ACCEPTED] grep-observations-miss-re-compile-sites
 The observation grep `re\.(escape|compile|search|match|sub)` reports zero matches although check_quotes.py calls `re.compile` at lines 57 and 60, so the grep results in this dataset are unreliable and the file reads are ground truth.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: meta: This is a claim about the reliability of the exploration dataset's grep results and observation methodology, not a durable codebase invariant; the embedded re.compile fact is trivial line-number trivia.
@@ -128602,27 +128602,27 @@ The `reasons search` subcommand's documented contract is "search by text or ID" 
 Zero matches for `glob\(`, `rglob`, `walk\(`, and ripgrep patterns mean no module performs glob- or walk-based directory traversal; any file access must use explicit paths or APIs outside the searched patterns.
 - Source: summaries/2026/12/24/topic-hidden-directory-search-behavior.md
 
-### [ACCEPT] repo-contains-no-hidden-dir-filtering
+### [ACCEPTED] repo-contains-no-hidden-dir-filtering
 Zero matches for `hidden`, `no-ignore`, and `startswith('.')` patterns mean no code path includes or excludes dot directories; `.claude` visibility is not configured anywhere in this repo.
 - Source: summaries/2026/12/24/topic-hidden-directory-search-behavior.md
 - Rejected: speculative: The universal claim "no code path includes or excludes dot directories / not configured anywhere" overgeneralizes from three narrow grep patterns (missing double-quoted startswith, fnmatch/regex filters, etc.), and the "zero matches for hidden" premise conflicts with existing beliefs about hidden-OUT hint strings in access-control output, so the absence conclusion is not reliably grounded.
 
-### [ACCEPT] claude-dir-contains-single-skill-file
+### [ACCEPTED] claude-dir-contains-single-skill-file
 `.claude/` contains exactly one leaf file (`skills/reasons/SKILL.md`) and nothing in the codebase or the 99 lines of CLAUDE.md references this directory.
 - Source: summaries/2026/12/24/topic-hidden-directory-search-behavior.md
 - Rejected: ephemeral: Directory contents ("exactly one leaf file") and the "99 lines of CLAUDE.md" are point-in-time snapshots that change with any edit.
 
-### [ACCEPT] search-handler-avoids-canonical-names
+### [ACCEPTED] search-handler-avoids-canonical-names
 A grep for `def (search|find_files|search_files)` returns zero matches despite the documented `search` subcommand, so the handler is implemented under a different symbol or dispatch mechanism (e.g., argparse branching in `reasons/cli.py`).
 - Source: summaries/2026/12/24/topic-hidden-directory-search-behavior.md
 - Rejected: speculative: The conclusion that the handler uses "a different symbol or dispatch mechanism (e.g., argparse branching)" is a guess inferred from a zero-match grep; no code implementing the search handler was actually observed.
 
-### [ACCEPT] proposal-concept-absent-from-domain-model
+### [ACCEPTED] proposal-concept-absent-from-domain-model
 CLAUDE.md's Key Concepts section (lines 6–18) documents eleven domain concepts and none is a "proposal," so `proposal_id` has no documented anchor anywhere in this repo.
 - Source: summaries/2026/12/24/topic-identifier-naming-convention.md
 - Rejected: speculative: Extrapolates "proposal_id has no documented anchor anywhere in this repo" from a single CLAUDE.md section; the line-numbered, counted concept list is also a point-in-time doc snapshot rather than an observed repo-wide fact.
 
-### [ACCEPT] observation-greps-all-return-zero
+### [ACCEPTED] observation-greps-all-return-zero
 All six observation greps — including the broad `node_id|proposal_id` and `replace(|slug|normalize_id` patterns — returned zero matches, so no identifier-naming convention can be inferred from the gathered data.
 - Source: summaries/2026/12/24/topic-identifier-naming-convention.md
 - Rejected: meta: Describes the exploration session's grep results and limits what can be inferred from gathered data; it is an observation-provenance statement, not a codebase invariant or behavior.
@@ -128631,12 +128631,12 @@ All six observation greps — including the broad `node_id|proposal_id` and `rep
 CLAUDE.md's command reference (lines 54–79) shows every node-touching command taking the ID as a bare positional argument with no documented slug or ID-generation flag.
 - Source: summaries/2026/12/24/topic-identifier-naming-convention.md
 
-### [ACCEPT] import-beliefs-parses-markdown-into-nodes
+### [ACCEPTED] import-beliefs-parses-markdown-into-nodes
 `reasons/import_beliefs.py` is the only documented component that converts beliefs.md text into network nodes, making it the sole candidate source of human-readable kebab-case IDs like `ansible-is-declarative`.
 - Source: summaries/2026/12/24/topic-identifier-naming-convention.md
 - Rejected: speculative: The "sole candidate source of human-readable kebab-case IDs" is unverified inference — no ID-generation code in import_beliefs was observed — and the markdown-parsing core is naming-obvious and already covered by existing parse_beliefs/import_beliefs beliefs.
 
-### [ACCEPT] api-dict-keys-define-field-surface
+### [ACCEPTED] api-dict-keys-define-field-surface
 `reasons/api.py` returns dicts consumed by the CLI and LangGraph, and the `import-json`/`export` round-trip is lossless, so a canonical field-name vocabulary exists and is discoverable from the JSON keys regardless of what the greps found.
 - Source: summaries/2026/12/24/topic-identifier-naming-convention.md
 - Rejected: speculative: The "canonical vocabulary exists regardless of what the greps found" is an inference built to compensate for failed searches, and the lossless round-trip claim is asserted rather than observed (existing beliefs already flag untested JSON round-trip coverage for fields like access_tags); the remaining dict-keys observation is trivial.
@@ -128653,7 +128653,7 @@ Every `reasons_lib/` module observed (`network.py`, `ask.py`, `derive.py`) is a 
 `retract` marks a node OUT but keeps it in `self.nodes`, so `assert_node` can restore it by re-propagation without rederiving or reconstructing the network.
 - Source: summaries/2026/12/24/topic-in-memory-network-mutation-boundaries.md
 
-### [ACCEPT] rebuild-dependents-is-canonical
+### [ACCEPTED] rebuild-dependents-is-canonical
 `_rebuild_dependents` is the single canonical rebuild of the dependents reverse index, and its docstring implies rebuild call sites exist outside the observed 200 lines of `reasons/network.py`.
 - Source: summaries/2026/12/24/topic-in-memory-network-mutation-boundaries.md
 - Rejected: speculative: "Single canonical rebuild" status and the claimed existence of call sites outside the observed 200 lines rest on docstring implications and partial observation, not grounded code facts.
@@ -128662,7 +128662,7 @@ Every `reasons_lib/` module observed (`network.py`, `ask.py`, `derive.py`) is a 
 `add_node` inserts the node into `self.nodes` and updates antecedent/outlist `dependents` sets before computing Merkle hashes and truth values, so an exception in those later steps leaves a partially initialized node with no rollback and no log entry.
 - Source: summaries/2026/12/24/topic-in-memory-network-mutation-boundaries.md
 
-### [ACCEPT] estimate-tokens-approximates-bpe-with-chars-div-4
+### [ACCEPTED] estimate-tokens-approximates-bpe-with-chars-div-4
 `estimate_tokens(text)` returns `len(text) // 4` with a floor of 1; it is a character-count heuristic, never a real tokenizer or word count.
 - Source: summaries/2026/12/24/topic-intent-slug-metric.md
 - Rejected: duplicate: The chars/4 token approximation (and the fact that no real tokenizer is used) is already covered by the existing belief `900x-is-a-character-ratio-defined-in-compact`; the function name and floor-of-1 detail are trivial rewording-level additions.
@@ -128671,12 +128671,12 @@ Every `reasons_lib/` module observed (`network.py`, `ask.py`, `derive.py`) is a 
 Under budget pressure, `compact()` omits entire node entries (emitting "more IN nodes omitted" markers) rather than pruning tokens from individual entries.
 - Source: summaries/2026/12/24/topic-intent-slug-metric.md
 
-### [ACCEPT] intent-term-has-zero-codebase-occurrences
+### [ACCEPTED] intent-term-has-zero-codebase-occurrences
 The strings "intent" and "metric|measurement|fidelity|compress" match nothing in code or docs, so no intent-preservation metric exists in this repo.
 - Source: summaries/2026/12/24/topic-intent-slug-metric.md
 - Rejected: ephemeral: A zero-match grep result is a point-in-time search snapshot that expires the moment any file or doc mentions "intent" or "metric"; it is not a durable codebase invariant.
 
-### [ACCEPT] absent-outlist-node-satisfies-outlist-condition
+### [ACCEPTED] absent-outlist-node-satisfies-outlist-condition
 An outlist entry naming a node absent from the network is treated as OUT, so the justification remains valid (tests/test_outlist.py:59-65).
 - Source: summaries/2026/12/24/topic-justification-validity-semantics.md
 - Rejected: duplicate: Same claim already exists as `absent-outlist-node-is-out`, `absence-equals-out`, and `absent-outlist-nodes-do-not-block-validity` (absent outlist node treated as OUT, justification stays valid).
@@ -128697,7 +128697,7 @@ No CP (conditional proof) justification appears in any observed doc, CLI flag, o
 `reasons_lib/api.py` is a 3-line file whose only statement is `from reasons.api import *`, preserving the legacy `reasons_lib.api` import path.
 - Source: summaries/2026/12/24/topic-legacy-importer-survey.md
 
-### [ACCEPT] reasons-lib-shipping-depends-on-pyproject-packages
+### [ACCEPTED] reasons-lib-shipping-depends-on-pyproject-packages
 `pyproject.toml` line 31 lists `reasons_lib` in `[tool.setuptools] packages`, which is the sole mechanism that installs the shim into distributed wheels.
 - Source: summaries/2026/12/24/topic-legacy-importer-survey.md
 - Rejected: trivial: the packages entry is directly visible in pyproject.toml and the "sole mechanism" explanation is generic setuptools behavior rather than a distinctive codebase invariant; the line-31 pointer is also unstable detail.
@@ -128706,7 +128706,7 @@ No CP (conditional proof) justification appears in any observed doc, CLI flag, o
 Neither shim file raises or warns on import, so any remaining (external) consumer gets no signal that `reasons_lib` is deprecated.
 - Source: summaries/2026/12/24/topic-legacy-importer-survey.md
 
-### [ACCEPT] llm-consumers-never-existed-in-repo
+### [ACCEPTED] llm-consumers-never-existed-in-repo
 The string `llm_consumers` appears nowhere in the codebase's code or documentation; the 0-match result is a true negative, not a tooling failure.
 - Source: summaries/2026/12/24/topic-llm-consumer-search-discrepancy.md
 - Rejected: meta: resolves an exploration-session search discrepancy ("true negative, not tooling failure") about observation provenance rather than stating a durable codebase invariant
@@ -128719,17 +128719,17 @@ Every LLM call flows through `invoke_model` imported from `reasons/llm.py`, invo
 No central registry of LLM consumers exists; a module belongs to the consumer set iff it contains `from .llm import invoke_model` (currently at least 14 modules).
 - Source: summaries/2026/12/24/topic-llm-consumer-search-discrepancy.md
 
-### [ACCEPT] search-truncation-masks-ask-py-usage
+### [ACCEPTED] search-truncation-masks-ask-py-usage
 `find_invoke_model_usages` reports 124 total matches but displays only 30, so `ask.py`'s absence from the displayed list is a truncation artifact contradicted by its confirmed import.
 - Source: summaries/2026/12/24/topic-llm-consumer-search-discrepancy.md
 - Rejected: meta: describes the exploration tooling's display truncation and reconciles a search-result discrepancy, not a property of the codebase itself
 
-### [ACCEPT] claude-md-structure-omits-llm-layer
+### [ACCEPTED] claude-md-structure-omits-llm-layer
 CLAUDE.md's project-structure section lists only 10 files under `reasons/` and omits `llm.py`, `ask.py`, and every review/repair/verify/report module, meaning the docs predate the LLM integration.
 - Source: summaries/2026/12/24/topic-llm-consumer-search-discrepancy.md
 - Rejected: speculative: The "docs predate the LLM integration" conclusion is an inference from a documentation omission, and the specific file listing is a point-in-time doc snapshot that changes with any edit.
 
-### [ACCEPT] repair-parsers-are-colocated-in-repair-py
+### [ACCEPTED] repair-parsers-are-colocated-in-repair-py
 `reasons/repair.py` defines `parse_extract_response` (line 130), `parse_match_response` (line 143), `parse_triage_response` (line 204), and `parse_soften_response` (line 226) as one contiguous block of LLM-response parsers.
 - Source: summaries/2026/12/24/topic-llm-output-parsing.md
 - Rejected: trivial: Which functions are defined in repair.py (with exact line numbers) is a file-structure fact directly visible to any developer, and the line numbers drift with any edit.
@@ -128738,12 +128738,12 @@ CLAUDE.md's project-structure section lists only 10 files under `reasons/` and o
 `parse_match_response` is the only one of the three repair parsers taking a second argument (`valid_ids`), and `parse_contradiction_response` (`reasons/contradictions.py:70`) uses the same `valid_ids` pattern — ID whitelisting is a shared convention for LLM parsers that reference node IDs.
 - Source: summaries/2026/12/24/topic-llm-output-parsing.md
 
-### [ACCEPT] invoke-model-produces-unvalidated-text
+### [ACCEPTED] invoke-model-produces-unvalidated-text
 `invoke_model` returns a plain string, and when CLI output isn't JSON with a `result` key, `_parse_cli_json` returns the raw text, so every `parse_*_response` function must tolerate non-JSON input.
 - Source: summaries/2026/12/24/topic-llm-output-parsing.md
 - Rejected: duplicate: The core claim that the LLM layer returns unchecked raw text already exists as `llm-layer-returns-raw-text` (the same overlap that got `_invoke_api-returns-content-unchecked` rejected); the parser-tolerance requirement is a direct corollary of that existing belief.
 
-### [ACCEPT] llm-parsers-use-untyped-response-parameter
+### [ACCEPTED] llm-parsers-use-untyped-response-parameter
 LLM-response parsers (e.g., `reasons/derive.py:377`, `reasons/verify.py:90`) leave `response` unannotated, while deterministic parsers (e.g., `reasons/import_beliefs.py:48`, `reasons/check_stale.py:448`) use full `str` annotations with concrete return types.
 - Source: summaries/2026/12/24/topic-llm-output-parsing.md
 - Rejected: trivial: Presence or absence of type annotations on function signatures is a directly visible style detail, not a durable architecture invariant, API contract, or behavioral rule.
@@ -128772,27 +128772,27 @@ Thinking-block stripping applies only to Ollama models and only when both start 
 The `reasons_lib/*.py` files contain no logic; they re-export `reasons.*`, so all error-handling behavior lives in the `reasons` package, which was not directly observed.
 - Source: summaries/2026/12/24/topic-llm-output-retry-policy.md
 
-### [ACCEPT] find-db-implements-upward-walk
+### [ACCEPTED] find-db-implements-upward-walk
 `mcp_server._find_db()` starts at `os.getcwd()` and searches ancestor directories for an existing `reasons.db`, returning the first match.
 - Source: summaries/2026/12/24/topic-mcp-cwd-walk.md
 - Rejected: duplicate: The network already holds MCP DB discovery beliefs covering `_find_db`'s resolution behavior — the review note on `_get-db-provides-lazy-db-resolution` explicitly cites existing "MCP DB discovery and precedence beliefs" that this walk mechanism restates.
 
-### [ACCEPT] find-db-prefers-reasons-db-env-var
+### [ACCEPTED] find-db-prefers-reasons-db-env-var
 When the `REASONS_DB` environment variable is set, `_find_db()` returns its value without consulting the filesystem.
 - Source: summaries/2026/12/24/topic-mcp-cwd-walk.md
 - Rejected: duplicate: REASONS_DB-first precedence is the substance of the existing MCP DB precedence beliefs referenced in the `_get-db-provides-lazy-db-resolution` note; this is a rewording of that coverage.
 
-### [ACCEPT] find-db-falls-back-to-default-db
+### [ACCEPTED] find-db-falls-back-to-default-db
 When the upward walk finds no existing `reasons.db`, `_find_db()` returns `api.DEFAULT_DB`.
 - Source: summaries/2026/12/24/topic-mcp-cwd-walk.md
 - Rejected: duplicate: The default-DB fallback is part of the already-covered MCP DB discovery/precedence semantics; this proposal adds no claim beyond the existing beliefs.
 
-### [ACCEPT] get-db-caches-in-module-global
+### [ACCEPTED] get-db-caches-in-module-global
 `_get_db()` memoizes the resolved database path in the module global `mcp_server._db` and invokes `_find_db()` only when that cache is `None`.
 - Source: summaries/2026/12/24/topic-mcp-cwd-walk.md
 - Rejected: duplicate: Restates the existing `_get-db-provides-lazy-db-resolution` belief — `_get_db` caches the resolved path and invokes `_find_db()` only when the cache is unset.
 
-### [ACCEPT] reasons-lib-mcp-server-reexports-reasons-mcp-server
+### [ACCEPTED] reasons-lib-mcp-server-reexports-reasons-mcp-server
 `reasons_lib/mcp_server.py` contains only a star re-export; the implementation under test lives in `reasons/mcp_server.py`.
 - Source: summaries/2026/12/24/topic-mcp-cwd-walk.md
 - Rejected: trivial: A star re-export is a file-structure/import fact visible in seconds by opening the one-line shim; it states nothing beyond "module X imports Y" and encodes no behavioral invariant or contract.
@@ -128813,7 +128813,7 @@ The `_init_schema()` migrations at lines 193 and 204 only read the blob to popul
 The `node_tags` migration copies only `access_tags` from legacy blobs, so plain `tags` reach the `node_tags` table only after the next load+save cycle.
 - Source: summaries/2026/12/24/topic-metadata_json-keyspace.md
 
-### [ACCEPT] network-meta-is-disjoint-from-node-blob
+### [ACCEPTED] network-meta-is-disjoint-from-node-blob
 The keys named in exports and frontmatter (`schema_version`, `project_name`, `created_at`, `updated_at`, `node_count`, `generator` from `build_meta()`) live in `network_meta`, never in per-node `metadata_json`.
 - Source: summaries/2026/12/24/topic-metadata_json-keyspace.md
 - Rejected: duplicate: Overlaps existing beliefs `access-tags-are-node-metadata-not-export-meta` and `access-tags-are-per-node-metadata-not-export-meta`, which already establish the network-meta/node-metadata keyspace separation; this adds only the reverse direction of the same disjointness claim.
@@ -128842,7 +128842,7 @@ Repo-wide searches for `create_autospec`, `spec\s*=`, `Mock(`/`MagicMock(`/`patc
 Each `pg_api` test tags its rows with a fresh `uuid4()` `domain_id` (conftest.py:57) and teardown deletes that domain's rows from all five `rms_*` tables (conftest.py:64–69), isolating tests against a shared real database.
 - Source: summaries/2026/12/24/topic-mock-spec-vs-autospec.md
 
-### [ACCEPT] conftest-imports-undocumented-pg-module
+### [ACCEPTED] conftest-imports-undocumented-pg-module
 `tests/conftest.py:54` imports `reasons.pg.PgApi`, but `reasons/pg.py` does not appear in CLAUDE.md's project-structure listing — the PostgreSQL backend is undocumented there.
 - Source: summaries/2026/12/24/topic-mock-spec-vs-autospec.md
 - Rejected: trivial: the import is directly visible from file structure, and the CLAUDE.md listing gap is a documentation snapshot that changes with any doc edit, not a durable code invariant
@@ -128851,12 +128851,12 @@ Each `pg_api` test tags its rows with a fresh `uuid4()` `domain_id` (conftest.py
 `pytest_sessionfinish` (tests/conftest.py:30–41) forces `ExitCode.TESTS_FAILED` when tests leave new entries in the repository root, so artefact leakage fails the run.
 - Source: summaries/2026/12/24/topic-mock-spec-vs-autospec.md
 
-### [ACCEPT] retract-node-accepts-reason-argument
+### [ACCEPTED] retract-node-accepts-reason-argument
 `retract_node` (`reasons/api.py:473`) accepts `reason: str = ""` as its second positional parameter, which does not appear in the captured prefix of `what_if_retract`'s signature (line 512).
 - Source: summaries/2026/12/24/topic-namespace-cascade-semantics.md
 - Rejected: trivial: a default parameter in a function signature is directly visible to any developer, and the what_if_retract comparison rests on an incompletely captured signature rather than an established behavioral rule
 
-### [ACCEPT] retraction-entrypoints-are-colocated
+### [ACCEPTED] retraction-entrypoints-are-colocated
 Both retraction entrypoints are defined in the same module (`reasons/api.py`), with `what_if_retract` (line 512) immediately following `retract_node` (line 473).
 - Source: summaries/2026/12/24/topic-namespace-cascade-semantics.md
 - Rejected: trivial: claims about which module defines which functions and their line-number adjacency are file-structure facts any developer can see, and the line numbers expire with any edit.
@@ -128865,32 +128865,32 @@ Both retraction entrypoints are defined in the same module (`reasons/api.py`), w
 Both `retract_node` and `what_if_retract` accept `db_path: str = DEFAULT_DB`, so retraction and its what-if variant run against a default persisted database when no path is supplied.
 - Source: summaries/2026/12/24/topic-namespace-cascade-semantics.md
 
-### [ACCEPT] retraction-signatures-have-uncaptured-parameters
+### [ACCEPTED] retraction-signatures-have-uncaptured-parameters
 Both definition lines end with a trailing comma, so each signature includes at least one parameter beyond those shown in the observations.
 - Source: summaries/2026/12/24/topic-namespace-cascade-semantics.md
 - Rejected: meta: the claim is about what the exploration excerpts failed to capture (observation provenance), not a stable property of the codebase.
 
-### [ACCEPT] pattern-search-results-are-unreliable
+### [ACCEPTED] pattern-search-results-are-unreliable
 The `what_if` and `def .*retract` searches reported 0 matches despite `what_if_retract` and `retract_node` existing at `reasons/api.py:512` and `:473`, so zero-match results in these observations are not evidence of absence.
 - Source: summaries/2026/12/24/topic-namespace-cascade-semantics.md
 - Rejected: meta: describes the reliability of the exploration session's search tooling, not an architectural or behavioral fact about the code.
 
-### [ACCEPT] active-retraction-cascades-namespace-out
+### [ACCEPTED] active-retraction-cascades-namespace-out
 Retracting `<ns>:active` flips every namespaced belief OUT; the import test asserts `len(result["changed"]) == 4` for the premise plus three imported beliefs.
 - Source: summaries/2026/12/24/topic-namespace-trust-revocation.md
 - Rejected: duplicate: already covered by existing beliefs such as `active-node-presence-gates-namespace-beliefs` and `active-node-retraction-revokes-agent-or-namespace`; the test count `== 4` is also an unstable snapshot detail.
 
-### [ACCEPT] inactive-relay-inverts-active
+### [ACCEPTED] inactive-relay-inverts-active
 `agent:inactive` is IN exactly when `agent:active` is OUT, converting one retraction into an outlist violation on every imported belief.
 - Source: summaries/2026/12/24/topic-namespace-trust-revocation.md
 - Rejected: duplicate: The active/inactive relay mechanism — retracting `agent:active` flips `agent:inactive` IN, violating every imported belief's outlist — is already covered by existing beliefs (`active-inactive-relay-pair`, `active-premise-is-retraction-entry-point`, `kill-switch-uses-outlist-not-antecedent`, and the `active-premise-is-not-an-antecedent` variants); this is a truth-value rewording of the same kill-switch cascade.
 
-### [ACCEPT] import-agent-gates-via-outlist
+### [ACCEPTED] import-agent-gates-via-outlist
 `import_agent` prepends `agent:inactive` to every imported justification's outlist (`import_agent.py:223`) and synthesizes `SL(antecedents=[], outlist=[inactive])` for bare premises (line 232), never placing `agent:active` in antecedents.
 - Source: summaries/2026/12/24/topic-namespace-trust-revocation.md
 - Rejected: duplicate: The core claims — `agent:inactive` placed in imported justifications' outlists and `agent:active` never placed in antecedents — restate existing kill-switch beliefs (`kill-switch-uses-outlist-not-antecedent`, `active-not-in-antecedents`, `active-premise-is-excluded-from-antecedents`); the line-number details add nothing durable beyond the established mechanism.
 
-### [ACCEPT] add-node-namespace-uses-antecedent-gating
+### [ACCEPTED] add-node-namespace-uses-antecedent-gating
 `add_node(namespace=...)` gates positively by adding `ns:active` as a justification antecedent (`api.py:350`), unlike `import_agent`'s negative relay gating.
 - Source: summaries/2026/12/24/topic-namespace-trust-revocation.md
 - Rejected: duplicate: The namespace gating half ("adds `ns:active` as a justification antecedent") is a near-verbatim restatement of existing `active-node-presence-gates-namespace-beliefs`, and the contrast with `import_agent`'s outlist gating is already covered by the existing kill-switch/relay beliefs; combining two known facts adds no new claim.
@@ -128935,17 +128935,17 @@ Import paths append `Nogood` objects with preserved source IDs, bypassing `add_n
 `import_agent --only-in` excludes STALE/OUT claims, so nogoods referencing them hit the missing-node filter by design, making the filter load-bearing rather than merely defensive in the agent path.
 - Source: summaries/2026/12/24/topic-nogood-validity-gate.md
 
-### [ACCEPT] propos-search-zeros-are-false-negatives
+### [ACCEPTED] propos-search-zeros-are-false-negatives
 `reasons/propose_update.py` contains dozens of case-insensitive matches for "propos" (lines 0, 3, 12, 29, 54, ~162), so the reported 0-match searches for that stem are provably wrong.
 - Source: summaries/2026/12/24/topic-observation-tool-search-accuracy.md
 - Rejected: meta: the claim concerns exploration-session search-tool accuracy rather than a durable codebase invariant; the underlying code fact ("propos" appears in propose_update.py) is trivially obvious, and the 0-match search discrepancy is a point-in-time session artifact.
 
-### [ACCEPT] accept-search-zeros-are-false-negatives
+### [ACCEPTED] accept-search-zeros-are-false-negatives
 `reasons/propose_update.py:50` contains "cheap to accept" inside `PROPOSE_UPDATE_PROMPT`, contradicting the 0-match `(?i)accept` search scoped to the reasons package.
 - Source: summaries/2026/12/24/topic-observation-tool-search-accuracy.md
 - Rejected: duplicate: the codebase fact ("cheap to accept" inside PROPOSE_UPDATE_PROMPT) is already covered by the existing belief `accept-appears-only-in-prompt-prose`; the remaining search-accuracy framing is a session-specific observation, not a codebase invariant.
 
-### [ACCEPT] propose-update-defines-propose-updates-and-format-proposals-file
+### [ACCEPTED] propose-update-defines-propose-updates-and-format-proposals-file
 `reasons/propose_update.py` defines `propose_updates` and `format_proposals_file` in its unseen lines 250–332, because `tests/test_propose_update.py:7-13` imports both from it.
 - Source: summaries/2026/12/24/topic-observation-tool-search-accuracy.md
 - Rejected: trivial: the module defining functions that a test imports from it is directly obvious from the import statement, and the specific "unseen lines 250–332" claim is an unverified inference with unstable line numbers.
@@ -128974,12 +128974,12 @@ The lambda callbacks at `cli.py:2736` and `2961` call `_write_report(results, "p
 `reasons/api.py` only accepts (lines 4887, 5000, 5055) and forwards (4967, 5031, 5131) `on_batch`; it never fires or constructs it.
 - Source: summaries/2026/12/24/topic-on-batch-callback-callers.md
 
-### [ACCEPT] on_batch-lacks-formal-interface
+### [ACCEPTED] on_batch-lacks-formal-interface
 `on_batch` has no class or module-level definition and no documentation; it exists only as function parameters plus one local function at `cli.py:3133`.
 - Source: summaries/2026/12/24/topic-on-batch-callback-callers.md
 - Rejected: trivial: restates what the function signatures already show — on_batch is an informal duck-typed callback parameter (the Python default), and "no documentation" is an overbroad absence claim (the review_premises.py:140 docstring cited in the sibling proposal does document "Callback(all_results) after each batch"); neither half is an invariant, contract, or behavioral rule.
 
-### [ACCEPT] on_batch-ordering-is-undocumented
+### [ACCEPTED] on_batch-ordering-is-undocumented
 No comment, docstring, or documentation file in the codebase specifies when or in what order `on_batch` fires; searches for "out.of.order|unordered|ordering" and for `on_batch` in docs both returned zero matches.
 - Source: summaries/2026/12/24/topic-parallel-on-batch-ordering.md
 - Rejected: trivial: a zero-match search restatement about documentation state rather than a code behavior or invariant; it records an absence, is partially contradicted by the docstring that does specify "after each batch" firing, and its "searches returned zero matches" framing describes the exploration session rather than a durable codebase property.
@@ -129004,7 +129004,7 @@ Every observed `on_batch` invocation passes a variable named `all_results` (e.g.
 SQLite's `nodes_fts` FTS5 table indexes both `id` and `text`, while pg.py's `idx_rms_nodes_fts` GIN index covers only `to_tsvector('english', text)` and `PgApi.search` matches ids via an index-unsupported `id ILIKE '%query%'` fallback.
 - Source: summaries/2026/12/24/topic-parity-gap-fts-and-tags.md
 
-### [ACCEPT] pg-metadata-lacks-gin-index
+### [ACCEPTED] pg-metadata-lacks-gin-index
 pg.py's INDEXES block creates GIN indexes on the nodes' text tsvector and justifications' antecedents/outlists but none on `rms_nodes.metadata`, so the `metadata->'access_tags' <@ %s::jsonb` visibility filter in `PgApi.list_nodes` executes without index support.
 - Source: summaries/2026/12/24/topic-parity-gap-fts-and-tags.md
 - Rejected: duplicate: Existing belief `access-tags-containment-filter-has-no-gin-index` already covers the claim that the `metadata->'access_tags' <@` filter has no supporting GIN index; the additional detail about which indexes do exist is a minor elaboration of the same architectural fact.
@@ -129017,7 +129017,7 @@ pg.py's INDEXES block creates GIN indexes on the nodes' text tsvector and justif
 storage.py's `node_tags` table persists `access:`-prefixed tags from `metadata["access_tags"]` and bare tags from `metadata["tags"]`, while the observed pg.py code stores only `access_tags` as a JSONB metadata key with no bare-tag equivalent.
 - Source: summaries/2026/12/24/topic-parity-gap-fts-and-tags.md
 
-### [ACCEPT] pg-dispatch-forwards-by-method-name
+### [ACCEPTED] pg-dispatch-forwards-by-method-name
 `_pg_dispatch` forwards calls to the same-named `PgApi` method with the original kwargs (asserted by `test_dispatch_passes_kwargs`), so module-level SQLite helpers in api.py fall outside the dispatch contract and must be re-expressed as PgApi methods for parity.
 - Source: summaries/2026/12/24/topic-parity-gap-fts-and-tags.md
 - Rejected: speculative: the novel content — that SQLite helpers "must be re-expressed as PgApi methods for parity" — is an editorial recommendation about future work rather than an observed invariant, and the underlying dispatch-forwarding mechanics are already covered by existing dispatch beliefs.
@@ -129034,7 +129034,7 @@ The serializer documented at `reasons/derive.py:676` emits the `### DERIVE` / `#
 `reasons/propose_update.py:parse_update_proposals` parses JSON arrays from LLM prose and neither calls nor depends on `parse_proposals`.
 - Source: summaries/2026/12/24/topic-parse_proposals-callers.md
 
-### [ACCEPT] cli-composes-parse-validate-apply
+### [ACCEPTED] cli-composes-parse-validate-apply
 `reasons/cli.py:1967` imports `parse_proposals` alongside `validate_proposals` and `apply_proposals`, so the line-1975 call site is one stage of a parse → validate → apply pipeline.
 - Source: summaries/2026/12/24/topic-parse_proposals-callers.md
 - Rejected: duplicate: The cli.py:1967 import of parse_proposals/validate_proposals/apply_proposals is already recorded as `accept-imports-parse-proposals-from-derive`, and the parse-then-apply pipeline composition is already covered by `plan-file-workflows-are-two-step-parse-and-apply`.
@@ -129047,7 +129047,7 @@ The `from .pg import PgApi` inside `_pg_dispatch` (reasons/api.py:185) executes 
 Because the import is function-local, `reasons.api` has no `PgApi` attribute, and `patch("reasons.api.PgApi")` would raise `AttributeError` today without `create=True`.
 - Source: summaries/2026/12/24/topic-patch-target-selection.md
 
-### [ACCEPT] module-level-import-requires-reasons-api-patch
+### [ACCEPTED] module-level-import-requires-reasons-api-patch
 If `PgApi` were imported at module scope in api.py, it would be bound into `reasons.api.__dict__` at first import (before any patch), so interception would require `patch("reasons.api.PgApi")`.
 - Source: summaries/2026/12/24/topic-patch-target-selection.md
 - Rejected: speculative: Describes a hypothetical module-scope import that does not exist in the code; it is a counterfactual prediction about refactored code rather than an observable codebase fact.
@@ -129096,12 +129096,12 @@ Constructor injection exists only at the storage layer — `PgApi(conninfo, doma
 Command functions report api errors by printing to stderr and calling `sys.exit(1)` (e.g., `cmd_add` ≈ lines 65–67), so tests at this seam must expect `SystemExit` rather than raised exceptions.
 - Source: summaries/2026/12/24/topic-per-call-injection.md
 
-### [ACCEPT] rms-nodes-metadata-has-no-index
+### [ACCEPTED] rms-nodes-metadata-has-no-index
 None of the 12 CREATE INDEX statements in the codebase (pg.py:79-86, storage.py:85/99/141-142) cover `rms_nodes.metadata`, so every `visible_to` filter currently scans and filters rows rather than using an index on access tags.
 - Source: summaries/2026/12/24/topic-pg-explain-analyze.md
 - Rejected: duplicate: Already covered by existing `access-tags-containment-filter-has-no-gin-index` (no GIN index supports the access_tags containment filter, forcing row scans); the "12 CREATE INDEX statements" count is also ephemeral.
 
-### [ACCEPT] visibility-predicate-is-untagged-or-subset
+### [ACCEPTED] visibility-predicate-is-untagged-or-subset
 The predicate at pg.py:1203-1205 admits a node when its access_tags are absent/null/empty (always visible) or a subset of the caller's tags (`<@`), as pinned by `test_list_nodes_multi_tag_requires_all` and `test_list_nodes_untagged_always_visible` in tests/test_access_tags.py.
 - Source: summaries/2026/12/24/topic-pg-explain-analyze.md
 - Rejected: duplicate: Restates the heavily-covered subset-visibility semantics already held as `access-tags-require-full-containment-in-visible-to`, `access-filter-requires-node-tags-subset-of-visible-to` (same pg.py:1202-1205 predicate), and numerous other subset/untagged-passthrough beliefs.
@@ -129134,7 +129134,7 @@ Each public operation in `reasons/pg.py` runs as a single SQL transaction (modul
 The backend's stated goal of supporting concurrent writers and multi-tenant deployment makes SQLSTATE 40001/40P01 an expected failure mode rather than an exceptional error.
 - Source: summaries/2026/12/24/topic-pg-retry-policy.md
 
-### [ACCEPT] pattern-search-misses-reasons-pg
+### [ACCEPTED] pattern-search-misses-reasons-pg
 The connection-error search reported zero matches for the literal `psycopg` even though `reasons/pg.py:16` imports it, so the "no retry logic exists anywhere" conclusion is unverified — the search demonstrably missed at least one file.
 - Source: summaries/2026/12/24/topic-pg-retry-policy.md
 - Rejected: meta: This is an observation about a past exploration session's search coverage and the verification status of another conclusion, not a durable codebase invariant or behavior.
@@ -129163,7 +129163,7 @@ The `PgApi` import method at `reasons/pg.py:2537` accepts claim dicts already no
 Searches for `untrusted|delimiter|injection|inject` and `random|uuid|nonce|secrets` both returned zero matches, so neither randomized delimiters nor untrusted-content tags appear in the codebase as observed.
 - Source: summaries/2026/12/24/topic-prompt-injection-mitigations.md
 
-### [ACCEPT] reasons-lib-modules-re-export-reasons-modules
+### [ACCEPTED] reasons-lib-modules-re-export-reasons-modules
 `reasons_lib/llm.py`, `reasons_lib/ask.py`, and `reasons_lib/mcp_server.py` are 3-line shims whose only logic is `from reasons.X import *`; all implementation lives under `reasons/`.
 - Source: summaries/2026/12/24/topic-prompt-injection-mitigations.md
 - Rejected: trivial: The claim restates file structure — each shim file's entire content is a single `from reasons.X import *` line, immediately visible to anyone who opens the file; it is the paradigm "module X imports Y" fact with no behavioral rule, contract, or non-obvious invariant beyond the import statement itself.
@@ -129188,7 +129188,7 @@ The derive proposal dict (`kind`, `text`, `antecedents`, `unless`, `label`, `mod
 Derive's `validate_proposals` rejects ids already present in the network, while the update pipeline targets existing nodes (rendering their current text; `format_belief_for_update` returns `""` for unknown ids)
 - Source: summaries/2026/12/24/topic-proposal-pipeline-unification.md
 
-### [ACCEPT] update-proposals-are-human-applied
+### [ACCEPTED] update-proposals-are-human-applied
 `format_proposal_markdown` embeds `reasons update <id>` / `reasons retract <id>` commands for manual execution, whereas derive's `apply_proposals` mutates the database directly via the API
 - Source: summaries/2026/12/24/topic-proposal-pipeline-unification.md
 - Rejected: duplicate: The `format_proposal_markdown` manual-command claim is already covered by existing belief `acceptance-is-manual-command`, and the derive `apply_proposals` application path is covered by existing accept/derive workflow beliefs such as `accept-is-second-half-of-derive-workflow` and `accept-imports-parse-proposals-from-derive`.
@@ -129209,12 +129209,12 @@ capsys is the only capture fixture in the suite (7 tests across test_roundtrip.p
 Greps for `subprocess|os\.write|dup2|fileno` and `sys\.(stdout|stderr)` return zero matches, so no code path writes below the sys level that capsys could miss.
 - Source: summaries/2026/12/24/topic-pytest-capture-modes.md
 
-### [ACCEPT] output-assertions-target-show-and-search
+### [ACCEPTED] output-assertions-target-show-and-search
 The seven capsys tests assert on CLI output only for the `show` command (4 tests) and the `search` command (3 tests).
 - Source: summaries/2026/12/24/topic-pytest-capture-modes.md
 - Rejected: ephemeral: The entire claim is a test-count inventory (7 tests, 4 show, 3 search) that drifts with any test edit; there is no durable invariant beyond the counts.
 
-### [ACCEPT] db-fixture-not-in-root-conftest
+### [ACCEPTED] db-fixture-not-in-root-conftest
 The `db` fixture used in test_roundtrip.py and test_source_type.py is not defined in tests/conftest.py (which defines only `pg_api`), so it must live in the test modules or a nested conftest.
 - Source: summaries/2026/12/24/topic-pytest-capture-modes.md
 - Rejected: trivial: Fixture definition locations are directly visible from file structure, and the "must live in test modules or nested conftest" conclusion is an unverified inference about where it does live.
@@ -129259,7 +129259,7 @@ No code in the repo removes per-test temp directories; cleanup relies on pytest'
 The library contains no tempfile or default-path usage, and tests always pass an explicit path to `Storage`, so the location of test artifacts is decided entirely by the caller.
 - Source: summaries/2026/12/24/topic-pytest-tmp-path-fixture.md
 
-### [ACCEPT] pytestmark-skips-appears-nowhere-in-repo
+### [ACCEPTED] pytestmark-skips-appears-nowhere-in-repo
 The string `pytestmark_skips` has zero occurrences across code and docs; it is not a real identifier in this codebase.
 - Source: summaries/2026/12/24/topic-pytestmark-vs-skip-no-pg-naming.md
 - Rejected: trivial: A zero-match grep result documenting that a hypothetical name was never an identifier; it is instantly re-verifiable naming trivia with no architectural, API, or behavioral content (the real identifiers are captured by the other accepted beliefs).
@@ -129316,7 +129316,7 @@ Test fixtures declare `chunks_fts` as external-content FTS5 (`content=chunks, co
 Production `reasons/storage.py` maintains its own `nodes_fts` index (lines 22, 78) by dropping, recreating, and directly inserting via `INSERT INTO nodes_fts (id, text) SELECT id, text FROM nodes`; the observed codebase defines no SQLite triggers and never uses the FTS5 `'rebuild'` command outside tests.
 - Source: summaries/2026/12/24/topic-rag-fts-db-producer.md
 
-### [ACCEPT] reasons-replaces-reasons-lib-and-rms
+### [ACCEPTED] reasons-replaces-reasons-lib-and-rms
 The v0.3.0 release (2026-03-23) renamed the CLI from `rms` and the library from `reasons_lib` to the unified name `reasons`, publishing the distribution to PyPI as `ftl-reasons`.
 - Source: summaries/2026/12/24/topic-reasons_lib-history.md
 - Rejected: duplicate: The v0.3.0 PyPI publication as `ftl-reasons` and the `rms` → `reasons` rename are already covered by existing beliefs `0-3-0-published-as-ftl-reasons` and `0-3-0-rename-motivated-by-llm-ablation`; the proposal is a reworded bundle of those changelog facts.
@@ -129405,17 +129405,17 @@ Setting `batch_size=1` already yields one-belief-per-call behavior; `parallel` (
 `api.migrate_retract_to_defeaters` is an opt-in data migration supporting `dry_run` and `node_ids` filters, returning `migrated`/`skipped`/`errors` lists, per `tests/test_migrate_defeaters.py`.
 - Source: summaries/2026/12/24/topic-schemas-version-registry-design.md
 
-### [ACCEPT] test-pg-requires-conftest
+### [ACCEPTED] test-pg-requires-conftest
 `tests/test_pg.py:7` imports `skip_no_pg` from `tests.conftest`, so `tests/conftest.py` must exist for the pg test module to be importable.
 - Source: summaries/2026/12/24/topic-search-tool-file-globs.md
 - Rejected: trivial: This is a plain import fact ("test_pg.py imports skip_no_pg from tests.conftest") whose consequence is immediately visible to any developer reading the import line; no non-obvious invariant is captured.
 
-### [ACCEPT] scoping-grep-excludes-pyproject-toml
+### [ACCEPTED] scoping-grep-excludes-pyproject-toml
 The `grep_tests_glob_and_test_scoping` result of 0 matches is only consistent with a file scope that excluded `pyproject.toml`, since its pattern (`testpaths`, `["']tests`) matches the `testpaths = ["tests"]` line at pyproject.toml:34 that `read_pyproject_toml` confirms exists.
 - Source: summaries/2026/12/24/topic-search-tool-file-globs.md
 - Rejected: meta: This is an inference about the exploration session's grep tool file scope, not a property of the codebase; it explains an observation artifact rather than asserting any durable code fact.
 
-### [ACCEPT] regex-flags-do-not-affect-grep-results
+### [ACCEPTED] regex-flags-do-not-affect-grep-results
 None of the four grep patterns contain inline regex flags, and the missed pyproject.toml match cannot be attributed to case or mode flags (pattern and target are both lowercase), so every anomaly is a scope artifact rather than a flag artifact.
 - Source: summaries/2026/12/24/topic-search-tool-file-globs.md
 - Rejected: meta: This analyzes the exploration session's grep patterns and why a search missed a match; it is about observation tooling behavior, not a codebase invariant or contract.
@@ -129424,22 +129424,22 @@ None of the four grep patterns contain inline regex flags, and the missed pyproj
 Test selection is configured solely by `testpaths = ["tests"]` in `pyproject.toml`'s `[tool.pytest.ini_options]`; within the searched scope, no code references `tests/**`, `**/*.py`, or `norecursedirs`, or performs rglob/glob/os.walk-based discovery.
 - Source: summaries/2026/12/24/topic-search-tool-file-globs.md
 
-### [ACCEPT] claude-md-omits-conftest-and-test-pg
+### [ACCEPTED] claude-md-omits-conftest-and-test-pg
 CLAUDE.md's project-structure listing names 12 test modules but omits both `tests/conftest.py` and `tests/test_pg.py`, so the documented inventory understates the actual test tree.
 - Source: summaries/2026/12/24/topic-search-tool-file-globs.md
 - Rejected: ephemeral: A documentation-inventory snapshot ("names 12 test modules", specific omissions) that changes with any edit, framed as an editorial doc-drift judgment rather than a durable codebase invariant.
 
-### [ACCEPT] nogood-search-traverses-git-dir
+### [ACCEPTED] nogood-search-traverses-git-dir
 The `nogood` result set includes matches from `.git/packed-refs` (lines 28, 43–45) and `.git/FETCH_HEAD` (lines 29, 45–47, 100), proving the executing tool did not exclude the `.git` directory that ripgrep-style defaults skip.
 - Source: summaries/2026/12/24/topic-search-tool-glob-config.md
 - Rejected: meta: Describes the external exploration search tool's directory-traversal behavior in a single run, not a property of the codebase; the cited `.git/packed-refs`/`FETCH_HEAD` line numbers are also volatile point-in-time data.
 
-### [ACCEPT] repo-lacks-regex-and-filter-machinery
+### [ACCEPTED] repo-lacks-regex-and-filter-machinery
 No file in the searched tree matches the literal `(?i`, the pattern `include|exclude|glob|fnmatch`, or `re\.compile|re\.search|IGNORECASE`, so all pattern semantics and file filtering for the `(?i)nogood` run must live outside the repo.
 - Source: summaries/2026/12/24/topic-search-tool-glob-config.md
 - Rejected: speculative: The conclusion that pattern semantics "must live outside the repo" is inferred from absence-of-matches produced by probes that demonstrably missed known content (per the companion observation), so it is not a grounded codebase fact.
 
-### [ACCEPT] zero-filter-probe-contradicts-changelog
+### [ACCEPTED] zero-filter-probe-contradicts-changelog
 `CHANGELOG.md:17` contains the substring "exclude" (in "excluded"), yet the `include|exclude|glob|fnmatch` probe returned 0 matches, so that probe used literal, word-bounded, or narrower-scope matching rather than plain regex alternation.
 - Source: summaries/2026/12/24/topic-search-tool-glob-config.md
 - Rejected: meta: A diagnostic about the exploration probe's matching semantics (observation machinery provenance), not a codebase behavior, contract, or invariant.
@@ -129448,12 +129448,12 @@ No file in the searched tree matches the literal `(?i`, the pattern `include|exc
 `Network.add_nogood(["b", "a"])` yields ID `nogood-a-b` from sorted node IDs, duplicates get a `-2` suffix, and imports preserve legacy numeric IDs like `nogood-005` (tests/test_nogood_id.py).
 - Source: summaries/2026/12/24/topic-search-tool-glob-config.md
 
-### [ACCEPT] harness-config-lives-in-gitignored-dirs
+### [ACCEPTED] harness-config-lives-in-gitignored-dirs
 `.gitignore` excludes `.sdlc-loop/`, `.code-expert/`, `entries/`, `logs/`, and `reviews`, so the search harness's configuration and invocation transcripts cannot appear in any git-tracked probe.
 - Source: summaries/2026/12/24/topic-search-tool-glob-config.md
 - Rejected: meta: describes the exploration harness's own configuration/transcript directories, not the codebase; the inference about git-tracked probes is also speculative.
 
-### [ACCEPT] search-corpus-excludes-observed-files
+### [ACCEPTED] search-corpus-excludes-observed-files
 The pattern searches returned zero matches for strings visibly present in the same batch (`stdio_client` at `reasons/mcp_client.py` line 14; `reasons-mcp` at `pyproject.toml` line 27), so the zero-match for `mcp.run` is a search-scope artifact, not evidence of absence.
 - Source: summaries/2026/12/24/topic-server-entrypoint.md
 - Rejected: meta: an observation-provenance note about the exploration session's search tool behavior, not a stable codebase invariant or architectural claim.
@@ -129470,7 +129470,7 @@ Every `@mcp.tool()` handler in `reasons/mcp_server.py` registers at import time 
 `StdioServerParameters` is constructed with only `command` and `args` (`reasons/mcp_client.py` lines 64–66); `REASONS_DB` reaches the spawned server only if the installed MCP SDK's default child environment includes it.
 - Source: summaries/2026/12/24/topic-server-entrypoint.md
 
-### [ACCEPT] api-dispatches-29-pgapi-methods
+### [ACCEPTED] api-dispatches-29-pgapi-methods
 reasons/api.py contains 29 `_pg_dispatch` call sites (lines 204–1893), each passing a distinct `PgApi` method name as a string-literal third argument.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 - Rejected: ephemeral: The specific count (29 call sites) and line ranges (204–1893) are point-in-time snapshots that change with any edit; the underlying string-literal dispatch mechanism is already covered by existing pg-dispatch beliefs.
@@ -129483,7 +129483,7 @@ tests/test_pg_dispatch.py replaces `reasons.pg.PgApi` with MagicMock, which acce
 `reasons/cli.py:_backend_kwargs` returns `{"db_path": ...}` by default and includes `pg_conninfo`/`domain_id` only when `--pg` or `REASONS_PG_CONNINFO` is set, so dispatch signature failures surface only in opted-in PG deployments.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 
-### [ACCEPT] scanned-code-has-no-ast-usage
+### [ACCEPTED] scanned-code-has-no-ast-usage
 The codebase search for `ast.(parse|walk|FunctionDef|AsyncFunctionDef|arg)` returned zero matches, so the "name-only scan" referenced by this task is not present in the gathered files.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 - Rejected: meta: This describes the exploration session's search results and what files were gathered, not a stable codebase invariant or behavior.
@@ -129536,12 +129536,12 @@ Every `CREATE VIRTUAL TABLE chunks_fts USING fts5(text, content=chunks, content_
 The query at reasons/ask.py:256 joins `chunks_fts.rowid` to `chunks.id`, so it only works against a database where the FTS index's rowids correspond to the content table's `id` (external-content mode with `content_rowid=id`).
 - Source: summaries/2026/12/24/topic-sqlite-master-inspection.md
 
-### [ACCEPT] sqlite-master-introspection-is-repo-convention
+### [ACCEPTED] sqlite-master-introspection-is-repo-convention
 reasons/storage.py:177 already reads `SELECT sql FROM sqlite_master WHERE name='nodes_fts'`, establishing `sqlite_master` as the repo's mechanism for retrieving authoritative FTS5 DDL; the recommendation extends that convention to a table the repo consumes but does not own.
 - Source: summaries/2026/12/24/topic-sqlite-master-inspection.md
 - Rejected: speculative: The claim is framed as justification for a recommendation ("the recommendation extends that convention"), an editorial judgment about what should be done rather than a stable codebase invariant.
 
-### [ACCEPT] chunks-fts-tokenizer-mismatch-fails-silently
+### [ACCEPTED] chunks-fts-tokenizer-mismatch-fails-silently
 Test fixtures create `chunks_fts` with no `tokenize=` option (default unicode61) while `nodes_fts` uses `tokenize='porter unicode61'` (reasons/storage.py:22, 78); if the real `rag_fts.db` uses a stemming tokenizer, `MATCH ?` returns different rows without raising any error.
 - Source: summaries/2026/12/24/topic-sqlite-master-inspection.md
 - Rejected: speculative: The silent-failure claim hinges on an unverified conditional ("if the real rag_fts.db uses a stemming tokenizer") about an external database that was never observed; this is a risk prediction, not a grounded code fact.
@@ -129550,12 +129550,12 @@ Test fixtures create `chunks_fts` with no `tokenize=` option (default unicode61)
 No `.py` file in the repo contains the string `reasons_lib`; the shim is referenced only by `pyproject.toml:31` and docs, so removing it would affect external consumers only.
 - Source: summaries/2026/12/24/topic-terminology-migration-checklist.md
 
-### [ACCEPT] rename-justified-by-llm-ablation
+### [ACCEPTED] rename-justified-by-llm-ablation
 The `reasons` name was chosen over `rms` because a tool-name ablation measured a 5pp LLM accuracy improvement, a rationale recorded in both CHANGELOG `[0.3.0]` and CLAUDE.md.
 - Source: summaries/2026/12/24/topic-terminology-migration-checklist.md
 - Rejected: duplicate: Same claim as the existing `0-3-0-rename-motivated-by-llm-ablation` belief (rms → reasons rename attributed to a 5pp LLM accuracy improvement); adding CLAUDE.md as a second location is a trivial rewording.
 
-### [ACCEPT] tests-dir-contains-69-test-modules
+### [ACCEPTED] tests-dir-contains-69-test-modules
 `tests/` holds 69 `test_*.py` modules; the remaining 2 of its 71 entries are `__init__.py` and `conftest.py`, neither of which produces collected items.
 - Source: summaries/2026/12/24/topic-tests-directory-contents.md
 - Rejected: ephemeral: specific file counts (69 test modules, 71 entries, 2 non-test files) are point-in-time snapshots that change with any edit, like "module has N functions".
@@ -129572,7 +129572,7 @@ The sole `[tool.pytest.ini_options]` setting is `testpaths = ["tests"]` (pyproje
 `DATABASE_URL`-gated skips (`skip_no_pg` marker at line 45; `pg_api`'s `pytest.skip` at line 52) deselect tests at setup/run time, so the collected item count is independent of `DATABASE_URL`.
 - Source: summaries/2026/12/24/topic-tests-directory-contents.md
 
-### [ACCEPT] module-contents-unobserved
+### [ACCEPTED] module-contents-unobserved
 None of the 69 test module bodies appear in the observations, so the zero-match search results are vacuous and the collected item count and parametrization cannot be determined from the gathered data.
 - Source: summaries/2026/12/24/topic-tests-directory-contents.md
 - Rejected: meta: this describes the exploration session's observation coverage and what cannot be inferred from it, not a codebase architecture or behavior fact.
@@ -129601,22 +129601,22 @@ verify.py's sole dependency on check_stale is `resolve_source_path` (`verify.py:
 The codebase contains exactly one `PgApi` definition, at `reasons/pg.py:98`; `reasons_lib/pg.py` defines no classes and only re-exports via `from reasons.pg import *`.
 - Source: summaries/2026/12/24/topic-transaction-lifecycle-in-pg-api.md
 
-### [ACCEPT] grep-observations-omit-search-scope
+### [ACCEPTED] grep-observations-omit-search-scope
 The four grep results record pattern and empty match lists but no target file or scope, so their zero matches cannot be attributed to `reasons/pg.py` or `reasons/api.py`.
 - Source: summaries/2026/12/24/topic-transaction-lifecycle-in-pg-api.md
 - Rejected: meta: describes gaps in the exploration session's grep records, not a codebase fact.
 
-### [ACCEPT] evidence-excludes-pgapi-method-bodies
+### [ACCEPTED] evidence-excludes-pgapi-method-bodies
 No line from inside `PgApi` (methods, connection fields, commit calls) appears in the gathered evidence; whether its read methods call `commit()` is unverified in either direction.
 - Source: summaries/2026/12/24/topic-transaction-lifecycle-in-pg-api.md
 - Rejected: meta: claims about evidence coverage of the exploration, not about the code's behavior.
 
-### [ACCEPT] connection-close-causes-rollback
+### [ACCEPTED] connection-close-causes-rollback
 Closing or pool-releasing a PostgreSQL connection with an open transaction causes that transaction to roll back, so a read-only request is safe without `commit()` as long as some per-request owner closes or resets the connection.
 - Source: summaries/2026/12/24/topic-transaction-lifecycle-in-pg-api.md
 - Rejected: speculative: general PostgreSQL semantics plus an unverified conditional about per-request connection handling; not grounded in observed code facts.
 
-### [ACCEPT] env-var-grep-has-false-negatives
+### [ACCEPTED] env-var-grep-has-false-negatives
 The observation greps report 0 matches for environ access, yet `os.environ.get("REASONS_DB")` (mcp_server.py `_find_db`) and `os.environ.get("REASONS_PG_CONNINFO")` (cli.py `cmd_mark_duplicate` and five sibling commands) appear in the read windows, so all zero-count grep results are unreliable.
 - Source: summaries/2026/12/24/topic-truthiness-helper-audit.md
 - Rejected: meta: assesses reliability of the session's grep observations rather than stating a codebase invariant.
@@ -129633,7 +129633,7 @@ api.py represents belief state as the strings "IN"/"OUT" on `node.truth_value` a
 mcp_server.py declares boolean tool parameters as Python `bool` (`search.include_out`, `list_beliefs.premises_only`, `propose_update.stale_only` and `store`) and forwards them to `api.*` unchanged; no string→bool conversion occurs in the tool bodies.
 - Source: summaries/2026/12/24/topic-truthiness-helper-audit.md
 
-### [ACCEPT] cli-flag-definitions-live-outside-read-window
+### [ACCEPTED] cli-flag-definitions-live-outside-read-window
 cli.py command handlers consume argparse booleans (`args.force`, `args.apply`, `args.any`, `args.all`, `args.json`, `args.premises`, `args.only_in`, `args.transitive`) but no `add_argument` call appears in the read 1000 lines, so every flag's `action`/`type` is unverified.
 - Source: summaries/2026/12/24/topic-truthiness-helper-audit.md
 - Rejected: meta: statement about exploration-session read coverage ("the read 1000 lines", "unverified") rather than a durable codebase fact.
@@ -129684,7 +129684,7 @@ Each namespace's belief counts trigger two full passes over all nodes — O(K·N
 In `_straight_spans`, a quote that cannot close the open span but can open replaces the unclosed opener via the `elif` — last plausible opener wins, dropping the abandoned opener's quote.
 - Source: summaries/2026/12/24/reasons-check_quotes-_can_open.md
 
-### [ACCEPT] cli-main-registers-subparsers-via-add-subparsers
+### [ACCEPTED] cli-main-registers-subparsers-via-add-subparsers
 `reasons.cli:main` builds subcommand parsers via `parser.add_subparsers(dest="command")` and dispatches through a `commands` dict keyed by `args.command` (e.g., `commands["publish"](args)` → `cmd_publish`).
 - Source: summaries/2026/12/24/reasons-cli-L3814.md
 - Rejected: trivial: standard argparse boilerplate (add_subparsers plus a dispatch dict keyed by args.command) that any developer sees immediately when reading main(); it encodes no non-obvious contract or invariant.
@@ -129731,7 +129731,7 @@ The cascade filter removes `old_id` from `result["changed"]` by comparing each e
 The output message asserts that every `changed` entry other than `old_id` went OUT, but the CLI never verifies the direction of the truth-value flip.
 - Source: summaries/2026/12/24/reasons-cli-cmd_mark_superseded.md
 
-### [ACCEPT] mark-superseded-self-supersession-raises-valueerror
+### [ACCEPTED] mark-superseded-self-supersession-raises-valueerror
 The entry hedges with "presumably" — that self-supersession (`old_id == new_id`) raises ValueError in `api.mark_superseded` is unverified speculation, not an established contract.
 - Source: summaries/2026/12/24/reasons-cli-cmd_mark_superseded.md
 
@@ -129763,7 +129763,7 @@ The handler reads `results`, `total_inaccurate`, `rewritten`, `retracted`, and `
 `reset_cost_tracker()` runs before any LLM work (a global-state reset in `reasons.llm`), so the stderr cost summary reflects only this invocation's token/cost usage.
 - Source: summaries/2026/12/24/reasons-cli-cmd_repair_premises.md
 
-### [ACCEPT] format-cost-summary-returns-none-when-empty
+### [ACCEPTED] format-cost-summary-returns-none-when-empty
 Hedged as "presumably None" in the entry — only the CLI's truthiness check on `format_cost_summary()` is verified; the exact empty-cost return value is speculation.
 - Source: summaries/2026/12/24/reasons-cli-cmd_repair_premises.md
 
@@ -129795,7 +129795,7 @@ When `what-if supersede` delegates to `_print_what_if_results`, the helper's ver
 Belief selection in `reasons/cluster.py` uses semantic (embedding-based) similarity, while the derive retraction guard uses lexical Jaccard similarity over ID tokens.
 - Source: summaries/2026/12/24/reasons-derive-_jaccard.md
 
-### [ACCEPT] agent-active-never-used-as-antecedent
+### [ACCEPTED] agent-active-never-used-as-antecedent
 The `{agent}:active` trust premise is deliberately never used as an antecedent in any imported justification, so individual imported beliefs remain independently retractable while retracting `active` still cascades the agent's whole set OUT via `inactive` in every outlist.
 - Source: summaries/2026/12/24/reasons-import_agent-import_agent_json.md
 - Rejected: duplicate: Restates existing IN beliefs `active-not-an-antecedent-enables-per-belief-retraction` and `active-node-presence-gates-namespace-beliefs` — active never in antecedents enables per-belief retraction while retracting active cascades the agent set OUT via inactive/outlist.
@@ -129844,7 +129844,7 @@ There is no try/except in the JSON import path: `data` that is None or not a dic
 Every node imported by agent sync is stored under the ID `agent_name:original_id`, so `agent_name` must contain no colon and remain stable across syncs for reconciliation to be non-destructive.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 
-### [ACCEPT] agent-active-never-in-antecedents
+### [ACCEPTED] agent-active-never-in-antecedents
 Agent sync prepends `agent:inactive` to every imported belief's outlist but deliberately never places `agent:active` in any antecedent, because antecedent placement would create an always-valid fallback and defeat per-belief retraction.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 - Rejected: duplicate: Same claim as existing beliefs `active-not-in-antecedents`, `active-premise-is-not-an-antecedent`, and `active-not-an-antecedent-enables-per-belief-retraction` (agent:active excluded from antecedents, agent:inactive placed in outlist).
@@ -129869,7 +129869,7 @@ A missing or empty `"nodes"` key in the export dict is treated as an empty remot
 Metadata keys beginning with `_` (such as `_retracted`) are treated as local-internal state and are never overwritten from remote data during agent sync.
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 
-### [ACCEPT] only-in-sync-removes-out-nodes
+### [ACCEPTED] only-in-sync-removes-out-nodes
 Duplicates existing `only-in-filter-has-two-call-paths`, which already captures the divergent `only_in` semantics between import (skip OUT nodes) and sync (everything not IN is removed).
 - Source: summaries/2026/12/24/reasons-import_agent-sync_agent_json.md
 
@@ -129883,7 +129883,7 @@ Node existence and the ≥2-node minimum are enforced only in `api.propose_nogoo
 The tool converts only KeyError and ValueError into `{"error": ...}`; sqlite3.Error, OSError, RuntimeError, and TypeError escape to FastMCP as protocol-level tool errors — unlike the Tier-2 `nogood` tool, which catches only KeyError.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 
-### [ACCEPT] mcp-db-resolution-order-env-walk-default
+### [ACCEPTED] mcp-db-resolution-order-env-walk-default
 The MCP server resolves its database path once via `_get_db` (memoized in the module global `_db`): `REASONS_DB` env var, else an upward walk from cwd for `reasons.db`, else `api.DEFAULT_DB`; `main()` pre-sets `_db` before `mcp.run()`.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 - Rejected: duplicate: This restates the MCP DB discovery and precedence behavior already covered by existing beliefs (the previously rejected `_get-db-provides-lazy-db-resolution` was itself flagged as duplicating those beliefs), adding only memoization detail.
@@ -129892,7 +129892,7 @@ The MCP server resolves its database path once via `_get_db` (memoized in the mo
 FastMCP derives the tool description shown to the LLM client from each tool function's docstring, making the docstring functional API surface rather than documentation.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 
-### [ACCEPT] propose-nogood-not-idempotent
+### [ACCEPTED] propose-nogood-not-idempotent
 The entry itself marks duplicate-proposal behavior as unverified ("presumably create duplicate pending proposals... verify in the api layer"), so it cannot be accepted as a factual claim.
 - Source: summaries/2026/12/24/reasons-mcp_server-propose_nogood.md
 
@@ -129922,11 +129922,11 @@ The log's `target` column usually holds a node ID but holds the nogood ID for `n
 `set_metadata` and `hash_sources` never write log entries; `rms_propagation_log` records belief-state propagation only, not every database write.
 - Source: summaries/2026/12/24/reasons-pg-_log.md
 
-### [ACCEPT] log-uses-naive-local-time
+### [ACCEPTED] log-uses-naive-local-time
 Duplicates existing `timestamp-stamping-mixes-tz-aware-and-naive`, which already records the naive-local-time vs `timezone.utc` inconsistency in `reasons/pg.py`.
 - Source: summaries/2026/12/24/reasons-pg-_log.md
 
-### [ACCEPT] log-uses-parameterized-insert
+### [ACCEPTED] log-uses-parameterized-insert
 Instance of the codebase-wide rule already captured by `no-string-template-usage-in-first-party-code`; the injection-safety of the `%s` placeholders adds no new testable claim.
 - Source: summaries/2026/12/24/reasons-pg-_log.md
 
@@ -130007,11 +130007,11 @@ The parser returns the first decodable array containing at least one id-bearing 
 Input type is not validated: `bytes` input silently returns `[]` (byte iteration never matches `"["`), while `None` raises `TypeError` from `enumerate`.
 - Source: summaries/2026/12/24/reasons-review_premises-parse_premise_review_response.md
 
-### [ACCEPT] derive-is-the-propagation-heart
+### [ACCEPTED] derive-is-the-propagation-heart
 The claim that `derive.py` is "the heart" propagating IN/OUT states and handling cascades/restoration misassigns responsibility — propagation lives in `reasons/network.py`, while `derive.py` is the LLM-driven proposal pipeline.
 - Source: summaries/2026/12/24/repo-overview.md
 
-### [ACCEPT] reasons-lib-omits-exactly-three-modules
+### [ACCEPTED] reasons-lib-omits-exactly-three-modules
 The claim that `reasons_lib` mirrors `reasons` "minus exactly three modules" conflicts with established findings that it lacks four modules — `verify.py` is also absent alongside `check_quotes.py`, `embeddings.py`, and `merkle.py`.
 - Source: summaries/2026/12/24/repo-overview.md
 
@@ -130023,7 +130023,7 @@ The claim that `reasons_lib` mirrors `reasons` "minus exactly three modules" con
 The embeddings endpoint and model are configured via the `REASONS_EMBED_URL` and `REASONS_EMBED_MODEL` environment variables pointing at any OpenAI-compatible `/v1/embeddings` server.
 - Source: summaries/2026/12/24/repo-overview.md
 
-### [ACCEPT] default-db-is-reasons-db-in-cwd
+### [ACCEPTED] default-db-is-reasons-db-in-cwd
 The default SQLite database is `reasons.db` in the working directory, and the repo root keeps a committed live copy of it — the registry is dogfooded in version control.
 - Source: summaries/2026/12/24/repo-overview.md
 - Rejected: ephemeral: the "committed live copy" of the database is a point-in-time snapshot of repo contents that changes with every commit, and the "dogfooded in version control" framing is an editorial judgment rather than a durable invariant.
@@ -130032,7 +130032,7 @@ The default SQLite database is `reasons.db` in the working directory, and the re
 `reasons/network.py` owns the node/justification model and the propagation machinery for retraction cascades and restoration; every other module reads, writes, or persists that graph.
 - Source: summaries/2026/12/24/scan-repo.md
 
-### [ACCEPT] all-ai-features-route-through-llm-py
+### [ACCEPTED] all-ai-features-route-through-llm-py
 This claim is explicitly speculative ("presumably") and demonstrably not universal — `embeddings.py` talks raw HTTP to a `/v1/embeddings` endpoint without going through `llm.py`.
 - Source: summaries/2026/12/24/scan-repo.md
 
@@ -130070,7 +130070,7 @@ tests/test_cli.py's `run_cli` helper patches argv/stdout/stderr, calls `main()`,
 The CLI merge handler enters interactive resolution whenever `result["resolved"]` is falsy regardless of the chosen strategy, and "interactive" is the CLI's default strategy — so the interactive code path is reachable from every merge invocation and must be in any strategy call-graph root set.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 
-### [ACCEPT] derive-module-imports-random-and-subprocess
+### [ACCEPTED] derive-module-imports-random-and-subprocess
 reasons/derive.py imports `random`, `subprocess`, and the `api` module, so any code path reaching derive gains nondeterminism and process spawning; its reachability from merge paths is unverified and must be checked before trusting merge determinism.
 - Source: summaries/2026/12/24/topic-ast-based-strategy-dependency-scan.md
 - Rejected: speculative: the merge-reachability concern is explicitly unverified ("must be checked before trusting"), and the only grounded fact — derive.py's imports — is trivially visible
@@ -130099,7 +130099,7 @@ The "- Label:" field in reasons/derive.py's DERIVE and GATE output formats is a 
 `_backend_kwargs` returns exactly `{pg_conninfo, domain_id}` for the PostgreSQL backend or exactly `{db_path}` for SQLite — never both key sets, never a mix — collapsing five configuration sources into one of two mutually exclusive dicts.
 - Source: summaries/2026/12/24/topic-backend-parameter-plumbing.md
 
-### [ACCEPT] backend-selection-precedence-is-flags-over-env
+### [ACCEPTED] backend-selection-precedence-is-flags-over-env
 Backend configuration resolves with CLI flags beating environment variables: `--pg` over `REASONS_PG_CONNINFO`, and `--domain-id` > `--project-id` > `REASONS_DOMAIN_ID` > `REASONS_PROJECT_ID`, with the project-id forms acting as legacy aliases at lowest precedence.
 - Source: summaries/2026/12/24/topic-backend-parameter-plumbing.md
 - Rejected: duplicate: Backend-selection precedence between flags and environment variables (`--pg` over `REASONS_PG_CONNINFO`, domain/project resolution order) is already covered by the existing DB discovery and precedence beliefs in the network — the same coverage that flagged `_get-db-provides-lazy-db-resolution` and `pg-flag-must-be-rejected-explicitly` — so this restates established precedence rather than adding a new invariant.
@@ -130144,7 +130144,7 @@ PROPOSALS_SCHEMA is defined in reasons/storage.py but never executed by `_init_s
 The persistence layers talk to their databases exclusively through in-process Python drivers — sqlite3.connect() in Storage.__init__ and psycopg.connect(conninfo, autocommit=False) in PgApi.__init__ — with no subprocess, os.system, or Popen in the examined code.
 - Source: summaries/2026/12/24/topic-broader-chunks-write-search.md
 
-### [ACCEPT] repo-has-no-chunks-writes
+### [ACCEPTED] repo-has-no-chunks-writes
 The no-chunks-write proof covers only storage.py in full and pg.py lines 1–800; the remaining ~78% of pg.py, reasons/embeddings.py (identified as the writer of node_embeddings and the likeliest home of chunk-grain logic), and the unread skill/CI files leave the repo-wide claim unproven — especially since the automated sweeps returned demonstrably false negatives.
 - Source: summaries/2026/12/24/topic-broader-chunks-write-search.md
 
@@ -130220,11 +130220,11 @@ A node is IN if ANY one of its justifications is valid (CLAUDE.md design decisio
 `api.migrate_retract_to_defeaters` constructs synthetic defeater nodes and moves `retract_reason` into defeater metadata keys (`defeater_type`, `defeats_node`) while clearing `_retracted`/`retract_reason` — all data movement happens between metadata keys with no schema change.
 - Source: summaries/2026/12/24/topic-defeat-reason-persistence.md
 
-### [ACCEPT] repo-contains-no-ddl
+### [ACCEPTED] repo-contains-no-ddl
 The zero-match DDL search is a false negative: accepted belief `storage-migrations-use-alter-table-not-framework` establishes that ALTER TABLE-based schema migration exists in the storage layer, and the entry itself flags the zero hit as anomalous since `api.init_db` must create tables.
 - Source: summaries/2026/12/24/topic-defeat-reason-persistence.md
 
-### [ACCEPT] no-test-exercises-reasons-lib
+### [ACCEPTED] no-test-exercises-reasons-lib
 Contradicted by accepted belief `importers-still-use-legacy-path` (50+ test files import via `reasons_lib.api`): the claim rests on CLAUDE.md's stale 13-file test inventory, so tests do exercise the shim.
 - Source: summaries/2026/12/24/topic-directory-inclusive-reasons-listing.md
 
@@ -130279,7 +130279,7 @@ Every registered tool returns `-> str`, so results are always a single `TextCont
 `tests/test_mcp_server.py` calls the tool functions as plain Python functions (the fixture just sets `mcp_server._db`) and `pytest.importorskip("mcp")` silently skips the whole file without the SDK, so the FastMCP registration/schema/`isError` layer has zero test coverage.
 - Source: summaries/2026/12/24/topic-fastmcp-tool-registration.md
 
-### [ACCEPT] google-args-lifted-to-param-descriptions
+### [ACCEPTED] google-args-lifted-to-param-descriptions
 Whether Google-style `Args:` docstring text is lifted into per-parameter schema `description`s depends on the installed `mcp` SDK version, and the unbounded `mcp>=1.0` dependency makes this behavior unstable.
 - Source: summaries/2026/12/24/topic-fastmcp-tool-registration.md
 
@@ -130295,7 +130295,7 @@ Whether Google-style `Args:` docstring text is lifted into per-parameter schema 
 The codebase has zero matches for `os.write`, `sys.stdout.buffer`, and `ctypes`/`cffi`/`Cython`, so subprocesses are the only output source invisible to `StringIO`/`capsys` capture — everything the parent process prints is fully capturable.
 - Source: summaries/2026/12/24/topic-fd-level-output-sources.md
 
-### [ACCEPT] tests-have-no-output-capture-fixtures
+### [ACCEPTED] tests-have-no-output-capture-fixtures
 No test uses `StringIO`/`BytesIO`, `capsys`, `capfd`, or `CliRunner`, and `tests/conftest.py` defines no capture fixtures (only the PostgreSQL `pg`/`skip_no_pg` fixtures and repo-root cleanliness hooks), so any output-capture strategy must be introduced fresh.
 - Source: summaries/2026/12/24/topic-fd-level-output-sources.md
 - Rejected: ephemeral: point-in-time snapshot of the test suite and conftest contents that expires the moment capture fixtures are introduced — a change this very output-capture exploration makes imminent — and the "must be introduced fresh" clause is task guidance rather than a durable codebase invariant.
@@ -130315,12 +130315,12 @@ The pin-sources rewriter in `reasons/check_stale.py` (exposed as a CLI option) c
 **Generated:** 2026-12-24 (batch 10/20)
 **Model:** openai:rits/zai-org/glm-5-3
 
-### [ACCEPT] observation-grep-patterns-are-json-encoded
+### [ACCEPTED] observation-grep-patterns-are-json-encoded
 Grep patterns in the observation blobs are JSON-encoded regexes (eight JSON backslashes decode to the four-character pattern `\\\\`, which matches two literal backslashes), and feeding them to the regex engine undecoded silently changes semantics — the likely cause of the `re\.(compile|...)` grep's false zero despite `re.compile` at reasons/check_quotes.py:57.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: meta: describes the exploration tooling (JSON-encoded grep patterns in observation blobs), not a codebase property; the "likely cause" framing is also speculative.
 
-### [ACCEPT] check-quotes-regexes-are-raw-strings
+### [ACCEPTED] check-quotes-regexes-are-raw-strings
 Every regex pattern in reasons/check_quotes.py (_ELLIPSIS, _LINE_SUFFIX, the `\S+` scans in collapse_whitespace and CollapsedText, parse_line_range's fullmatch) is a raw string interpreted only by the regex engine, except one non-raw `"\n"` pattern whose escape Python's string parser decodes to a literal newline before compilation.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 - Rejected: trivial: raw-string prefix usage is a syntactic detail visible by opening the file; it captures no invariant, contract, or behavioral rule.
@@ -130329,7 +130329,7 @@ Every regex pattern in reasons/check_quotes.py (_ELLIPSIS, _LINE_SUFFIX, the `\S
 The three LLM-response parsers in reasons/repair.py (parse_match_response, parse_triage_response, parse_soften_response) decode output via json.JSONDecoder().raw_decode and catch json.JSONDecodeError, and the module contains no `re.*` calls, so regex never operates on either raw or JSON-decoded response text.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 
-### [ACCEPT] repair-prompts-double-braces-for-format
+### [ACCEPTED] repair-prompts-double-braces-for-format
 The MATCH_PROMPT/TRIAGE_PROMPT/SOFTEN_PROMPT templates doubling braces for `.format()` duplicates the existing json-examples-require-double-braces belief covering brace-metacharacter doubling in prompt templates.
 - Source: summaries/2026/12/24/topic-grep-pattern-escaping.md
 
@@ -130364,7 +130364,7 @@ explain() emits `"outlist": [...]` when the outlist condition holds and `"violat
 API normalization maps `unless="y"` alone to a type-"SL" justification with empty antecedents, and `sl=` plus `unless=` compose both lists into a single SL justification.
 - Source: summaries/2026/12/24/topic-justification-validity-semantics.md
 
-### [ACCEPT] only-sl-justifications-are-constructible
+### [ACCEPTED] only-sl-justifications-are-constructible
 Only SL-type justifications are exposed: the CLI offers only --sl/--unless, tests construct only type="SL", and no consequent field is observable — Doyle's CP justification kind has no representation.
 - Source: summaries/2026/12/24/topic-justification-validity-semantics.md
 - Rejected: speculative: The universal claim that CP has "no representation" rests on absence of evidence (no consequent field "observable" in explored CLI/tests) and conflicts with accepted beliefs that `add_justification` recognizes CP jtypes (any_mode is ignored for CP), so the exclusivity generalization is not reliably grounded in observable code facts.
@@ -130417,7 +130417,7 @@ With `dry_run=True`, `repair_smuggled_beliefs` computes the same `repaired` stat
 
 ## summaries/2026/12/24/topic-namespace-cascade-semantics.md
 
-### [ACCEPT] import-agent-excludes-active-from-antecedents
+### [ACCEPTED] import-agent-excludes-active-from-antecedents
 `import_agent` never places `<agent>:active` in imported justifications' antecedents (pinned by test_import_agent_remaps_dependencies asserting `"test-agent:active" not in j["antecedents"]`); gating is exclusively via the inactive relay in outlists.
 - Source: summaries/2026/12/24/topic-namespace-trust-revocation.md
 - Rejected: duplicate: The claim that `<agent>:active` is never placed in imported justifications' antecedents and that gating uses the inactive relay in outlists is already covered by existing beliefs (`active-not-an-antecedent-enables-per-belief-retraction`, `kill-switch-uses-outlist-not-antecedent`); the added test citation does not change the substance.
@@ -130438,7 +130438,7 @@ reasons/compact.py explicitly prioritizes nogoods when compacting network state 
 The import-beliefs flow auto-detects `nogoods.md` as a sibling of the beliefs file (with an explicit `--nogoods` override), so the two files can drift and nogoods may reference beliefs absent from the beliefs file.
 - Source: summaries/2026/12/24/topic-nogood-validity-gate.md
 
-### [ACCEPT] parse-update-proposals-coerces-basis-and-action
+### [ACCEPTED] parse-update-proposals-coerces-basis-and-action
 `parse_update_proposals` coerces any invalid `basis` value to "prior-knowledge" and defaults unrecognized `action` values to "update" (complementing the already-accepted failure_mode blanking).
 - Source: summaries/2026/12/24/topic-observation-tool-search-accuracy.md
 - Rejected: duplicate: The action-coercion half restates the existing belief `action-taxonomy-closed-to-update-and-retract` (parse_update_proposals coerces any action not equal to "update"/"retract" to "update"); bundled with the already-accepted failure_mode blanking, the proposal re-covers accepted parse_update_proposals coercion semantics rather than adding a distinct invariant.
@@ -130521,7 +130521,7 @@ The `reasons/api.py` docstring promises standalone functions any Python caller c
 `reasons/ask.py` imports `invoke_model` from `reasons.llm` at module level (wrapped by `_invoke_claude`), a hard-wired dependency that ask tests must monkeypatch at `reasons.ask`, not `reasons.llm`.
 - Source: summaries/2026/12/24/topic-per-call-injection.md
 
-### [ACCEPT] repo-lacks-api-client-parameter
+### [ACCEPTED] repo-lacks-api-client-parameter
 The repo-wide absence claim rests on a zero-match search in a session where another search demonstrably missed visible code, so it is unreliable per existing zero-match-search-does-not-imply-absence.
 - Source: summaries/2026/12/24/topic-per-call-injection.md
 
@@ -130529,7 +130529,7 @@ The repo-wide absence claim rests on a zero-match search in a session where anot
 `tests/conftest.py` defines the `pg_api` fixture and `skip_no_pg` guard, which `tests/test_pg.py` imports and applies via pytestmark to gate PG tests on server availability.
 - Source: summaries/2026/12/24/topic-pg-retry-policy.md
 
-### [ACCEPT] pg-dispatch-is-pure-passthrough
+### [ACCEPTED] pg-dispatch-is-pure-passthrough
 Duplicates existing pg-dispatch-achieves-structural-backend-transparency, which already establishes method-name mirroring and an identical call surface via getattr forwarding.
 - Source: summaries/2026/12/24/topic-pg-vs-sqlite-normalization-boundary.md
 
@@ -130551,7 +130551,7 @@ check_quotes.py's quote-pairing grammar guarantees every input exactly one parse
 The name "Proposal" refers to three distinct unconnected concepts: derive LLM-output dicts, propose_update LLM-output dicts, and the api.py persisted proposal store with a pending/accept/reject/withdraw lifecycle exposed via CLI subcommands and MCP.
 - Source: summaries/2026/12/24/topic-proposal-pipeline-unification.md
 
-### [ACCEPT] db-path-fixture-derives-from-tmp-path
+### [ACCEPTED] db-path-fixture-derives-from-tmp-path
 The `db_path` fixture in tests/test_storage.py returns `tmp_path / "test_reasons.db"`, so every requesting test builds its Storage against a never-before-used SQLite file path outside the repository.
 - Source: summaries/2026/12/24/topic-pytest-tmp-path-fixture.md
 - Rejected: trivial: The claim restates a one-line fixture (`tmp_path / "test_reasons.db"`) plus pytest's documented tmp_path semantics; the isolation consequence is standard framework behavior instantly visible from the fixture, not a repo-specific invariant or contract.
@@ -130585,7 +130585,7 @@ The custom `pg` marker is registered in `pytest_configure` via `addinivalue_line
 `_init_schema` commits multiple times mid-method (after the FTS rebuild and after each backfill), so a crash during schema initialization leaves a half-migrated database with no record of which migration steps ran.
 - Source: summaries/2026/12/24/topic-schemas-version-registry-design.md
 
-### [ACCEPT] schema-version-record-seeded-never-read
+### [ACCEPTED] schema-version-record-seeded-never-read
 Duplicates existing `migrations-run-on-structure-not-version`: saying `network_meta`'s `schema_version` (imported from reasons/metadata.py) is seeded for new DBs but never read restates that migration decisions come entirely from structural introspection.
 - Source: summaries/2026/12/24/topic-schemas-version-registry-design.md
 
@@ -130636,7 +130636,7 @@ McpBridge only ever calls `session.list_tools()` after initialize, so any `@mcp.
 McpBridge builds StdioServerParameters with only `command` and `args` — no `env` and no `cwd` — so environment propagation to the child depends on SDK defaults (cwd is inherited), and `REASONS_DB` set in the client may not reach the spawned server.
 - Source: summaries/2026/12/24/topic-server-entrypoint.md
 
-### [ACCEPT] pg-dispatch-is-string-keyed-kwargs-bridge
+### [ACCEPTED] pg-dispatch-is-string-keyed-kwargs-bridge
 `_pg_dispatch` call sites in reasons/api.py pass the PgApi method name as a string literal in third position and forward payload as `**kwargs`, with no static import of reasons/pg.py, so PgApi method renames or parameter changes are invisible to static analysis of api.py.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 - Rejected: duplicate: Restates the existing `_pg_dispatch` dynamic-dispatch beliefs (`_pg-dispatch-is-getattr-dynamic-dispatch`, `accept-proposal-dispatches-to-pg-backend`); the string-literal/`**kwargs` mechanism is the same claim already in the network, and the "invisible to static analysis" consequence is an editorial restatement of dynamic dispatch.
@@ -130649,7 +130649,7 @@ tests/test_pg_dispatch.py replaces PgApi with a MagicMock (which accepts any kwa
 Backend selection happens in reasons/cli.py `_backend_kwargs`: the default is `{"db_path": "reasons.db"}` (SQLite), and `pg_conninfo`/`domain_id` appear only with `--pg` or `REASONS_PG_CONNINFO`, so default-path CI never exercises PgApi signatures.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 
-### [ACCEPT] dispatch-target-scan-absent-from-gathered-checkers
+### [ACCEPTED] dispatch-target-scan-absent-from-gathered-checkers
 The two checker scripts that were gathered, check_quotes.py and check_stale.py, validate belief quotations and source-file hashes respectively — neither scans `_pg_dispatch` method-name strings or signatures, and no such scan was located in the observations.
 - Source: summaries/2026/12/24/topic-signature-comparison.md
 - Rejected: meta: describes belief-network checker tooling and what the exploration session gathered/observed ("no such scan was located in the observations"), not a durable codebase invariant.
@@ -130680,5 +130680,2363 @@ Python's sqlite3 module links whatever SQLite library it was built against (bund
 ### [ACCEPTED] verify-truncates-source-at-30k-chars
 verify.py feeds the LLM source text truncated at MAX_SOURCE_CHARS = 30_000 characters, so verdicts on longer files are judged from partial source.
 - Source: summaries/2026/12/24/topic-three-vs-four-result-vocabularies.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (parsed from ## Beliefs sections)
+**Source:** 99 summary files
+
+### [ACCEPTED] package-allowlist-ships-only-reasons-and-reasons-lib
+The built wheel contains only the `reasons` and `reasons_lib` packages; `tests/` and the repo-root `reasons.db` are never installed.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPTED] llm-extra-combines-api-vertex-langfuse
+The `llm` extra is exactly the union of the `api`, `vertex`, and `langfuse` extras, and deliberately excludes `openai`.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPT] reasons-lib-lacks-check-quotes-embeddings-merkle
+`reasons_lib` mirrors `reasons` (32 vs 35 modules) but omits `check_quotes`, `embeddings`, and `merkle`, indicating the two packages are not yet fully synchronized.
+- Source: summaries/2026/12/25/pyproject.md
+- Rejected: ephemeral: the 32-vs-35 module counts are point-in-time snapshots that change with any edit, and "not yet fully synchronized" is a speculative editorial judgment.
+
+### [ACCEPTED] out-count-classifies-non-in-as-out
+`beliefs_out` is computed as `total - in_count`, so any node whose `truth_value` is anything other than exactly `"IN"` (including `None` or `"UNDEC"`) is counted as OUT.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] frontmatter-emits-unquoted-scalars
+`license`, `generator`, `domain` items, and `source_repos` items are interpolated into the frontmatter without quotes or escaping; a value containing `": "` or a leading `-`/`#` produces invalid or misparsed YAML.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] node-depth-memo-breaks-justification-cycles
+`_node_depth` writes `memo[nid] = 0` before recursing into antecedents, so cyclic justification graphs terminate instead of recursing infinitely.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] export-card-performs-no-io
+`export_card` reads only from `network` and returns the card as a string; writing it to `README.md` is entirely the caller's responsibility.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] empty-network-produces-zeroed-card
+With zero nodes, `retraction_pct` is `"0%"` (guarded division) and `max_depth` is `0` (via `default=0`), so an empty network still yields a valid card rather than an exception.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] entry-points-bind-only-to-reasons
+Both console scripts resolve into the `reasons` package (`reasons.cli:main` and `reasons.mcp_server:main`); nothing in `pyproject.toml` binds to `reasons_lib`.
+- Source: summaries/2026/12/25/repo-overview-2.md
+
+### [ACCEPT] nogood-retraction-targets-responsible-premise
+Recording a nogood triggers dependency-directed backtracking that traces through the justification graph and retracts the responsible premise with minimal disruption, never an arbitrary node.
+- Source: summaries/2026/12/25/repo-overview-2.md
+- Rejected: speculative: The claims "retracts the responsible premise with minimal disruption, never an arbitrary node" are evaluative/absolute design-intent glosses from an overview doc, not precise code facts — the concrete culprit-selection semantics (e.g., retracting culprits[0]) were already contested in a rejected proposal, so this characterization is unverified editorial judgment.
+
+### [ACCEPTED] outlist-assertion-invalidates-justification
+A justification with an outlist is valid only while every outlist node is OUT, so asserting an outlist node automatically retracts the dependent node, and retracting that node restores it without rederivation.
+- Source: summaries/2026/12/25/repo-overview-2.md
+
+### [ACCEPTED] embeddings-storage-is-sqlite-only
+Embedding vectors (stored per node and model, with the hash of the text they were computed from) are persisted in SQLite only; the PostgreSQL backend does not cover them.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPTED] check-quotes-exits-one-on-missing-quote
+`reasons check-quotes` exits with status 1 when a quotation from belief text is missing from its source file.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPT] merkle-embeddings-check-quotes-live-only-in-reasons
+`merkle.py`, `embeddings.py`, and `check_quotes.py` exist in the `reasons` package but have no counterpart in `reasons_lib`.
+- Source: summaries/2026/12/25/repo-overview-3.md
+- Rejected: trivial: Module existence/absence across two packages is directly visible from file structure; a developer can confirm it with a directory listing and it encodes no behavioral rule or invariant.
+
+### [ACCEPTED] core-requires-zero-dependencies
+`pyproject.toml` declares `dependencies = []`, so the full TMS engine and CLI run on the Python stdlib alone (`sqlite3` included); every integration is an optional extra.
+- Source: summaries/2026/12/25/repo-overview-4.md
+
+### [ACCEPT] reasons-supersets-reasons-lib
+Every module in `reasons_lib/` has a counterpart in `reasons/`, which additionally ships `check_quotes.py`, `embeddings.py`, and `merkle.py`; both packages are distributed together but only `reasons` provides console entry points.
+- Source: summaries/2026/12/25/repo-overview-4.md
+- Rejected: trivial: Package-to-package module correspondence and which package ships entry points are plain file/packaging structure visible by listing directories and reading pyproject; the enumerated extra modules (`check_quotes.py`, `embeddings.py`, `merkle.py`) are a point-in-time inventory with no behavioral or contractual content.
+
+### [ACCEPTED] retract-causes-cascade
+Retracting a node marks every dependent whose justifications break as OUT, and re-asserting it restores those dependents without rederiving them.
+- Source: summaries/2026/12/25/repo-overview-4.md
+
+### [ACCEPT] nogood-causes-premise-retraction
+Recording a nogood triggers dependency-directed backtracking that retracts a responsible premise with minimal disruption, never an arbitrary node.
+- Source: summaries/2026/12/25/repo-overview-4.md
+- Rejected: duplicate: The mechanism — `add_nogood` retracting a selected culprit premise via `find_culprits` rather than an arbitrary node — is already covered by existing beliefs (`active-nogood-selects-least-entrenched-culprit`, `accept-operation-invokes-add_nogood`, which documents the dependency-directed effects); "minimal disruption, never an arbitrary node" is editorial gloss beyond the observed code.
+
+### [ACCEPTED] core-runtime-has-zero-dependencies
+The base `ftl-reasons` install declares `dependencies = []`; the TMS runs entirely on the stdlib (SQLite), and every heavy library sits behind an optional extra.
+- Source: summaries/2026/12/25/repo-overview.md
+
+### [ACCEPT] storage-dispatches-between-sqlite-and-postgres
+`reasons/storage.py` persists to `reasons.db` (SQLite) by default and dispatches to the `pg.py` backend when the `pg` extra provides psycopg.
+- Source: summaries/2026/12/25/repo-overview.md
+- Rejected: duplicate: The SQLite-default / opt-in-PG backend split is already captured in detail by existing pg-activation and pg-dispatch beliefs (`pg-activation-is-atomic-all-or-nothing-v2`, `pg-flag-must-be-rejected-explicitly`, `accept-proposal-dispatches-to-pg-backend`); the overview restatement also misattributes dispatch to `storage.py`, whereas observed beliefs show PG selection happening at the API layer via `_pg_dispatch`/`PgApi` gated on explicit pg connection settings.
+
+### [ACCEPTED] nogood-causes-targeted-premise-retraction
+Recording a nogood triggers dependency-directed backtracking that retracts the responsible premise (not an arbitrary node), cascading to its dependents.
+- Source: summaries/2026/12/25/repo-overview.md
+
+### [ACCEPTED] outlist-enables-non-monotonic-defaults
+An SL justification is valid only while its outlist nodes are OUT, so `--unless y` encodes "believe X unless Y" and defaults flip automatically when the defeater is asserted.
+- Source: summaries/2026/12/25/repo-overview.md
+
+### [ACCEPT] reasons-extends-reasons-lib
+The `reasons/` package contains every module in `reasons_lib/` plus `check_quotes.py`, `embeddings.py`, and `merkle.py`, which exist only in `reasons/`.
+- Source: summaries/2026/12/25/repo-overview.md
+- Rejected: trivial: a raw directory-diff fact visible from file structure; the exact module enumeration is a point-in-time snapshot that any module addition invalidates, not a durable architectural rule
+
+### [ACCEPTED] repo-contains-zero-actionlint-references
+Repo-wide searches for `actionlint` and `rhysd/actionlint` return zero matches, so this project neither installs, configures, nor invokes actionlint anywhere.
+- Source: summaries/2026/12/25/topic-actionlint-installation.md
+
+### [ACCEPTED] reasons-installs-via-python-packaging
+The project is distributed as the Python package `ftl-reasons` and installed via `pip`, `uv tool install`, or run without installing via `uvx`; it has no Go, Homebrew, or Docker distribution path.
+- Source: summaries/2026/12/25/topic-actionlint-installation.md
+
+### [ACCEPT] tests-yml-is-the-sole-workflow-file
+`.github/workflows/` contains exactly one entry, `tests.yml`, making it the only file an actionlint scan would cover in this repo.
+- Source: summaries/2026/12/25/topic-actionlint-installation.md
+- Rejected: ephemeral: "exactly one entry" is a count-based directory snapshot invalidated the moment any workflow file is added, and it is plain file-structure trivia rather than an architectural invariant.
+
+### [ACCEPTED] check-quotes-exits-1-on-missing-quote
+The repo's only documented exit code belongs to `reasons check-quotes`, which exits 1 when a quotation in belief text is missing from its source file (README.md §Commands).
+- Source: summaries/2026/12/25/topic-actionlint-installation.md
+
+### [ACCEPT] actionlint-exit-1-maps-to-lint-findings
+In actionlint's exit contract, 0 means no problems, 1 means problems found in workflows, 2 means the tool failed to run, and `docker run` propagates these statuses through the container boundary.
+- Source: summaries/2026/12/25/topic-actionlint-installation.md
+- Rejected: trivial: this documents a third-party tool's exit-code contract and standard docker behavior, trivially readable from actionlint's own docs; it is not a codebase fact or invariant of this repo.
+
+### [ACCEPT] add-subparsers-dest-names-attribute-not-value
+At `reasons/cli.py:3403`, `dest="command"` fixes only the attribute name; the value argparse stores in `args.command` is always the subcommand token the user invoked.
+- Source: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+- Rejected: trivial: this is standard argparse semantics — `dest` names the attribute and the invoked token becomes its value — obvious to any developer from the single call site; it states library behavior, not a codebase-specific rule.
+
+### [ACCEPTED] cli-registers-no-subparser-aliases
+A plain-substring search for `aliases` returns zero matches across the codebase, so no `add_parser(..., aliases=[...])` exists and `args.command` can only hold a canonical registered name.
+- Source: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+
+### [ACCEPT] observed-handlers-never-read-args-command
+All handlers visible in the first 200 lines of `reasons/cli.py` (`cmd_init` through `cmd_mark_superseded`) read option attributes like `args.node_id` and `args.canonical_id`, never `args.command`.
+- Source: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+- Rejected: ephemeral: Scoped to "handlers visible in the first 200 lines," a window whose membership shifts with any edit; it is a partial-scan snapshot rather than a durable dispatch invariant.
+
+### [ACCEPT] option-dest-overrides-are-orthogonal-to-command
+The option-level `dest=` overrides (`--of`→`canonical_id` at `reasons/cli.py:3456`, `--by`→`new_id` at 3461, `--nogoods`→`nogoods_file` at 3775/3782/3788) rename option attributes consumed by handlers and mechanically cannot alter `args.command`.
+- Source: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+- Rejected: trivial: The dest= mappings are directly visible in the parser setup, and the fact that option-level dests cannot touch the subparser-set args.command is standard argparse semantics obvious to any developer.
+
+### [ACCEPT] metacharacter-searches-return-false-negatives
+The `add_subparsers|add_parser\(` search found 0 matches despite `add_subparsers` existing at `reasons/cli.py:3403`, so 0-match results from patterns containing regex metacharacters (including `args\.command` and the dispatch-map pattern) are untrustworthy.
+- Source: summaries/2026/12/25/topic-argparse-subcommand-dispatch.md
+- Rejected: meta: Describes the reliability of the exploration session's search tooling and how to interpret its 0-match results, not a property of the codebase.
+
+### [ACCEPTED] reasons-script-maps-to-cli-main
+`[project.scripts]` in `pyproject.toml` binds the `reasons` executable to `reasons.cli:main`, so all command dispatch lives in `main()` inside `reasons/cli.py`.
+- Source: summaries/2026/12/25/topic-argparse-subparser-dispatch.md
+
+### [ACCEPT] cli-getattr-accesses-args-namespace
+Every surfaced `getattr` in `reasons/cli.py` reads an optional attribute from the parsed `args` namespace with a default (e.g., `getattr(args, "pg", None)` at line 156), never a module or globals object.
+- Source: summaries/2026/12/25/topic-argparse-subparser-dispatch.md
+- Rejected: trivial: Each getattr(args, ..., default) call is plainly visible in the file; the claim is a scan summary of ordinary optional-argument access, quantified only over what the exploration "surfaced," with no architectural rule beyond what the naming already shows.
+
+### [ACCEPTED] cli-dash-verb-maps-to-underscore-handler
+Each dashed CLI verb corresponds to an underscored `cmd_*` handler (`add-justification` → `cmd_add_justification`), the precondition for name-convention-based dispatch.
+- Source: summaries/2026/12/25/topic-argparse-subparser-dispatch.md
+
+### [ACCEPTED] defeater-commands-reject-pg-backend
+Six handlers (lines 156, 178, 200, 231, 286, 323) exit with status 1 when `--pg` or `REASONS_PG_CONNINFO` indicates the PostgreSQL backend, because no PgApi implementation exists for them.
+- Source: summaries/2026/12/25/topic-argparse-subparser-dispatch.md
+
+### [ACCEPT] cli-holds-subparsers-reference
+Both `add_subparsers(dest="command")` call sites (`reasons/cli.py:3403`, `tests/test_hf_default_org.py:230`) bind the returned subparsers action to `sub`, making the command→parser mapping reachable as `sub.choices` without any private-attribute chain.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+- Rejected: trivial: A local variable binding (`sub` = `add_subparsers()` return) and the reachability of `sub.choices` are plain argparse usage visible from the file structure; no durable architectural invariant.
+
+### [ACCEPTED] repo-avoids-argparse-internals
+No code in the repo reads `parser._subparsers`, `parser._actions`, or `argparse._SubParsersAction` (all grep hits are substring matches on `add_subparsers` or unrelated test names in `tests/test_api.py`), and there are no `sys.version_info` guards anywhere.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+
+### [ACCEPT] supported-versions-exceed-tested-versions
+`pyproject.toml` sets `requires-python = ">=3.10"` (open-ended) while `.github/workflows/tests.yml:14` tests only 3.10–3.13, so future CPython argparse changes fall outside CI coverage.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+- Rejected: speculative: This is a CI-coverage gap analysis predicting that future CPython argparse changes fall outside tested versions; the "so ..." conclusion is a risk prediction rather than an observable codebase invariant.
+
+### [ACCEPTED] actions-list-flat-registration-ordered
+In CPython 3.10–3.13, `parser._actions` is a flat, registration-ordered list per parser: `-h/--help` first (default `add_help=True`), the subparsers action at the position where `add_subparsers()` was called, and no actions from inside subparsers.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+
+### [ACCEPTED] subparsers-attr-none-before-add-subparsers
+`parser._subparsers` is `None` until `add_subparsers()` runs, so `parser._subparsers._group_actions[0].choices` raises unless evaluated after subparser registration.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+
+### [ACCEPTED] version-kwarg-evaluated-at-parser-build-time
+In stdlib argparse, the `version=` kwarg passed to `add_argument(action="version")` is evaluated when `add_argument` executes; `_VersionAction.__call__` only prints the stored string and exits.
+- Source: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+
+### [ACCEPT] reasons-cli-binds-pkg-version-at-import
+`reasons/cli.py` line 12 (0-indexed) imports `importlib.metadata.version` as `_pkg_version` at module scope, before any parser construction or argument parsing can occur.
+- Source: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+- Rejected: trivial: The claim restates an import statement's placement in cli.py; module-scope binding and its precedence over parser construction are directly visible in the file and follow from basic Python module semantics, and the "line 12 (0-indexed)" detail is unstable trivia.
+
+### [ACCEPT] pkg-version-reads-installed-metadata
+`importlib.metadata.version(dist)` returns the version recorded in installed distribution metadata (sourced from `pyproject.toml` line 7, `version = "0.59.0"`) and raises `PackageNotFoundError` when the distribution is not installed.
+- Source: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+- Rejected: ephemeral: The belief pins the current version string ("0.59.0") and a specific pyproject.toml line number, point-in-time values that expire with the next release or any edit; the remaining core (importlib.metadata.version semantics) is documented stdlib behavior.
+
+### [ACCEPT] version-searches-have-false-negatives
+The 0-match search results for `importlib\.metadata` are contradicted by `reasons/cli.py` line 12, which contains that string verbatim; absence of matches is not evidence of absence in the unobserved lines.
+- Source: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+- Rejected: meta: This is an observation-provenance caveat about the exploration session's search reliability ("absence of matches is not evidence of absence"), not a durable codebase invariant; the only embedded code fact (cli.py line 12 containing importlib.metadata) is itself trivial and line-anchored.
+
+### [ACCEPT] reasons-lib-cli-delegates-to-reasons-cli
+`reasons_lib/cli.py` is a 3-line `from reasons.cli import *` shim, so all CLI behavior — including any `--version` handling — is defined solely in `reasons/cli.py`.
+- Source: summaries/2026/12/25/topic-argparse-version-action-evaluation-order.md
+- Rejected: trivial: The entire content of `reasons_lib/cli.py` is a 3-line star-import shim, so this is exactly the "module X imports Y" case — a fact any developer sees instantly from file structure; the derived "all CLI behavior lives in reasons/cli.py" follows immediately from opening the file.
+
+### [ACCEPTED] pytest-config-defines-only-testpaths
+`[tool.pytest.ini_options]` in `pyproject.toml` (lines 33–34) sets only `testpaths = ["tests"]`; there is no `asyncio_mode`, `addopts`, or async plugin configuration anywhere in the repo.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+
+### [ACCEPTED] test-suite-contains-no-async-code
+Greps across the tests for `async def`, `pytest.mark.asyncio`, `pytest.mark.anyio`, `anyio_backend`, and `asyncio.run|anyio.run|run_until_complete` all return zero matches.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+
+### [ACCEPTED] test-extras-exclude-async-pytest-plugins
+Neither the `test` (line 15) nor `test-pg` (line 17) extra installs pytest-asyncio, anyio, or trio, so an environment built from `.[test]` alone cannot run async tests even with explicit markers.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+
+### [ACCEPT] missing-async-plugin-causes-async-test-skip
+A bare `async def test_*` added to this suite would be skipped with a `PytestUnhandledCoroutineWarning` rather than executed, because pytest cannot run coroutines natively and no async plugin is configured.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+- Rejected: speculative: Predicts the behavior of hypothetical test code that does not exist; only the "no async plugin configured" config fact is observable, and the "would be skipped with PytestUnhandledCoroutineWarning" outcome is a counterfactual prediction, not an observed codebase behavior.
+
+### [ACCEPT] mcp-extra-implies-untested-async-production-code
+The `mcp` extra (`mcp>=1.0`, line 19) and `reasons-mcp` entry point (line 28) imply async server code in `reasons/mcp_server.py` that the fully synchronous test suite never invokes.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+- Rejected: speculative: The claim chains inferences ("imply") from a pyproject dependency entry to unobserved async code and untested coverage; the directly observable parts (the `mcp` extra and entry point) are trivial pyproject facts.
+
+### [ACCEPT] same-event-run-requires-branch-and-path-match
+Under a single event block, a workflow run is created only when the pushed ref matches the `branches` filter AND at least one changed file matches the `paths` filter (AND semantics)
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+- Rejected: speculative: General GitHub Actions platform semantics, not grounded in this repo's code — the repo's workflow contains no `branches`/`paths` filters, so this describes hypothetical configuration rather than observable code behavior.
+
+### [ACCEPT] filter-list-values-or-together
+Multiple values inside one `branches` or `paths` list are OR'd; the AND applies only across different filter types under the same event
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+- Rejected: speculative: General GitHub Actions documentation semantics with no grounding in this repo's code; the repo's sole workflow has no such filters, making this moot external knowledge rather than a codebase fact.
+
+### [ACCEPTED] tests-yml-is-unfiltered
+Repo-wide greps for `branches:` and `paths:` returned 0 matches, so the sole workflow, `tests.yml`, currently triggers on every push/PR regardless of branch or changed files
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+### [ACCEPTED] pr-workflow-targets-main
+CONTRIBUTING.md's "Submitting changes" section requires branching from and PRing into `main`, making `main` the correct value for the probe's `branches` filter
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+### [ACCEPT] workflow-dispatch-bypasses-filters
+Manually dispatched runs ignore `branches`/`paths` filters, so the probe must rely on `push` events to exercise filter semantics
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+- Rejected: speculative: prescriptive advice about how an exploration probe must be designed, plus general GitHub Actions platform behavior, not a codebase invariant
+
+### [ACCEPTED] repo-has-zero-codecov-references
+A repo-wide grep for `codecov` returns zero matches, so no CI step can produce a `codecov/project` status on any PR.
+- Source: summaries/2026/12/25/topic-branch-protection-required-checks.md
+
+### [ACCEPTED] tests-yml-is-sole-check-producer
+`.github/workflows/tests.yml` is the repository's only GitHub Actions workflow, making it the only possible source of required status check contexts on `main`.
+- Source: summaries/2026/12/25/topic-branch-protection-required-checks.md
+
+### [ACCEPTED] pytest-cov-declared-without-coverage-config
+`pyproject.toml` declares pytest-cov in the `test` and `test-pg` extras but contains no `[tool.coverage.*]` sections, `addopts`, or `fail_under`, so coverage is never configured or enforced by repo config.
+- Source: summaries/2026/12/25/topic-branch-protection-required-checks.md
+
+### [ACCEPTED] branch-protection-not-materialized-in-repo
+No `.github/rulesets/` files or branch-protection references exist in the repository, so any required-check gating on `main` lives solely in GitHub's server-side settings.
+- Source: summaries/2026/12/25/topic-branch-protection-required-checks.md
+
+### [ACCEPTED] contributing-defines-gate-as-pytest-pass
+CONTRIBUTING.md's PR checklist requires the full pytest suite to pass and mentions no coverage threshold, consistent with the absence of coverage gating in CI.
+- Source: summaries/2026/12/25/topic-branch-protection-required-checks.md
+
+### [ACCEPTED] ci-omits-cache-and-setup-actions
+The grep of `.github/workflows` for `actions/cache` and `actions/setup` returns zero matches, so the workflow contains no first-party caching or toolchain-pinning actions.
+- Source: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+
+### [ACCEPTED] ci-runs-on-bare-runner
+No job-level `container:`, no `services:`/`image:` blocks, and no Dockerfile or compose definitions exist anywhere in the repo, so tests execute directly on the runner OS rather than inside a container.
+- Source: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+
+### [ACCEPTED] conftest-whitelist-implies-uv-environment
+`tests/conftest.py:16-17` whitelists `.venv` and `uv.lock` as tolerated artefacts, meaning the supported test invocation is expected to create a uv-managed virtualenv inside the checkout at run time.
+- Source: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+
+### [ACCEPTED] test-deps-require-extra-install
+`pyproject.toml:11` declares `dependencies = []` and test packages exist only in the `test` extra (line 14: pytest, pytest-cov, pyyaml), so every CI run must install that extra explicitly and cannot rely on preinstalled runner packages.
+- Source: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+
+### [ACCEPTED] pg-tests-self-skip-without-database-url
+`tests/conftest.py:43` makes all PostgreSQL tests skip unless `DATABASE_URL` is set, and since no service containers are defined in CI, the `pg`/`test-pg` extras are unexercised unless the (unread) workflow exports that variable.
+- Source: summaries/2026/12/25/topic-ci-dependency-provisioning.md
+
+### [ACCEPT] repo-contains-single-github-workflow
+`.github/workflows` contains exactly one CI file, `tests.yml`, and no other workflow definitions.
+- Source: summaries/2026/12/25/topic-ci-python-version-matrix.md
+- Rejected: trivial: A file-structure fact visible with a single directory listing; the "exactly one" count is also an unstable snapshot that any added workflow file would invalidate, and it encodes no durable architectural invariant.
+
+### [ACCEPT] ftl-reasons-requires-python-ge-310
+`pyproject.toml` line 10 (0-indexed) declares `requires-python = ">=3.10"` with no upper bound.
+- Source: summaries/2026/12/25/topic-ci-python-version-matrix.md
+- Rejected: trivial: `requires-python` is single-line pyproject metadata visible at a glance to any developer (same class as "file uses Python 3 syntax"), and the line-number citation is unstable trivia.
+
+### [ACCEPT] ci-lacks-python-version-matrix
+No `.yml`/`.yaml` file in the repo contains `python-version`, `matrix`, or `strategy` tokens, so CI tests at most one Python version.
+- Source: summaries/2026/12/25/topic-ci-python-version-matrix.md
+- Rejected: speculative: "CI tests at most one Python version" is an inference built on token-absence greps over a workflow the exploration notes themselves flag as unread, so the claimed CI behavior is not grounded in observed code facts.
+
+### [ACCEPTED] pyproject-omits-python-classifiers
+`pyproject.toml` declares no trove classifiers, so supported minor Python versions are advertised nowhere in package metadata.
+- Source: summaries/2026/12/25/topic-ci-python-version-matrix.md
+
+### [ACCEPTED] pyproject-configures-pytest-directly
+Pytest configuration lives in `pyproject.toml` (`[tool.pytest.ini_options]`, `testpaths = ["tests"]`), indicating tests execute via plain pytest rather than a tox/nox environment runner.
+- Source: summaries/2026/12/25/topic-ci-python-version-matrix.md
+
+### [ACCEPT] repo-contains-single-workflow
+`.github/workflows` contains exactly one file, `tests.yml`, so any skip mechanism (including `[skip ci]`) currently affects only the test pipeline.
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+- Rejected: ephemeral: "exactly one file" is a point-in-time directory count (analogous to "module has N functions") that changes with any added workflow, and the "currently affects only the test pipeline" framing is explicitly snapshot-based.
+
+### [ACCEPTED] tests-yml-has-no-static-filters
+`tests.yml` contains no `paths`, `paths-ignore`, `branches`, or `branches-ignore` keys, so every triggering event runs the full workflow unfiltered.
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+
+### [ACCEPTED] tests-yml-has-no-conditional-skip-logic
+The workflow contains no filter/changed-files actions, no `[skip` marker handling, no `if:` conditions, and no `concurrency` group (all four greps returned zero matches).
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+
+### [ACCEPTED] prs-target-main-branch
+CONTRIBUTING.md (lines 26–30) directs contributors to branch from and open PRs against `main`, defining the branch scope any filtering strategy should use.
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+
+### [ACCEPTED] beliefs-md-is-a-data-format-not-docs
+`reasons/import_beliefs.py` and `reasons/export_markdown.py` round-trip beliefs.md, so markdown changes are not always docs-only and blanket `**.md` ignores can suppress relevant test runs.
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+
+### [ACCEPTED] tests-workflow-produces-no-coverage-data
+`.github/workflows/tests.yml` never invokes pytest with coverage flags, so CI generates no coverage artifacts that could be uploaded.
+- Source: summaries/2026/12/25/topic-codecov-dashboard-audit.md
+
+### [ACCEPTED] pytest-cov-not-wired-into-defaults
+pytest-cov appears in the `test` and `test-pg` extras of `pyproject.toml` (lines 15–16), but `[tool.pytest.ini_options]` sets only `testpaths`, so coverage is produced only when a developer explicitly passes `--cov`.
+- Source: summaries/2026/12/25/topic-codecov-dashboard-audit.md
+
+### [ACCEPTED] no-coverage-thresholds-configured
+No `fail_under`, `fail-under`, or `fail_ci_if_error` appears anywhere in the repo, so no coverage gate can fail CI.
+- Source: summaries/2026/12/25/topic-codecov-dashboard-audit.md
+
+### [ACCEPT] codecov-reports-require-uploads-not-config
+The absence of `.codecov.yml` cannot suppress Codecov reports; only the missing upload step explains an empty Codecov page for `ftl-reasons`.
+- Source: summaries/2026/12/25/topic-codecov-dashboard-audit.md
+- Rejected: speculative: This is a diagnostic inference about external CI service state (an empty Codecov page) rather than a durable codebase invariant; the claim depends on point-in-time CI configuration and Codecov's external behavior, not observable code facts.
+
+### [ACCEPT] cli-contains-no-named-registry
+No symbol named `_COMMAND_MAP`, `_DISPATCH_TABLE`, `ACTIONS`, `SUBCOMMANDS`, or any `dispatch`/`registry`/`_HANDLERS`/`_VERBS`/`_ROUTES`/`_OPS` variant exists in the searched scope; command dispatch in this codebase is not a named lookup table.
+- Source: summaries/2026/12/25/topic-command-registry-pattern.md
+- Rejected: speculative: The architectural conclusion ("dispatch is not a named lookup table") is inferred from absence of a finite, arbitrarily chosen list of symbol names "in the searched scope"; this provenance-hedged negative inference overreaches the evidence and is not a grounded codebase invariant.
+
+### [ACCEPT] cli-handlers-follow-cmd-prefix-convention
+Every command handler in `reasons/cli.py` is a module-level `cmd_*` function taking one `args` namespace, and each wraps exactly one call into `reasons.api`.
+- Source: summaries/2026/12/25/topic-command-registry-pattern.md
+- Rejected: speculative: The universal claim that each handler "wraps exactly one call into reasons.api" overgeneralizes and conflicts with existing beliefs showing cmd_accept orchestrates parse_proposals/validate_proposals/apply_proposals plus backend checks; the cmd_* naming convention portion is trivially visible.
+
+### [ACCEPTED] cli-handler-error-contract
+`cmd_*` handlers catch `(KeyError, ValueError, IndexError)`, print `Error: {e}` to stderr, and exit with status code 1 on failure.
+- Source: summaries/2026/12/25/topic-command-registry-pattern.md
+
+### [ACCEPTED] five-cmd-handlers-reject-pg-backend
+`cmd_mark_duplicate`, `cmd_mark_superseded`, `cmd_defeat_justification`, `cmd_defeat_with_scope`, and `cmd_migrate_defeaters` exit(1) when `--pg` or `REASONS_PG_CONNINFO` is set, because no PgApi implementation exists for them.
+- Source: summaries/2026/12/25/topic-command-registry-pattern.md
+
+### [ACCEPT] cli-dispatch-wiring-lives-in-unobserved-region
+The subcommand-to-handler binding must exist in `reasons/cli.py` between lines ~300 and 4468 (argparse imported at line 6; `reasons add-justification` referenced in help text at ≈133), so the zero-match `add_parser|set_defaults` grep reflects incomplete search coverage, not absent dispatch.
+- Source: summaries/2026/12/25/topic-command-registry-pattern.md
+- Rejected: speculative: it infers the existence and location of code in an explicitly unobserved region to explain a zero-match grep, making it a prediction about search coverage rather than a fact grounded in observed code.
+
+### [ACCEPTED] distribution-contains-reasons-lib
+`pyproject.toml`'s `[tool.setuptools]` section (line 31) ships both `reasons` and `reasons_lib`, so "full-package" coverage nominally spans two packages.
+- Source: summaries/2026/12/25/topic-coverage-arithmetic.md
+
+### [ACCEPTED] cov-reasons-prevents-shim-reporting
+A report scoped with `--cov=reasons` resolves to the `reasons` package directory and never includes `reasons_lib/__init__.py`, even at 0%.
+- Source: summaries/2026/12/25/topic-coverage-arithmetic.md
+
+### [ACCEPTED] conftest-allows-coverage-artifacts
+`_TOOL_ARTEFACTS` in `tests/conftest.py` (lines 17–18) exempts `.coverage`, `coverage.xml`, and `htmlcov` from the repo-root cleanliness failure, anticipating coverage runs from the repo root.
+- Source: summaries/2026/12/25/topic-coverage-arithmetic.md
+
+### [ACCEPTED] coverage-invocation-lives-outside-tracked-config
+No tracked file contains a `--cov` flag and `pyproject.toml` has neither `[tool.coverage.*]` nor pytest `addopts`, so the reports are produced by a command not checked into the repo's captured configuration.
+- Source: summaries/2026/12/25/topic-coverage-arithmetic.md
+
+### [ACCEPT] repo-contains-single-workflow-file
+`.github/workflows/tests.yml` is the only workflow in the repository; the `.github` directory contains no other files (no `action.yml`, `CODEOWNERS`, or `dependabot.yml`).
+- Source: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+- Rejected: ephemeral: "Only workflow" plus the enumeration of absent `.github` files is a point-in-time directory snapshot (currently-1/currently-0 counts) that any added file invalidates.
+
+### [ACCEPT] search-finds-no-manual-or-dispatch-triggers
+No indexed code contains `workflow_dispatch`, `repository_dispatch`, `workflow_call`, or `workflow_run`, so no manual, externally-dispatchable, reusable, or chained trigger exists in indexed content.
+- Source: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+- Rejected: meta: The claim is scoped to "indexed content" — a statement about the exploration session's search index rather than a codebase invariant, and the same notes flag these zero-match results as inconclusive.
+
+### [ACCEPT] zero-trigger-matches-are-not-proof-of-absence
+The trigger-block search returned zero matches despite a workflow file existing, so either `tests.yml` uses inline `on: [push, pull_request]` syntax or the search never indexed the file; the negative results are therefore inconclusive.
+- Source: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+- Rejected: meta: This is a methodological caveat about search coverage and reliability within the exploration session, not a claim about the codebase itself.
+
+### [ACCEPT] no-internal-dispatch-caller
+No repository code invokes `gh workflow`, the `/dispatches` endpoint, or `create_workflow_dispatch`, so any dispatch-based triggering must originate outside this repository.
+- Source: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+- Rejected: speculative: The "must originate outside" conclusion is an inference from zero-match searches that the same notes establish as inconclusive (the possibly-unindexed tests.yml is exactly where a `gh workflow`/dispatch call could live), so the absence is unverified.
+
+### [ACCEPT] tests-yml-uses-no-secrets-or-environments
+Per code search, the workflow references no `secrets.*` values and declares no `environment:`, meaning its jobs run without explicit secret or environment bindings (subject to the same indexing caveat).
+- Source: summaries/2026/12/25/topic-cross-repo-workflow-invocation.md
+- Rejected: speculative: The proposal itself concedes it is "subject to the same indexing caveat" — the workflow file's contents were never reliably observed, so the absence of secrets/environments is not grounded in verified code facts.
+
+### [ACCEPTED] uv-lock-is-gitignored
+`.gitignore` line 9 ignores `uv.lock`, so the repository tracks no lockfile; any lockfile-keyed CI cache must generate the lock during the CI run itself.
+- Source: summaries/2026/12/25/topic-dependency-cache-design.md
+
+### [ACCEPTED] pyproject-has-empty-core-dependencies
+`pyproject.toml` line 12 declares `dependencies = []`; all packages live in `[project.optional-dependencies]` (lines 14–24), so the installed set depends entirely on which extras the CI install command selects.
+- Source: summaries/2026/12/25/topic-dependency-cache-design.md
+
+### [ACCEPTED] pyproject-constraints-are-floor-only
+Every version constraint in `pyproject.toml` is an unbounded `>=` lower bound, so the repository pins no exact dependency versions anywhere; a cache hit freezes whatever resolution was current when the key was first written.
+- Source: summaries/2026/12/25/topic-dependency-cache-design.md
+
+### [ACCEPTED] requires-python-permits-3-10-plus
+`requires-python = ">=3.10"` (`pyproject.toml` line 11) admits any interpreter ≥3.10, so Python version must appear in the cache key if CI runs a version matrix.
+- Source: summaries/2026/12/25/topic-dependency-cache-design.md
+
+### [ACCEPTED] contributing-and-claude-md-disagree-on-installer
+`CONTRIBUTING.md` line 13 prescribes `pip install -e ".[test]"` while `CLAUDE.md` line 86 prescribes `uv run --extra test pytest`, and no workflow file matches either installer pattern.
+- Source: summaries/2026/12/25/topic-dependency-cache-design.md
+
+### [ACCEPTED] no-job-declares-environment
+No workflow job declares an `environment:` key, so GitHub environment protection rules (including deployment branch policies) are never triggered in this repo.
+- Source: summaries/2026/12/25/topic-deployment-branch-policy.md
+
+### [ACCEPT] deploy-strings-are-test-fixtures
+The "deploy" identifiers at `tests/test_derive.py:786`, `tests/test_network_cache.py:157`, and `tests/test_build_wiki.py:42` are knowledge-graph node names in test fixtures, not deployment pipeline definitions.
+- Source: summaries/2026/12/25/topic-deployment-branch-policy.md
+- Rejected: trivial: Reading the cited test lines shows ordinary fixture node names; this is a line-pinned false-positive clarification obvious from the test files, not a durable invariant.
+
+### [ACCEPT] branch-matches-confined-to-git-hook-samples
+Every `branch` match in the observations lives in `.git/hooks/*.sample` files, which are Git-shipped templates unrelated to project logic.
+- Source: summaries/2026/12/25/topic-deployment-branch-policy.md
+- Rejected: ephemeral: `.git/hooks/*.sample` files are locally generated, unversioned Git boilerplate outside the repository, so this is a point-in-time snapshot of one search session, not a durable codebase fact.
+
+### [ACCEPTED] no-ref-gating-logic
+Nothing in the repo matches `refs/`, `github.ref`, or `heads/`, so no code performs ref-based deployment gating.
+- Source: summaries/2026/12/25/topic-deployment-branch-policy.md
+
+### [ACCEPT] repo-is-ftl-reasons-not-pip
+The observed repository is `ftl-reasons` 0.59.0, a truth-maintenance system; it contains no pip source code.
+- Source: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+- Rejected: trivial: The repository's identity as ftl-reasons (and the absence of pip sources) is immediately obvious from pyproject/naming, and the pinned version 0.59.0 is a point-in-time snapshot.
+
+### [ACCEPTED] distlib-has-zero-references
+A repository-wide search for "distlib" returns zero matches, so no patch set, pin file, or vendoring notes exist here.
+- Source: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+
+### [ACCEPTED] ftl-reasons-declares-zero-runtime-deps
+`pyproject.toml` sets `dependencies = []` and packages only `["reasons", "reasons_lib"]`, so nothing is vendored or patched at build time.
+- Source: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+
+### [ACCEPT] patch-search-hits-are-substring-artifacts
+Every shown "patch" match is either Git hook boilerplate in `.git/hooks/*.sample` or the substring "dispatch" in `reasons/api.py`, `reasons/pubsub.py:71`, and `reasons/mcp_client.py:4`.
+- Source: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+- Rejected: ephemeral: This catalogs one search session's match list at specific line numbers (including untracked `.git/hooks` boilerplate); the match set and cited lines shift with any edit, so it is a point-in-time snapshot that records no durable codebase property.
+
+### [ACCEPT] distlib-patch-set-requires-pip-repo
+Enumerating the per-release distlib patch set requires pip's own repository (`src/pip/_vendor/` plus its vendoring config); this codebase cannot supply it.
+- Source: summaries/2026/12/25/topic-distlib-vendoring-patches.md
+- Rejected: speculative: This is an editorial/methodological claim about pip's external repository and what enumerating its patch set would require; it is not grounded in this codebase's observable facts (the only local part — nothing distlib-related here — is already covered by the dependency beliefs above).
+
+### [ACCEPTED] workflows-contain-zero-environment-references
+`.github/workflows/tests.yml`, the only workflow file, contains no occurrence of `environment`, so no job declares a GitHub Actions deployment environment.
+- Source: summaries/2026/12/25/topic-environment-protection-audit.md
+
+### [ACCEPT] python-environment-matches-are-env-vars
+All five Python matches (`reasons/hf.py:35`, `reasons/mind_service.py:14`, `reasons/llm.py:222`, `tests/test_embeddings.py:184`, `tests/test_embeddings.py:575`) refer to runtime environment variables, not Actions deployment environments.
+- Source: summaries/2026/12/25/topic-environment-protection-audit.md
+- Rejected: ephemeral: Point-in-time enumeration of five grep matches with exact line numbers; the match set and count change with any edit, and the durable residue (Python "environment" references mean env vars) is trivially visible at each site.
+
+### [ACCEPT] repo-has-no-gh-api-invocations
+No code in the repo calls `gh api` (0 grep matches), so the environments inventory must be fetched out-of-band via the CLI.
+- Source: summaries/2026/12/25/topic-environment-protection-audit.md
+- Rejected: speculative: The operative conclusion ("the environments inventory must be fetched out-of-band via the CLI") is an inference about audit procedure rather than an observable codebase fact, and the "0 grep matches" framing is an unstable snapshot.
+
+### [ACCEPT] any-api-environment-is-unreferenced
+Because the workflow-reference set is empty, every environment returned by the environments API would be classified as unused-by-workflows; the audit outcome depends entirely on that API response.
+- Source: summaries/2026/12/25/topic-environment-protection-audit.md
+- Rejected: speculative: A hypothetical audit outcome ("would be classified as unused") contingent on an external API response — a prediction about audit results, not a grounded code fact.
+
+### [ACCEPTED] mind-service-prefers-explicit-params
+`reasons/mind_service.py` resolves service config with explicit parameters taking precedence over environment variables, per the docstring at line 14.
+- Source: summaries/2026/12/25/topic-environment-protection-audit.md
+
+### [ACCEPTED] tests-yml-lacks-dispatch-triggers
+Grep of `.github/workflows/` for `workflow_dispatch|repository_dispatch|workflow_run|schedule|cron` returns zero matches, so no dispatch, scheduled, or chained triggers are declared anywhere in the repository.
+- Source: summaries/2026/12/25/topic-external-dispatch-triggers.md
+
+### [ACCEPTED] missing-dispatch-declaration-prevents-manual-runs
+Because GitHub enables dispatch only for workflows declaring the trigger under `on:`, a UI "Run workflow" click or `POST .../dispatches` call against `tests.yml` today would be rejected (disabled button / HTTP 422).
+- Source: summaries/2026/12/25/topic-external-dispatch-triggers.md
+
+### [ACCEPTED] no-in-repo-code-invokes-actions-api
+Zero matches for `gh workflow|gh api|/dispatches|curl` across Python sources and workflows means no in-repo code can create API-triggered runs.
+- Source: summaries/2026/12/25/topic-external-dispatch-triggers.md
+
+### [ACCEPT] external-dispatch-invisible-to-repo-grep
+Callers of the dispatch endpoints can live entirely outside the repository, so repository greps can never confirm or deny dispatch activity; only the Actions run history's `event` field can.
+- Source: summaries/2026/12/25/topic-external-dispatch-triggers.md
+- Rejected: speculative: This is a claim about what repository greps can or cannot observe regarding hypothetical external callers, i.e., an exploration-methodology/epistemic-limitation statement, not a grounded codebase invariant.
+
+### [ACCEPTED] pytest-config-lacks-failfast-flags
+`pyproject.toml`'s `[tool.pytest.ini_options]` (~lines 33–35) sets only `testpaths = ["tests"]`, so no `-x`/`--exitfirst`/`--maxfail` is configured anywhere and the suite runs to completion by default.
+- Source: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+
+### [ACCEPTED] python-sources-contain-no-failfast-logic
+A repo-wide search for `fail_fast|fail-fast|failfast|exitfirst|maxfail` returned zero matches, so fail-fast behavior can only originate from CLI flags or workflow config, never from code.
+- Source: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+
+### [ACCEPT] ci-workflows-dir-contains-single-workflow
+`.github/workflows/` holds exactly one file, `tests.yml`, making it the only place CI-level fail-fast (`strategy.fail-fast`) could be configured.
+- Source: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+- Rejected: ephemeral: "Exactly one file" is a point-in-time directory count that changes the moment any workflow is added, and it is trivially visible from file structure.
+
+### [ACCEPT] ci-config-contains-no-explicit-pytest-call
+Grepping `.github/workflows` for `pytest` returned 0 matches, so any CI test run must be invoked indirectly (via a wrapper script or tool) rather than through a direct `pytest` command.
+- Source: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+- Rejected: speculative: The zero-match grep is a snapshot, and the conclusion that tests "must be invoked indirectly" is an unverified inference — it assumes tests run in CI at all, which was not observed.
+
+### [ACCEPT] test-extra-excludes-heavy-runtime-deps
+The `test` extra in `pyproject.toml` (~line 15) pulls only pytest, pytest-cov, and pyyaml, so the core 211-test suite needs no database driver or network client and full-run cost is dominated by setup, not test execution.
+- Source: summaries/2026/12/25/topic-fail-fast-ci-tradeoffs.md
+- Rejected: speculative: The extras list itself is trivial config, but the claims that the suite "needs no database driver" and that "full-run cost is dominated by setup, not test execution" are ungrounded performance estimates, and the "211-test" count is ephemeral.
+
+### [ACCEPT] no-branch-path-filter-coverage-exists
+No documentation or test in this repo covers branch/path filter semantics; the docs grep ("branch|path|filter") and the tests grep ("scope|hidden|gated") both returned zero matches.
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+- Rejected: ephemeral: A zero-match grep over generic terms is a point-in-time search snapshot that expires with any edit, and "coverage" of branch/path filter semantics is vacuous if the feature does not exist in the codebase.
+
+### [ACCEPT] branch-grep-hits-are-git-hook-samples
+All 31 displayed "branch" matches (pre-push.sample:36, pre-rebase.sample:12–123, update.sample:19–22, etc.) are Git's sample hook templates in `.git/hooks/`; excluding `.git/` yields no project mentions of "branch."
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+- Rejected: ephemeral: Describes exploration-session grep output (31 matches with line numbers) against `.git/hooks` local boilerplate that is not part of the repo; the match count and absence claim expire with any edit.
+
+### [ACCEPT] path-matches-are-filesystem-io
+Every observed "path" match in Python (`output_path` in contradictions.py:113, `db_path` in derive.py:647, `token_path` in hf.py:21, `source_path` in import_agent.py:40) denotes a filesystem location, never a path-filter pattern.
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+- Rejected: ephemeral: "every observed match" is a point-in-time search snapshot that expires as code or exploration expands; the constituent path-variable facts are naming-level trivia and the durable content (no path/branch filters) is subsumed by filters-scope-belief-data-not-branches-or-paths.
+
+### [ACCEPTED] filters-scope-belief-data-not-branches-or-paths
+The project's actual filters — topic (derive.py:157), depth (derive.py:439), status (cli.py:459), tag (cli.py:1372), defeater type (cli.py:329), validity (contradictions.py:75, repair.py:162) — scope belief/proposal data only.
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+
+### [ACCEPTED] hf-upload-hardcodes-main-branch
+`reasons/hf.py:145` hardcodes `main` as the upload branch and appends `path_in_repo` (line 136), so uploads can only ever target the main branch of a Hugging Face repo — a constraint stated nowhere in docs or tests.
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+
+### [ACCEPT] network-cache-branch-tip-is-4af7e26
+Both `.git/packed-refs:26` and `.git/FETCH_HEAD:27` record `feature/network-cache` at commit `4af7e26754d8cd7d567b327dcb9ed56fe8271c54`, fetched not-for-merge from `benthomasson/ftl-reasons`.
+- Source: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+- Rejected: ephemeral: a git ref/commit-hash snapshot from .git state that changes with any fetch, push, or merge; not a durable codebase invariant.
+
+### [ACCEPTED] clustercache-is-separate-from-network-cache
+The codebase contains two unrelated caches: `ClusterCache` (`reasons/cluster.py:34`, embedding reuse for clustering) and `_network_cache` via `_with_network` (`reasons/api.py`, in-memory `Network` objects keyed by db path).
+- Source: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+
+### [ACCEPT] clustercache-is-instantiated-in-api-and-cli
+`ClusterCache` is constructed in `reasons/api.py:5830` and `reasons/cli.py:1888` and exposed as the documented `cluster_cache` parameter in `reasons/derive.py:198` and `:456`.
+- Source: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+- Rejected: trivial: instantiation sites and parameter exposure are grep-visible structural facts ("class X is constructed in file Y"), with unstable exact line numbers adding no invariant.
+
+### [ACCEPTED] mtime-change-invalidates-network-cache
+`_with_network` bypasses or refreshes its cached `Network` when the db file's mtime changes or when opened with `write=True` (per `test_external_modification_invalidates_cache` and `test_write_loads_fresh`).
+- Source: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+
+### [ACCEPT] changelog-omits-both-caches
+`CHANGELOG.md`'s newest entry is 0.18.0 (2026-04-25) and mentions neither cache, so landing dates must come from git history rather than release notes.
+- Source: summaries/2026/12/25/topic-git log --all --grep=cache --oneline.md
+- Rejected: ephemeral: "newest entry is 0.18.0" is a point-in-time snapshot that expires with the next release, and the git-history inference is editorial; the 0.18.0 date is already covered by existing beliefs.
+
+### [ACCEPTED] llm-cost-is-cli-reported-not-computed
+`_parse_cli_json` in `reasons/llm.py` records `total_cost_usd` verbatim from the Claude CLI's JSON output; the repo contains no local pricing math.
+- Source: summaries/2026/12/25/topic-github-actions-billing-docs.md
+
+### [ACCEPTED] gemini-cli-cost-recorded-as-zero
+For gemini models, `_parse_cli_json` accumulates token counts from `stats.models` but always calls `_record_cost` with a cost of `0.0`.
+- Source: summaries/2026/12/25/topic-github-actions-billing-docs.md
+
+### [ACCEPT] quota-search-hits-are-quotation-substrings
+All 81 "quota" matches are substrings of "quotation" in the quote-verification feature (`reasons/check_quotes.py`, `reasons/cli.py`, `reasons/api.py`); none refer to usage quotas.
+- Source: summaries/2026/12/25/topic-github-actions-billing-docs.md
+- Rejected: ephemeral: point-in-time search snapshot anchored to a specific match count (81) that changes with any edit; the substring observation is not a durable architectural invariant.
+
+### [ACCEPT] repo-has-no-rounding-or-minute-pricing
+Repo-wide searches for `round|ceil|floor` and for `pricing|billing|per_minute|cost_per` both return zero matches.
+- Source: summaries/2026/12/25/topic-github-actions-billing-docs.md
+- Rejected: ephemeral: zero-match grep results are unstable snapshots that expire with any edit; phrased as search output rather than a codebase invariant or contract.
+
+### [ACCEPTED] cost-tracker-is-aggregation-only
+`_cost_tracker` in `reasons/llm.py` accumulates per-call stats under a threading lock and contains no quotas, tiers, thresholds, or overage logic.
+- Source: summaries/2026/12/25/topic-github-actions-billing-docs.md
+
+### [ACCEPTED] tests-yml-has-no-permissions-declaration
+`.github/workflows/tests.yml` contains no `permissions:` key at workflow or job level, so its `GITHUB_TOKEN` scopes fall through to the repository/organization default setting.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+
+### [ACCEPT] single-workflow-in-repository
+`.github/workflows/tests.yml` is the only GitHub Actions workflow in the repository; the `.github` directory lists exactly two entries (`workflows/` and `tests.yml`).
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+- Rejected: trivial: obvious file-structure fact visible from a directory listing, and the "exactly two entries" count is an unstable snapshot that changes with any edit.
+
+### [ACCEPT] missing-permissions-block-causes-default-scope
+Without a `permissions:` declaration, the job's `GITHUB_TOKEN` receives exactly the repo default workflow permissions, which organization policy may set or lock.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+- Rejected: speculative: The claim about this workflow's effective GITHUB_TOKEN scope rests on a `permissions:` block that was never observed (the YAML contents remain unobserved) and on unverifiable organization-policy speculation; it is a platform-semantics inference, not a fact grounded in observable code.
+
+### [ACCEPT] checkout-is-implicit-token-consumer
+`actions/checkout` uses the `GITHUB_TOKEN` by default via its `token` input, so a successful workflow run implies the effective default includes `contents: read` even though no `GITHUB_TOKEN` string appears in the YAML.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+- Rejected: speculative: This infers the workflow's effective token permissions from external action defaults and presumed run success rather than from observed code; the YAML contents were never actually observed, so the conclusion is an unverified inference.
+
+### [ACCEPT] workflow-content-observation-failed
+The `.*` pattern dump of the workflow returned 0 matches, which is impossible for a non-empty file, so `tests.yml`'s contents remain unobserved and the zero-match content greps are not proof of absence.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+- Rejected: meta: This describes a failure of the exploration session's observation tooling (what was not seen and why greps returned zero matches), not a stable codebase behavior or invariant.
+
+### [ACCEPTED] sim-matrix-is-derived-not-configured
+`sim_matrix` (reasons/api.py:5835) is computed at runtime as `normed @ normed.T`, a pairwise similarity matrix whose extent is determined by the nodes present, with no include/exclude configuration surface anywhere in the observed code.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPTED] defeat-with-scope-produces-scope-belief-premises
+Each entry in `scope_findings` becomes a new IN premise node with no justifications and metadata keys `scope_of` and `for_defeater`.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPTED] defeater-requires-scope-beliefs
+The defeater from `defeat_with_scope` has exactly one SL justification whose antecedents are the scope belief IDs, so retracting any single scope belief flips the defeater OUT and restores the defeated target to IN.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPTED] defeat-with-scope-raises-typed-errors
+`defeat_with_scope` raises KeyError for unknown node IDs, ValueError for a node with no justifications, IndexError for an out-of-range justification index, and ValueError for an empty `scope_findings` list.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPT] scope-search-zero-match-is-unreliable
+The library search for "scope" returned 0 matches while the tests call `api.defeat_with_scope`, so the 0-match results for "include"/"exclude" are weak evidence of absence, not proof.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+- Rejected: meta: describes the reliability of the exploration session's search results and evidence strength, not a durable codebase property
+
+### [ACCEPTED] subscriber-registry-is-flat
+`reasons/pubsub.py` keys its subscriber registry solely by `db_path` or `None`; no nested or hierarchical event keys exist anywhere in the module.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] publish-merges-registry-branches-without-dedup
+`publish()` independently concatenates the `None`-keyed and `db_path`-keyed subscriber lists, so a callback registered under both keys receives the same batch twice.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] db-scoping-is-exact-string-match
+db_path routing is exact dict-key equality; `test_db_scoped_subscriber` shows a `"my.db"` subscriber receives zero events from a publish tagged `"other.db"`.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] pubsub-layer-has-no-event-filters
+No filter mechanism exists in the pubsub layer; subscribers always receive the full event batch and must filter client-side.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] pull-request-branches-filter-matches-base-branch
+In `.github/workflows/tests.yml`, the `branches: [main]` on line 7 under the `pull_request:` trigger (line 6) runs the workflow only for PRs whose target branch is `main`, regardless of head branch.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPTED] push-branches-filter-matches-pushed-branch
+In `.github/workflows/tests.yml`, the `branches: [main]` on line 5 restricts push-triggered runs to direct pushes to `main`, so pushes to feature branches trigger no CI.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPT] ci-requires-prs-targeting-main
+CONTRIBUTING.md instructs contributors to open PRs against `main`, which is exactly the PR set that satisfies the workflow's `pull_request` branch filter.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+- Rejected: trivial: The CONTRIBUTING.md instruction is directly visible documentation prose requiring no inference, and the alignment clause merely restates the pull_request branch-filter semantics already captured by pull-request-branches-filter-matches-base-branch, adding no new durable invariant.
+
+### [ACCEPT] tests-yml-is-the-only-workflow
+`.github/workflows/tests.yml` is the repository's sole workflow file; `.github/workflows/ci.yml` does not exist.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+- Rejected: trivial: Which files exist under `.github/workflows/` is a directory-listing/file-structure fact any developer sees at a glance, and it restates the same sole-workflow claim made by workflows-dir-contains-tests-yml-only.
+
+### [ACCEPTED] workflow-contains-no-ref-conditions
+The workflow contains no `head_ref`/`base_ref` conditionals, so the trigger-level branch filters are the only branch gating in the CI setup.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPT] calling-tests-yml-requires-workflow-call-trigger
+Any `jobs.<id>.uses` reference to `.github/workflows/tests.yml` fails, because the file contains no `workflow_call` trigger (repo-wide grep: 0 matches).
+- Source: summaries/2026/12/25/topic-github-actions-reusable-workflows.md
+- Rejected: speculative: This predicts the failure of a hypothetical `jobs.<id>.uses` reference that no file in the repo actually makes (the repo defines no reusable-workflow callers at all); it is a counterfactual "if you did X, Y would break" analysis of a nonexistent configuration, not an observable codebase behavior.
+
+### [ACCEPT] repo-defines-no-reusable-workflow-callers
+No file in the repo contains `uses: .github/workflows/…`, `secrets: inherit`, `inputs:`, or `outputs:`, so the repo neither calls reusable workflows nor exposes a callable interface.
+- Source: summaries/2026/12/25/topic-github-actions-reusable-workflows.md
+- Rejected: trivial: A raw repo-wide grep absence (no `uses: .github/workflows/…`, `secrets: inherit`, `inputs:`, `outputs:`) reproducible with a single search — an exploration dead-end snapshot carrying no architectural invariant, and the "exposes no callable interface" half is inferred from incomplete evidence.
+
+### [ACCEPT] workflows-dir-contains-tests-yml-only
+`.github/workflows/` holds exactly one entry (`tests.yml`), making that single file the repo's entire CI surface.
+- Source: summaries/2026/12/25/topic-github-actions-reusable-workflows.md
+- Rejected: ephemeral: "Holds exactly one entry" is a point-in-time count that any newly added workflow file invalidates, and it merely restates tests-yml-is-the-only-workflow's claim.
+
+### [ACCEPTED] test-invocation-requires-uv-extra-test
+`CLAUDE.md` specifies `uv run --extra test pytest tests/ -v` as the canonical test command and states the suite covers 211 tests.
+- Source: summaries/2026/12/25/topic-github-actions-reusable-workflows.md
+
+### [ACCEPT] repo-defines-single-workflow
+The repository's entire GitHub Actions surface consists of exactly one file, `.github/workflows/tests.yml`, with no other workflow files under `.github/workflows`.
+- Source: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+- Rejected: ephemeral: Exact file-inventory count ("currently exactly one workflow, no others") matching the "currently N items" pattern — any added workflow file falsifies it, and it is plainly visible by listing .github/workflows, so it carries no durable invariant.
+
+### [ACCEPTED] no-secrets-reference-found
+The `secrets\.` grep returned zero matches, so no workflow in the searched scope reads any repository, organization, or environment secret.
+- Source: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+
+### [ACCEPTED] no-pull-request-trigger-found
+Zero matches for `pull_request` means neither `pull_request` nor `pull_request_target` triggers exist in the searched scope, so no workflow runs in response to PR events.
+- Source: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+
+### [ACCEPTED] no-permissions-block-found
+No workflow defines a `permissions:` block, so GITHUB_TOKEN scopes fall back to repository/organization default settings.
+- Source: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+
+### [ACCEPT] tests-yml-content-unobserved
+The raw content of `.github/workflows/tests.yml` was never directly read; every security conclusion in this review rests on zero-match greps whose search scope is unstated.
+- Source: summaries/2026/12/25/topic-github-actions-secret-exposure-audit.md
+- Rejected: meta: This is about the exploration session's observation provenance (what was read, grep scope), not a codebase fact or invariant.
+
+### [ACCEPTED] tests-yml-has-no-permissions-key
+`.github/workflows/tests.yml` contains no workflow-level or job-level `permissions:` block (pattern `permissions` matched 0 lines in `.github/workflows/`).
+- Source: summaries/2026/12/25/topic-github-actions-token-permissions.md
+
+### [ACCEPTED] tests-yml-token-maps-to-defaults
+The `GITHUB_TOKEN` in `tests.yml` receives exactly the org/repo default scopes, because no in-file key overrides them.
+- Source: summaries/2026/12/25/topic-github-actions-token-permissions.md
+
+### [ACCEPTED] repo-has-no-explicit-token-references
+Zero files reference `GITHUB_TOKEN` or `github.token`, so any token consumption happens implicitly through default action inputs (e.g., `actions/checkout`'s `token` parameter).
+- Source: summaries/2026/12/25/topic-github-actions-token-permissions.md
+
+### [ACCEPTED] single-workflow-contains-all-token-surface
+`.github/workflows/tests.yml` is the repo's only workflow file, making it the entire `GITHUB_TOKEN` usage and attack surface.
+- Source: summaries/2026/12/25/topic-github-actions-token-permissions.md
+
+### [ACCEPT] permissions-key-replaces-default-scopes
+Adding any `permissions:` block to `tests.yml` would replace the inherited defaults, dropping every unnamed scope (e.g., `packages`, `pages`, `pull-requests`) to `none`.
+- Source: summaries/2026/12/25/topic-github-actions-token-permissions.md
+- Rejected: speculative: This predicts the effect of a hypothetical edit to `tests.yml` based on GitHub Actions platform semantics; it is a counterfactual "what would happen if" claim, not an observed fact grounded in the repository's code.
+
+### [ACCEPTED] repo-lacks-yaml-handling
+A codebase-wide search for `anchor|aliases|yaml|YAML` returns zero matches, so no module in reasons/ parses YAML, quoted keys, or merge keys.
+- Source: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+
+### [ACCEPT] trigger-matches-are-backtracking-only
+All 11 code matches for "trigger" (reasons/api.py:6279, reasons/mcp_server.py:224, tests/test_outlist.py:70, …) refer to TMS propagation or dependency-directed backtracking, and a docs search for `[Tt]rigger` returns zero matches.
+- Source: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+- Rejected: ephemeral: "All 11 code matches" plus specific line numbers is a point-in-time grep snapshot; the count and locations change with any edit, and the residual naming observation is trivial.
+
+### [ACCEPTED] check-quotes-implements-context-sensitive-pairing
+extract_quotations pairs straight quotes via the `_can_open`/`_can_close` neighbor rules, so an inert mark like the inch character in `12" ruler` is ignored and shifts no other pairing.
+- Source: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+
+### [ACCEPTED] check-stale-detects-staleness-by-hash
+reasons/check_stale.py decides staleness only by SHA-256 comparison (hash_file, hash_lines), and locate_pinned_lines relocates moved pins by hash equality across every line window, never by regex over content.
+- Source: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+
+### [ACCEPTED] resolve-source-path-tries-ordered-roots
+resolve_source_path resolves a source string by trying the agent's repo first, then db_dir, then the repos dict keyed by the first path component, then ~/git/&lt;repo_name&gt;/&lt;rel_path&gt; as fallback.
+- Source: summaries/2026/12/25/topic-github-actions-trigger-syntax.md
+
+### [ACCEPTED] node-schema-has-no-uses-field
+`Network.add_node` (`reasons/network.py:71–86`) accepts id, text, justifications, source, source_url, source_hash, date, metadata, and five timestamps — nodes have no `uses` field or reference list.
+- Source: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+
+### [ACCEPT] no-uses-key-in-code-or-docs
+Greps for `uses:` in docs and `["']uses["']` in code both return zero matches, so no observed module defines, writes, or reads a `uses` key.
+- Source: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+- Rejected: duplicate: Restates the same no-`uses` absence claim as node-schema-has-no-uses-field, framed as point-in-time grep-zero-match results; the code-cited schema version already captures the durable fact.
+
+### [ACCEPTED] verify-dependents-recomputes-from-justifications
+`verify_dependents` (`reasons/network.py:44`) rebuilds the expected dependents index from justification antecedents and outlists, then diffs it against the live index; an empty return means consistent.
+- Source: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+
+### [ACCEPTED] dependency-edges-are-internal-only
+Graph edges exist solely between node IDs named in justification antecedents/outlists (`network.py:27–42`); external references live as node attributes (`source`, `source_url`), so graph traversal cannot surface them.
+- Source: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+
+### [ACCEPTED] hf-module-lacks-org-repo-listing
+`reasons/hf.py` provides per-repo resolve/create/download/upload but no API call that lists an org's repos, so org-wide enumeration has no iterator.
+- Source: summaries/2026/12/25/topic-github-code-search-cross-repo.md
+
+### [ACCEPTED] tests-yml-has-no-environment-key
+`.github/workflows/tests.yml` — the repo's only workflow — contains no `environment:` block, so no CI job is gated by GitHub environment protection rules.
+- Source: summaries/2026/12/25/topic-github-environments-api.md
+
+### [ACCEPTED] codebase-has-no-github-api-client
+Zero matches for `api.github.com`, `gh api`, `GITHUB_TOKEN`, and `PyGithub` mean nothing in the repository queries or depends on GitHub API state.
+- Source: summaries/2026/12/25/topic-github-environments-api.md
+
+### [ACCEPT] protection-rules-reside-outside-repo
+Environment protection rules are stored in GitHub's settings store rather than any repo file, so `GET /repos/{owner}/{repo}/environments` is the only authoritative inspection path.
+- Source: summaries/2026/12/25/topic-github-environments-api.md
+- Rejected: speculative: This is a claim about GitHub's external platform/settings store, not grounded in observable facts of this codebase; it is not a codebase invariant or behavior.
+
+### [ACCEPT] file-greps-cannot-prove-no-environments
+The zero-match greps prove only that no file *references* environments; an environment with protection rules could still exist via UI configuration, discoverable only through the API query.
+- Source: summaries/2026/12/25/topic-github-environments-api.md
+- Rejected: meta: This is commentary on the limits of the exploration methodology (what greps can and cannot prove), not a durable codebase fact or architectural claim.
+
+### [ACCEPT] every-uses-references-an-action
+All six `uses:` occurrences in `.github/workflows/tests.yml` (lines 17, 20, 46, 49, 63, 66) are step-level action references; the repo contains no job-level `uses:`.
+- Source: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+- Rejected: ephemeral: Anchored to a specific occurrence count ("all six") and exact line numbers (17, 20, 46, 49, 63, 66) that any edit to tests.yml invalidates; the durable residue (no job-level `uses:`) is directly visible file structure.
+
+### [ACCEPTED] tests-yml-lacks-workflow-call
+`.github/workflows/tests.yml` declares no `workflow_call` trigger, so no caller in this repo or any other can invoke it via `jobs.<id>.uses`.
+- Source: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+
+### [ACCEPTED] repo-has-zero-reusable-call-sites
+No `uses:` value in the repo contains `.github/workflows/`, so there are no reusable-workflow call sites, local or cross-repo.
+- Source: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+
+### [ACCEPT] job-level-uses-excludes-steps-and-runs-on
+A job defined with `uses:` must not define `steps:` or `runs-on:`; runner selection lives entirely in the called workflow.
+- Source: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+- Rejected: speculative: This is GitHub Actions platform documentation, not a fact grounded in this repo's observable code — the repo contains no job-level `uses:` exercising the rule, so it is external syntax knowledge rather than a codebase invariant.
+
+### [ACCEPT] cross-repo-uses-requires-ref-suffix
+A cross-repo job-level `uses:` value must end in `@ref` (branch, tag, or SHA), while a local `./.github/workflows/x.yml` reference must not include one.
+- Source: summaries/2026/12/25/topic-github-org-reusable-workflows.md
+- Rejected: speculative: External GitHub Actions reference-syntax rules (`@ref` suffix requirements) that nothing in this repo observes or exercises; the claim is grounded in platform docs, not in this codebase's code.
+
+### [ACCEPT] ci-contains-single-workflow
+The repository's GitHub Actions configuration consists of exactly one workflow file, `.github/workflows/tests.yml`.
+- Source: summaries/2026/12/25/topic-github-release-workflow.md
+- Rejected: ephemeral: "exactly one workflow file" is a specific file-count snapshot that invalidates the moment any workflow is added, and it is plainly visible in the repo tree.
+
+### [ACCEPTED] release-and-tag-events-trigger-no-workflow
+No workflow declares a `release` trigger or a `push: tags:` trigger, so neither publishing a GitHub Release nor pushing a tag can start a CI job in this repo.
+- Source: summaries/2026/12/25/topic-github-release-workflow.md
+
+### [ACCEPTED] workflows-do-not-declare-environments
+No workflow uses the `environment:` job key, so GitHub Environments (if any exist in repo settings) are not consumed by this repo's CI.
+- Source: summaries/2026/12/25/topic-github-release-workflow.md
+
+### [ACCEPTED] ci-does-not-invoke-hf-uploader
+No workflow references HuggingFace, `HF_TOKEN`, or upload steps, so the publishing logic in `reasons/hf.py` must be invoked outside CI.
+- Source: summaries/2026/12/25/topic-github-release-workflow.md
+
+### [ACCEPTED] hf-token-falls-back-arg-then-env-then-cache
+`reasons/hf.py:_resolve_token` resolves the HuggingFace token in strict order: explicit argument, then the `HF_TOKEN` environment variable, then `~/.cache/huggingface/token`.
+- Source: summaries/2026/12/25/topic-github-release-workflow.md
+
+### [ACCEPTED] no-file-references-jsonschema-tooling
+Project-wide greps for `jsonschema`, `github-workflow`, and `schemastore` each return zero matches, so no observed file configures or documents `check-jsonschema` usage.
+- Source: summaries/2026/12/25/topic-github-workflow-jsonschema.md
+
+### [ACCEPT] pyproject-declares-no-schema-validation-dependency
+No dependency group in `pyproject.toml` (base, `test`, `pg`, `test-pg`, `cluster`, `mcp`, `api`, `vertex`, `langfuse`, `openai`, `llm`) includes `check-jsonschema` or any JSON Schema tooling.
+- Source: summaries/2026/12/25/topic-github-workflow-jsonschema.md
+- Rejected: duplicate: Restates the same absence already captured by no-file-references-jsonschema-tooling — the project-wide grep for "jsonschema" already covers pyproject.toml's dependency declarations, so this narrower restatement adds no new claim.
+
+### [ACCEPT] pyyaml-in-test-extra-enables-yaml-validation
+The `test` extra already ships `pyyaml`, the YAML parser `check-jsonschema` needs for `.yml` files, so adopting the tool adds no new YAML dependency.
+- Source: summaries/2026/12/25/topic-github-workflow-jsonschema.md
+- Rejected: speculative: This is an adoption-cost argument for a tool the repo does not use ("adopting the tool adds no new YAML dependency") — a prediction/editorial judgment about a hypothetical future state, not a codebase invariant; the bare pyyaml-in-test-extra fact is trivially visible in pyproject.toml.
+
+### [ACCEPT] check-jsonschema-schemafile-enables-remote-schemastore-validation
+`check-jsonschema --schemafile https://json.schemastore.org/github-workflow.json <files>` fetches, caches, and validates against the SchemaStore workflow schema with a nonzero exit on failure — an invocation that appears nowhere in this repo.
+- Source: summaries/2026/12/25/topic-github-workflow-jsonschema.md
+- Rejected: speculative: Documents how an external tool would be invoked under a hypothetical adoption — grounded in external tool documentation, not observable code facts of this repo; the only repo-related clause ("appears nowhere in this repo") restates the already-captured absence.
+
+### [ACCEPT] find-path-ops-references-absent
+The symbol `find_path_ops_references` has zero definitions and zero references in the searched codebase.
+- Source: summaries/2026/12/25/topic-grep-scope-metadata.md
+- Rejected: trivial: A bare negative grep result about a symbol that is not part of any codebase API, module, or architecture (the find_* name follows exploration-query naming, not codebase naming) — recording the non-existence of a non-entity is a vacuous audit leftover with no durable architectural content.
+
+### [ACCEPT] find-exact-path-ops-reasons-labels-absent
+The symbol `find_exact_path_ops_reasons_labels` has zero definitions and zero references in the searched codebase.
+- Source: summaries/2026/12/25/topic-grep-scope-metadata.md
+- Rejected: ephemeral: A zero-match search result hedged to "the searched codebase" is a point-in-time snapshot of session search coverage over an exploration-session query artifact, not a durable codebase invariant or contract.
+
+### [ACCEPT] search-results-lack-files-searched
+No recorded search result includes a `files_searched` key, and the string `files_searched` has zero matches in the codebase.
+- Source: summaries/2026/12/25/topic-grep-scope-metadata.md
+- Rejected: meta: Characterizes the exploration tooling's recorded search-result shape (missing metadata keys), a property of the observation process rather than the codebase; the zero-match string count is session-scoped trivia.
+
+### [ACCEPT] search-results-lack-line-ranges
+No recorded search result includes a `line_ranges` key, and the string `line_ranges` has zero matches in the codebase.
+- Source: summaries/2026/12/25/topic-grep-scope-metadata.md
+- Rejected: meta: Same genre as the files_searched claim — it describes the exploration session's recorded grep output rather than any codebase behavior, with only a trivial string-absence snapshot as codebase content.
+
+### [ACCEPT] scope-recording-unverified
+No observation searched for the pattern `scope`, so whether the tooling records a scope field is undetermined by the current evidence.
+- Source: summaries/2026/12/25/topic-grep-scope-metadata.md
+- Rejected: meta: An explicit provenance statement about the exploration session's evidence coverage ("undetermined by the current evidence") concerning external search tooling; it asserts no codebase fact at all.
+
+### [ACCEPT] no-bare-hyphenated-mcp-command-exists
+Neither `mcp-server` nor `reasons_mcp` appears in any code file or searched doc; `reasons-mcp` is the only CLI name for the MCP server, and it exists solely in packaging metadata.
+- Source: summaries/2026/12/25/topic-hyphenated-cli-name-policy.md
+- Rejected: trivial: The `reasons-mcp` entry point and its packaging-metadata-only location are naming/file-structure facts visible in pyproject.toml, and the "appears in no code file or searched doc" absence claims are session-scoped search snapshots, not an architectural invariant.
+
+### [ACCEPT] reasons-lib-mcp-server-shims-reasons-mcp-server
+`reasons_lib/mcp_server.py:1-2` re-exports `reasons.mcp_server` purely for backwards compatibility, making `reasons.mcp_server` the canonical import path.
+- Source: summaries/2026/12/25/topic-hyphenated-cli-name-policy.md
+- Rejected: trivial: The entire claim is the visible content of a two-line re-export file; that `reasons.mcp_server` is the canonical path is an immediate corollary of file structure and imports, with no non-obvious contract or invariant captured.
+
+### [ACCEPTED] ask-mcp-servers-are-external-bridges
+The `mcp_servers` values in `reasons/cli.py` (~line 1553) and `reasons/ask.py:ask` (line 400) are external `McpBridge` instances for the `ask` command, unrelated to this project's own `reasons-mcp` server.
+- Source: summaries/2026/12/25/topic-hyphenated-cli-name-policy.md
+
+### [ACCEPT] ignore-filter-references-are-absent
+Searches for the literal strings `branches-ignore` and `paths-ignore` returned zero matches, so no code, config, or fixture in the searched scope exercises these filter keys today.
+- Source: summaries/2026/12/25/topic-ignore-filter-interactions.md
+- Rejected: ephemeral: A zero-match search snapshot explicitly scoped to "the searched scope" and qualified with "today"; it records point-in-time exploration results (currently 0 usages) that expire with any config or code edit, not a durable invariant.
+
+### [ACCEPTED] filter-evaluation-is-unimplemented
+No Python code contains `branches`/`paths` string literals or any `fnmatch`/`workflow` reference, so trigger-filter evaluation has not been implemented — not merely untested.
+- Source: summaries/2026/12/25/topic-ignore-filter-interactions.md
+
+### [ACCEPT] same-type-positive-and-ignore-is-invalid
+GitHub Actions disallows defining both `branches` and `branches-ignore` (or `paths` and `paths-ignore`) for one event; a conforming evaluator must treat the combination as a validation error, not apply precedence.
+- Source: summaries/2026/12/25/topic-ignore-filter-interactions.md
+- Rejected: speculative: This is external GitHub Actions spec knowledge framed as what "a conforming evaluator must" do; no code in this repo implements or references such validation, so it is a design prescription about nonexistent behavior, not an observable codebase fact.
+
+### [ACCEPTED] paths-ignore-skips-only-when-all-files-match
+A `paths-ignore` filter suppresses a run only when every changed file matches an ignore pattern; a push touching both an ignored and a non-ignored file still triggers the workflow.
+- Source: summaries/2026/12/25/topic-ignore-filter-interactions.md
+
+### [ACCEPTED] cross-type-filters-are-anded
+`branches`-family and `paths`-family filters on the same event are legal together and combine with logical AND: the trigger fires only when both filter groups are satisfied.
+- Source: summaries/2026/12/25/topic-ignore-filter-interactions.md
+
+### [ACCEPTED] version-lookup-delegates-to-importlib-metadata
+The repo defines zero `Version` symbols; all version resolution delegates to stdlib `importlib.metadata.version("ftl-reasons")`, imported at exactly two sites (`reasons/metadata.py:17`, `reasons/cli.py:13`)
+- Source: summaries/2026/12/25/topic-importlib.md
+
+### [ACCEPTED] editable-install-maps-to-identical-lookup
+Editable and regular installs produce the same version string because both write `.dist-info`; the codebase contains zero editable-specific branches, so install-state differences come entirely from stdlib semantics
+- Source: summaries/2026/12/25/topic-importlib.md
+
+### [ACCEPTED] missing-distribution-causes-unknown-fallback
+When `ftl-reasons` is not installed, the stdlib raises `PackageNotFoundError`, which `_get_generator` catches via its broad `except Exception` (line 19) and converts to the literal string `"ftl-reasons/unknown"`
+- Source: summaries/2026/12/25/topic-importlib.md
+
+### [ACCEPTED] build-meta-produces-generator-field
+Every dict returned by `build_meta` includes a `"generator"` key (line 54) whose value is re-resolved on each call — either `ftl-reasons/<installed-version>` or `ftl-reasons/unknown` — with no caching at import time
+- Source: summaries/2026/12/25/topic-importlib.md
+
+### [ACCEPTED] star-import-prevents-private-helper-reexport
+Because `reasons/metadata.py` defines no `__all__`, the `from reasons.metadata import *` shim in `reasons_lib/metadata.py` does not re-export the underscore-prefixed `_get_generator`; only public names like `build_meta` and `SCHEMA_VERSION` cross the shim
+- Source: summaries/2026/12/25/topic-importlib.md
+
+### [ACCEPT] exe-variants-absent-from-repo
+The strings `t32`, `t64`, `w32`, and `w64` occur nowhere in the repository, so no build step here can emit those four executables.
+- Source: summaries/2026/12/25/topic-launcher-build-packaging.md
+- Rejected: ephemeral: A whole-repo negative grep ("strings occur nowhere") is a point-in-time search snapshot rather than a durable invariant, and the "no build step can emit" conclusion is an inference resting on that snapshot — dynamically constructed names or any future commit adding build code would invalidate it.
+
+### [ACCEPTED] payload-means-json-api-body
+Every "payload" occurrence (`reasons/hf.py:100,109`; `reasons/embeddings.py:135,138,143,145`; `tests/test_embeddings.py:143-144`) is a JSON HTTP request/response body, not appended binary data.
+- Source: summaries/2026/12/25/topic-launcher-build-packaging.md
+
+### [ACCEPTED] repo-implements-hf-embeddings-client
+The core modules `reasons/hf.py` and `reasons/embeddings.py` implement a Hugging Face embeddings client, with no native packaging or binary-build code.
+- Source: summaries/2026/12/25/topic-launcher-build-packaging.md
+
+### [ACCEPT] no-shebang-writer-exists
+A repo-wide search for "shebang" returns zero matches, so the repository contains no code that writes or appends `#!` headers.
+- Source: summaries/2026/12/25/topic-launcher-build-packaging.md
+- Rejected: speculative: Zero matches for the word "shebang" does not establish that no code writes or appends `#!` headers — writer code could embed `#!/usr/bin/env` literals without ever containing the word "shebang" — so the behavioral conclusion overreaches the cited search evidence.
+
+### [ACCEPTED] codebase-has-no-shebang-or-launcher-references
+Case-sensitive searches for "shebang", "-script", and "launcher" each return zero matches across the codebase.
+- Source: summaries/2026/12/25/topic-launcher-runtime-tests.md
+
+### [ACCEPT] conftest-contains-only-pg-and-hygiene-concerns
+The 71-line `tests/conftest.py` consists solely of the `pg` marker registration, the repo-root hygiene hooks, and the `pg_api` fixture; it defines nothing for scripts, launchers, or shebangs.
+- Source: summaries/2026/12/25/topic-launcher-runtime-tests.md
+- Rejected: ephemeral: The 71-line count and the exhaustive contents inventory are a point-in-time snapshot of conftest.py that changes with any edit; the launcher/shebang absence portion is trivially visible and adds nothing beyond the accepted codebase-wide absence belief.
+
+### [ACCEPTED] sessionfinish-prevents-checkout-pollution
+`pytest_sessionfinish` in `tests/conftest.py` forces `ExitCode.TESTS_FAILED` when tests leave new entries in the repository root outside the `_TOOL_ARTEFACTS` allow-list.
+- Source: summaries/2026/12/25/topic-launcher-runtime-tests.md
+
+### [ACCEPTED] project-scripts-table-is-sole-console-script-reference
+`pyproject.toml:26` (`[project.scripts]`) is the only match for "scripts" in the repo and is the sole link between this project and console-script generation.
+- Source: summaries/2026/12/25/topic-launcher-runtime-tests.md
+
+### [ACCEPT] no-committed-lockfile-referenced
+No lockfile of any format is referenced as committed in the observed files; the only lockfile named anywhere is the gitignored `uv.lock`.
+- Source: summaries/2026/12/25/topic-lockfile-policy.md
+- Rejected: duplicate: The no-committed-lock fact is already the established premise of the existing `absent-lock-causes-fresh-resolution` belief; the only added detail (gitignored `uv.lock`) is trivial .gitignore trivia, and "in the observed files" scopes it to the exploration rather than a codebase invariant.
+
+### [ACCEPTED] base-install-has-zero-runtime-deps
+`ftl-reasons` declares `dependencies = []` (pyproject.toml line 12), so a base install pulls in no third-party packages.
+- Source: summaries/2026/12/25/topic-lockfile-policy.md
+
+### [ACCEPT] extras-are-open-ended-floors
+Every optional dependency (pyproject.toml lines 15–24) uses `>=` lower bounds with no pins or upper bounds, deferring final resolution to install time.
+- Source: summaries/2026/12/25/topic-lockfile-policy.md
+- Rejected: duplicate: `absent-lock-causes-fresh-resolution` already states that installs resolve extras from `pyproject.toml`'s floor constraints; ">= lower bounds with no pins or upper bounds" is a restatement of that same claim.
+
+### [ACCEPT] changelog-lock-hit-is-substring-false-positive
+The sole "lock" match at CHANGELOG.md:124 is the substring in "full belief block", not a lockfile reference.
+- Source: summaries/2026/12/25/topic-lockfile-policy.md
+- Rejected: meta: This is a grep-artifact/observation-provenance note disambiguating a search hit from the exploration session, not a stable codebase property, and it is pinned to one changelog line's current text.
+
+### [ACCEPT] claude-md-omits-check-quotes
+CLAUDE.md's project-structure section omits `reasons/check_quotes.py` (417 lines) and any `test_check_quotes.py`, so it cannot serve as the per-module file inventory.
+- Source: summaries/2026/12/25/topic-module-basename-grep-scope.md
+- Rejected: ephemeral: A point-in-time documentation-gap snapshot (specific omitted file, "417 lines" count, current CLAUDE.md contents) that expires with any edit; the "cannot serve as the per-module file inventory" conclusion is an editorial judgment, not a codebase invariant.
+
+### [ACCEPTED] source-resolution-tries-agent-repo-first
+`resolve_source_path` in `reasons/check_stale.py` resolves a source string by trying the agent repo, then `db_dir`, then the `repos` dict keyed by the first path component, then `~/git/<repo>/`, returning the first path that exists.
+- Source: summaries/2026/12/25/topic-module-basename-grep-scope.md
+
+### [ACCEPTED] quote-checking-requires-source-resolution
+`reasons/check_quotes.py` imports `resolve_source_path` from `reasons/check_stale.py` (~line 40) and reports `UNRESOLVED`, distinct from `MISSING`, when no source of a node resolves to a file.
+- Source: summaries/2026/12/25/topic-module-basename-grep-scope.md
+
+### [ACCEPTED] search-targets-derive-from-node-source
+No directory-walking calls (`iterdir`/`rglob`/`walk`/`glob`) appear in the observed code; every file the checks touch is derived from a node's `source` string resolved to a path.
+- Source: summaries/2026/12/25/topic-module-basename-grep-scope.md
+
+### [ACCEPT] repo-contains-no-t32-t64-w32-w64-references
+No Python source, documentation, or workflow file in the repository mentions `t32`, `t64`, `w32`, or `w64` (all three greps returned total_count 0).
+- Source: summaries/2026/12/25/topic-native-launcher-source.md
+- Rejected: ephemeral: A raw grep-zero snapshot of current repository text about undefined tokens; it encodes no invariant, contract, or behavioral rule and expires the moment any file mentions those tokens.
+
+### [ACCEPTED] repo-lacks-shebang-and-exec-resolution-code
+No module in the codebase implements shebang parsing or executable-path resolution, and no grep pattern for `shebang|shutil.which|find_executable|resolve_exec` matched any Python file.
+- Source: summaries/2026/12/25/topic-native-launcher-source.md
+
+### [ACCEPTED] ftl-reasons-is-pure-python
+The package builds via `setuptools.build_meta`, ships only the Python packages `reasons` and `reasons_lib`, and declares an empty runtime dependency list, so it contains no native extensions or bundled binaries.
+- Source: summaries/2026/12/25/topic-native-launcher-source.md
+
+### [ACCEPTED] tests-yml-produces-no-native-artifacts
+`.github/workflows/tests.yml` is the sole workflow and contains no cargo/rustc/go/gcc/cl.exe/cmake/make invocations, so CI cannot compile any C/C++/Rust/Go artifact.
+- Source: summaries/2026/12/25/topic-native-launcher-source.md
+
+### [ACCEPTED] cli-dispatch-maps-to-python-entry-points
+All executable dispatch for the package flows through the `[project.scripts]` entry points `reasons = "reasons.cli:main"` and `reasons-mcp = "reasons.mcp_server:main"` in `pyproject.toml`, with no launcher binary in the path.
+- Source: summaries/2026/12/25/topic-native-launcher-source.md
+
+### [ACCEPTED] tests-yml-uses-only-marketplace-actions
+All six `uses:` statements in `.github/workflows/tests.yml` (lines 17, 20, 46, 49, 63, 66) reference public marketplace actions (`actions/checkout@v4`, `astral-sh/setup-uv@v5`); none invoke a reusable workflow.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+
+### [ACCEPTED] repo-references-no-org-dot-github-workflows
+A repo-wide search for the org-level reusable-workflow reference pattern (`\.github/.*\.yml`) returned zero matches, so no file in this repo calls a workflow hosted in a `.github` repository.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+
+### [ACCEPT] repo-docs-omit-ruleset-and-reusable-mentions
+Zero files match `[Rr]uleset` or `[Rr]eusable`, so local documentation describes no required-check or reusable-workflow policy.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+- Rejected: ephemeral: "Zero files match" is a point-in-time negative-grep snapshot (a count-of-zero invalidated by any doc edit), and the "describes no policy" conclusion is an inference from keyword absence rather than a durable codebase invariant.
+
+### [ACCEPT] owner-account-is-benthomasson
+The clone URL in CONTRIBUTING.md (`https://github.com/benthomasson/ftl-reasons.git`) identifies `benthomasson` as the owning GitHub account; local files don't reveal whether it is an organization or a user.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+- Rejected: trivial: the owning account is directly readable from the clone URL in CONTRIBUTING.md — a one-glance file-content fact with no architectural or behavioral significance.
+
+### [ACCEPT] ruleset-enforcement-resides-server-side
+GitHub rulesets (required status checks, required workflows) are stored in org/repo settings and cannot be confirmed or refuted from repository files; an org "required workflow" can even run in member repos without any local file trace.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+- Rejected: speculative: it asserts GitHub org/repo settings behavior that, by its own statement, cannot be confirmed or refuted from repository files — an external platform claim, not an observable codebase fact.
+
+### [ACCEPT] tests-contain-zero-parametrization
+Greps for `pytest.param`, `pytest.mark.parametrize`, bare `parametrize`, and `ids\s*=` across `tests/` all return zero matches, so none of the suite's 211 tests are parameterized.
+- Source: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+- Rejected: ephemeral: the claim is a point-in-time audit snapshot ("greps all return zero matches") tied to the specific 211-test count, which changes with any test edit and was already flagged as unverified by prior observations.
+
+### [ACCEPT] pytest-param-requires-parametrize
+`pytest.param` only attaches per-case ids/marks inside `@pytest.mark.parametrize` argument lists, so its zero count follows necessarily from the zero decorator count.
+- Source: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+- Rejected: speculative: it states general pytest framework semantics and a logical corollary of another grep result — grounded in external tool behavior, not in this codebase's observable code facts.
+
+### [ACCEPT] collected-tests-map-one-to-one-to-test-functions
+Because nothing is parametrized, CLAUDE.md's "211 tests" corresponds exactly to the number of test functions/methods; introducing parametrize would decouple collected-item count from function count.
+- Source: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+- Rejected: ephemeral: anchored to the specific "211 tests" count snapshot that changes with any test edit; the parametrize counterfactual is also speculative.
+
+### [ACCEPTED] conftest-lacks-parametrization-machinery
+`tests/conftest.py`'s entire pytest surface is the `pg` marker, the `pg_api` fixture, `skip_no_pg`, and session-start/finish hygiene hooks — no `pytest_generate_tests` or parametrize helpers.
+- Source: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+
+### [ACCEPTED] dialectical-missing-entity-errors-raise-keyerror
+`tests/test_dialectical.py` asserts `pytest.raises(KeyError)` in three error-path tests (challenge missing node, defend missing target, defend missing challenge), making them the suite's most compact parametrize candidates.
+- Source: summaries/2026/12/25/topic-parametrize-vs-pytest-param-audit.md
+
+### [ACCEPTED] path-ops-absent-from-working-tree
+The contiguous string "path_ops" appears in zero working-tree files, including hidden files such as `.git/packed-refs`, so no source template in this checkout can emit it.
+- Source: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+
+### [ACCEPTED] labels-are-persisted-data
+Justification labels are caller-supplied values stored in a `label` column (`rms_justifications` in `reasons/pg.py`'s SCHEMA; default `""` at `reasons/__init__.py:22`), not source constants.
+- Source: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+
+### [ACCEPT] working-tree-grep-blind-to-git-history
+The searches cover only the checked-out tree; content on the `list-label-filter` branch (commit 771b808) was never inspected, only its ref name.
+- Source: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+- Rejected: meta: describes the exploration session's search coverage (what was or wasn't inspected) rather than a codebase fact, and pins a transient branch/commit reference.
+
+### [ACCEPTED] import-agent-synthesizes-labels
+`reasons/import_agent.py:224` fabricates labels from external input (`f"imported from agent: {agent_name}"`), proving labels can originate outside the repo's code.
+- Source: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+
+### [ACCEPTED] rms-identifiers-survive-rename
+Despite the `rms`→`reasons` rename documented in CLAUDE.md, `reasons/pg.py`'s schema retains `rms_`-prefixed table names, so mixed-generation identifiers exist in this codebase.
+- Source: summaries/2026/12/25/topic-path_ops_reasons-pattern-origin.md
+
+### [ACCEPTED] tests-workflow-contains-exactly-two-branch-filters
+`.github/workflows/tests.yml` contains exactly two `branches: [main]` declarations (lines 5 and 7) and zero `branches-ignore`, `paths`, or `paths-ignore` filters.
+- Source: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+
+### [ACCEPT] branch-filters-require-distinct-triggers
+Because YAML forbids duplicate keys in one mapping and the repo has a single workflow file, the two `branches` keys must sit under two different trigger blocks (most plausibly `push` and `pull_request`).
+- Source: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+- Rejected: speculative: infers unobserved trigger-block structure from YAML reasoning ("most plausibly push and pull_request") rather than an observed code fact.
+
+### [ACCEPTED] branch-filters-restrict-runs-to-main
+Both filters limit the workflow to events concerning `main`: direct pushes to `main` and pull requests whose base branch is `main`.
+- Source: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+
+### [ACCEPTED] main-only-push-filter-prevents-feature-branch-ci
+With a `push: branches: [main]` filter, pushing to a feature branch triggers no workflow run; CI feedback begins only when a PR targeting `main` is opened.
+- Source: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+
+### [ACCEPT] paths-absence-runs-tests-on-docs-changes
+The absence of any `paths`/`paths-ignore` filter means every qualifying push or PR runs the full 211-test suite even when only documentation files change.
+- Source: summaries/2026/12/25/topic-paths-vs-branches-filters.md
+- Rejected: ephemeral: the "211-test suite" figure is a point-in-time count that changes with any test edit (and existing beliefs already flag the 211 count as unverified), so the claim is not durable as stated.
+
+### [ACCEPTED] pg-domain-scopes-all-rows
+Every table in pg.py's SCHEMA carries `domain_id UUID NOT NULL`, and the composite keys (pg.py:38, 58, 74; FK at :49) make node, nogood, and meta IDs unique per domain rather than per database.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] sqlite-file-is-a-network
+storage.py's schema has no tenant column (`nodes.id TEXT PRIMARY KEY`; `network_meta` keyed by `key` alone), so one file holds exactly one network, with the filesystem as the isolation boundary.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] sqlite-file-maps-to-pg-domain
+A SQLite database file and a PG `(conninfo, domain_id)` pair play the same semantic role — each identifies exactly one belief network — while a whole PG database hosts many.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] project_name-defaults-to-identity-token
+pg.py:149 defaults `project_name` to `str(self.domain_id)` (a UUID) while storage.py:227 defaults it to `self.db_path.stem`, so each backend's display-name fallback is its own addressing token.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] pg-init-seeds-meta-idempotently
+pg.py's `init_db` upserts meta with `ON CONFLICT (key, domain_id) DO NOTHING` (pg.py:159) so re-initializing an existing domain preserves `created_at`/`project_name` and returns `"created": True` unconditionally (pg.py:163), whereas Storage seeds meta only when the file is new (storage.py:151).
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPT] project-scripts-maps-to-console-scripts
+The `[project.scripts]` table in `pyproject.toml` (lines 26–28) is serialized by setuptools into the `[console_scripts]` group of `entry_points.txt` inside the wheel's `ftl_reasons-0.59.0.dist-info`, which pip, uv, and pipx all parse.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+- Rejected: trivial: standard setuptools/pip packaging mechanics any developer knows, and the version-pinned `ftl_reasons-0.59.0.dist-info` reference is ephemeral
+
+### [ACCEPT] launcher-calls-main-with-zero-arguments
+Every launcher variant imports the entry-point target as a package module (`from reasons.cli import main`) and calls it with zero arguments, passing its return value to `sys.exit`; both targets, `reasons/cli.py:3390` and `reasons/mcp_server.py:592`, take no parameters.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+- Rejected: trivial: generic console_scripts launcher behavior plus signatures visible directly in the two entry-point functions
+
+### [ACCEPTED] pip-posix-launcher-is-shebang-text-script
+After `pip install ftl-reasons` on Linux/macOS, `bin/reasons` is a plain-text Python script whose first line hardcodes the absolute path of the venv interpreter, and which breaks if the venv is moved.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+
+### [ACCEPTED] pip-windows-exe-copies-shipped-stub
+`Scripts\reasons.exe` is a byte-copy of a prebuilt distlib launcher stub (shipped inside pip) with an appended shebang and zipapp payload, not code compiled at install time.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+
+### [ACCEPTED] uv-launchers-are-binary-trampolines
+`uv tool install ftl-reasons` produces a native trampoline executable whose interpreter binding lives in an adjacent JSON sidecar rather than a shebang line, on all platforms in recent uv versions — while `uvx ftl-reasons` produces no PATH executable at all.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+
+### [ACCEPTED] repo-is-a-truth-maintenance-system
+This codebase is `ftl-reasons`, an implementation of Doyle's 1979 Truth Maintenance System, not pip; `CLAUDE.md` and `README.md` describe a belief-tracking CLI with retraction cascades and nogoods.
+- Source: summaries/2026/12/25/topic-pip-vendoring-policy.md
+
+### [ACCEPT] repo-has-no-vendored-code
+Substring searches for `endor` across Python sources and docs returned 0 matches, so this tree contains no vendored dependencies and no vendoring logic.
+- Source: summaries/2026/12/25/topic-pip-vendoring-policy.md
+- Rejected: speculative: The zero-match `endor` substring search does not establish the conclusion — vendored dependencies and vendoring logic are not identified by containing the string "vendor", so "no vendored dependencies" is an unsupported inference rather than an observable code fact.
+
+### [ACCEPT] pip-hits-are-install-instructions
+The only two "pip" references (`CONTRIBUTING.md:13` and `README.md:20`) are `pip install` commands for setting up this project, not references to pip's source or policies.
+- Source: summaries/2026/12/25/topic-pip-vendoring-policy.md
+- Rejected: ephemeral: A point-in-time grep snapshot with exact reference counts and line numbers; "only two pip references" changes with any doc edit and is not a durable codebase invariant.
+
+### [ACCEPT] vendoring-policy-rst-maps-to-pypa-pip
+The path `docs/html/development/vendoring-policy.rst` corresponds to a file in the upstream `pypa/pip` repository; zero matches for `vendoring-policy` here confirm it is absent from this codebase.
+- Source: summaries/2026/12/25/topic-pip-vendoring-policy.md
+- Rejected: ephemeral: A "zero matches" absence snapshot about a path not in this repo, paired with an unverifiable claim about the external pypa/pip repository; not a stable fact about this codebase.
+
+### [ACCEPT] check-quotes-contains-two-compiled-regexes
+`reasons/check_quotes.py` defines exactly two module-level compiled patterns, `_ELLIPSIS` (~line 57) and `_LINE_SUFFIX` (~line 60), consumed via compiled-object methods `.split()` in `split_pieces` and `.match()` in `split_source_lines`.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+- Rejected: trivial: Module-level regex definitions and their call sites are directly visible code-structure facts any developer sees on opening the file; the "exactly two" count is also unstable.
+
+### [ACCEPT] regex-searches-falsely-report-zero-matches
+The `re\.compile` and `re\.(search|match|fullmatch|findall|finditer|sub|split)\(` searches report zero matches although the same observations' `check_quotes.py` excerpt contains `re.compile`, `re.findall`, `re.fullmatch`, and `re.finditer` calls, so those searches did not run against this file content.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+- Rejected: meta: Describes a flaw in the exploration session's search tooling and observation provenance, not a property of the codebase itself.
+
+### [ACCEPT] re-import-search-has-substring-false-positives
+Only 9 of the 30 shown `import re` matches are genuine `import re` statements (one each in contradictions, derive, import_beliefs, verify, check_quotes, build_wiki, check_stale, pg, api); the other 21 are `from … import re…` lines such as `from .llm import reset_cost_tracker`.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+- Rejected: meta: Documents substring false positives in the session's search results — an observation-provenance artifact about the exploration process, with unstable 9-of-30 counts, not a codebase invariant.
+
+### [ACCEPTED] quote-pairing-bypasses-regex
+In `check_quotes.py`, quotation pairing and word-boundary matching are regex-free (stack-based `_closing_index`, `isalnum`/`isspace` tests in `_can_open`/`_can_close`, `str.find` in `CollapsedText.find`); regex is confined to lexical tokenization.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+
+### [ACCEPT] check-stale-regex-use-lives-beyond-line-300
+`reasons/check_stale.py` imports `re` at line 15 but shows no `re.*` call in its observed lines 1–300 of 765, so any regex usage in that file must occur in lines 301–765, where its referenced-but-undefined git helpers live.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+- Rejected: speculative: infers where regex usage lives based on unobserved lines and an exploration-window limitation; line-number-bound deduction about undefined helpers, not grounded in observed code facts.
+
+### [ACCEPT] tests-yml-triggers-on-pull-request
+`.github/workflows/tests.yml` declares `pull_request:` at line 6, so PR runs execute the workflow version from the PR's merge ref, not the base's default branch.
+- Source: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+- Rejected: trivial: the `pull_request:` trigger is directly visible in the workflow file, and the merge-ref execution behavior is general GitHub Actions semantics, not a codebase-specific invariant.
+
+### [ACCEPTED] repo-contains-zero-pull-request-target-usage
+No workflow or documentation in the repo references `pull_request_target`, so no CI path can expose base-repo secrets or a read/write token to a fork-PR run.
+- Source: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+
+### [ACCEPTED] workflows-consume-no-secrets-or-token
+`.github/workflows/tests.yml` contains zero references to `secrets.*` or `GITHUB_TOKEN`, making the trigger-dependent difference in secret/token availability unobservable in this repo's CI as configured.
+- Source: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+
+### [ACCEPTED] tests-yml-lacks-permissions-block
+`.github/workflows/tests.yml` defines no `permissions:` block, so its `GITHUB_TOKEN` scope inherits repository/organization defaults.
+- Source: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+
+### [ACCEPTED] fork-pull-request-prevents-base-secret-access
+For PRs opened from forks, the `pull_request` trigger causes GitHub to withhold all base-repo secrets and issue a read-only `GITHUB_TOKEN`, while `pull_request_target` enables both.
+- Source: summaries/2026/12/25/topic-pull-request-target-privileged-context.md
+
+### [ACCEPT] github-dir-contains-single-workflow-file
+The `.github` directory holds exactly two entries: the `workflows/` directory and `.github/workflows/tests.yml`, with no alternate-extension workflow files detected.
+- Source: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+- Rejected: trivial: directory-structure detail with a specific entry count that is directly visible from file listing and changes with any edit.
+
+### [ACCEPT] tests-yml-has-no-detectable-trigger-block
+Searches for `pull_request`, `push`, `workflow_run`, `schedule`, `issue_comment`, and `^on:` returned zero matches, so no trigger is confirmable for `tests.yml`.
+- Source: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+- Rejected: ephemeral: a point-in-time snapshot of exploration search results ("no trigger is confirmable") describing observation limitations, not a durable codebase invariant.
+
+### [ACCEPTED] tests-yml-has-no-detectable-secret-references
+The `secrets\.` pattern matched zero times, so no workflow step reads from the secrets context.
+- Source: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+
+### [ACCEPT] tests-yml-has-no-detectable-actions-or-token-usage
+The `uses:` and `GITHUB_TOKEN` patterns matched zero times, so no action steps or explicit token references were found.
+- Source: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+- Rejected: ephemeral: Point-in-time grep-zero snapshot of a single workflow file's contents ("matched zero times") that expires with any edit and asserts no invariant; absence of explicit GITHUB_TOKEN references is semantically empty since the token is always implicitly present.
+
+### [ACCEPT] tests-yml-inherits-default-token-permissions
+With no detectable `permissions` block, a run of `tests.yml` would receive repository-default `GITHUB_TOKEN` scopes rather than workflow-scoped ones.
+- Source: summaries/2026/12/25/topic-pull-request-vs-pull-request-target.md
+- Rejected: speculative: "Would receive repository-default scopes" is a counterfactual prediction about GitHub Actions runtime behavior contingent on repo/org settings that are not observable in the codebase; it extrapolates beyond the observed absence of a permissions block.
+
+### [ACCEPTED] oidc-publishing-unavailable-in-repo
+No file in the repository grants `id-token: write`, declares an `environment:`, or invokes `pypa/gh-action-pypi-publish`, so this repo cannot perform PyPI trusted publishing in its current state.
+- Source: summaries/2026/12/25/topic-pypi-trusted-publishing.md
+
+### [ACCEPT] repo-contains-no-publish-credential-references
+The codebase has zero occurrences of `twine`, `OIDC`, `trusted publishing`, `PYPI_API_TOKEN`, or `pypi-publish`, ruling out both token-based and OIDC-based publishing from this repo.
+- Source: summaries/2026/12/25/topic-pypi-trusted-publishing.md
+- Rejected: speculative: "Ruling out token-based publishing" does not follow from zero occurrences of literal strings like `twine` or `PYPI_API_TOKEN` — secrets can carry arbitrary names and other publish tooling exists — and the OIDC half merely overlaps the accepted trusted-publishing belief.
+
+### [ACCEPTED] ftl-reasons-version-is-statically-declared
+The `ftl-reasons` version 0.59.0 is a hardcoded literal at `pyproject.toml:7` with no dynamic versioning plugin, so each release requires a manual edit to that line.
+- Source: summaries/2026/12/25/topic-pypi-trusted-publishing.md
+
+### [ACCEPT] trusted-publisher-bindings-are-repo-external
+PyPI trusted-publisher registrations are stored in pypi.org project settings, not the repository, so repo contents alone can neither confirm nor deny that a publisher for `ftl-reasons` exists.
+- Source: summaries/2026/12/25/topic-pypi-trusted-publishing.md
+- Rejected: meta: This is a statement about what repo contents cannot verify regarding external PyPI settings — an epistemic/observation-scope limitation of the exploration session, not a codebase fact, invariant, or contract.
+
+### [ACCEPT] no-readme-line-citations-in-searched-scope
+Patterns `18[36]` and `L18[0-9]` both return zero matches, so no code or doc in the searched scope cites README.md lines 183 or 186.
+- Source: summaries/2026/12/25/topic-readme-line-number-verification.md
+- Rejected: ephemeral: A zero-match grep result tied to specific README line numbers is a point-in-time search snapshot that expires with any edit and is scoped to what happened to be searched.
+
+### [ACCEPT] python-readme-mentions-are-filenames
+All 12 `README` matches in Python (`export_card.py`, `cli.py`, `api.py`, tests) treat README.md as a generated/uploaded filename, never as a line-number citation target.
+- Source: summaries/2026/12/25/topic-readme-line-number-verification.md
+- Rejected: ephemeral: The "all 12 matches" claim is a specific point-in-time search count; both the count and the README reference inventory change with any edit.
+
+### [ACCEPT] readme-183-and-186-are-three-rows-apart
+In README.md's CLI command table, lines 183 and 186 sit three lines apart with two full command rows between them, so they name different commands under either indexing convention.
+- Source: summaries/2026/12/25/topic-readme-line-number-verification.md
+- Rejected: ephemeral: README.md line positions are file-content trivia pinned to a specific snapshot; any edit to the README shifts these line numbers immediately.
+
+### [ACCEPTED] check-stale-reports-lines-moved
+`check_stale` returns a `lines_moved` verdict carrying `old_lines`, `new_lines`, and `matches` when pinned text shifts position but survives, providing the exact off-by-N measurement the question asks for.
+- Source: summaries/2026/12/25/topic-readme-line-number-verification.md
+
+### [ACCEPT] export-card-produces-separate-readme
+`reasons export-card` (`reasons/cli.py:3846`) writes a per-network README.md distinct from the repo's own 244-line README.md, making any "README line N" reference ambiguous until the target file is named.
+- Source: summaries/2026/12/25/topic-readme-line-number-verification.md
+- Rejected: ephemeral: anchored on a point-in-time "244-line README" count, and the "README line N is ambiguous" point is an editorial observation about reference disambiguation rather than a durable codebase behavior or contract.
+
+### [ACCEPTED] reasons-lib-shim-reexports-identical-objects
+`reasons_lib.Node is reasons.Node` evaluates `True` and `Node.__module__ == "reasons"`, because the shims star-import rather than redefine classes.
+- Source: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+
+### [ACCEPTED] reasons-lib-leaks-dataclass-and-field
+With no `__all__` in the 58 observed lines of `reasons/__init__.py`, `from reasons import *` at `reasons_lib/__init__.py:1` also re-exports the `dataclass` and `field` names imported at `reasons/__init__.py:2`.
+- Source: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+
+### [ACCEPT] claude-md-tree-omits-mcp-server
+CLAUDE.md's project-structure listing omits `reasons/mcp_server.py` despite pyproject.toml:27 routing the `reasons-mcp` script to `reasons.mcp_server:main`, so the documented tree cannot be used to enumerate `reasons` submodules.
+- Source: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+- Rejected: ephemeral: a snapshot of a mutable documentation file's current contents (any CLAUDE.md edit invalidates it); the "cannot be used to enumerate submodules" conclusion is an editorial caveat about doc state, not a stable codebase invariant.
+
+### [ACCEPTED] wheel-contains-reasons-and-reasons-lib
+The `ftl-reasons` distribution installs two top-level packages because `pyproject.toml` explicitly lists `packages = ["reasons", "reasons_lib"]` (pyproject.toml:30).
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+
+### [ACCEPTED] reasons-lib-delegates-to-reasons
+Every `reasons_lib` file is a logic-free re-export of its `reasons` counterpart (e.g., `reasons_lib/verify.py` is a single `from reasons.verify import *`), and no source file imports `reasons_lib` — the dependency is strictly one-way.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+
+### [ACCEPTED] shim-star-import-reexports-dataclasses-only
+`from reasons import *` at `reasons_lib/__init__.py:1` re-exports only the `Node`/`Justification`/`Nogood` dataclasses; `import reasons_lib.<submodule>` resolves only through hand-maintained per-module shim files, so the compat surface equals `reasons_lib`'s file inventory.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+
+### [ACCEPT] delta-modules-postdate-changelog-coverage
+None of `check_quotes`, `embeddings`, `merkle`, or `verify` appears in CHANGELOG.md, whose coverage ends at 0.18.0 while the shipped version is 0.59.0; all four were added after the changelog stopped being maintained.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+- Rejected: ephemeral: anchored to point-in-time snapshots (shipped version 0.59.0, changelog coverage ending at 0.18.0) that expire with the next release or doc edit, and the "added after" timing is inferred from documentation absence rather than a durable codebase invariant.
+
+### [ACCEPT] embeddings-reads-env-via-os-environ
+`reasons/embeddings.py:85` reads `REASONS_EMBED_MODEL` through `os.environ.get(ENV_MODEL, "")`, with `ENV_MODEL` defined at line 40, so any search reporting zero `environ` occurrences in the repo is a false negative.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+- Rejected: trivial: the code claim is a single visible `os.environ.get` line with unstable line-number specifics; the durable configuration contract (explicit `model` or `REASONS_EMBED_MODEL`, else `EmbeddingError`) is captured by model-resolution-requires-model-or-env, and the "search false negative" framing is exploration bookkeeping, not a codebase property.
+
+### [ACCEPTED] model-resolution-requires-model-or-env
+Resolving the embedding model requires either an explicit `model` argument or a set `REASONS_EMBED_MODEL`; with neither, `EmbeddingError` is raised (`reasons/embeddings.py:87`).
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+
+### [ACCEPT] mode-search-hits-are-model-substrings
+All 23 `_MODE` search hits are substrings of `_MODEL` or `_MODES` identifiers (`DEFAULT_MODEL`, `ENV_MODEL`, `REASONS_EMBED_MODEL`, `FAILURE_MODES`); no standalone `_MODE` flag exists in the repo.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+- Rejected: ephemeral: The "all 23 hits" claim is a point-in-time grep snapshot that changes with any edit, and the residual "no standalone _MODE flag" is naming trivia rather than a durable invariant.
+
+### [ACCEPT] alternation-patterns-produce-false-zeros
+Every search whose pattern contains `|` returned zero matches despite its alternatives provably occurring in the code (e.g., `environ` at `reasons/embeddings.py:85`), so those zero counts are tool artifacts rather than evidence of absence.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+- Rejected: meta: This characterizes the exploration session's search tooling (alternation patterns producing false zeros), an observation-provenance artifact about the search process, not a codebase fact or invariant.
+
+### [ACCEPTED] embeddings-env-surface-spans-four-vars
+`tests/test_embeddings.py:58` references four env-var constants on the embeddings module (`ENV_URL`, `ENV_MODEL`, `ENV_QUERY_PREFIX`, `ENV_API_KEY`), so the env configuration surface is wider than the single `REASONS_EMBED_MODEL` read visible in the observations.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+
+### [ACCEPTED] tests-yml-omits-python-string
+`.github/workflows/tests.yml` contains no lowercase occurrence of the substring `python`, so it neither pins a version via `actions/setup-python` nor invokes `python`/`python3`/`python --version` directly.
+- Source: summaries/2026/12/25/topic-recent-ci-run-logs.md
+
+### [ACCEPTED] repo-lacks-python-version-pin
+No file observed pins the CI interpreter version; the only constraint is `requires-python = ">=3.10"` in `pyproject.toml`, leaving the actual version to the runner image or tooling.
+- Source: summaries/2026/12/25/topic-recent-ci-run-logs.md
+
+### [ACCEPTED] ftl-reasons-requires-python-310
+Installing `ftl-reasons` fails on CPython < 3.10 (pip enforces `requires-python`), so any Actions run that installed the package and passed tests necessarily used Python ≥ 3.10.
+- Source: summaries/2026/12/25/topic-recent-ci-run-logs.md
+
+### [ACCEPT] tests-lack-version-gating
+No test references `sys.version_info`, so skip/xfail patterns in CI logs cannot be used to infer the interpreter version.
+- Source: summaries/2026/12/25/topic-recent-ci-run-logs.md
+- Rejected: speculative: this is an analytical conclusion about what CI logs can reveal during the current investigation, not a codebase invariant; it rests on a fragile point-in-time absence search whose value expires once the CI-log review is finished.
+
+### [ACCEPT] test-extra-contains-pytest-cov
+The `test` extra in `pyproject.toml` includes `pytest-cov` (alongside `pytest` and `pyyaml`), making coverage reports the most plausible CI artifact to download from a run page.
+- Source: summaries/2026/12/25/topic-recent-ci-run-logs.md
+- Rejected: trivial: the test extra's dependency list is directly readable pyproject.toml config, and the "most plausible CI artifact to download" tail is an ungrounded judgment about external CI runs rather than a codebase fact.
+
+### [ACCEPT] figure-283-absent-from-working-tree
+Literal searches for "283" across top-level docs, Python sources, and nested markdown/skills (including `.claude/skills/reasons/SKILL.md`) all returned zero matches.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+- Rejected: ephemeral: a zero-match grep snapshot of the working tree that any edit invalidates; it records investigation provenance for a transient figure hunt, not a stable codebase property.
+
+### [ACCEPTED] changelog-018-adds-63-cli-tests
+CHANGELOG.md's 0.18.0 entry (2026-04-25) records a 63-test CLI suite covering 27 commands, lifting cli.py coverage from 0% to 60%.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+
+### [ACCEPT] claude-md-tree-omits-cli-test-file
+CLAUDE.md's Project Structure lists 13 test files with no CLI test file, so its "211 tests" claim predates or excludes the 0.18.0 CLI suite; the documented total is therefore 211 or 274, never 283.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+- Rejected: speculative: The "predates or excludes the 0.18.0 CLI suite" and "therefore 211 or 274, never 283" conclusions are editorial inferences built on unstable documentation/test-count snapshots, not observable or durable codebase invariants.
+
+### [ACCEPT] issue-references-max-at-42
+All issue/PR references in CHANGELOG.md are ≤ #42, so 283 cannot be an issue or PR number in this project.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+- Rejected: ephemeral: "All issue/PR references are ≤ #42" is a point-in-time snapshot of CHANGELOG.md contents that changes with every release; the derived disambiguation of "283" is transient trivia, not an architectural fact.
+
+### [ACCEPT] skills-dir-contains-single-skill
+`.claude/skills` contains exactly one skill directory (`reasons`) whose sole file is `SKILL.md`.
+- Source: summaries/2026/12/25/topic-repo-visibility-and-plan.md
+- Rejected: trivial: The contents of `.claude/skills` are file-structure facts any developer can see by listing the directory; an exact count of skill directories and files carries no architectural content.
+
+### [ACCEPT] searched-scope-lacks-billing-terminology
+Zero occurrences of "included minutes", `public.{0,4}repo`, `billing|quota|free usage|free tier`, or `visibility|repository.private|repository.public` exist anywhere the searches covered.
+- Source: summaries/2026/12/25/topic-repo-visibility-and-plan.md
+- Rejected: meta: This reports zero-occurrence grep results "anywhere the searches covered" — a note about the exploration session's search coverage and query patterns, not a claim about the codebase itself.
+
+### [ACCEPT] billing-branch-absent-from-observed-files
+No code path in the observed scope branches on repository visibility or minute metering, so the public/private billing determination is not implemented in any file the observations captured.
+- Source: summaries/2026/12/25/topic-repo-visibility-and-plan.md
+- Rejected: speculative: Infers "no code path branches on visibility/metering" and "billing determination is not implemented" from absence of terminology within a partially observed scope; absence of evidence limited to "the observed scope" cannot ground a durable codebase invariant.
+
+### [ACCEPT] statement-maps-to-github-billing-docs
+The statement's terminology ("free usage" for public repos, "included minutes" for private) corresponds to GitHub's official Actions billing vocabulary, none of which appears in this codebase.
+- Source: summaries/2026/12/25/topic-repo-visibility-and-plan.md
+- Rejected: meta: This is provenance commentary on "the statement" from the exploration notes — analyzing where its wording originates — rather than a claim about the codebase; the only repo-facing part (billing vocabulary absent from the codebase) is a trivial absence.
+
+### [ACCEPT] environment-reviewers-are-configured-not-coded
+GitHub stores required reviewers for environments in repository settings / REST API, never in checked-in workflow files, making them invisible to repository greps.
+- Source: summaries/2026/12/25/topic-required-reviewers-and-prevent-self-review.md
+- Rejected: speculative: The claim describes how GitHub's external platform stores environment reviewer configuration; it is not grounded in any observable code fact of this repository and describes an external service rather than the codebase's architecture or configuration.
+
+### [ACCEPT] github-excludes-actor-approval
+GitHub's deployment protection does not count an approval from the actor who triggered the workflow run, preventing self-approved deployments.
+- Source: summaries/2026/12/25/topic-required-reviewers-and-prevent-self-review.md
+- Rejected: speculative: A purely external claim about GitHub's deployment-protection behavior that cannot be observed or verified from this codebase; it is platform knowledge, not a codebase architecture, API, or security property.
+
+### [ACCEPT] doc-matches-are-false-positives
+The `environment` match at `CODE_OF_CONDUCT.md:17` and `reviewer` match at `.claude/skills/reasons/SKILL.md:93` refer to community conduct and belief-system dialectics, not GitHub deployment review.
+- Source: summaries/2026/12/25/topic-required-reviewers-and-prevent-self-review.md
+- Rejected: trivial: Any developer reading the matched lines in CODE_OF_CONDUCT.md or the skill doc immediately sees they concern community conduct and belief-system dialectics, not deployment review; this line-number-specific grep-noise interpretation is not a durable system fact.
+
+### [ACCEPT] no-custom-actor-guard
+Zero `actor` matches across workflows show the repo implements no custom `github.actor`-based self-review check either.
+- Source: summaries/2026/12/25/topic-required-reviewers-and-prevent-self-review.md
+- Rejected: ephemeral: "Zero `actor` matches across workflows" is a point-in-time grep count that changes with any workflow edit — a search-result snapshot rather than a durable codebase invariant.
+
+### [ACCEPT] scan-detected-no-triggers-or-invocations
+All four pattern searches (`find_on_blocks`, `find_trigger_events`, `find_uses_invocations`, `find_docs_mentioning_reusable_workflows`) returned zero matches, so no event trigger, action use, or workflow call was detected anywhere in the scanned content.
+- Source: summaries/2026/12/25/topic-reusable-workflow-caller-pattern.md
+- Rejected: meta: This reports the exploration session itself — which pattern searches ran and that they returned zero matches "in the scanned content" — making it an observation-provenance note about the scan rather than a stable codebase invariant.
+
+### [ACCEPT] claude-md-documents-tests-without-ci
+CLAUDE.md's "Running Tests" section (≈ line 86 of 99) specifies `uv run --extra test pytest tests/ -v`, but its 99 lines never mention CI, GitHub Actions, or workflow configuration.
+- Source: summaries/2026/12/25/topic-reusable-workflow-caller-pattern.md
+- Rejected: ephemeral: This is a point-in-time snapshot of a mutable doc file ("its 99 lines", "≈ line 86 of 99", "never mention CI") that expires with any edit to CLAUDE.md; the doc-absence observation is not a durable codebase invariant.
+
+### [ACCEPT] workflow-call-enables-uses-invocation
+A workflow can be invoked via job-level `uses:` only if its own top-level `on:` includes `workflow_call` (optionally declaring `inputs` and `secrets`); a caller's `uses:` without a matching `workflow_call` in the callee fails.
+- Source: summaries/2026/12/25/topic-reusable-workflow-caller-pattern.md
+- Rejected: trivial: This is generic GitHub Actions platform documentation — the `workflow_call` requirement for `uses:` invocation is standard, widely-known Actions behavior with no anchor in this codebase (whose workflows contain no `workflow_call` usage at all), so it is not a codebase-specific belief.
+
+### [ACCEPTED] single-ci-image-is-postgres-16
+The only container image referenced anywhere in CI is `postgres:16`, declared at `.github/workflows/tests.yml:32`.
+- Source: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+
+### [ACCEPTED] postgres-16-resolves-to-docker-hub
+The reference carries no registry prefix and no workflow contains a registry URL, so it resolves to `docker.io/library/postgres:16` on Docker Hub.
+- Source: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+
+### [ACCEPTED] repo-contains-no-image-build-definition
+No file in the repository defines an image build (zero `FROM` matches), so the project never containerizes itself and the image's build definition lives upstream.
+- Source: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+
+### [ACCEPTED] no-scheduled-image-refresh-triggers
+No workflow defines `schedule:`, `cron`, or `workflow_dispatch`, so image refresh occurs only implicitly when a run re-pulls the floating `postgres:16` tag.
+- Source: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+
+### [ACCEPTED] postgres-16-is-not-digest-pinned
+Because the tag `16` floats without a digest, two CI runs on unchanged code can execute against different PostgreSQL 16.x patch releases, making CI outcomes non-reproducible against upstream image changes.
+- Source: summaries/2026/12/25/topic-runner-image-build-and-refresh.md
+
+### [ACCEPTED] all-ci-jobs-use-standard-runners
+Every `runs-on` directive in the repo (`.github/workflows/tests.yml` lines 11, 29, 60) requests `ubuntu-latest`, a standard GitHub-hosted runner.
+- Source: summaries/2026/12/25/topic-runner-multipliers.md
+
+### [ACCEPTED] ubuntu-latest-is-reserved-hosted-label
+The `ubuntu-latest` label can only be satisfied by GitHub's standard hosted fleet, so these jobs can never land on larger or self-hosted runners regardless of org-level runner configuration.
+- Source: summaries/2026/12/25/topic-runner-multipliers.md
+
+### [ACCEPTED] repo-references-no-alternate-runner-types
+Repo-wide searches for `self-hosted` and for larger-runner labels (`larger`, `ubuntu-latest-<digit>`, `premium`) both return zero matches.
+- Source: summaries/2026/12/25/topic-runner-multipliers.md
+
+### [ACCEPT] contributing-docs-omit-ci-runners
+Neither `CONTRIBUTING.md` nor `CLAUDE.md` mentions CI or its runners; contributor documentation covers only local `pytest` execution.
+- Source: summaries/2026/12/25/topic-runner-multipliers.md
+- Rejected: trivial: A directly readable documentation-content absence — what two prose files fail to mention is surface-level doc trivia, not an architecture invariant, API contract, or behavioral rule.
+
+### [ACCEPT] repo-contains-single-yaml-file
+`.github/workflows/tests.yml` is the only YAML file confirmed to exist in the repository.
+- Source: summaries/2026/12/25/topic-search-scope-gaps.md
+- Rejected: ephemeral: A point-in-time file-inventory count ("only YAML file") hedged as "confirmed to exist"; like other unstable "appears only in" search results, it is invalidated the moment any YAML file is added rather than being a durable invariant.
+
+### [ACCEPTED] python-code-never-generates-yaml
+No Python module calls `yaml.dump`, `yaml.safe_dump`, `yaml.dump_all`, or frontmatter APIs (0 grep matches), so no YAML artifacts are produced programmatically.
+- Source: summaries/2026/12/25/topic-search-scope-gaps.md
+
+### [ACCEPT] gitignore-lacks-yaml-patterns
+`.gitignore` contains no `*.yml` or `*.yaml` entries, so no YAML files are deliberately excluded from version control.
+- Source: summaries/2026/12/25/topic-search-scope-gaps.md
+- Rejected: trivial: A one-glance `.gitignore` content check with no architectural significance; the absence of `*.yml`/`*.yaml` patterns is immediately visible file trivia, not a constraint on system behavior.
+
+### [ACCEPT] repo-listing-omits-known-files
+The recursive listing reports 151 entries but shows only 100, omitting at least `.gitignore` and `pyproject.toml`, so absence from the listing does not prove a file doesn't exist.
+- Source: summaries/2026/12/25/topic-search-scope-gaps.md
+- Rejected: meta: Describes the exploration session's truncated listing output and its evidentiary limits, not a codebase property; the 151/100 counts are point-in-time session snapshots.
+
+### [ACCEPT] pattern-searches-scan-dot-directories
+The session's pattern searches included hidden paths: the `uses:` probe returned six matches inside `.github/workflows/tests.yml`, and since that directory holds only this one file, coverage of it is complete coverage of `.github/workflows`.
+- Source: summaries/2026/12/25/topic-search-scope-hidden-directories.md
+- Rejected: meta: Documents the exploration session's search coverage and tooling behavior (which paths a probe scanned), not a codebase fact or invariant.
+
+### [ACCEPT] workflows-grep-zero-matches-is-true-negative
+Because dot-directory coverage is demonstrated, the 0 matches for the pattern `workflows` reflect absent content in the scanned corpus, not a skipped `.github/workflows`.
+- Source: summaries/2026/12/25/topic-search-scope-hidden-directories.md
+- Rejected: meta: An observation-provenance claim interpreting one session's grep result, not a codebase architectural or behavioral claim.
+
+### [ACCEPT] tests-yml-invokes-checkout-and-setup-uv-three-times-each
+`.github/workflows/tests.yml` runs `actions/checkout@v4` (lines 17, 46, 63) and `astral-sh/setup-uv@v5` (lines 20, 49, 66), forming three job-shaped pairs.
+- Source: summaries/2026/12/25/topic-search-scope-hidden-directories.md
+- Rejected: trivial: Routine CI boilerplate directly visible by opening the workflow file (like "module X imports Y"); the specific line numbers are also an unstable snapshot of file content.
+
+### [ACCEPT] codebase-contains-no-rglob-calls
+The `rglob` search returned 0 matches, so the application code has no `Path.rglob`-based recursive traversal whose dot-file semantics would require separate auditing.
+- Source: summaries/2026/12/25/topic-search-scope-hidden-directories.md
+- Rejected: ephemeral: A zero-match grep is a point-in-time negative snapshot that any edit adding an rglob call invalidates; the claim exists only to close the session's audit-scope question rather than as a durable architectural invariant.
+
+### [ACCEPTED] pyproject-toml-is-sole-entry-point-source
+No legacy `setup.py`/`setup.cfg` `entry_points` declarations exist in this repo, making `pyproject.toml` the only input to entry-point metadata.
+- Source: summaries/2026/12/25/topic-setuptools-project-scripts-mapping.md
+
+### [ACCEPTED] console-scripts-require-packaged-modules
+Both script targets (`reasons.cli:main`, `reasons.mcp_server:main`) depend on the `reasons` package being listed in `[tool.setuptools] packages` (line 31); removing it would break both commands at runtime while the wheel still builds.
+- Source: summaries/2026/12/25/topic-setuptools-project-scripts-mapping.md
+
+### [ACCEPTED] reasons-lib-shim-unused-by-scripts
+`reasons_lib/cli.py` re-exports `reasons.cli` for import-level backwards compatibility, but no `[project.scripts]` entry references it, so the `reasons` command never goes through the shim.
+- Source: summaries/2026/12/25/topic-setuptools-project-scripts-mapping.md
+
+### [ACCEPTED] script-targets-unvalidated-at-build-time
+Setuptools does not import or verify the `module:attr` target when building the wheel, so an incorrect target only surfaces as an `ImportError`/`AttributeError` when the installed console script is first executed.
+- Source: summaries/2026/12/25/topic-setuptools-project-scripts-mapping.md
+
+### [ACCEPTED] missing-all-causes-star-import-fallback
+No module in the repo defines `__all__`, `__getattr__`, or `__dir__` (grep: 0 matches), so `from reasons import *` at `reasons_lib/__init__.py:3` copies every non-underscore entry of `reasons.__dict__` instead of a curated list.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPTED] reasons-init-imports-leak-into-shim
+`reasons/__init__.py:3` binds `dataclass` and `field` at module level, so both appear in `dir(reasons)` and `dir(reasons_lib)`, and `from reasons_lib import dataclass` succeeds as an alias of `dataclasses.dataclass`.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPTED] import-order-determines-reasons-lib-contents
+If `reasons.api` is imported before the first `import reasons_lib`, the shim's namespace gains `api`, `pubsub`, `metadata`, `network`, `storage`; if the shim is imported first it never gains them, because a module's `__init__` executes at most once per process.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPTED] reasons-lib-attributes-are-not-submodules
+After the order-dependent copy, `reasons_lib.network` resolves to the `reasons.network` module object, but `import reasons_lib.network` raises `ModuleNotFoundError` because `reasons_lib.__path__` contains only the `reasons_lib` directory.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPTED] reasons-lib-is-dead-code-internally
+Nothing in the repo imports `reasons_lib` (grep for `from reasons_lib|import reasons_lib`: 0 matches; tests: 0 matches), yet `pyproject.toml:30` ships it in `packages = ["reasons", "reasons_lib"]`, so its namespace contract — leaks included — is never exercised by CI.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPT] reasons-mcp-maps-to-reasons-mcp-server-main
+Spawning the `reasons-mcp` console script (`pyproject.toml:28`) runs `reasons.mcp_server:main` in a fresh process and bypasses the `reasons_lib/mcp_server.py` re-export shim.
+- Source: summaries/2026/12/25/topic-stdout-purity-test.md
+- Rejected: trivial: The console-script-to-entry-point mapping is directly visible in pyproject.toml, "runs in a fresh process" is generic packaging behavior, and "bypasses the shim" is an immediate corollary of the named entry point — no non-obvious codebase behavior is documented.
+
+### [ACCEPTED] test-mcp-server-skips-without-mcp-extra
+`tests/test_mcp_server.py` gates the entire module on `pytest.importorskip("mcp")`, so no test in it runs unless the optional `mcp` extra is installed.
+- Source: summaries/2026/12/25/topic-stdout-purity-test.md
+
+### [ACCEPTED] db-fixture-is-invisible-to-spawned-children
+The `db` fixture configures the server via the `mcp_server._db` module global in the test process, so a spawned `reasons-mcp` child must receive its database through `REASONS_DB` or its cwd instead.
+- Source: summaries/2026/12/25/topic-stdout-purity-test.md
+
+### [ACCEPTED] conftest-fails-session-on-repo-root-artifacts
+`tests/conftest.py` compares repo-root entries before and after the session and forces `ExitCode.TESTS_FAILED` if a test (or its child processes) leaves new files in the checkout root.
+- Source: summaries/2026/12/25/topic-stdout-purity-test.md
+
+### [ACCEPTED] tests-contain-no-inherited-test-methods
+tests/ defines no class-based tests (`class .*\((Test|Base)\w+\)`, custom-base patterns, and `^class \w+` all match zero), so no test method in the 211-test suite is inherited from a base class.
+- Source: summaries/2026/12/25/topic-test-class-inheritance-audit.md
+
+### [ACCEPT] unittest-testcase-absent-from-repo
+The string "unittest.TestCase" occurs zero times in the codebase; the suite runs exclusively through pytest (`uv run --extra test pytest tests/ -v`, CLAUDE.md:86).
+- Source: summaries/2026/12/25/topic-test-class-inheritance-audit.md
+- Rejected: trivial: the pytest invocation is directly visible in CLAUDE.md, and a zero-match string grep is a shallow snapshot whose only substantive content (no class-based tests) is already covered by the accepted inheritance-audit belief.
+
+### [ACCEPT] class-regex-overmatches-production-classes
+`class\s+\w+` matches non-test production classes (Node, Justification, Nogood, Network, PgApi), making every match it produces a false positive for test discovery.
+- Source: summaries/2026/12/25/topic-test-class-inheritance-audit.md
+- Rejected: meta: This describes the exploration audit's regex-based test-discovery methodology (probe false positives), not a codebase architecture, API, or behavioral fact.
+
+### [ACCEPT] claude-md-omits-pg-module
+tests/conftest.py imports `reasons.pg.PgApi` (line 54), but CLAUDE.md's project structure (lines 24–35) and test inventory (lines 36–49) list neither `reasons/pg.py` nor any pg test file.
+- Source: summaries/2026/12/25/topic-test-class-inheritance-audit.md
+- Rejected: trivial: A surface-level documentation-drift observation (an import plus a doc-listing gap) directly visible by reading CLAUDE.md and conftest.py; not an invariant, contract, or behavioral rule.
+
+### [ACCEPT] tests-contains-only-python-files
+The full-depth `tests/` listing enumerates exactly 71 entries — `__init__.py`, `conftest.py`, and 69 `test_*.py` modules — all of type `file`, with no subdirectories and no non-Python data assets.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+- Rejected: ephemeral: Exact enumeration counts (71 entries, 69 test modules, no subdirectories) are point-in-time snapshots that change with any file addition or removal.
+
+### [ACCEPT] pytest-config-sets-only-testpaths
+`pyproject.toml`'s `[tool.pytest.ini_options]` section (lines 32–33) sets a single option, `testpaths = ["tests"]`; there are no `addopts` or `python_files` overrides.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+- Rejected: trivial: The pytest config content is directly visible in a two-line pyproject.toml section; it is a surface config-content snapshot with no invariant, contract, or behavioral consequence.
+
+### [ACCEPT] scan-scope-gaps-cause-zero-match-results
+Both `find_*` probes returned 0 matches even though their patterns occur verbatim in `pyproject.toml:33` (`testpaths`) and `tests/conftest.py:0` (`fixtures`), proving neither probe covered those files.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+- Rejected: meta: This is an observation-provenance claim about which files the exploration session's find_* probes covered, not a codebase fact.
+
+### [ACCEPTED] conftest-guard-prevents-repo-root-pollution
+`pytest_sessionfinish` in `tests/conftest.py` (lines 29–40) fails the entire session with `ExitCode.TESTS_FAILED` when a test leaves a new entry in the repository root, forcing all test data creation into temporary directories.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+
+### [ACCEPT] test-extra-requires-pyyaml
+The `test` extra in `pyproject.toml:14` declares `pyyaml`, so the suite exercises YAML somewhere even though `tests/` contains no `.yaml`/`.yml` files.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+- Rejected: trivial: the pyyaml declaration is directly visible in pyproject.toml, and the "suite exercises YAML somewhere" conclusion is an unverified inference, not an observable invariant.
+
+### [ACCEPT] ci-config-has-no-copy-operations
+No CI file matched `copy|rsync|cp -r|copytree`, so no CI-defined automation copies a `workflows/` directory.
+- Source: summaries/2026/12/25/topic-top-level-workflows-directory.md
+- Rejected: ephemeral: negative keyword-search snapshot over CI files premised on an unconfirmed workflows/ directory; invalidated by any CI edit and not a durable architectural invariant.
+
+### [ACCEPT] no-workflows-string-in-searched-scopes
+The string `workflows` appears zero times across CI YAML, alt-ext YAML, docs, and Python sources in the searched scopes.
+- Source: summaries/2026/12/25/topic-top-level-workflows-directory.md
+- Rejected: ephemeral: scope-limited zero-match search snapshot that expires with any edit adding the generic word "workflows"; describes the search session, not a codebase property.
+
+### [ACCEPT] workflows-dir-existence-unconfirmed
+Both directory probes errored on the unresolvable `repo/` base path, so the physical existence of a top-level `workflows/` directory was never actually tested.
+- Source: summaries/2026/12/25/topic-top-level-workflows-directory.md
+- Rejected: ephemeral: a point-in-time note about failed exploration probes that conveys no codebase fact and becomes false as soon as the directory is successfully checked.
+
+### [ACCEPT] claude-md-absent
+`repo/CLAUDE.md` does not exist, so automation conventions are not documented at that location.
+- Source: summaries/2026/12/25/topic-top-level-workflows-directory.md
+- Rejected: trivial: File-existence is directly visible from directory structure and invalidated by any edit; the same session's broken `repo/`-prefix probes (and a sibling proposal recording CLAUDE.md read in full) also make this an unreliable tooling artifact rather than a durable codebase fact.
+
+### [ACCEPT] directory-probes-share-broken-prefix
+Every failing observation targeted the `repo/` path prefix, indicating an observation-tooling path issue rather than evidence about repository contents.
+- Source: summaries/2026/12/25/topic-top-level-workflows-directory.md
+- Rejected: meta: This diagnoses observation-tooling path failures during the exploration session — by its own wording "rather than evidence about repository contents" — so it describes the exploration process, not a codebase invariant.
+
+### [ACCEPT] count-greps-captured-zero-lines
+All five line-count greps used the always-matching pattern `^` yet returned `total_count: 0`, so no lines in tests/, reasons/, reasons_lib/, workflow, or markdown were actually counted.
+- Source: summaries/2026/12/25/topic-unretrieved-line-audit.md
+- Rejected: meta: A fact about the exploration session's grep tooling returning zero counts, not about the codebase's architecture, contracts, or behavior.
+
+### [ACCEPT] claude-md-contributes-no-unretrieved-lines
+CLAUDE.md was read in full (99 of 99 lines from `start_line: 0`), making every other repo file a candidate for the unretrieved total.
+- Source: summaries/2026/12/25/topic-unretrieved-line-audit.md
+- Rejected: ephemeral: A point-in-time snapshot of exploration-session read coverage that expires the moment any file is read or edited; it describes audit-session state, not a codebase property (and it contradicts claude-md-absent within the same batch).
+
+### [ACCEPT] unretrieved-figure-absent-from-repo
+The strings "unretrieved," "3,400," and "5,300" appear in zero files, so the line-count figure originates outside the codebase.
+- Source: summaries/2026/12/25/topic-unretrieved-line-audit.md
+- Rejected: speculative: The conclusion that the figure "originates outside the codebase" is an ungrounded inference — the same session's greps returned total_count: 0 even for the always-matching `^` pattern, so the zero-match premise is a tooling artifact rather than observable code evidence.
+
+### [ACCEPT] tests-dir-is-nonempty-despite-zero-grep-count
+CLAUDE.md documents 211 tests across 13 files in tests/, which contradicts any reading of the zero grep counts as evidence those files are empty.
+- Source: summaries/2026/12/25/topic-unretrieved-line-audit.md
+- Rejected: meta: This is about reconciling exploration-session grep results with documentation, not a stable codebase invariant; the "211 tests" count is also ephemeral.
+
+### [ACCEPT] unretrieved-candidates-enumerated-by-claude-md
+The candidate set for the unretrieved lines is exactly CLAUDE.md's project tree minus CLAUDE.md itself: 10 files in reasons/, 13 in tests/, the reasons_lib/ shim, plus workflow and markdown files.
+- Source: summaries/2026/12/25/topic-unretrieved-line-audit.md
+- Rejected: meta: Describes the exploration session's unretrieved-lines candidate set, an artifact of the observation process with no durable codebase meaning; the file counts are also ephemeral.
+
+### [ACCEPTED] checkout-default-ref-maps-to-github-sha
+All three `actions/checkout@v4` steps (`.github/workflows/tests.yml:17`, `:46`, `:63`) omit `ref:`, so each checks out the triggering event's default ref rather than any event-supplied SHA.
+- Source: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+
+### [ACCEPTED] pr-trigger-absence-prevents-fork-code-checkout
+`.github/workflows/tests.yml` contains zero occurrences of `pull_request`, `pull_request_target`, and `workflow_run`, so none of its checkouts can resolve to a fork PR head SHA or merge commit.
+- Source: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+
+### [ACCEPTED] tests-yml-contains-no-github-event-interpolation
+No `github.event.*` expression appears in `tests.yml`, blocking attacker-supplied event data from reaching ref selection or any other step input.
+- Source: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+
+### [ACCEPTED] checkout-action-pinned-by-mutable-tag
+All three checkout steps reference `actions/checkout@v4` by mutable tag rather than a full commit SHA, leaving the action's own code resolved through a movable reference.
+- Source: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+
+### [ACCEPT] single-workflow-contains-all-checkouts
+`.github/workflows/` holds exactly one workflow file (`tests.yml`), so the repository's entire checkout-ref attack surface consists of its three checkout steps.
+- Source: summaries/2026/12/25/topic-untrusted-checkout-refs.md
+- Rejected: ephemeral: "exactly one workflow file" and "three checkout steps" are point-in-time counts that any edit invalidates; the attack-surface framing is also a risk judgment rather than a durable invariant.
+
+### [ACCEPTED] tests-yml-uses-pull-request-not-target
+`tests.yml` line 6 declares the plain `pull_request` trigger, and no `pull_request_target`, `issue_comment`, or `workflow_run` trigger exists anywhere in the repo.
+- Source: summaries/2026/12/25/topic-untrusted-pr-threat-model.md
+
+### [ACCEPTED] workflows-reference-no-secrets
+No workflow reads `secrets.*` or references `GITHUB_TOKEN`, so a compromised run has no stored secrets available to exfiltrate.
+- Source: summaries/2026/12/25/topic-untrusted-pr-threat-model.md
+
+### [ACCEPT] fork-pull-request-runs-get-read-only-token
+For fork-originated `pull_request` runs, GitHub withholds secrets and downgrades GITHUB_TOKEN to read-only, which bounds the risk of this repo's only PR trigger.
+- Source: summaries/2026/12/25/topic-untrusted-pr-threat-model.md
+- Rejected: speculative: describes GitHub platform runtime behavior (fork token downgrades) rather than an observable codebase fact, and "bounds the risk" is a risk-assessment judgment, not a code invariant.
+
+### [ACCEPT] vendor-txt-absent-from-observed-repo
+Greps for `vendor` and `vendor.txt` across the observed codebase returned zero matches, so `src/pip/_vendor/vendor.txt` cannot be cited from these observations.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+- Rejected: meta: This describes exploration-session coverage (zero grep matches, "cannot be cited from these observations"), not a durable codebase invariant.
+
+### [ACCEPTED] pinned-lines-uses-start-end-format
+`pinned_lines` node metadata is a `"start-end"` string parsed by `parse_pinned_lines` at `reasons/check_stale.py:74`, which returns None for malformed values, `start < 1`, or `end < start`.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+
+### [ACCEPTED] store-source-hashes-produces-two-hashes
+`store_source_hashes` at `reasons/check_stale.py:120` writes both `source_hash` (whole file) and `pinned_lines_hash` (pinned range only), dropping the latter when the range cannot be hashed.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+
+### [ACCEPTED] pinned-sha-is-40-char-commit
+`pinned_sha` metadata holds a 40-character git commit SHA, asserted by `TestGetFileCommitSha` in `tests/test_pin_sources.py`.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+
+### [ACCEPTED] moved-pin-requires-manual-repin
+A node whose pinned text has moved keeps its old `pinned_lines` value until an explicit `pin_update()` re-pins it, asserted in `tests/test_check_stale_pinned_lines.py::test_moved_after_insertion_above`.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+
+### [ACCEPT] project-scripts-contains-two-console-scripts
+`pyproject.toml` lines 26–28 declare exactly two console scripts, `reasons = "reasons.cli:main"` and `reasons-mcp = "reasons.mcp_server:main"`, and these are the literal lines the CI assertion must grep for.
+- Source: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+- Rejected: trivial: Console-script declarations are directly visible in pyproject.toml; the "CI assertion must grep for" framing is editorial prescription about proposed work, not a codebase invariant.
+
+### [ACCEPTED] dist-info-name-maps-to-distribution-name
+The wheel's metadata directory is `ftl_reasons-0.59.0.dist-info` (derived from `name = "ftl-reasons"` and `version = "0.59.0"`, lines 6–7, with hyphens normalized to underscores), not from the import package `reasons`, so the unzip glob must target `ftl_reasons-*`.
+- Source: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+
+### [ACCEPT] entry-points-check-verifies-declaration-not-resolution
+The unzip assertion passes even if `reasons/mcp_server.py` is absent; only an install-and-run smoke test can catch a broken entry-point target.
+- Source: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+- Rejected: speculative: Analyzes limitations of a proposed (not-yet-existing) CI assertion and predicts what only a future smoke test would catch; not grounded in current observable code behavior.
+
+### [ACCEPT] tests-import-from-source-tree
+The 211-test suite runs against the working tree via `uv run --extra test pytest tests/ -v`, so no existing test fails when the wheel is broken — the gap this CI addition closes.
+- Source: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+- Rejected: speculative: The claim that no test fails "when the wheel is broken" is an unobserved prediction, the "gap this CI addition closes" framing is editorial, and the 211-test count is an unstable snapshot already flagged as unverified.
+
+### [ACCEPTED] requires-python-is-platform-agnostic
+`pyproject.toml:10` declares `requires-python = ">=3.10"` with no upper bound or platform condition, and packaging specs forbid platform-conditional `requires-python`, so Windows support cannot be narrowed in package metadata.
+- Source: summaries/2026/12/25/topic-windows-python-support-policy.md
+
+### [ACCEPTED] extras-lack-platform-markers
+All optional extras (pg, cluster, mcp, api, vertex, langfuse, openai, llm) install identically on every platform; no `sys_platform`/`win32` markers exist in `pyproject.toml:14–23`.
+- Source: summaries/2026/12/25/topic-windows-python-support-policy.md
+
+### [ACCEPT] grep-coverage-excludes-packaging-and-ci-files
+The grep for `python-version|requires-python` returned 0 matches although `requires-python` appears in `pyproject.toml:10` and `.github/workflows/tests.yml` exists, so zero-match greps cannot establish absence of a Windows pin.
+- Source: summaries/2026/12/25/topic-windows-python-support-policy.md
+- Rejected: meta: describes the exploration session's search-tool coverage and what zero-match greps can prove, not a codebase property or invariant.
+
+### [ACCEPT] search-stack-depends-on-stdlib-sqlite-fts5
+Search and lookup run on SQLite FTS5 (CHANGELOG.md `[0.2.0]`), whose availability depends on the SQLite version bundled with each Python build — the most plausible technical reason a Windows CI leg would pin a single Python version.
+- Source: summaries/2026/12/25/topic-windows-python-support-policy.md
+- Rejected: speculative: the FTS5 dependency is changelog-grounded, but "the most plausible technical reason a Windows CI leg would pin a single Python version" is an unobserved causal/editorial inference about CI design rationale.
+
+### [ACCEPT] repo-defines-no-reusable-workflows
+`workflow_call` appears in zero files, so no workflow in this repo can be invoked via `uses:` from any caller, in this repo or any other.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+- Rejected: speculative: the universal absence claim rests on a zero-match grep that, per this same session's findings, never searched `.github/workflows`, so the workflow files' contents were never observed; "no workflow can be invoked from any caller, in this repo or any other" extrapolates beyond observable facts.
+
+### [ACCEPT] repo-defines-no-dispatch-triggers
+Neither `workflow_dispatch` nor `repository_dispatch` appears anywhere, so no workflow here is startable manually, via `gh workflow run`, or via an external `POST /dispatches` call.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+- Rejected: speculative: same ungrounded inference — zero-match greps exclude CI files, so "no workflow is startable manually or via external dispatch" is asserted without ever observing the workflow files that would contain these triggers.
+
+### [ACCEPTED] repo-defines-no-workflow-run-listeners
+`workflow_run` appears in zero files, so nothing in the repo reacts to the completion of another workflow.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+
+### [ACCEPTED] repo-calls-no-reusable-workflows
+No `uses:` reference to any `.github/workflows/` path exists, so this repo's CI does not consume reusable workflows from any repository.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+
+### [ACCEPT] tests-yml-has-no-cross-workflow-trigger
+`.github/workflows/tests.yml` declares neither `workflow_call` nor `workflow_run`; a catch-all grep for `workflow_` across `.github/workflows/` returns zero matches.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+- Rejected: trivial: The `on:` triggers of a single workflow file are directly visible file structure, and the "catch-all grep returns zero matches" clause is a point-in-time search snapshot rather than a durable invariant.
+
+### [ACCEPT] all-uses-are-step-level-actions
+Every `uses:` in `.github/workflows/tests.yml` (lines 17, 20, 46, 49, 63, 66) is a step-level invocation of `actions/checkout@v4` or `astral-sh/setup-uv@v5`; none is a reusable-workflow call.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+- Rejected: ephemeral: The enumerated line numbers (17, 20, 46, 49, 63, 66) are file positions that change with any edit, and the underlying step-level `uses:` observation is plain file content any reader can see.
+
+### [ACCEPT] missing-workflow-call-prevents-reusable-invocation
+Because no workflow in this repo declares `on: workflow_call`, `tests.yml` cannot be invoked by any other workflow via job-level `uses:`.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+- Rejected: speculative: "cannot be invoked by any other workflow" is a derived consequence/prediction from an observed absence — a what-if capability analysis, not an observable codebase fact.
+
+### [ACCEPT] tests-workflow-triggers-on-push-and-pr
+The repo's sole workflow is a CI test workflow that runs on `push` and `pull_request` events, per CHANGELOG.md line 60 (PR #8).
+- Source: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+- Rejected: trivial: The `push`/`pull_request` trigger block is plain workflow-file content any developer sees on opening tests.yml; the claim also leans on an unstable CHANGELOG line number and a "sole workflow" count.
+
+### [ACCEPT] ci-uses-uv-toolchain
+All three job prologues in tests.yml run `astral-sh/setup-uv@v5` (lines 20, 49, 66), so CI executes the test suite under the uv package manager rather than pip/setup-python.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-workflow-run.md
+- Rejected: trivial: The `astral-sh/setup-uv@v5` steps are directly visible in the workflow file, and the "all three jobs (lines 20, 49, 66)" count and line numbers are unstable detail.
+
+### [ACCEPT] workflows-dir-contains-one-workflow
+`.github/workflows` contains exactly one entry: the file `tests.yml`.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-handoff.md
+- Rejected: ephemeral: "Contains exactly one entry" is a point-in-time directory count invalidated the moment any workflow file is added — the "currently N items" pattern.
+
+### [ACCEPTED] repo-lacks-workflow-run-trigger
+Zero matches for the `workflow_run` pattern in the codebase search; no workflow in this repo triggers on another workflow's completion.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-handoff.md
+
+### [ACCEPTED] repo-lacks-artifact-and-api-consumption
+Zero matches for `upload-artifact`/`download-artifact` and for `gh api`/`github-script`/`github.rest`/`api.github.com`; no workflow transfers data between runs via artifacts or the REST API.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-handoff.md
+
+### [ACCEPTED] tests-workflow-references-no-secrets-or-inputs
+Zero matches for `secrets\.` and `inputs\.`; the CI test job consumes no credentials and no parameterized inputs.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-handoff.md
+
+### [ACCEPT] repo-lacks-artifact-and-checkout-steps
+Zero matches for `actions/checkout` and `upload-artifact|download-artifact` mean no workflow currently moves code or artifacts across a trust boundary.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-trust-boundary.md
+- Rejected: ephemeral: "no workflow currently moves..." is a point-in-time snapshot of CI state (a zero-match grep result) that any workflow edit invalidates — and the artifact-handoff design work this note supports is exactly the kind of change that would immediately falsify it; it is not a durable invariant.
+
+### [ACCEPTED] workflows-inherit-default-token-permissions
+No `permissions:` blocks exist anywhere, so any workflow's `GITHUB_TOKEN` scopes come from repo/org defaults rather than workflow-level least privilege.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-trust-boundary.md
+
+### [ACCEPT] import-json-command-parses-external-json
+`uv run reasons import-json network.json` ingests a caller-supplied JSON file into the belief network, making it the repo's primary sink where untrusted artifact data would land in any future `workflow_run` flow.
+- Source: summaries/2026/12/25/topic-workflow-run-artifact-trust-boundary.md
+- Rejected: speculative: the durable core (import-json reads a caller-supplied file) is naming-level trivia, and the belief's actual substance — "primary sink where untrusted artifact data would land in any future workflow_run flow" — is a prediction about a hypothetical flow that does not exist in the codebase.
+
+### [ACCEPT] matrix-python-version-is-static-literal-list
+The `python-version` axis at line 14 is hardcoded as `["3.10", "3.11", "3.12", "3.13"]`, not generated by `fromJSON` or any job output.
+- Source: summaries/2026/12/25/topic-workflow-search-scope.md
+- Rejected: trivial: the hardcoded version list and its line number are direct workflow-file content any developer sees immediately on opening the file; it carries no architectural or contract information beyond file contents.
+
+### [ACCEPTED] matrix-expression-drives-python-setup
+Lines 22–23 expand `${{ matrix.python-version }}` in the step name and in `uv python install`, so that job fans out across all four Python versions.
+- Source: summaries/2026/12/25/topic-workflow-search-scope.md
+
+### [ACCEPTED] non-matrix-jobs-pin-python-312
+The PG job (line 57) and the pinned-subset job (lines 74–81) install a hardcoded Python 3.12 (lines 52, 69) instead of consuming the matrix.
+- Source: summaries/2026/12/25/topic-workflow-search-scope.md
+
+### [ACCEPT] tests-yml-contains-unobserved-lines
+`.github/workflows/tests.yml` spans at least 81 lines, but the searches directly observed only 14 — none of them the `strategy:`/`matrix:` block headers that must precede line 14.
+- Source: summaries/2026/12/25/topic-workflow-search-scope.md
+- Rejected: meta: This describes the exploration session's search coverage (which lines were observed) rather than a codebase property, and it rests on unstable line counts.
+
+### [ACCEPT] github-dir-contains-single-workflow
+The `.github` tree contains exactly one workflow file (`.github/workflows/tests.yml`) and no `actions/` directory, so no local composite actions are defined.
+- Source: summaries/2026/12/25/topic-workflow-secret-indirection.md
+- Rejected: trivial: A directory inventory (one workflow file, no actions/ dir) that any developer sees at a glance from file structure; the "exactly one" count is also a snapshot with no contract content.
+
+### [ACCEPTED] workflows-reference-zero-secrets
+Zero occurrences of the `secrets.` prefix exist across workflows, so no secret (including `secrets.GITHUB_TOKEN`) is explicitly referenced.
+- Source: summaries/2026/12/25/topic-workflow-secret-indirection.md
+
+### [ACCEPT] python-has-no-env-reads
+No Python file calls `os.environ` or `os.getenv`, and no identifier matching TOKEN/API_KEY/SECRET/PASSWORD appears, so there is no code-level environment indirection for secrets.
+- Source: summaries/2026/12/25/topic-workflow-secret-indirection.md
+- Rejected: speculative: This repo-wide grep-absence claim is contradicted by existing accepted beliefs (e.g., `accept-requires-sqlite-backend`, `_require_sqlite-rejects-both-pg-flag-and-env`) showing `REASONS_PG_CONNINFO` drives backend selection, so environment reads do exist; a "no matches found" search snapshot is not a reliable codebase invariant.
+
+### [ACCEPTED] changeevent-has-no-cause-field
+`ChangeEvent` exposes exactly {type, node_id, old_truth_value, new_truth_value, db_path}; cause and cascade_root are deliberately absent because the `_with_network` hook only sees before/after snapshots.
+- Source: summaries/2026/12/25/topic-workflow-validation-tests.md
+
+### [ACCEPTED] db-path-filters-subscriber-delivery
+A subscriber registered with `db_path="x.db"` only receives events published for that database, while `db_path=None` receives events from all databases.
+- Source: summaries/2026/12/25/topic-workflow-validation-tests.md
+
+### [ACCEPTED] publish-merges-global-and-db-subscribers
+`publish()` delivers each event batch to the union of global subscribers and db-scoped subscribers, and one subscriber raising an exception never blocks delivery to the others.
+- Source: summaries/2026/12/25/topic-workflow-validation-tests.md
+
+### [ACCEPTED] write-transaction-batches-events
+Truth-value change events are emitted exactly once, after the enclosing `_with_network` write transaction saves; intermediate cascade states never produce events.
+- Source: summaries/2026/12/25/topic-workflow-validation-tests.md
+
+### [ACCEPTED] pyproject-contains-no-lint-config
+`pyproject.toml` configures only `[tool.pytest.ini_options]`, and no optional dependency group includes a linter, so no lint tooling currently guards the pubsub contract.
+- Source: summaries/2026/12/25/topic-workflow-validation-tests.md
+
+### [ACCEPTED] tests-yml-filters-branches-to-main
+Both `branches:` filters in `.github/workflows/tests.yml` (lines 5 and 7) restrict their respective triggers to the `main` branch only.
+- Source: summaries/2026/12/25/topic-workflow_run-event-semantics.md
+
+### [ACCEPTED] workflow-run-branches-matches-watched-run-head-branch
+Under `workflow_run`, the `branches`/`branches-ignore` filter matches the head branch of the watched workflow's run, not the branch of the workflow doing the watching.
+- Source: summaries/2026/12/25/topic-workflow_run-event-semantics.md
+
+### [ACCEPTED] workflow-run-listener-requires-default-branch-file
+A workflow with a `workflow_run` trigger only fires when its own workflow file exists on the repository's default branch.
+- Source: summaries/2026/12/25/topic-workflow_run-event-semantics.md
+
+### [ACCEPTED] reasons-has-no-yaml-surface
+Repo-wide searches for YAML usage, loader calls, `on` keys, schema validation, and frontmatter handling all returned zero matches, so no code path in Reasons can trigger PyYAML's `on:` → `True` coercion today.
+- Source: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+
+### [ACCEPTED] import-beliefs-parses-markdown-not-yaml
+`reasons/import_beliefs.py` (CLAUDE.md:29) ingests beliefs.md as Markdown, and the repo has no YAML frontmatter parser where the `on:` trap could live.
+- Source: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+
+### [ACCEPT] pyyaml-resolves-on-keys-to-true
+Under PyYAML's default resolution, `yaml.safe_load("on: off")` returns `{True: False}` because YAML 1.1 implicit type inference applies to plain-scalar mapping keys as well as values.
+- Source: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+- Rejected: speculative: Describes PyYAML library semantics, not this codebase — the repo has no YAML consumer, so no observable code fact here grounds the claim.
+
+### [ACCEPT] safe-load-preserves-implicit-coercion
+`yaml.safe_load` restricts object construction only; it performs full YAML 1.1 scalar type inference, so switching to the safe loader does not prevent boolean coercion of `on`/`off`/`yes`/`no`.
+- Source: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+- Rejected: speculative: External PyYAML behavior framed as mitigation advice ("switching to the safe loader") for YAML parsing that no code path in this repo performs.
+
+### [ACCEPT] bool-key-coercion-is-lossy
+After parsing, `on:`, `yes:`, and `true:` all become the identical Python object `True`, so the original key spelling cannot be recovered post-parse and `on:`-aware handling must occur at load time.
+- Source: summaries/2026/12/25/topic-yaml-1-1-on-boolean-gotcha.md
+- Rejected: speculative: General YAML parsing semantics plus an editorial design directive ("must occur at load time"); not grounded in any code fact of this codebase.
+
+### [ACCEPTED] reasons-has-no-pyyaml-consumer
+A repo-wide grep for `import yaml|yaml\.load|safe_load|add_implicit_resolver|add_constructor|BaseLoader` returns zero matches, so no code path can deserialize YAML 1.1 booleans.
+- Source: summaries/2026/12/25/topic-yaml-1.md
+
+### [ACCEPT] pyyaml-loads-unquoted-on-as-boolean-true
+`yaml.safe_load("on: push")` yields `{True: 'push'}`, so the trigger block is reachable via `wf[True]` but `wf["on"]` raises `KeyError`.
+- Source: summaries/2026/12/25/topic-yaml-1.md
+- Rejected: speculative: General PyYAML library behavior with no anchor in this codebase — nothing in the repo parses YAML (the sole YAML file is consumed by GitHub's loader), so the `wf[True]`/`wf["on"]` access pattern is a counterfactual about code that does not exist.
+
+### [ACCEPT] quoting-prevents-implicit-boolean-resolution
+PyYAML applies implicit type resolution only to plain unquoted scalars, so `"on":` and `'no'` remain strings under every loader.
+- Source: summaries/2026/12/25/topic-yaml-1.md
+- Rejected: speculative: A universal claim about PyYAML/YAML scalar-typing semantics ungrounded in any observable code fact of this repo; with no YAML-parsing code present, it is free-floating library trivia rather than a codebase invariant.
+
+### [ACCEPTED] tests-yml-consumed-only-by-github-loader
+`.github/workflows/tests.yml` is the repo's sole YAML file and is parsed exclusively by GitHub's loader, which normalizes both `"on"` and boolean-`True` keys to the triggers section.
+- Source: summaries/2026/12/25/topic-yaml-1.md
+
+### [ACCEPT] workflow-file-contents-unobserved
+`.github/workflows/tests.yml` was listed but never read; the zero matches for `^on:` reflect grep scope (`.yml` files excluded), not the file's actual contents.
+- Source: summaries/2026/12/25/topic-yaml-1.md
+- Rejected: meta: Describes the exploration session itself (what was listed vs. read, grep scope of the search tool) rather than any property of the codebase, and expires the moment the file is inspected.
+
+
+---
+
+**Generated:** 2026-12-25 (batch 1/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] package-allowlist-silently-drops-unlisted-packages
+`packages = ["reasons", "reasons_lib"]` is an explicit allowlist that disables auto-discovery — a new subpackage (e.g., `reasons.adapters`) or third top-level package silently will not ship in the wheel unless manually added to the list.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPTED] version-is-statically-declared-and-manually-synced
+The project version is statically declared in pyproject.toml as the only version source (no `dynamic = ["version"]`, no git-tag derivation) and must be hand-bumped in lockstep with CHANGELOG.md.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPTED] llm-extra-unions-api-vertex-langfuse
+The `llm` extra is a meta-extra composing exactly the `api`, `vertex`, and `langfuse` extras, deliberately excluding `openai`.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPT] extras-are-floor-only-without-upper-bounds
+Every optional-dependency extra uses floor-only (`>=`) version constraints with no upper bounds and no lockfile, so upstream breakage flows directly into user environments and CI is the only reproducibility net.
+- Source: summaries/2026/12/25/pyproject.md
+- Rejected: duplicate: The core claim (floor-only constraints with no committed lockfile) is already captured by the existing belief `absent-lock-causes-fresh-resolution`; "no upper bounds" is implicit in floor-only, and the remaining clause ("CI is the only reproducibility net") is speculative editorializing about consequences rather than an observed code fact.
+
+### [ACCEPTED] pytest-config-registers-no-markers
+The pytest configuration sets only `testpaths = ["tests"]` with no `addopts` and no registered markers, so skip/gating logic for optional-dependency tests (pg, LLM, embeddings) must live in `tests/conftest.py` rather than marker filters.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPT] reasons-lib-is-reasons-minus-exactly-three-modules
+All entries claim reasons_lib is reasons minus exactly check_quotes.py, embeddings.py, and merkle.py, but this conflicts with the accepted belief reasons-lib-lacks-exactly-four-modules (which also counts verify.py as absent per the asymmetric-shim belief), and the entries themselves flag the dual-package split as an unverified migration in flight.
+- Source: summaries/2026/12/25/pyproject.md
+
+### [ACCEPTED] export-card-emits-hand-rolled-yaml-frontmatter
+`export_card` builds its YAML frontmatter with f-strings and no YAML library — `schema_version`/`project_name`/`base_network` are quoted while `license`, `generator`, and `domain`/`source_repos` items are interpolated unquoted, so YAML-unsafe scalars silently corrupt the frontmatter instead of raising here.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] export-card-counts-non-in-truth-values-as-out
+Card statistics treat truth values as binary: only nodes with `truth_value == "IN"` count toward beliefs_in, and any other value (e.g., a hypothetical "UNDEC") silently counts toward beliefs_out.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] export-card-is-fail-fast-raises-instead-of-partial
+`export_card` contains no try/except and raises rather than returning a partial card — `KeyError` if `build_meta` omits schema_version/project_name/generator, `AttributeError` for missing network/node attributes, and `RecursionError` for justification chains deeper than the default recursion limit.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] export-card-list-args-iterate-strings-by-character
+Passing a plain string instead of a list for `domain` or `source_repos` makes `for d in domain` iterate characters, emitting one bogus YAML list item per character with no error raised.
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] export-card-is-pure-caller-writes-output
+`export_card` performs no I/O and does not mutate the network — it returns a string ending in exactly one trailing newline, and the caller is responsible for writing it to disk (typically README.md).
+- Source: summaries/2026/12/25/reasons-export_card-L65.md
+
+### [ACCEPTED] surfaces-share-single-operation-set
+The same core operations surface as CLI subcommands, MCP tools, and HTTP API endpoints — front ends (`cli.py`, `mcp_server.py`, `api.py`) are thin surfaces over shared operations with no per-interface semantics duplication, pinned by tests like test_mcp_server.py and test_ask_mcp.py.
+- Source: summaries/2026/12/25/repo-overview-2.md
+
+### [ACCEPTED] embed-dimension-change-under-same-model-is-error
+Embedding vectors are keyed per model name, and a dimension change under the same model name is treated as an error rather than silently mixing vector spaces.
+- Source: summaries/2026/12/25/repo-overview-2.md
+
+### [ACCEPTED] sl-justification-requires-inlist-in-outlist-out
+An SL justification is valid exactly when all of its inlist antecedent nodes are IN and all of its outlist antecedent nodes are OUT, enabling non-monotonic "believe X unless Y" defaults.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPTED] assert-restores-dependents-from-existing-justifications
+Reasserting a retracted premise restores its dependents by recomputing from the justifications already stored in the network — restoration never re-derives beliefs.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPTED] cli-runs-single-shot-per-command
+The `reasons` CLI executes as a single-shot process per command with no daemon in the default mode; long-running service exposure is a separate surface provided by `mind_service.py`.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPT] reasons-lib-is-stable-core-reexported-by-reasons
+The overview's guess that reasons_lib is the stable core library re-exported by reasons is explicitly flagged as unverified ("most plausible reading, worth verifying") and contradicts accepted beliefs establishing reasons_lib as the shim and reasons as the canonical package.
+- Source: summaries/2026/12/25/repo-overview-3.md
+
+### [ACCEPT] propagation-fires-pubsub-events
+Retract/assert propagation broadcasts change events through `pubsub.py` (pinned by tests/test_pubsub.py) alongside persisting results and writing the audit trail.
+- Source: summaries/2026/12/25/repo-overview-4.md
+- Rejected: duplicate: Existing pubsub/write-context beliefs (e.g. `pubsub-publish-requires-write-true`, `accept-proposal-can-publish-pubsub-events`, and the pubsub side-effect beliefs already noted as covering this territory) already establish that write/propagation operations publish change events; this is a rewording of that covered behavior.
+
+
+---
+
+**Generated:** 2026-12-25 (batch 3/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] core-package-declares-empty-dependencies
+The core package declares `dependencies = []` in `pyproject.toml` (third-party packages appear only in extras), so stdlib components like argparse behave exactly as the running interpreter ships them — nothing pins, patches, or guards them.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+
+### [ACCEPTED] test-hf-default-org-mirrors-cli-parser-construction
+`tests/test_hf_default_org.py` reconstructs a mirror of the CLI parser instead of importing the real one from `reasons/cli.py`, so command-surface assertions against the mirror can drift from the actual CLI construction.
+- Source: summaries/2026/12/25/topic-argparse-subparser-introspection.md
+
+### [ACCEPTED] anyio-plugin-never-auto-marks-async-tests
+Anyio's pytest plugin auto-registers whenever anyio is installed (e.g., transitively via the `mcp` extra) but has no auto mode — async tests always require explicit `@pytest.mark.anyio` plus the `anyio_backend` fixture — so installing `[mcp]` cannot cause accidental async test execution.
+- Source: summaries/2026/12/25/topic-async-test-detection-strategy.md
+
+### [ACCEPTED] gh-actions-branch-path-filters-and-compose
+When a single GitHub Actions event carries both `branches` and `paths` filters, a run is created only when both match (AND across filter types; values within one filter OR together), and a non-matching push produces no run or skipped record at all.
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+### [ACCEPTED] workflow-syntax-cannot-or-across-filter-types
+GitHub Actions workflow YAML cannot express branch-match-OR-path-match for one event — duplicate event keys silently replace each other — so OR across filter types requires separate event blocks whose filters evaluate independently.
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+### [ACCEPTED] tests-yml-has-no-event-filters
+The repo's only workflow, tests.yml, defines no `branches:` or `paths:` filters, so it triggers on every push and pull request.
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+### [ACCEPTED] contributing-pr-workflow-targets-main
+CONTRIBUTING.md's submitting-changes section requires forking, branching from `main`, opening PRs against `main`, and keeping each PR to one logical change.
+- Source: summaries/2026/12/25/topic-branch-path-and-semantics.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 4/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+**File: summaries/2026/12/25/topic-ci-dependency-provisioning.md**
+
+### [ACCEPTED] beliefs-md-is-data-interchange-format
+beliefs.md is belief data, not just documentation: `reasons/import_beliefs.py` parses it into the network, `reasons/export_markdown.py` generates it from the network, and both directions have dedicated tests — so blanket `**.md` CI path-ignores would suppress data-format test coverage.
+- Source: summaries/2026/12/25/topic-ci-trigger-efficiency.md
+
+**File: summaries/2026/12/25/topic-codecov-dashboard-audit.md**
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 5/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] pyproject-configures-no-coverage-scope
+pyproject.toml contains no `[tool.coverage.*]` section and `[tool.pytest.ini_options]` sets only `testpaths` with no `addopts`, so coverage scope is not centralized in tracked configuration.
+- Source: summaries/2026/12/25/topic-coverage-arithmetic.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 6/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] filters-scope-belief-data-only
+The codebase's actual filters — topic (`_filter_by_topic`), depth (`max_depth_filter`), status, tag, defeater type, and validity — scope belief/proposal data only; none accepts a branch or file-path pattern.
+- Source: summaries/2026/12/25/topic-filter-documentation-and-tests.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 7/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] tests-run-via-uv-extra-test-pytest
+CLAUDE.md's "Running Tests" section defines the project's test entrypoint as `uv run --extra test pytest tests/ -v`, requiring the `test` extra.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+
+### [ACCEPT] tests-yml-content-observation-failed
+The `.*` dump of `.github/workflows/tests.yml` returned 0 matches — impossible for a non-empty file — so that session's content read failed and its zero-match content greps (including the "no `permissions:` key" claim) are not evidence of absence.
+- Source: summaries/2026/12/25/topic-github-actions-default-token-permissions.md
+- Rejected: meta: describes an exploration session's failed file read and the evidentiary reliability of its greps, not a codebase fact; it is session-specific provenance that expires with that session.
+
+### [ACCEPTED] sim-matrix-is-computed-not-configured
+`reasons/api.py` computes `sim_matrix = normed @ normed.T` at runtime and selects node pairs where `sim_matrix[i, j] >= threshold`; the matrix's extent is determined by the nodes present when computed, with no include/exclude configuration surface.
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPTED] defeat-with-scope-stamps-node-metadata
+`defeat_with_scope` stamps each scope-belief premise with `metadata["scope_of"]` and `metadata["for_defeater"]`, and stamps the derived defeater with `metadata["defeats_node"]` and `metadata["defeats_justification"]` (the target's justification index).
+- Source: summaries/2026/12/25/topic-github-actions-matrix-include-exclude.md
+
+### [ACCEPTED] pubsub-delivers-full-batch-no-filtering
+`publish()` hands the entire event batch to every matching subscriber; there is no per-subscriber predicate on `node_id`, type, or truth value, so any filtering is each subscriber's client-side job inside its callback.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] change-event-has-exactly-five-fields
+`ChangeEvent` is a frozen dataclass with exactly five fields — `type`, `node_id`, `old_truth_value`, `new_truth_value`, `db_path` — and no cause/cascade_root metadata, so a retract cascade arrives as one post-commit batch rather than per-step events.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] has-subscribers-no-args-misses-scoped-subscribers
+`has_subscribers()` with no arguments checks only the global (`None`-keyed) subscriber list, so it returns False when only db-scoped subscribers exist.
+- Source: summaries/2026/12/25/topic-github-actions-on-syntax.md
+
+### [ACCEPTED] pr-trigger-filters-on-prs-targeting-main
+`.github/workflows/tests.yml` gates its `pull_request` trigger with `branches: [main]`, which GitHub Actions matches against the PR's base branch, so only PRs targeting `main` run CI regardless of head branch.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPTED] push-trigger-limited-to-main-branch
+`.github/workflows/tests.yml` restricts push-triggered runs to `main` (`branches: [main]` under `push:`), so pushing a feature branch runs no CI — feature branches first get CI when a PR against `main` is opened.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPTED] contributing-directs-prs-against-main
+CONTRIBUTING.md's "Submitting changes" step instructs contributors to open PRs against `main`, exactly the PR set that triggers CI; PRs targeting any other branch silently get no CI.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+### [ACCEPTED] workflow-has-no-ref-based-job-conditions
+The workflow contains no `head_ref`/`base_ref` job-level conditionals, so the trigger-level `branches: [main]` filters are the only branch gating in the CI setup.
+- Source: summaries/2026/12/25/topic-github-actions-pull-request-branch-semantics.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 8/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 10/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 11/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] requires-python-minimum-3-10
+pyproject.toml declares `requires-python = ">=3.10"`, the only interpreter constraint bounding dependency resolution.
+- Source: summaries/2026/12/25/topic-lockfile-policy.md
+
+### [ACCEPTED] contributing-prescribes-pytest-then-pr
+CONTRIBUTING.md describes a plain contribution flow — run the full pytest suite locally, then open a pull request against `main` — with no mention of required status checks, merge queues, or CI gating.
+- Source: summaries/2026/12/25/topic-org-level-workflow-inheritance.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 12/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] project-name-defaults-to-identity-token
+`project_name` is display metadata, never an address: PG defaults it to the raw `str(domain_id)` UUID while SQLite defaults it to `db_path.stem`, so each backend's display-name fallback is its own addressing token.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] pg-schema-lacks-sqlite-auxiliary-tables
+The PG schema lacks SQLite's `node_tags`, `node_sources`, `node_embeddings`, and `proposals` tables; PG keeps access tags inside the `metadata` JSONB column while SQLite extracts them into a `node_tags` table.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPTED] pg-unnamed-domains-export-uuid-titles
+A PG domain created without an explicit `project_name` defaults its display name to the raw UUID, so exports carry a UUID-derived title that export_card.py further renders by replacing hyphens with spaces and title-casing.
+- Source: summaries/2026/12/25/topic-pg-domain-vs-sqlite-init.md
+
+### [ACCEPT] cli-module-requires-package-context
+reasons/cli.py uses relative imports (`from . import api`), so it cannot be run directly as a bare script (`python cli.py` fails); it must be invoked through the `reasons` package, normally via the installed console-script launcher.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+- Rejected: trivial: the core fact is the relative import statement itself, and the consequence (cannot run as a bare script) is standard Python knowledge directly visible from `from . import api` — exactly the "module X imports Y" style of obvious fact.
+
+### [ACCEPT] documented-install-surface-spans-pip-uv-uvx
+README documents three install modes (`pip install`, `uv tool install`, `uvx`) while CLAUDE.md's Commands section runs the CLI via `uv run reasons ...`, so dev-workflow and pip-installed invocations use materially different launcher artifacts for the same entry points.
+- Source: summaries/2026/12/25/topic-pip-launcher-templates.md
+- Rejected: trivial: this is a documentation-content observation (which install commands appear in README vs CLAUDE.md) that any developer sees by reading the docs, and the "materially different launcher artifacts" framing is an editorial synthesis rather than a code contract or invariant.
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 13/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] line-range-parsing-diverges-between-checks
+check_quotes.parse_line_range parses `"start-end"` line ranges with `re.fullmatch` while check_stale.parse_pinned_lines parses the same-shaped string with plain `split("-")`, so the two check modules do not share a line-range parser.
+- Source: summaries/2026/12/25/topic-private-assignment-regex-source.md
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 14/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] shim-reexport-preserves-class-identity
+The `reasons_lib` star-import shims bind the same class objects as `reasons` (`reasons_lib.Node is reasons.Node` is True and `Node.__module__ == "reasons"`), so isinstance checks and pickling work across mixed imports of both package names.
+- Source: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+
+### [ACCEPT] mcp-server-lacks-reasons-lib-shim
+Accepted belief `reasons-lib-shim-reexports-mcp-server` directly contradicts the claim that `reasons/mcp_server.py` ships without a `reasons_lib` counterpart; the entry's evidence is an inventory of `reasons_lib/` it never performed.
+- Source: summaries/2026/12/25/topic-reasons-lib-backcompat-strategy.md
+
+### [ACCEPT] changelog-coverage-ends-at-0-18-0
+CHANGELOG.md documents releases only through 0.18.0 while pyproject.toml ships 0.59.0, and none of `check_quotes`, `embeddings`, `merkle`, or `verify` appears anywhere in the changelog, so all post-0.18.0 history is undocumented there.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+- Rejected: ephemeral: Version-anchored snapshot of documentation drift (changelog ends at 0.18.0, pyproject ships 0.59.0) that expires with any release or changelog edit; also aggregates existing per-version doc-gap beliefs like 0-58-0-appears-only-in-pyproject.
+
+### [ACCEPT] rename-preserves-reasons-lib-import-path
+The rename from `rms` to `reasons` (CHANGELOG §0.3.0) was motivated by LLM tool-name accuracy and deliberately broke the CLI name while preserving the `reasons_lib` import path as a compatibility veneer for pre-rename embedders.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+- Rejected: speculative: The "deliberately broke the CLI name while preserving reasons_lib as a compatibility veneer for pre-rename embedders" intent is an editorial inference not grounded in the changelog, and the motivation portion restates existing 0-3-0-rename-motivated-by-llm-ablation.
+
+### [ACCEPTED] cluster-extra-provides-ml-deps
+The `cluster` optional extra in pyproject.toml declares the heavyweight ML dependencies (sentence-transformers, scikit-learn) backing the embeddings/cluster functionality, making it an opt-in install separate from the core engine.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+
+### [ACCEPT] delta-modules-lack-dedicated-tests
+The inference that `test_check_quotes`/`test_embeddings`/`test_verify` are missing rests on CLAUDE.md's demonstrably stale inventory; `tests/test_embeddings.py` provably exists (cited at lines 58 and 576 in the runtime-gates entry), so the doc's file list cannot establish test absence.
+- Source: summaries/2026/12/25/topic-reasons-lib-drift.md
+
+### [ACCEPTED] embedding-model-required-cluster-silently-defaults
+`reasons/embeddings.py` raises `EmbeddingError` when neither an explicit `model` argument nor `REASONS_EMBED_MODEL` is set, while `reasons/cluster.py` and `reasons/api.py` silently fall back to `DEFAULT_MODEL` ("all-MiniLM-L6-v2") — a divergence in model-resolution semantics across layers.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+
+### [ACCEPT] claude-md-omits-recent-modules
+CLAUDE.md's Project Structure omits `reasons/embeddings.py`, `cluster.py`, `contradictions.py`, and `propose_update.py` — all of which provably exist — and never mentions `REASONS_EMBED_MODEL` despite the CLI help text advertising it.
+- Source: summaries/2026/12/25/topic-reasons-package-runtime-gates.md
+- Rejected: ephemeral: Point-in-time snapshot of CLAUDE.md's current omissions that changes with any doc edit; documentation-drift trivia, not a durable codebase invariant.
+
+### [ACCEPT] claude-md-test-count-excludes-cli-suite
+CLAUDE.md states "211 tests covering all features" while its Project Structure lists 13 test files with no CLI test file, so the documented count predates or excludes the 0.18.0 CLI test suite.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+- Rejected: ephemeral: Rests on specific test counts (211) and test-file listings that change with any edit; the "predates or excludes the CLI suite" conclusion is a point-in-time documentation-staleness snapshot, not a durable codebase invariant.
+
+### [ACCEPT] figure-283-has-no-repo-provenance
+The figure "283" appears in neither CLAUDE.md nor CHANGELOG.md (both read in full) and matches no documented count (211 total; 63 CLI tests), so any "283 tests" claim is unverified runtime output until its producing invocation is replayed against a pinned commit.
+- Source: summaries/2026/12/25/topic-reference-count-provenance.md
+- Rejected: ephemeral: Hinges on specific test-count figures (211/63/283) that expire with any edit, and the "unverified until replayed against a pinned commit" framing is an exploration-provenance observation rather than a stable codebase fact.
+
+
+---
+
+**Generated:** 2026-12-25 (batch 15/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPT] tests-yml-defines-three-distinct-jobs
+`tests.yml` defines three distinct jobs, evidenced by three separate `runs-on: ubuntu-latest` directives — a matrix strategy produces one `runs-on` line per job definition.
+- Source: summaries/2026/12/25/topic-runner-multipliers.md
+- Rejected: trivial: The job count and layout of tests.yml is directly visible by reading the workflow file — file-structure trivia with no non-obvious invariant, and the count drifts if jobs are added or removed.
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 16/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+### [ACCEPTED] optional-extras-are-test-pg-cluster-llm-mcp
+`pyproject.toml` declares optional-dependency groups named `test`, `pg`, `cluster`, `llm`, and `mcp`, so functionality like the MCP server and the PostgreSQL backend requires installing the corresponding extra rather than the base package.
+- Source: summaries/2026/12/25/topic-star-import-leak-surface.md
+
+### [ACCEPTED] mcp-tests-are-in-process-no-stdio-handshake-test
+`tests/test_mcp_server.py` tests MCP tools in-process by importing `reasons.mcp_server` and calling tool functions (`search()`, `show()`, …) directly; no subprocess-level stdio `initialize` handshake test exists in the test suite.
+- Source: summaries/2026/12/25/topic-stdout-purity-test.md
+
+
+---
+
+**Generated:** 2026-12-25 (batch 17/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+Below are the proposed beliefs extracted from each entry, with accepts and rejects per claim.
+
+## topic-test-class-inheritance-audit.md
+
+### [ACCEPT] tests-contain-only-python-files
+tests/ is flat with no subdirectories, and all 71 entries are Python files (`__init__.py`, `conftest.py`, and 69 `test_*.py` modules) — no .json/.yaml/.yml/.csv/.sql data assets exist anywhere under tests/.
+- Source: summaries/2026/12/25/topic-tests-directory-placeholder.md
+- Rejected: ephemeral: Specific counts ("all 71 entries", "69 test_*.py modules") are point-in-time snapshots that change with any edit, and the flat-directory observation is visible from file structure.
+
+
+
+---
+
+**Generated:** 2026-12-25 (batch 18/20)
+**Model:** openai:rits/zai-org/glm-5-3
+
+**topic-untrusted-pr-threat-model.md**
+
+### [ACCEPTED] hash-lines-strips-line-terminators
+`hash_lines()` strips line terminators before hashing a pinned range, so appending to a file without a trailing newline does not invalidate the pinned-lines hash.
+- Source: summaries/2026/12/25/topic-vendor-txt-manifest.md
+
+### [ACCEPTED] dist-info-dir-derives-from-distribution-name
+The wheel's metadata directory is named from the distribution name (`ftl-reasons` → `ftl_reasons-<version>.dist-info`), not the import package `reasons`, so packaging assertions must glob `ftl_reasons-*`.
+- Source: summaries/2026/12/25/topic-wheel-entry-points-verification.md
+
+### [ACCEPTED] no-reusable-workflows-defined-or-consumed
+The repo defines no reusable workflows (`workflow_call`) and contains no `uses:` line pointing at a `.github/workflows/` path, so there is no workflow-composition machinery to call or hook into.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
+
+### [ACCEPTED] no-dispatch-triggers-in-repo
+No `workflow_dispatch` or `repository_dispatch` trigger exists, and no script, doc, or tool references programmatic dispatch (`gh workflow`, `dispatches`), so CI has no manual or external entry point.
+- Source: summaries/2026/12/25/topic-workflow-call-vs-event-trigger-syntax.md
 
 

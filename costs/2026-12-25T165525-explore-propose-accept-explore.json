@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-25T16:55:25",
+  "operation": "explore-propose-accept-explore",
+  "domain": null,
+  "model": "openai:rits/zai-org/glm-5-3",
+  "calls": 190,
+  "input_tokens": 489015,
+  "output_tokens": 1829139,
+  "cost_dollars": 0.0,
+  "by_model": {
+    "openai:rits/zai-org/glm-5-3": {
+      "calls": 190,
+      "input_tokens": 489015,
+      "output_tokens": 1829139,
+      "total_cost_usd": 0.0
+    }
+  },
+  "beliefs_added": 0,
+  "beliefs_retracted": 0,
+  "beliefs_unchanged": 0,
+  "round_number": 1,
+  "wall_clock_seconds": 3238.43
+}
